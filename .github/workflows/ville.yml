@@ -2,9 +2,8 @@ name: Dans cette ville (Shorts)
 
 on:
   schedule:
-    - cron: "0 7 * * *"    # ~8 h (Paris, hiver)
-    - cron: "0 11 * * *"   # ~12 h
-    - cron: "0 17 * * *"   # ~18 h
+    - cron: "0 11 * * *"   # 12 h (Paris, hiver)
+    - cron: "0 16 * * *"   # 17 h (Paris, hiver)
   workflow_dispatch:
     inputs:
       publier:
