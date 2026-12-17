@@ -1,0 +1,22 @@
+{
+  "episode": 2,
+  "tueur": "wendigo",
+  "sauveur": "pinhead",
+  "gagnant": "sauveur",
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Nuit de neige. Ton chalet est coupé du monde."},
+    {"type": "pov", "texte": "[angoissé, à voix basse] Dehors, des pas lourds craquent dans la neige."},
+    {"type": "indice", "texte": "[tendu] Sur la vitre… des griffes. Et une odeur de mort."},
+    {"type": "apparition_tueur", "texte": "[terrifié] C'est le Wendigo. Il a faim. Il t'a senti."},
+    {"type": "pov_retourne", "texte": "[paniqué, chuchoté] Tu te retournes… il est déjà dans le chalet !"},
+    {"type": "jumpscare_tueur", "texte": "[hurlé] Il hurle !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Des chaînes jaillissent du sol. Pinhead apparaît."},
+    {"type": "combat", "texte": "[intense] Les crochets déchirent le Wendigo ! Il tombe, vaincu."},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Pinhead te fixe. Il tend la main… vers sa boîte."}
+  ],
+  "choix": {"A": ["LA BOÎTE", "ic:pinhead"], "B": ["LA PORTE", "porte"],
+            "texte": "[tendu] A : tu ouvres la boîte de Pinhead. B : tu t'enfuis dans la neige."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Le Wendigo veut te tuer… Pinhead te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #wendigo #pinhead #shorts"
+}
