@@ -1,0 +1,21 @@
+{
+  "tueur": "siren_head",
+  "sauveur": "loup_garou",
+  "gagnant": "sauveur",
+  "corrections": {"hed": "Head", "syren": "Siren", "sirène": "sirène"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Minuit. Le port est désert."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Une sirène hurle… mais il n'y a personne."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Tu allumes ta lampe… Siren Head. Il t'a entendu."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il avance… par à-coups."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il est là !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Un loup-garou surgit du brouillard."},
+    {"type": "combat", "texte": "[intense] Il lui arrache la tête… et le jette à l'eau !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis le loup-garou te renifle."}
+  ],
+  "choix": {"A": ["LE BATEAU", "voiture"], "B": ["LA LAMPE", "lampe"],
+            "texte": "[tendu] A : tu fonces vers le bateau. B : tu l'aveugles avec ta lampe."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Siren Head veut te tuer… un loup-garou te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #sirenhead #shorts"
+}
