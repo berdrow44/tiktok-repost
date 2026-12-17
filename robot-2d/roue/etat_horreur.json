@@ -1,5 +1,5 @@
 {
- "episode": 1,
+ "episode": 2,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -19,7 +19,32 @@
     ],
     "texte": "[tendu] A : tu fonces vers le bateau. B : tu l'aveugles avec ta lampe."
    },
-   "duree": 38.7
+   "duree": 38.7,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "Ytd0NUY2AQs",
+   "date": "2026-12-17T19:46",
+   "fichier": "2026-12-17_21h31_wendigo_pinhead.json",
+   "titre": "Le Wendigo veut te tuer… Pinhead te sauve ?! 😱 #shorts",
+   "tueur": "wendigo",
+   "sauveur": "pinhead",
+   "choix": {
+    "A": [
+     "LA BOÎTE",
+     "ic:pinhead"
+    ],
+    "B": [
+     "LA PORTE",
+     "porte"
+    ],
+    "texte": "[tendu] A : tu ouvres la boîte de Pinhead. B : tu t'enfuis dans la neige."
+   },
+   "duree": 46.3
   }
  ]
 }
