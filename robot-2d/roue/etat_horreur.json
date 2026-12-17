@@ -1,4 +1,25 @@
 {
- "episode": 0,
- "videos": []
+ "episode": 1,
+ "videos": [
+  {
+   "id": "4ek57iBP0Fg",
+   "date": "2026-12-17T14:53",
+   "fichier": "2026-12-17_test_siren_head_loup_garou.json",
+   "titre": "Siren Head veut te tuer… un loup-garou te sauve ?! 😱 #shorts",
+   "tueur": "siren_head",
+   "sauveur": "loup_garou",
+   "choix": {
+    "A": [
+     "LE BATEAU",
+     "voiture"
+    ],
+    "B": [
+     "LA LAMPE",
+     "lampe"
+    ],
+    "texte": "[tendu] A : tu fonces vers le bateau. B : tu l'aveugles avec ta lampe."
+   },
+   "duree": 38.7
+  }
+ ]
 }
