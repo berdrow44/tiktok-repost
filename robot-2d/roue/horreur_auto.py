@@ -10,7 +10,7 @@ Le JSON (voir episodes/exemple.json) :
   "titre": "…", "description": "…"
 }
 Types de scènes disponibles (dans l'ordre conseillé) :
-  ambiance, indice, apparition_tueur, approche, jumpscare_tueur, arrivee_sauveur, face_a_face, combat, se_tourne
+  ambiance, indice, pov (1re personne, lampe torche), apparition_tueur, approche, pov_retourne (tu te retournes : il est là), jumpscare_tueur, arrivee_sauveur, face_a_face, combat, se_tourne
 (la scène « choix » est ajoutée automatiquement à la fin avec choix.texte).
 Icônes de choix : "eau", "cave", "barre", "porte", "voiture", "lampe", "course", ou "ic:<cle_creature>".
 """
@@ -205,6 +205,10 @@ def scene(ep, typ, e, d, t, etat):
         toi.update(emo="terreur", reg=-1 if gx < TX else 1, pose=dict(bg=-30, bd=30))
         dark = HS.scintille(t, .15)
         rouge = .35
+    elif typ in ("pov", "pov_retourne"):
+        p = repos(t, 2, 6 if u < .7 else 30)
+        p["head"] = tremble(t, 4) + (100 if typ == "pov" and .5 < u < .7 else 0)
+        tueur = (etat.get("xt_fin", XT + 150), p, 0, 0, 1)
     elif typ == "choix":
         gx = etat.get("xg", (TX - 250) if G == T else (TX + 300))
         w_ = (gx, repos(t, 3, 10 + 8 * math.sin(t * 4)), 0, 0, 1)
@@ -230,7 +234,7 @@ def scene(ep, typ, e, d, t, etat):
     for (cle, v) in ((T, tueur), (S, sauveur)):
         if v:
             poser(w, cle, v[0], v[1], v[2], v[3], v[4])
-    if typ != "jumpscare_tueur":
+    if typ not in ("jumpscare_tueur", "pov", "pov_retourne"):
         CS.toi(w, toi["x"], TP, 380, toi["pose"], toi["emo"], toi["reg"])
     bf = HS.brouillard()
     mettre(w, bf, -((t * 25) % W), CS.MER - 380)
@@ -302,13 +306,104 @@ def scene(ep, typ, e, d, t, etat):
             fr = gros_plan(G, p, t, L(2.8, 3.2, (u - .8) / .2))
             flash = max(0, 1 - (u - .8) / .05)
             shake = 16
+    elif typ in ("pov", "pov_retourne"):
+        fr, shake, flash = vue_pov(w, typ, u, e, t, tete_monde(T, tueur[0]))
+        dark = 0
     else:  # choix
         fr = cam(w, L(1.0, 1.3, ease(u)), L(540, face[0], u), L(1000, face[1] + 120, u))
         shake = 2
     fr = HS.horreur(fr, t, dark, rouge)
+    fr = camera_fx(fr, typ, e, u, t)
     if flash:
         fr = Image.blend(fr, Image.new("RGBA", (W, H), (255, 255, 255, 255)), max(0, min(1, flash)) * .8)
     return fr, shake
+
+
+# ------------------------------------------------------------------ caméra « à l'épaule » + première personne
+def lisse(t, f, g=0):
+    """bruit doux (somme de sinus) : caméra tenue à la main."""
+    return math.sin(t * f + g) * .6 + math.sin(t * f * 2.3 + g * 1.7) * .3 + math.sin(t * f * 5.1 + g * .3) * .1
+
+
+TENSION = {"approche": 2.5, "face_a_face": 4, "se_tourne": 3, "indice": 1.5, "apparition_tueur": 2, "choix": 1.5, "pov": 0, "pov_retourne": 0}
+
+
+def camera_fx(fr, typ, e, u, t):
+    """caméra à l'épaule (toujours), plan penché dans la tension, panoramique filé à chaque début de plan."""
+    k = 1.0 + (2.5 if typ in ("combat", "arrivee_sauveur") else 0)
+    dx, dy = lisse(t, 1.3) * 9 * k, lisse(t, 1.1, 2) * 7 * k
+    ang_ = TENSION.get(typ, 0) * (1 if int(t / 3) % 2 else -1) + lisse(t, .7, 5) * .8
+    fr = fr.rotate(ang_, resample=Image.BICUBIC, center=(W / 2 - dx, H / 2 - dy), translate=(dx, dy))
+    fr = fr.resize((int(W * 1.06), int(H * 1.06))).crop((int(W * .03), int(H * .03), int(W * .03) + W, int(H * .03) + H))
+    if e < .14 and typ not in ("jumpscare_tueur",):          # panoramique filé : flou de mouvement horizontal
+        f = 1 - e / .14
+        dec = int(140 * f)
+        acc = np.zeros((H, W, 3), np.float32)
+        base = np.asarray(fr.convert("RGB"), np.float32)
+        n = 6
+        for i in range(n):
+            acc += np.roll(base, int(dec * (i / (n - 1) - .5)) + int(-300 * f * f), axis=1)
+        fr = Image.fromarray((acc / n).astype(np.uint8)).convert("RGBA")
+    return fr
+
+
+@functools.lru_cache(maxsize=1)
+def _mains():
+    s = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" width="1080" height="700">'
+         '<path d="M330,700 L420,420 Q440,380 500,380 L560,380 Q600,390 590,440 L540,700 Z" fill="#c69a74" stroke="#0a0a0a" stroke-width="10"/>'
+         '<rect x="440" y="250" width="110" height="230" rx="20" fill="#2a2a30" stroke="#0a0a0a" stroke-width="10"/>'
+         '<path d="M425,250 L565,250 L585,180 L405,180 Z" fill="#3a3a44" stroke="#0a0a0a" stroke-width="10"/>'
+         '<ellipse cx="495" cy="180" rx="88" ry="18" fill="#fff6c8"/>'
+         '<path d="M420,470 Q470,440 520,470 M425,520 Q475,490 525,520" stroke="#8a6448" stroke-width="10" fill="none"/>'
+         '<path d="M700,700 L760,520 Q790,470 840,500 L880,560 L860,700 Z" fill="#c69a74" stroke="#0a0a0a" stroke-width="10"/>'
+         '<path d="M150,700 Q170,600 320,610 L330,700 Z M860,700 Q880,610 1000,620 L1080,700 Z" fill="#7a1c1c" stroke="#0a0a0a" stroke-width="10"/>'
+         '</svg>')
+    return E.png(s)
+
+
+def vue_pov(w, typ, u, e, t, tete):
+    """première personne : lampe torche, le faisceau cherche… et trouve le monstre."""
+    hx, hy = tete
+    flash = 0
+    if typ == "pov":            # le faisceau balaie, trouve le monstre, la lampe grésille, il est plus près
+        if u < .45:
+            bx = L(150, hx - 120, ease(u / .45)) + lisse(t, 3) * 30
+            z, cx = 1.5, L(350, hx, ease(u / .45))
+        elif u < .7:
+            bx, z, cx = hx + lisse(t, 9) * 12, 1.7, hx
+        else:
+            bx, z, cx = hx + lisse(t, 14) * 20, 2.6, hx
+        by = hy + 120 + lisse(t, 2.5, 1) * 25
+        coupe = .55 < u < .68 and int(t * 18) % 3 == 0          # grésillement
+        if 0 < u - .7 < .03:
+            flash = 1
+    else:                        # pov_retourne : on se retourne d'un coup, il est juste là
+        f = min(1, u / .3)
+        cx = L(hx - 700, hx, ease(f))
+        z = L(1.6, 2.8, ease(min(1, u / .5)))
+        bx, by = cx + lisse(t, 4) * 20, hy + 100
+        coupe = False
+        if 0 < u - .3 < .03:
+            flash = 1
+    cy = hy + 120
+    fr = cam(w, z, cx, cy)
+    # masque du faisceau
+    mx = (bx - cx) * z + W / 2
+    my = (by - cy) * z + H / 2
+    m = Image.new("L", (W // 4, H // 4), 0)
+    r = 210 * min(z, 2.2) / 4
+    ImageDraw.Draw(m).ellipse([mx / 4 - r, my / 4 - r * 1.1, mx / 4 + r, my / 4 + r * 1.1], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(14)).resize((W, H))
+    if coupe:
+        m = m.point(lambda v: v // 8)
+    noir = Image.new("RGBA", (W, H), (2, 2, 6, 255))
+    fr = Image.composite(fr, Image.blend(noir, fr, .08), m)
+    # mains + lampe, qui suivent le faisceau et respirent
+    mains = _mains()
+    ox = (mx - W / 2) * .25 + lisse(t, 2.2) * 14
+    oy = H - mains.height + 60 + lisse(t, 1.6, 3) * 18 + (40 if typ == "pov_retourne" and u < .3 else 0)
+    fr.alpha_composite(mains, (int(ox), int(oy)))
+    return fr, (10 if flash else 0), flash
 
 
 @functools.lru_cache(maxsize=4)
@@ -404,6 +499,13 @@ def sons_scene(sfx, S, R, typ, t0, d, ep):
     elif typ == "se_tourne":
         sfx(S("riser"), t0, .1)
         sfx(S("stinger"), t0 + d * .8, .4)
+    elif typ == "pov":
+        sfx(os.path.join(LIB, "coeur.wav"), t0, .3)
+        sfx(S("gresillement"), t0 + d * .55, .2, .5)
+        sfx(S("stinger"), t0 + d * .7, .35)
+    elif typ == "pov_retourne":
+        sfx(R("whoosh"), t0, .25)
+        sfx(S("stinger"), t0 + d * .3, .45)
     elif typ == "choix":
         sfx(os.path.join(LIB, "coeur.wav"), t0, .25)
         sfx(S("riser"), t0, .08)
@@ -582,7 +684,7 @@ def fabriquer(ep, out):
                         cc = HI.carte_choix(lt, tx, kd)
                         cc = cc.resize((int(cc.width * kb * .8), int(cc.height * kb * .8)))
                         frame.alpha_composite(cc, (W // 2 - 260 + j * 520 - cc.width // 2, 300))
-            sub_y = 790
+            sub_y = 1330
             gel = frame
         else:
             if not isinstance(gel, tuple):

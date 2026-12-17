@@ -41,3 +41,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 
 ## Journal des changements
 - 17 déc. 2026 : mise en place (moteur générique, 19 tueurs, publication automatique).
+- 17 déc. 2026 : caméra à l'épaule + plans penchés + mouvements flous entre les plans ; nouveaux types de scènes pov (1re personne, lampe torche) et pov_retourne ; sous-titres de l'histoire descendus à y=1330 (ne cachent plus l'action). Utiliser pov / pov_retourne dans la plupart des épisodes.
