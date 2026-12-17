@@ -17,7 +17,7 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - Fin : un choix A/B LOGIQUE qui découle de l'histoire et ouvre une suite (ex. : plonger dans l'eau pour te cacher /
   prendre l'arme du perdant). Jamais un choix absurde (« une barre de fer contre Godzilla »), jamais « qui gagne ? ».
 - CTA (toujours le même esprit) : « Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses. »
-- Durée visée : 30 à 40 s. Donc des phrases COURTES (5 à 12 mots), 8 ou 9 scènes maximum. L'histoire doit
+- Durée visée : 40 s à 1 min (règle du 18 déc. 2026). Phrases courtes (5 à 12 mots), 9 à 12 scènes. L'histoire doit
   aller vite : pas de blancs, ça bouge tout le temps.
 - Voix : chaque phrase commence par une émotion entre crochets ([chuchoté, inquiétant], [terrifié], [intense]…).
 - Créatures d'horreur uniquement (pas de King Kong, pas de super-héros gentils).
@@ -43,3 +43,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 17 déc. 2026 : mise en place (moteur générique, 19 tueurs, publication automatique).
 - 17 déc. 2026 : caméra à l'épaule + plans penchés + mouvements flous entre les plans ; nouveaux types de scènes pov (1re personne, lampe torche) et pov_retourne ; sous-titres de l'histoire descendus à y=1330 (ne cachent plus l'action). Utiliser pov / pov_retourne dans la plupart des épisodes.
 - 18 déc. 2026 : TOUT EN PREMIÈRE PERSONNE (par défaut, on ne voit jamais ton perso : lampe torche dans le noir, mains levées quand ça tourne mal). Intro : les 2 roues tournent dès la 1re image pendant le hook (« Qui veut te tuer… et qui va te sauver ? »), 8 cases, coup de zoom sur chaque résultat. Plus de transitions floues : coupes franches, plusieurs plans par scène. Nouveaux types : cachette (tu te caches derrière des caisses, il passe tout près) et pov_retourne (tu te retournes : vrai retournement vers le mur d'entrepôt). Chaque phrase doit correspondre à un type de scène qui MONTRE l'action (se cacher = cachette, se retourner = pov_retourne). Ordre conseillé : ambiance, indice, pov, approche, cachette, pov_retourne, arrivee_sauveur, combat, se_tourne.
+- 18 déc. 2026 : durée visée passée à 40 s - 1 min (plus de scènes possibles).
