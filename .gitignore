@@ -2,3 +2,5 @@ client_secret.json
 downloads/
 __pycache__/
 secrets_github.txt
+
+roue/build/

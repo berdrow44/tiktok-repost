@@ -1,0 +1,43 @@
+# Roues horreur : règles du format (à lire avant chaque épisode)
+
+Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (14 h et 21 h, heure de Paris).
+
+## Comment ça marche
+1. Claude (tâche planifiée) écrit un épisode : un fichier JSON dans `robot-2d/roue/episodes/a_publier/`
+   (nom : `AAAA-MM-JJ_HHhMM_<tueur>_<sauveur>.json`), commit, puis `git push origin HEAD:main`.
+2. Le push lance GitHub Actions (`.github/workflows/horreur.yml`) : voix Fish, rendu (`horreur_auto.py`),
+   publication YouTube, rangement dans `episodes/publies/`, relevé des votes A/B dans `etat_horreur.json`.
+3. Format du JSON : voir `episodes/exemple.json` et l'en-tête de `horreur_auto.py` (types de scènes, icônes).
+
+## Le format (validé par le créateur)
+- 2 roues tournent EN MÊME TEMPS : en haut « QUI VEUT TE TUER ? », en bas « QUI VIENT TE SAUVER ? ».
+  Le hook et l'annonce sont automatiques (« X veut te tuer… Y veut te protéger. », sans description).
+- Ensuite une mini-histoire d'HORREUR (pas un combat bourrin) : ambiance qui monte, indices, jump scares,
+  le sauveur arrive, face-à-face, combat court, un gagnant, il se tourne vers toi.
+- Fin : un choix A/B LOGIQUE qui découle de l'histoire et ouvre une suite (ex. : plonger dans l'eau pour te cacher /
+  prendre l'arme du perdant). Jamais un choix absurde (« une barre de fer contre Godzilla »), jamais « qui gagne ? ».
+- CTA (toujours le même esprit) : « Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses. »
+- Durée visée : 30 à 40 s. Donc des phrases COURTES (5 à 12 mots), 8 ou 9 scènes maximum. L'histoire doit
+  aller vite : pas de blancs, ça bouge tout le temps.
+- Voix : chaque phrase commence par une émotion entre crochets ([chuchoté, inquiétant], [terrifié], [intense]…).
+- Créatures d'horreur uniquement (pas de King Kong, pas de super-héros gentils).
+- Variété : ne pas refaire un duel déjà publié (voir `etat_horreur.json`), alterner les gagnants (tueur ou sauveur).
+
+## Série : la suite selon les votes
+- `etat_horreur.json` → `videos[-1].votes` contient le nombre de votes A/B et des commentaires.
+  Quand un épisode a des votes, l'épisode suivant peut être sa SUITE (« Vous avez choisi A… ») : même gagnant,
+  qui poursuit ton personnage, nouveau sauveur tiré par la roue du bas. Sinon, nouveau duel.
+- Les idées des commentaires (créatures demandées) sont prioritaires si elles respectent le format.
+
+## Créatures disponibles
+- Tueurs (roue du haut, 12 cases tirées dans la réserve) : voir `horreur_auto.TUEURS_OK`.
+- Sauveurs (roue du bas) : voir `horreur_auto.SAUVEURS_OK`.
+- Pour en ajouter une : un pantin dans `pantins_horreur.py` (SPECS) + une icône dans `horreur.py`.
+
+## Quand le créateur demande un changement (dans la session de la tâche)
+- Modifier le code ou ces règles, tester si possible (`python horreur_auto.py episodes/exemple.json /tmp/t`,
+  nécessite FISH_API_KEY : sinon vérifier juste que le JSON est valide), noter le changement ici même
+  (section « Journal des changements »), commit + push sur main. Les épisodes suivants en tiennent compte.
+
+## Journal des changements
+- 17 déc. 2026 : mise en place (moteur générique, 19 tueurs, publication automatique).

@@ -1,0 +1,22 @@
+{
+  "episode": 1,
+  "tueur": "scp096",
+  "sauveur": "michael",
+  "gagnant": "tueur",
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Trois heures du matin. Tu marches seul sur le port."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Au fond du quai… quelqu'un pleure."},
+    {"type": "apparition_tueur", "texte": "[terrifié] C'est SCP-096. Et sa tête… se tourne vers toi."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il avance par à-coups… de plus en plus vite."},
+    {"type": "jumpscare_tueur", "texte": "[hurlé] Il hurle !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Mais Michael Myers tombe du toit, couteau en main."},
+    {"type": "face_a_face", "texte": "[tendu, lent] Les deux monstres se fixent…"},
+    {"type": "combat", "texte": "[intense] Michael frappe le premier… mais SCP-096 l'envoie valser dans l'eau !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Il ne reste que son couteau… Et SCP-096 se retourne vers toi."}
+  ],
+  "choix": {"A": ["COURIR", "course"], "B": ["LE COUTEAU", "ic:michael"],
+            "texte": "[tendu] A : tu cours sans te retourner. B : tu prends le couteau de Michael."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "SCP-096 contre Michael Myers… tu choisis quoi ? 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #scp #shorts"
+}
