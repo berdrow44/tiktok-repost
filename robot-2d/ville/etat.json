@@ -1,5 +1,5 @@
 {
- "episode": 3,
+ "episode": 4,
  "habitants": [
   {
    "auteur": "@liligame3788",
@@ -14,6 +14,13 @@
    "type": "stade",
    "enseigne": "STADE FOOT",
    "couleur": "#2ECC71"
+  },
+  {
+   "auteur": "@Godmod_yt",
+   "metier": "roi",
+   "type": "chateau",
+   "enseigne": "CHATEAU",
+   "couleur": "#FFD700"
   }
  ],
  "constructions_maire": [],
@@ -120,7 +127,9 @@
   "UgwP1pUHc6Ik1CvU2dd4AaABAg",
   "Ugy1uHCFSKeIHCzg4G94AaABAg",
   "Ugy3Sao04PGTe7L40YF4AaABAg",
-  "UgxePsSgr6j3hDBjl_F4AaABAg"
+  "UgxePsSgr6j3hDBjl_F4AaABAg",
+  "UgzmnzdAA1er8-U_9eJ4AaABAg",
+  "UgzzZVpA_5rbltCA76B4AaABAg"
  ],
  "videos": [
   {
@@ -137,6 +146,11 @@
    "id": "B19ZZ6X2pDU",
    "date": "2026-12-17T20:19",
    "titre": "Nouvel habitant : Este6767 🏠 1 abonné = 1 habitant #shorts"
+  },
+  {
+   "id": "ElDLUV6Kh58",
+   "date": "2026-12-18T16:38",
+   "titre": "Godmod_yt devient roi dans ma ville 🏠 #shorts"
   }
  ]
 }
