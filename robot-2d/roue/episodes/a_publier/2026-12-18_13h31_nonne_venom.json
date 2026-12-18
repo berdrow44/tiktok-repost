@@ -1,0 +1,23 @@
+{
+  "episode": 3,
+  "tueur": "nonne",
+  "sauveur": "venom",
+  "decor": "cimetiere",
+  "gagnant": "tueur",
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Minuit. Tu traverses le vieux cimetière."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Une prière murmurée… derrière les tombes."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Ta lampe éclaire un voile noir. La Nonne."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Elle glisse vers toi, sans un bruit."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière une tombe… elle passe tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… elle est là !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] La terre explose. Venom surgit, la gueule ouverte."},
+    {"type": "combat", "texte": "[intense] La Nonne l'agrippe… et le réduit en cendres !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Elle se tourne vers toi. Elle sourit."}
+  ],
+  "choix": {"A": ["LA CRYPTE", "cave"], "B": ["LA CROIX", "barre"],
+            "texte": "[tendu] A : tu cours te cacher dans la crypte. B : tu arraches la croix de la tombe."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "La Nonne veut te tuer… Venom ne peut rien ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. Crypte ou croix ? A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #lanonne #venom #shorts"
+}
