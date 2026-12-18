@@ -3,7 +3,7 @@ Usage : python horreur_auto.py <episode.json> <dossier_sortie>
 
 Le JSON (voir episodes/exemple.json) :
 {
-  "tueur": "scp096", "sauveur": "michael", "gagnant": "tueur" | "sauveur", "episode": 3,
+  "tueur": "scp096", "sauveur": "michael", "decor": "port" | "neige" | "foret" | "maison" | "cimetiere", "gagnant": "tueur" | "sauveur", "episode": 3,
   "scenes": [ {"type": "<type>", "texte": "[émotion] phrase…"}, ... ],
   "choix": {"A": ["PLONGER", "eau"], "B": ["SON ARME", "ic:michael"], "texte": "[tendu] A : … B : …"},
   "cta": "[sombre] Choisis en commentaire…",
@@ -29,6 +29,7 @@ import histoire as HI
 import pantins_horreur as PH
 import combat_scenes as CS
 import horreur_scenes as HS
+import decors as DC
 import scenes as SC
 from voix import tts, duree
 
@@ -221,14 +222,11 @@ def scene(ep, typ, e, d, t, etat):
         rouge = .35
 
     # ---------- monde
-    w = CS.ciel().copy()
-    w.alpha_composite(CS.mer())
-    CS.vagues(w, t, .2)
-    mettre(w, CS.bateau(), 700, CS.MER - 110)
-    w.alpha_composite(CS.quai())
+    dec = ep.get("decor", "port")
+    w = DC.fond(dec).copy()
+    DC.anime(w, dec, t)
     dr = ImageDraw.Draw(w)
-    dr.rectangle([960, 840, 975, CS.QUAI + 10], fill=(18, 18, 22))
-    if dark < .5:
+    if DC.lumiere(dec) and dark < .5:
         dr.ellipse([900, 825, 1040, 855], fill=(255, 230, 170, 220))
         lum = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(lum).polygon([(905, 845), (1035, 845), (1180, 1900), (720, 1900)], fill=(255, 230, 170, 30))

@@ -20,6 +20,8 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - Durée visée : 40 s à 1 min (règle du 18 déc. 2026). Phrases courtes (5 à 12 mots), 9 à 12 scènes. L'histoire doit
   aller vite : pas de blancs, ça bouge tout le temps.
 - Voix : chaque phrase commence par une émotion entre crochets ([chuchoté, inquiétant], [terrifié], [intense]…).
+- DÉCOR : champ "decor" du JSON, à choisir selon l'histoire : "port" (quai de nuit, défaut), "neige" (forêt enneigée + chalet, neige qui tombe),
+  "foret" (forêt morte), "maison" (intérieur de maison hantée), "cimetiere". L'histoire doit coller au décor (pas de neige racontée sur un port).
 - Créatures d'horreur uniquement (pas de King Kong, pas de super-héros gentils).
 - Variété : ne pas refaire un duel déjà publié (voir `etat_horreur.json`), alterner les gagnants (tueur ou sauveur).
 
@@ -44,3 +46,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 17 déc. 2026 : caméra à l'épaule + plans penchés + mouvements flous entre les plans ; nouveaux types de scènes pov (1re personne, lampe torche) et pov_retourne ; sous-titres de l'histoire descendus à y=1330 (ne cachent plus l'action). Utiliser pov / pov_retourne dans la plupart des épisodes.
 - 18 déc. 2026 : TOUT EN PREMIÈRE PERSONNE (par défaut, on ne voit jamais ton perso : lampe torche dans le noir, mains levées quand ça tourne mal). Intro : les 2 roues tournent dès la 1re image pendant le hook (« Qui veut te tuer… et qui va te sauver ? »), 8 cases, coup de zoom sur chaque résultat. Plus de transitions floues : coupes franches, plusieurs plans par scène. Nouveaux types : cachette (tu te caches derrière des caisses, il passe tout près) et pov_retourne (tu te retournes : vrai retournement vers le mur d'entrepôt). Chaque phrase doit correspondre à un type de scène qui MONTRE l'action (se cacher = cachette, se retourner = pov_retourne). Ordre conseillé : ambiance, indice, pov, approche, cachette, pov_retourne, arrivee_sauveur, combat, se_tourne.
 - 18 déc. 2026 : durée visée passée à 40 s - 1 min (plus de scènes possibles).
+- 18 déc. 2026 : le décor suit l'histoire (demande du créateur après l'épisode Wendigo : la neige n'apparaissait pas). Nouveau champ "decor" (port, neige, foret, maison, cimetiere) dans decors.py ; toujours le renseigner.
