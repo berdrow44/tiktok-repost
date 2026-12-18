@@ -1,5 +1,5 @@
 {
- "episode": 2,
+ "episode": 3,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -44,7 +44,32 @@
     ],
     "texte": "[tendu] A : tu ouvres la boîte de Pinhead. B : tu t'enfuis dans la neige."
    },
-   "duree": 46.3
+   "duree": 46.3,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "dWbJeOHWOqc",
+   "date": "2026-12-18T12:38",
+   "fichier": "2026-12-18_13h31_nonne_venom.json",
+   "titre": "La Nonne veut te tuer… Venom ne peut rien ?! 😱 #shorts",
+   "tueur": "nonne",
+   "sauveur": "venom",
+   "choix": {
+    "A": [
+     "LA CRYPTE",
+     "cave"
+    ],
+    "B": [
+     "LA CROIX",
+     "barre"
+    ],
+    "texte": "[tendu] A : tu cours te cacher dans la crypte. B : tu arraches la croix de la tombe."
+   },
+   "duree": 41.7
   }
  ]
 }
