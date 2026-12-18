@@ -1,5 +1,5 @@
 {
- "episode": 3,
+ "episode": 4,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -69,7 +69,32 @@
     ],
     "texte": "[tendu] A : tu cours te cacher dans la crypte. B : tu arraches la croix de la tombe."
    },
-   "duree": 41.7
+   "duree": 41.7,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "5ypYxckiL0k",
+   "date": "2026-12-18T19:36",
+   "fichier": "2026-12-18_21h30_scp173_leatherface.json",
+   "titre": "SCP-173 veut te tuer… Leatherface te sauve ?! 😱 #shorts",
+   "tueur": "scp173",
+   "sauveur": "leatherface",
+   "choix": {
+    "A": [
+     "LA CAVE",
+     "cave"
+    ],
+    "B": [
+     "LA TRONÇONNEUSE",
+     "barre"
+    ],
+    "texte": "[tendu] A : tu t'enfermes dans la cave. B : tu lui arraches sa tronçonneuse."
+   },
+   "duree": 46.2
   }
  ]
 }
