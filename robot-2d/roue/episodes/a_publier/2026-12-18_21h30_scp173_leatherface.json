@@ -1,0 +1,22 @@
+{
+  "tueur": "scp173",
+  "sauveur": "leatherface",
+  "decor": "maison",
+  "gagnant": "sauveur",
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Une vieille maison. Les lumières clignotent."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Un grattement de béton… dans le couloir."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Ta lampe s'allume. SCP-173. Une statue. Elle est plus près."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Tu clignes des yeux… elle avance encore."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière un meuble… elle passe tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… elle est là !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Une tronçonneuse rugit. Leatherface défonce la porte."},
+    {"type": "combat", "texte": "[intense] Il lui fracasse le crâne… la statue éclate en morceaux !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis Leatherface se tourne vers toi."}
+  ],
+  "choix": {"A": ["LA CAVE", "cave"], "B": ["LA TRONÇONNEUSE", "barre"],
+            "texte": "[tendu] A : tu t'enfermes dans la cave. B : tu lui arraches sa tronçonneuse."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "SCP-173 veut te tuer… Leatherface te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. Cave ou tronçonneuse ? A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #scp173 #leatherface #shorts"
+}
