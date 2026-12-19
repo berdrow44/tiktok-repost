@@ -70,8 +70,24 @@ def tete_box(cle):
     return 660, 1050 - th - s.get("cou", 50) - 110 * s.get("tz", 1.2)
 
 
+POSE_HOOK = None          # fonction (cle, pose, t) -> pose : permet de forcer une attitude (ex. pleure de dos) — format Légendes
+_T = [0.0]
+
+
+def _pose(cle, pose):
+    if POSE_HOOK:
+        pose = POSE_HOOK(cle, dict(pose), _T[0])
+    mir = bool(pose.pop("miroir", False))
+    return pose, mir
+
+
 def poser(w, cle, x, pose, rot=0, dy=0, alpha=1.0):
+    pose, mir = _pose(cle, pose)
+    if pose.pop("cache", False):          # créature cachée (ex. elle a disparu pendant un clignement d'yeux)
+        return
     im = _crea(cle, CS.q(pose, 4))
+    if mir:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     if alpha < 1:
         im = im.copy()
         im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
@@ -89,7 +105,12 @@ def tete_monde(cle, x):
 
 def gros_plan(cle, pose, t, z=3.0, fond=(6, 4, 4)):
     fr = Image.new("RGBA", (W, H), fond + (255,))
+    pose, mir = _pose(cle, pose)
+    if pose.pop("cache", False):
+        return fr
     im = _crea(cle, CS.q(pose, 6), round(z, 1))
+    if mir:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     hx, hy = tete_box(cle)
     mettre(fr, im, W / 2 - hx * ECH * z, H * .45 - hy * ECH * z)
     return fr
@@ -121,6 +142,7 @@ def attaque(t, g=0):
 def scene(ep, typ, e, d, t, etat):
     """etat : dict persistant entre les scènes (positions finales, perdant éjecté…)."""
     u = e / max(.1, d)
+    _T[0] = t
     T, S, gagnant = ep["tueur"], ep["sauveur"], ep.get("gagnant", "tueur")
     G, P = (T, S) if gagnant == "tueur" else (S, T)
     shake, flash, dark, rouge = 0, 0, 0.0, 0.0
@@ -604,6 +626,8 @@ def _relique(cle):
 # ------------------------------------------------------------------ icônes de choix
 _ic0 = HI._icone_choix
 ICONES = {
+    "telephone": '<rect x="80" y="20" width="100" height="200" rx="16" fill="#1a1a22" stroke="#05060c" stroke-width="8"/><rect x="92" y="44" width="76" height="140" fill="#7ac8ff"/><circle cx="130" cy="202" r="8" fill="#555"/>',
+    "lit": '<rect x="20" y="120" width="220" height="70" rx="10" fill="#6a7bb0" stroke="#05060c" stroke-width="8"/><rect x="30" y="95" width="70" height="40" rx="12" fill="#eee" stroke="#05060c" stroke-width="6"/><rect x="20" y="190" width="18" height="50" fill="#3a2a1a"/><rect x="222" y="190" width="18" height="50" fill="#3a2a1a"/><rect x="40" y="200" width="180" height="40" fill="#05060c"/><circle cx="110" cy="222" r="7" fill="#ff3030"/><circle cx="140" cy="222" r="7" fill="#ff3030"/>',
     "eau": "".join(f'<path d="M10,{90 + i * 50} q30,-26 60,0 t60,0 t60,0 t60,0" stroke="#5ab0ff" stroke-width="16" fill="none" stroke-linecap="round"/>' for i in range(3)),
     "barre": '<rect x="30" y="115" width="200" height="30" rx="12" fill="#9aa0aa" stroke="#05060c" stroke-width="8" transform="rotate(-35 130 130)"/>',
     "porte": '<rect x="60" y="20" width="140" height="220" fill="#3a2a1a" stroke="#05060c" stroke-width="8"/><circle cx="175" cy="135" r="10" fill="#f2d24a"/>',

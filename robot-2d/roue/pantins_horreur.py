@@ -285,7 +285,8 @@ TOUS = list(SPECS) + ["thing"]
 # ---------------------------------------------------------------- SCP, Skinwalker, Siren Head, Cartoon Cat
 def t_scp096(p):
     o = p.get("jaw", 0) / 30
-    return (f'<path d="M-56,-40 Q-60,-200 0,-206 Q60,-200 56,-40 Q40,20 0,24 Q-40,20 -56,-40 Z" {st("#efeae4")}/>'
+    if p.get("dos"):              # vu de dos : crâne lisse, pas de visage
+        return (f'<path d="M-56,-40 Q-60,-200 0,-206 Q60,-200 56,-40 Q40,20 0,24 Q-40,20 -56,-40 Z" {st("#efeae4")}/>'
             + _yeux(-20, 20, -130, 9, "#0a0a0a")
             + f'<path d="M-40,-90 Q0,-110 40,-90 Q46,{0 + 90 * o} 0,{20 + 110 * o} Q-46,{0 + 90 * o} -40,-90 Z" fill="#1a0606" stroke="{O}" stroke-width="4"/>'
             + dents(-36, 36, -92, 7, 12))

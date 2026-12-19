@@ -1,11 +1,11 @@
-"""Décors des Shorts « Roues horreur ». Champ JSON : "decor": "port" | "neige" | "foret" | "maison" | "cimetiere".
+"""Décors des Shorts « Roues horreur ». Champ JSON : "decor": "port" | "neige" | "foret" | "maison" | "cimetiere" | "fondation" (cellule SCP).
 Le sol commence à CS.QUAI (les personnages sont posés à TP) ; le fond est fixe (cache), les particules sont animées."""
 import math, random, functools
 from PIL import Image, ImageDraw
 import combat_scenes as CS
 
 W, H, SOL = CS.W, CS.H, CS.QUAI
-DECORS = ("port", "neige", "foret", "maison", "cimetiere")
+DECORS = ("port", "neige", "foret", "maison", "cimetiere", "fondation")
 
 
 def _svg(b):
@@ -96,6 +96,38 @@ def fond(nom):
         for y in range(SOL + 50, H, 60):
             s += f'<path d="M0,{y} L{W},{y}" stroke="#24160c" stroke-width="4"/>'
         s += f'<ellipse cx="300" cy="{SOL + 300}" rx="90" ry="25" fill="#4a0808" opacity=".8"/>'
+    elif nom == "fondation":   # cellule de confinement de la Fondation SCP (béton, porte blindée, alarme)
+        s = f'<rect width="{W}" height="{H}" fill="#2c3230"/>'
+        for x in range(0, W, 180):   # dalles de béton
+            for y in range(0, SOL, 140):
+                s += f'<rect x="{x + 4}" y="{y + 4}" width="172" height="132" fill="#343b38" stroke="#262b29" stroke-width="4"/>'
+        for _ in range(14):           # traînées rouge-brun au mur
+            x = r.randint(40, W - 40)
+            s += f'<path d="M{x},{SOL - r.randint(200, 700)} q{r.randint(-8, 8)},60 0,{r.randint(80, 220)}" stroke="#4a1a10" stroke-width="{r.randint(6, 14)}" opacity=".55"/>'
+        # porte blindée avec bandes de danger
+        s += (f'<rect x="560" y="{SOL - 700}" width="420" height="700" fill="#4a4e52" stroke="#0c0e10" stroke-width="12"/>'
+              f'<rect x="600" y="{SOL - 650}" width="340" height="600" fill="#3a3e42" stroke="#0c0e10" stroke-width="6"/>'
+              f'<path d="M770,{SOL - 650} L770,{SOL - 50}" stroke="#0c0e10" stroke-width="10"/>')
+        for i in range(9):
+            s += f'<path d="M{560 + i * 50},{SOL - 760} l40,0 l-30,50 l-40,0 Z" fill="{"#e8c21a" if i % 2 else "#111"}"/>'
+        s += (f'<rect x="560" y="{SOL - 760}" width="420" height="50" fill="none" stroke="#0c0e10" stroke-width="6"/>'
+              f'<text x="770" y="{SOL - 400}" font-family="Arial Black,Arial" font-weight="900" font-size="62" fill="#d8d2c0" text-anchor="middle" opacity=".85">SCP</text>'
+              f'<text x="770" y="{SOL - 330}" font-family="Arial Black,Arial" font-weight="900" font-size="38" fill="#e8c21a" text-anchor="middle">DANGER</text>'
+              # vitre d'observation + logo
+              f'<rect x="90" y="{SOL - 640}" width="340" height="200" fill="#0a1418" stroke="#0c0e10" stroke-width="14"/>'
+              f'<path d="M110,{SOL - 620} L200,{SOL - 460}" stroke="#2a4a52" stroke-width="6" opacity=".6"/>'
+              f'<circle cx="260" cy="{SOL - 300}" r="70" fill="none" stroke="#d8d2c0" stroke-width="10" opacity=".7"/>'
+              f'<circle cx="260" cy="{SOL - 300}" r="28" fill="#d8d2c0" opacity=".7"/>'
+              f'<text x="260" y="{SOL - 190}" font-family="Arial Black,Arial" font-weight="900" font-size="34" fill="#d8d2c0" text-anchor="middle" opacity=".7">SITE-19</text>'
+              # néons
+              f'<rect x="200" y="40" width="260" height="22" rx="10" fill="#e8f0e0"/><rect x="640" y="40" width="260" height="22" rx="10" fill="#e8f0e0"/>'
+              # sol béton
+              f'<rect x="0" y="{SOL - 30}" width="{W}" height="30" fill="#1c201e"/>'
+              f'<rect x="0" y="{SOL}" width="{W}" height="{H - SOL}" fill="#3e4240"/>')
+        for y in range(SOL + 80, H, 130):
+            s += f'<path d="M0,{y} L{W},{y}" stroke="#2e3230" stroke-width="5"/>'
+        s += (f'<ellipse cx="540" cy="{SOL + 340}" rx="70" ry="22" fill="#1a1c1a" stroke="#101210" stroke-width="5"/>'
+              f'<ellipse cx="300" cy="{SOL + 220}" rx="110" ry="28" fill="#4a1a10" opacity=".6"/>')
     else:  # cimetiere
         s = _ciel("#0a0812", "#2e2440", 50, True, 4)
         s += (f'<path d="M560,{SOL - 120} L560,{SOL - 520} L640,{SOL - 600} L720,{SOL - 520} L720,{SOL - 120} Z" fill="#120e18"/>'
@@ -132,6 +164,14 @@ def anime(w, nom, t):
     elif nom == "maison":
         if int(t * 7) % 23 == 0:   # l'ampoule grésille
             ImageDraw.Draw(w).rectangle([0, 0, W, H], fill=(0, 0, 0, 120))
+    elif nom == "fondation":   # gyrophare d'alarme rouge qui balaie + néon qui clignote
+        a = (math.sin(t * 5) + 1) / 2
+        lay = Image.new("RGBA", (W, H), (200, 0, 0, int(70 * a)))
+        w.alpha_composite(lay)
+        dr = ImageDraw.Draw(w)
+        dr.ellipse([1000, 60, 1060, 120], fill=(255, 40, 30, int(120 + 135 * a)))
+        if int(t * 6) % 17 == 0:
+            dr.rectangle([0, 0, W, H], fill=(0, 0, 0, 110))
     elif nom in ("foret", "cimetiere"):
         dr = ImageDraw.Draw(w)
         r = random.Random(7)
