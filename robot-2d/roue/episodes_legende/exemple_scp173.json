@@ -1,0 +1,81 @@
+{
+    "creature":  "scp173",
+    "decor":  "fondation",
+    "fiche":  {
+                  "nom":  "SCP-173",
+                  "surnom":  "LA SCULPTURE",
+                  "classe":  "EUCLIDE",
+                  "danger":  5,
+                  "origine":  "FONDATION SCP"
+              },
+    "hook":  "[chuchoté, inquiétant] Si un jour on t\u0027envoie nettoyer une cellule… et qu\u0027il y a une statue dedans… surtout, ne cligne pas des yeux.",
+    "scenes":  [
+                   {
+                       "type":  "ambiance",
+                       "pose":  "statue",
+                       "son":  "pleurs",
+                       "texte":  "[chuchoté] Site-19. La porte blindée se referme derrière toi. Tu es seul dans la cellule."
+                   },
+                   {
+                       "type":  "indice",
+                       "pose":  "statue",
+                       "texte":  "[inquiet, à voix basse] Au fond, une statue en béton. Elle te regarde."
+                   },
+                   {
+                       "type":  "pov",
+                       "pose":  "statue",
+                       "son":  "pleurs",
+                       "texte":  "[tendu, chuchoté] Tu clignes des yeux… elle a disparu. Puis un raclement de pierre… juste derrière toi.",
+                       "clignement":  true
+                   },
+                   {
+                       "type":  "fiche",
+                       "pose":  "statue",
+                       "texte":  "[sombre, posé] Ça, c\u0027est SCP-173. Du béton et de l\u0027armature. Elle ne bouge que quand personne ne la regarde."
+                   },
+                   {
+                       "type":  "regle",
+                       "pose":  "statue",
+                       "titre":  "RÈGLE N°1",
+                       "regle":  "NE LA QUITTE JAMAIS DES YEUX",
+                       "texte":  "[tendu] Une seule règle dans cette cellule. Ne jamais la quitter des yeux."
+                   },
+                   {
+                       "type":  "apparition_tueur",
+                       "pose":  "statue_bras",
+                       "son":  "pleurs",
+                       "texte":  "[terrifié, chuchoté] Mais l\u0027alarme se déclenche… la lumière s\u0027éteint une seconde… elle est juste devant toi."
+                   },
+                   {
+                       "type":  "jumpscare_tueur",
+                       "pose":  "statue_bras",
+                       "texte":  "[hurlé] Ses mains. Sur ton cou."
+                   },
+                   {
+                       "type":  "approche",
+                       "pose":  "statue_bras",
+                       "texte":  "[paniqué] Tu ne peux plus détourner le regard. Et tes yeux commencent à se fermer."
+                   }
+               ],
+    "pose_fin":  "statue_bras",
+    "choix":  {
+                  "A":  [
+                            "RECULER",
+                            "course"
+                        ],
+                  "B":  [
+                            "LA RADIO",
+                            "telephone"
+                        ],
+                  "texte":  "[tendu, rapide] A : tu recules vers la porte sans la quitter des yeux. B : tu appelles un garde à la radio pour qu\u0027il la regarde à ta place."
+              },
+    "cta":  "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t\u0027oses.",
+    "titre":  "Si on t\u0027enferme avec cette statue… ne cligne SURTOUT pas des yeux 😱 #shorts",
+    "description":  "SCP-173, « la Sculpture ». A ou B ? Le plus voté décide de la suite 👇\n\n#scp #scp173 #horreur #shorts",
+    "corrections":  {
+                        "scp":  "SCP",
+                        "scp-073":  "SCP-173",
+                        "scp-173.":  "SCP-173",
+                        "173.":  "173"
+                    }
+}
