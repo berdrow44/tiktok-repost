@@ -1,0 +1,23 @@
+{
+  "tueur": "jason",
+  "sauveur": "michael",
+  "decor": "foret",
+  "gagnant": "sauveur",
+  "corrections": {"jason": "Jason", "michael": "Michael", "myers": "Myers"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Minuit. Le camp du lac est vide."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Un bruit de machette qui racle un arbre."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Tu allumes ta lampe… Jason, masque blanc, immobile."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il marche vers toi. Lentement. Sans courir."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière un tronc… il passe tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il est là, machette levée !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Michael Myers sort des arbres, couteau en main."},
+    {"type": "combat", "texte": "[intense] Il plante Jason en pleine poitrine… et le cloue à l'arbre !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis Michael se tourne vers toi. Sans un bruit."}
+  ],
+  "choix": {"A": ["LE LAC", "eau"], "B": ["LA MACHETTE", "barre"],
+            "texte": "[tendu] A : tu plonges dans le lac pour lui échapper. B : tu arraches la machette de Jason."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Jason veut te tuer… Michael Myers te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #jason #michaelmyers #shorts"
+}
