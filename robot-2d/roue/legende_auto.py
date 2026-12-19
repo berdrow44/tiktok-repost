@@ -45,6 +45,10 @@ ATTITUDES = {
     # statue (SCP-173) : totalement immobile, aucune respiration ; il change de place entre deux plans
     "statue": lambda t: dict(shF=8, elF=-6, shB=-6, elB=-4, thF=2, shinF=0, thB=-2, shinB=0, jaw=0, head=0, body=0),
     "statue_bras": lambda t: dict(shF=82, elF=-12, shB=70, elB=-8, thF=14, shinF=-6, thB=-12, shinB=0, jaw=0, head=-6, body=-6),
+    # Siren Head : immobile, bras le long du corps, tête haute qui guette
+    "siren_guette": lambda t: dict(shF=6, elF=-4, shB=-6, elB=-4, thF=2, shinF=0, thB=-2, shinB=0, jaw=0, head=-4 + math.sin(t * .8) * 2, body=0),
+    # Siren Head : tête penchée, bras tendus vers toi, il t'appelle
+    "siren_penche": lambda t: dict(shF=88, elF=-8, shB=76, elB=-6, thF=10, shinF=-4, thB=-10, shinB=0, jaw=0, head=22 + math.sin(t * 2) * 3, body=8),
     "cri": lambda t: dict(shF=70 + HA.tremble(t, 10), elF=-20, shB=-50, elB=-20, thF=20, shinF=-20, thB=-20, shinB=-10,
                           jaw=30, head=-25 + HA.tremble(t, 6), body=-8 + HA.tremble(t, 4)),
 }

@@ -1,0 +1,24 @@
+{
+  "creature": "siren_head",
+  "decor": "foret",
+  "fiche": {"nom": "SIREN HEAD", "surnom": "LA TÊTE SIRÈNE", "classe": "LÉGENDE URBAINE", "danger": 5, "origine": "FORÊT"},
+  "hook": "[chuchoté, inquiétant] Si un soir, en forêt, tu entends une sirène d'alerte au loin… et que quelqu'un t'appelle avec la voix de ta mère… surtout, ne réponds pas.",
+  "scenes": [
+    {"type": "ambiance", "pose": "siren_guette", "son": "pleurs", "texte": "[chuchoté] Tu rentres du camping à pied. La nuit tombe. Plus un bruit dans la forêt."},
+    {"type": "indice", "pose": "siren_guette", "son": "pleurs", "texte": "[inquiet, à voix basse] Soudain, une sirène. Longue. Grave. Elle vient d'entre les arbres."},
+    {"type": "pov", "pose": "siren_guette", "son": "pleurs", "texte": "[tendu, chuchoté] Puis une voix. Celle de ta mère. Elle t'appelle : viens, mon chéri… viens."},
+    {"type": "fiche", "pose": "siren_guette", "son": "pleurs", "texte": "[sombre, posé] Ça, c'est Siren Head. Dix mètres de haut. Deux haut-parleurs à la place de la tête. Il imite toutes les voix pour t'attirer."},
+    {"type": "regle", "pose": "siren_penche", "son": "pleurs", "titre": "RÈGLE N°1", "regle": "NE RÉPONDS JAMAIS À SA VOIX", "texte": "[tendu] Il n'y a qu'une règle. Si tu l'entends t'appeler… ne réponds jamais."},
+    {"type": "apparition_tueur", "pose": "siren_penche", "texte": "[terrifié, chuchoté] Mais tu as murmuré : maman ? Et les arbres se sont écartés."},
+    {"type": "jumpscare_tueur", "pose": "cri", "texte": "[hurlé] Il hurle."},
+    {"type": "approche", "pose": "cri", "texte": "[paniqué] Il t'a entendu. Maintenant, il avance vers toi. Tu as trois secondes."}
+  ],
+  "pose_fin": "cri",
+  "hook_retourne": 0.62,
+  "choix": {"A": ["LA VOITURE", "voiture"], "B": ["COUPER LAMPE", "lampe"],
+            "texte": "[tendu, rapide] A : tu cours vers la voiture, tout au bout du chemin. B : tu éteins ta lampe et tu te figes dans le noir."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Si une sirène t'appelle avec la voix de ta mère en forêt… ne réponds SURTOUT pas 😱 #shorts",
+  "description": "Siren Head, la légende urbaine à tête de sirène qui imite les voix. A ou B ? Le plus voté décide de la suite 👇\n\n#sirenhead #legendeurbaine #horreur #creepypasta #shorts",
+  "corrections": {"siren": "Siren", "sirène": "Siren", "sirene": "Siren", "siren head": "Siren Head", "head": "Head", "sirenhead": "Siren Head", "sirène head": "Siren Head"}
+}
