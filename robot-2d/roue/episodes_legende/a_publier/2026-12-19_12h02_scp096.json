@@ -1,0 +1,24 @@
+{
+  "creature": "scp096",
+  "decor": "fondation",
+  "fiche": {"nom": "SCP-096", "surnom": "LE TIMIDE", "classe": "EUCLIDE", "danger": 5, "origine": "FONDATION SCP"},
+  "hook": "[chuchoté, inquiétant] Si un soir, de garde au Site-19, tu vois quelqu'un pleurer face au mur sur une caméra… surtout, ne regarde pas son visage.",
+  "scenes": [
+    {"type": "ambiance", "pose": "pleure_dos", "texte": "[chuchoté] Site-19. Trois heures du matin. Tu es garde, devant tes écrans de surveillance."},
+    {"type": "indice", "pose": "pleure_dos", "texte": "[inquiet, à voix basse] Dans la cellule, une silhouette immense. Elle sanglote, face au mur."},
+    {"type": "pov", "pose": "pleure_dos", "son": "pleurs", "texte": "[tendu, chuchoté] Tu zoomes sur l'image… elle se cache le visage avec ses mains."},
+    {"type": "fiche", "pose": "pleure_dos", "son": "pleurs", "texte": "[sombre, posé] Ça, c'est SCP-096. Deux mètres quarante. Pâle. Maigre. Et terriblement timide."},
+    {"type": "regle", "pose": "pleure", "son": "pleurs", "titre": "RÈGLE N°1", "regle": "NE REGARDE JAMAIS SON VISAGE", "texte": "[tendu] Une seule règle. Même sur un écran, ne jamais voir son visage."},
+    {"type": "apparition_tueur", "texte": "[terrifié, chuchoté] Mais la caméra grésille… il se retourne… baisse les mains… et tu le vois."},
+    {"type": "jumpscare_tueur", "pose": "cri", "texte": "[hurlé] Il hurle."},
+    {"type": "approche", "pose": "cri", "texte": "[paniqué] Maintenant, rien ne l'arrête. Ni les murs. Ni les portes. Tu as trois secondes."}
+  ],
+  "pose_fin": "cri",
+  "hook_retourne": 0.62,
+  "choix": {"A": ["S'ENFUIR", "course"], "B": ["BARRICADE", "porte"],
+            "texte": "[tendu, rapide] A : tu t'enfuis par le couloir. B : tu te barricades dans la salle de contrôle."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Si tu vois quelqu'un pleurer face au mur sur une caméra… ne regarde SURTOUT pas son visage 😱 #shorts",
+  "description": "SCP-096, « le Timide », vu depuis le Site-19. A ou B ? Le plus voté décide de la suite 👇\n\n#scp #scp096 #horreur #shorts",
+  "corrections": {"scp": "SCP", "scp-026": "SCP-096", "scp-026.": "SCP-096", "026": "096", "026.": "096", "scp-96": "SCP-096"}
+}
