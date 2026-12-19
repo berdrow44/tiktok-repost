@@ -1,5 +1,5 @@
 {
- "episode": 1,
+ "episode": 2,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -18,7 +18,34 @@
     ],
     "texte": "[tendu, rapide] A : tu t'enfuis par le couloir. B : tu te barricades dans la salle de contrôle."
    },
-   "duree": 55.4
+   "duree": 55.4,
+   "votes": {
+    "A": 2,
+    "B": 1,
+    "commentaires": [
+     "A",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "hnb98u4kw7A",
+   "date": "2026-12-19T16:14",
+   "fichier": "2026-12-19_17h06_siren_head.json",
+   "titre": "Si une sirène t'appelle avec la voix de ta mère en forêt… ne réponds SURTOUT pas 😱 #shorts",
+   "creature": "siren_head",
+   "choix": {
+    "A": [
+     "LA VOITURE",
+     "voiture"
+    ],
+    "B": [
+     "COUPER LAMPE",
+     "lampe"
+    ],
+    "texte": "[tendu, rapide] A : tu cours vers la voiture, tout au bout du chemin. B : tu éteins ta lampe et tu te figes dans le noir."
+   },
+   "duree": 57.8
   }
  ]
 }
