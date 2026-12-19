@@ -1,38 +1,31 @@
-﻿# Format « Légendes / SCP » — à intégrer dans robot-2d/roue
+# Format « Légendes / SCP » — ce qu'il reste à faire (mise à jour du 19 déc. 2026)
 
-Format validé par le créateur le 19 déc. 2026 (test SCP-096 v7). Il REMPLACE les Shorts « Dans cette ville / maire » (workflow ville.yml désactivé). Les roues horreur continuent à côté, sans changement.
+Format validé par le créateur (tests SCP-096 v7 et SCP-173 v3). Il REMPLACE les Shorts « Dans cette ville / maire » (ville.yml désactivé). Les roues horreur continuent à côté, sans changement.
 
-## Ce que contient ce dossier (copies du PC du créateur)
-- `legende_auto.py` : moteur du format (épisode JSON -> short.mp4). Il importe `horreur_auto as HA`, `episode as E`, `remix`.
-- `remix.py` : mixage par pistes (voix, vent, pleurs, effets, musique) + remix sans refaire les images.
-- `horreur_auto_LOCAL.py`, `pantins_horreur_LOCAL.py` : la version PC de ces 2 fichiers. ATTENTION, le dépôt a évolué entre-temps (commit « le décor suit l'histoire » avec un décor maison) : NE PAS écraser les fichiers du dépôt, reporter seulement les ajouts listés plus bas.
-- `exemple_scp096.json` : l'épisode validé (structure de référence).
-- `scp096.wav` (vrai cri), `scp096_pleurs.mp3` (vrais pleurs, à convertir en .wav comme les autres sons) -> `robot-2d/roue/sons/` (ou le dossier que `E.SONS` désigne).
-- `musique_horreur.mp3` (à convertir en `musique_horreur.wav` 48 kHz stéréo avec ffmpeg, upload web limité) : Sigur Rós « Untitled #9 » (musique de la niche horreur) -> même dossier sons.
-- `table_mixage.html` : modèle de table de mixage (outil local, pas utilisé par le robot).
+## DÉJÀ FAIT (envoyé directement dans le dépôt, ne pas refaire)
+- `robot-2d/roue/horreur_auto.py`, `pantins_horreur.py`, `decors.py` : version du dépôt + ajouts du format (POSE_HOOK / poses forcées, `cache` pour faire disparaître la créature, icônes `lit` et `telephone`, 096 vu de dos, décor `fondation` = cellule SCP du Site-19 avec alarme rouge). Les roues horreur marchent comme avant.
+- `robot-2d/roue/legende_auto.py` (moteur du format) et `remix.py` (pistes séparées).
+- `robot-2d/roue/sons/` : scp096.wav (cri), scp096_pleurs.wav, scp173.wav (nuque brisée), scp173_pleurs.wav (raclement de pierre — le fichier `<creature>_pleurs.wav` = le son CALME/continu du monstre, joué sur les scènes `"son": "pleurs"` ou de pose `pleure*`).
+- `robot-2d/roue/episodes_legende/exemple.json` (SCP-096) et `exemple_scp173.json` (SCP-173).
+- `.github/workflows/legende.yml`.
+- Les fichiers `legende_auto.py`, `remix.py`, `horreur_auto_LOCAL.py`, `pantins_horreur_LOCAL.py`, `exemple_scp096.json`, `scp096.wav`, `scp096_pleurs.mp3`, `table_mixage.html` de ce dossier sont des copies ANCIENNES : les ignorer.
 
-## Ajouts à reporter dans le code du dépôt
-1. horreur_auto.py :
-   - `POSE_HOOK` (fonction (cle, pose, t) -> pose) + `_T` + `_pose()` ; `poser()` et `gros_plan()` passent par `_pose()` et retournent l'image si `miroir` ; `scene()` met `_T[0] = t` au début. Sert aux attitudes forcées (« pleure_dos », « pleure », « cri »).
-   - icône de choix `"lit"` (lit avec yeux rouges dessous) dans ICONES.
-   - décor maison : utiliser CELUI DU DÉPÔT (le mien, `monde_maison/_scene_maison`, n'est à reprendre que si le dépôt n'en a pas). `legende_auto.py` passe `ep["decor"]` dans `ep_h["decor"]` : vérifier que le nom de clé et les valeurs (port, neige, forêt, maison, cimetière) collent au dépôt.
-2. pantins_horreur.py : `t_scp096` gère `p.get("dos")` (crâne vu de dos, sans visage).
-3. Vérifier que `legende_auto.py` tourne avec les signatures du dépôt (`HA.scene`, `HA.sons_scene`, `HI.carte_choix`, `E.mots_temps`…) ; adapter legende_auto.py, pas les roues.
-
-## Publication (comme les roues)
-- Épisodes dans `robot-2d/roue/episodes_legende/a_publier/`, publiés dans `episodes_legende/publies/`, état dans `etat_legende.json` (votes A/B, comme etat_horreur.json).
-- `publier_legende.py` calqué sur `publier_horreur.py` (même compte YouTube, mêmes secrets), qui appelle legende_auto.py.
-- `.github/workflows/legende.yml` calqué sur horreur.yml (déclenché par un push dans episodes_legende/a_publier/, concurrency « legende »).
+## À FAIRE (1er passage de la tâche)
+1. `musique_horreur.mp3` de ce dossier -> `robot-2d/roue/sons/musique_horreur.wav` (ffmpeg, 48 kHz stéréo ; vérifier la fréquence avec `episode.SR`). C'est Sigur Rós « Untitled #9 », la musique de la niche horreur.
+2. `robot-2d/roue/publier_legende.py` calqué sur `publier_horreur.py` : prend le plus ancien JSON de `episodes_legende/a_publier/`, lance `legende_auto.py` -> `build_legende/<nom>/short.mp4`, upload YouTube (mêmes variables d'env que publier_horreur), déplace le JSON dans `episodes_legende/publies/`, note dans `etat_legende.json` (épisodes publiés, id vidéo, votes A/B lus dans les commentaires comme pour les roues).
+3. `robot-2d/roue/REGLES_LEGENDE.md` = la section RÈGLES ci-dessous + une section « Journal des changements ».
+4. Tester un rendu complet de `exemple_scp173.json` dans la session (pip install pillow numpy resvg-py faster-whisper + ffmpeg ; sans FISH_API_KEY, simuler une voix muette) et corriger jusqu'à ce que ça tourne.
+5. Supprimer ce dossier `a_integrer_legende/`, commit, `git push origin HEAD:main`.
 
 ## RÈGLES DU FORMAT (validées une par une par le créateur)
-1. Structure : HOOK quotidien qui devient flippant (« Si un soir tu entends quelqu'un pleurer dans ton salon… face au mur… surtout, ne regarde pas son visage. ») -> histoire en 1re personne -> fiche « DOSSIER » (nom, surnom, classe, danger, origine, tampon CONFIDENTIEL) -> carte RÈGLE N°1 -> la menace se déclenche -> FIN = choix A/B logique + décompte 3-2-1 + « A OU B ? / RÉPONDS EN COMMENTAIRE » + S'abonner. CTA : « Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses. »
-2. Le hook doit coller AU LORE DU MONSTRE de l'épisode (erreur faite : hook « ta mère qui fait 2 mètres » = Skinwalker, mis sur SCP-096). Toujours une situation du quotidien (maison, école, route, chambre…) + « ne fais surtout pas X ».
-3. Le DÉCOR doit coller à l'histoire (erreur faite : histoire dans une maison jouée dans le décor du port). Choisir `decor` selon le lieu raconté.
-4. Les POSES doivent coller au texte : s'il pleure, il pleure (de dos, mains sur le visage), pas de pose d'attaque. Champ `"pose"` par scène (pleure_dos / pleure / cri), `hook_retourne` pour qu'il se retourne pendant le hook, `pose_fin`. Ajouter des attitudes dans ATTITUDES de legende_auto.py pour les autres créatures si besoin (ex. 173 immobile, Slenderman penché…).
-5. Les SONS doivent coller au monstre : ses VRAIS sons téléchargés sur YouTube (yt-dlp « <créature> sound effect »), jamais synthétisés ; s'il pleure on n'entend PAS de cri ni de stinger. Fichiers `sons/<creature>.wav` (cri) et `sons/<creature>_pleurs.wav` ou autre son calme selon le monstre.
-6. Volumes validés à la table de mixage : voix 2.31, vent 1.0, pleurs 0.15, effets 0.24, musique 1.0 (VOLUMES dans legende_auto.py ; bruit de fond très bas, la voix doit dominer). Musique Sigur Rós en fond, ducking à 32 % sous la voix.
-7. Voix Fish « Le narrateur » (4f2a0684dd0247dda68f339738c780e6), émotion entre crochets devant chaque phrase, vitesse 1.0.
-8. Sous-titres : vérifier les mots mal reconnus (erreur faite : « SCP-026 » au lieu de 096) -> champ `corrections` du JSON avec les variantes du nom/numéro.
-9. Cartes de choix : libellés COURTS (erreur faite : « LA SALLE DE BAIN » débordait -> « SALLE DE BAIN »), icône cohérente (lit, porte, cave…).
-10. Durée 40 s à 1 min. Créatures : SCP (096, 173, 049, 106…), créatures de légendes urbaines (Skinwalker, Wendigo, Siren Head, Cartoon Cat…), monstres de films d'horreur (Pennywise, Samara, la Nonne…), uniquement celles qui ont un pantin dans SPECS ; ne jamais refaire un monstre déjà publié sauf pour une SUITE votée.
-
+1. Structure : HOOK du quotidien qui devient flippant -> histoire en 1re personne -> fiche « DOSSIER » -> carte RÈGLE N°1 -> la menace se déclenche -> FIN = choix A/B logique + décompte 3-2-1 + « A OU B ? / RÉPONDS EN COMMENTAIRE » + S'abonner. CTA : « Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses. »
+2. Le hook colle AU LORE DU MONSTRE (erreur faite : « ta mère qui fait 2 mètres » = Skinwalker, mis sur SCP-096). Forme : « Si un jour/soir tu… surtout, ne fais pas X. »
+3. LIEU : un **SCP se passe TOUJOURS à la Fondation SCP** -> `"decor": "fondation"`, le spectateur est un employé / classe D / garde du Site-19 (erreur faite : SCP-173 mis dans un cimetière). Les légendes urbaines et monstres de films : lieu de la vie réelle qui colle à l'histoire (maison, foret, neige, cimetiere, port). Le décor doit TOUJOURS coller à ce que dit la voix.
+4. POSES qui collent au texte (champ `pose` par scène, `pose_fin`, `hook_retourne`) : ATTITUDES de legende_auto.py = `pleure_dos`, `pleure`, `cri` (096), `statue`, `statue_bras` (173, totalement immobile). En ajouter pour chaque nouveau monstre (ex. Slenderman penché, Siren Head immobile…).
+5. EFFETS de mise en scène qui collent au lore : `"clignement": true` sur une scène = paupières qui se ferment sur le mot « cligne… » et la créature a DISPARU quand les yeux se rouvrent (parfait pour 173 et tout monstre qui bouge quand on ne regarde pas). Chercher l'effet visuel évident que le texte appelle.
+6. SONS : les VRAIS sons du monstre téléchargés sur YouTube (yt-dlp « <monstre> sound effect »), jamais synthétisés : `sons/<creature>.wav` (attaque/cri) + `sons/<creature>_pleurs.wav` (son calme/continu). Pendant une scène calme, pas de cri ni de stinger.
+7. VOLUMES validés par le créateur : voix 2.31, vent 1.0, pleurs 0.15, effets 0.24, musique 1.27 (déjà dans VOLUMES). Musique Sigur Rós, ducking à 32 % sous la voix.
+8. Voix Fish « Le narrateur » (4f2a0684dd0247dda68f339738c780e6), émotion entre crochets devant chaque phrase, vitesse 1.0.
+9. Sous-titres : champ `corrections` avec les variantes mal reconnues du nom/numéro (erreur faite : « SCP-026 » au lieu de 096).
+10. Cartes de choix : libellés ≤ 14 caractères, icône cohérente (lit, porte, course, telephone, voiture, lampe, eau, barre).
+11. Durée 40 s à 1 min. Créatures : clés de SPECS uniquement (SCP 096/173/049/106, Skinwalker, Wendigo, Siren Head, Cartoon Cat, Slenderman, Pennywise, Samara, la Nonne…), jamais un monstre déjà publié sauf pour une SUITE votée.
