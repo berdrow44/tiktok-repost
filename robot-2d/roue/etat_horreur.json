@@ -1,5 +1,5 @@
 {
- "episode": 4,
+ "episode": 5,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -72,8 +72,10 @@
    "duree": 41.7,
    "votes": {
     "A": 0,
-    "B": 0,
-    "commentaires": []
+    "B": 1,
+    "commentaires": [
+     "B"
+    ]
    }
   },
   {
@@ -94,7 +96,32 @@
     ],
     "texte": "[tendu] A : tu t'enfermes dans la cave. B : tu lui arraches sa tronçonneuse."
    },
-   "duree": 46.2
+   "duree": 46.2,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "wBoLYZo10Yo",
+   "date": "2026-12-19T12:36",
+   "fichier": "2026-12-19_13h31_samara_ghostface.json",
+   "titre": "Samara sort de la télé pour te tuer… Ghostface peut te sauver ?! 😱 #shorts",
+   "tueur": "samara",
+   "sauveur": "ghostface",
+   "choix": {
+    "A": [
+     "LA TÉLÉ",
+     "porte"
+    ],
+    "B": [
+     "LE PUITS",
+     "eau"
+    ],
+    "texte": "[tendu] A : tu plonges dans la télé pour sauver Ghostface. B : tu cours briser le puits derrière la maison."
+   },
+   "duree": 43.2
   }
  ]
 }
