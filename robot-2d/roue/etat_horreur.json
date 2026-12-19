@@ -1,5 +1,5 @@
 {
- "episode": 5,
+ "episode": 6,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -72,9 +72,10 @@
    "duree": 41.7,
    "votes": {
     "A": 0,
-    "B": 1,
+    "B": 2,
     "commentaires": [
-     "B"
+     "B",
+     "Aroudou b lah mn chetan lagim"
     ]
    }
   },
@@ -121,7 +122,34 @@
     ],
     "texte": "[tendu] A : tu plonges dans la télé pour sauver Ghostface. B : tu cours briser le puits derrière la maison."
    },
-   "duree": 43.2
+   "duree": 43.2,
+   "votes": {
+    "A": 0,
+    "B": 1,
+    "commentaires": [
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "b-eCaZZAqXo",
+   "date": "2026-12-19T19:39",
+   "fichier": "2026-12-19_21h30_jason_michael.json",
+   "titre": "Jason veut te tuer… Michael Myers te sauve ?! 😱 #shorts",
+   "tueur": "jason",
+   "sauveur": "michael",
+   "choix": {
+    "A": [
+     "LE LAC",
+     "eau"
+    ],
+    "B": [
+     "LA MACHETTE",
+     "barre"
+    ],
+    "texte": "[tendu] A : tu plonges dans le lac pour lui échapper. B : tu arraches la machette de Jason."
+   },
+   "duree": 45.1
   }
  ]
 }
