@@ -1,0 +1,23 @@
+{
+  "tueur": "samara",
+  "sauveur": "ghostface",
+  "decor": "maison",
+  "gagnant": "tueur",
+  "corrections": {"samara": "Samara", "ghostface": "Ghostface"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Trois heures du matin. La maison dort."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] La télé s'allume toute seule. Elle grésille."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Tu avances avec ta lampe… de l'eau coule sur le sol."},
+    {"type": "apparition_tueur", "texte": "[paniqué, chuchoté] Samara sort de l'écran. Elle rampe vers toi."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière le canapé… ses cheveux traînent tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… son visage est là !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Ghostface déboule en hurlant, couteau en main."},
+    {"type": "combat", "texte": "[intense] Samara le saisit… et le tire dans la télé !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis elle se tourne vers toi. Sept jours."}
+  ],
+  "choix": {"A": ["LA TÉLÉ", "porte"], "B": ["LE PUITS", "eau"],
+            "texte": "[tendu] A : tu plonges dans la télé pour sauver Ghostface. B : tu cours briser le puits derrière la maison."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Samara sort de la télé pour te tuer… Ghostface peut te sauver ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #samara #ghostface #shorts"
+}
