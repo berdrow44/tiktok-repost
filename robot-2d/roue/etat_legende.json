@@ -1,0 +1,24 @@
+{
+ "episode": 1,
+ "videos": [
+  {
+   "id": "wihz1ivQFNk",
+   "date": "2026-12-19T11:22",
+   "fichier": "2026-12-19_12h02_scp096.json",
+   "titre": "Si tu vois quelqu'un pleurer face au mur sur une caméra… ne regarde SURTOUT pas son visage 😱 #shorts",
+   "creature": "scp096",
+   "choix": {
+    "A": [
+     "S'ENFUIR",
+     "course"
+    ],
+    "B": [
+     "BARRICADE",
+     "porte"
+    ],
+    "texte": "[tendu, rapide] A : tu t'enfuis par le couloir. B : tu te barricades dans la salle de contrôle."
+   },
+   "duree": 55.4
+  }
+ ]
+}
