@@ -1,5 +1,5 @@
 {
- "episode": 2,
+ "episode": 3,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -24,6 +24,7 @@
     "B": 1,
     "commentaires": [
      "A",
+     "La solutions",
      "B"
     ]
    }
@@ -45,7 +46,34 @@
     ],
     "texte": "[tendu, rapide] A : tu cours vers la voiture, tout au bout du chemin. B : tu éteins ta lampe et tu te figes dans le noir."
    },
-   "duree": 57.8
+   "duree": 57.8,
+   "votes": {
+    "A": 0,
+    "B": 2,
+    "commentaires": [
+     "B",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "UNhAqMDfDmc",
+   "date": "2026-12-20T11:15",
+   "fichier": "2026-12-20_12h07_pennywise.json",
+   "titre": "Si un ballon rouge flotte dans ta cave… ne le prends SURTOUT pas 🎈😱 #shorts",
+   "creature": "pennywise",
+   "choix": {
+    "A": [
+     "COURIR",
+     "course"
+    ],
+    "B": [
+     "LA LAMPE",
+     "lampe"
+    ],
+    "texte": "[tendu, rapide] A : tu cours vers l'escalier sans te retourner. B : tu braques ta lampe sur lui pour lui montrer que tu n'as pas peur."
+   },
+   "duree": 56.8
   }
  ]
 }
