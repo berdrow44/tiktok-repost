@@ -1,5 +1,5 @@
 {
- "episode": 7,
+ "episode": 8,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -152,11 +152,12 @@
    "duree": 45.1,
    "votes": {
     "A": 1,
-    "B": 1,
+    "B": 2,
     "commentaires": [
      "B",
+     "Je prend la machette",
      "A",
-     "Je prend la machette"
+     "B"
     ]
    }
   },
@@ -178,7 +179,36 @@
     ],
     "texte": "[tendu] A : tu t'enfuis par la fenêtre brisée. B : tu ramasses le masque du docteur."
    },
-   "duree": 44.8
+   "duree": 44.8,
+   "votes": {
+    "A": 6,
+    "B": 0,
+    "commentaires": [
+     "A",
+     "A",
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "-YN_qXLvAM4",
+   "date": "2026-12-20T19:38",
+   "fichier": "2026-12-20_20h30_pyramid_head_michael.json",
+   "titre": "Pyramid Head veut te tuer… Michael Myers ne peut rien ?! 😱 #shorts",
+   "tueur": "pyramid_head",
+   "sauveur": "michael",
+   "choix": {
+    "A": [
+     "LE COUTEAU",
+     "ic:michael"
+    ],
+    "B": [
+     "LE RAVIN",
+     "course"
+    ],
+    "texte": "[tendu] A : tu prends le couteau de Michael. B : tu cours vers le ravin."
+   },
+   "duree": 44.7
   }
  ]
 }
