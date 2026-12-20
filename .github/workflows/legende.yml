@@ -48,7 +48,7 @@ jobs:
       - name: Fabriquer et publier
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-          FISH_VOICE: 4f2a0684dd0247dda68f339738c780e6
+          FISH_VOICE: 568ca0d64bb94a49a6355cbf61d96e62   # « Ma voix Shop », clone de la voix du créateur (20 déc. 2026)
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_VILLE }}
@@ -61,7 +61,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: legende
-          path: robot-2d/roue/build_legende/*/short.mp4
+          path: |
+            robot-2d/roue/build_legende/*/short.mp4
+            robot-2d/roue/build_legende/*/planche.jpg
           retention-days: 3
           if-no-files-found: ignore
 
