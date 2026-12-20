@@ -52,12 +52,16 @@ def main():
                 v["votes"] = votes(tok, v["id"])
             except Exception as ex:
                 print("Votes indisponibles :", ex)
-    import legende_auto
     for f in sorted(glob.glob(os.path.join(DOSSIER, "a_publier", "*.json"))):
         ep = json.load(open(f, encoding="utf-8"))
         nom = os.path.basename(f)
         out = os.path.join(ICI, "build_legende", nom[:-5])
-        final, duree = legende_auto.fabriquer(ep, out)
+        if ep.get("dessins"):                              # format ILLUSTRÉ (dessins en code), validé le 20 déc. 2026
+            import legende_illustre
+            final, duree = legende_illustre.fabriquer(ep, out)
+        else:
+            import legende_auto
+            final, duree = legende_auto.fabriquer(ep, out)
         print("Rendu :", final, f"{duree:.1f} s")
         if ep.get("test"):                                  # TEST : jamais publié, jamais noté
             os.makedirs(os.path.join(DOSSIER, "tests"), exist_ok=True)
@@ -66,10 +70,11 @@ def main():
         if not publier:
             continue
         import youtube
+        os.environ["YT_PRIVACY"] = ep.get("visibilite", os.environ.get("YT_PRIVACY", "public"))
         vid = youtube.envoyer(final, ep["titre"], ep["description"], TAGS)
         e["episode"] += 1
         e["videos"].append({"id": vid, "date": datetime.datetime.utcnow().isoformat(timespec="minutes"), "fichier": nom,
-                            "titre": ep["titre"], "creature": ep["creature"], "choix": ep["choix"], "duree": round(duree, 1)})
+                            "titre": ep["titre"], "creature": ep["creature"], "choix": ep.get("choix"), "format": "illustre" if ep.get("dessins") else "pantins", "visibilite": os.environ["YT_PRIVACY"], "duree": round(duree, 1)})
         os.makedirs(os.path.join(DOSSIER, "publies"), exist_ok=True)
         shutil.move(f, os.path.join(DOSSIER, "publies", nom))
     json.dump(e, open(ETAT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
