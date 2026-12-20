@@ -1,0 +1,23 @@
+{
+  "tueur": "scp049",
+  "sauveur": "loup_garou",
+  "decor": "maison",
+  "gagnant": "sauveur",
+  "corrections": {"scp": "S C P", "049": "zéro quatre neuf"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Une vieille maison. Une odeur de plantes pourries."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Des pas lents dans le couloir… et une cloche qui tinte."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Ta lampe l'éclaire. Un docteur à tête d'oiseau."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il murmure : « Je vais te soigner. »"},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière le canapé. Il passe tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il tend la main vers toi !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] La fenêtre explose. Un loup-garou saute dans la pièce !"},
+    {"type": "combat", "texte": "[intense] Il l'attrape et l'écrase contre le mur !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Le docteur ne bouge plus. Le loup-garou te regarde."}
+  ],
+  "choix": {"A": ["LA FENÊTRE", "porte"], "B": ["LE MASQUE", "ic:scp049"],
+            "texte": "[tendu] A : tu t'enfuis par la fenêtre brisée. B : tu ramasses le masque du docteur."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Le Docteur SCP-049 veut te soigner… un loup-garou te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #scp049 #loupgarou #shorts"
+}
