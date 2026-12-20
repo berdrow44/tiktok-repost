@@ -1,5 +1,5 @@
 {
- "episode": 3,
+ "episode": 4,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -73,7 +73,36 @@
     ],
     "texte": "[tendu, rapide] A : tu cours vers l'escalier sans te retourner. B : tu braques ta lampe sur lui pour lui montrer que tu n'as pas peur."
    },
-   "duree": 56.8
+   "duree": 56.8,
+   "votes": {
+    "A": 0,
+    "B": 3,
+    "commentaires": [
+     "",
+     "B",
+     "B",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "boz0SP3EiRs",
+   "date": "2026-12-20T16:17",
+   "fichier": "2026-12-20_17h10_slenderman.json",
+   "titre": "Si un homme sans visage t'attend dans le bois… ne le regarde SURTOUT pas 😱 #shorts",
+   "creature": "slenderman",
+   "choix": {
+    "A": [
+     "COURIR",
+     "course"
+    ],
+    "B": [
+     "FERMER YEUX",
+     "lampe"
+    ],
+    "texte": "[tendu, rapide] A : tu cours vers la route sans te retourner. B : tu fermes les yeux et tu éteins ta lampe pour ne plus le voir."
+   },
+   "duree": 58.5
   }
  ]
 }
