@@ -1,5 +1,5 @@
 {
- "episode": 6,
+ "episode": 7,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -149,7 +149,36 @@
     ],
     "texte": "[tendu] A : tu plonges dans le lac pour lui échapper. B : tu arraches la machette de Jason."
    },
-   "duree": 45.1
+   "duree": 45.1,
+   "votes": {
+    "A": 1,
+    "B": 1,
+    "commentaires": [
+     "B",
+     "A",
+     "Je prend la machette"
+    ]
+   }
+  },
+  {
+   "id": "rbEpJFJZC3E",
+   "date": "2026-12-20T12:39",
+   "fichier": "2026-12-20_13h31_scp049_loup_garou.json",
+   "titre": "Le Docteur SCP-049 veut te soigner… un loup-garou te sauve ?! 😱 #shorts",
+   "tueur": "scp049",
+   "sauveur": "loup_garou",
+   "choix": {
+    "A": [
+     "LA FENÊTRE",
+     "porte"
+    ],
+    "B": [
+     "LE MASQUE",
+     "ic:scp049"
+    ],
+    "texte": "[tendu] A : tu t'enfuis par la fenêtre brisée. B : tu ramasses le masque du docteur."
+   },
+   "duree": 44.8
   }
  ]
 }
