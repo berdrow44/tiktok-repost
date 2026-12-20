@@ -1,0 +1,24 @@
+{
+  "creature": "pennywise",
+  "decor": "maison",
+  "fiche": {"nom": "PENNYWISE", "surnom": "LE CLOWN DANSANT", "classe": "MONSTRE DE FILM", "danger": 5, "origine": "DERRY (ÇA)"},
+  "hook": "[chuchoté, inquiétant] Si un soir, tu vois un ballon rouge flotter dans ta cave… alors que tu vis seul… surtout, ne le prends pas.",
+  "scenes": [
+    {"type": "ambiance", "pose": "penny_guette", "texte": "[chuchoté] Il pleut depuis des heures. Tu descends à la cave vérifier une fuite."},
+    {"type": "indice", "pose": "penny_guette", "texte": "[inquiet, à voix basse] Dans le fond, un ballon rouge flotte tout seul. Et dans la bouche d'égout, un rire d'enfant."},
+    {"type": "pov", "pose": "penny_ballon", "texte": "[tendu, chuchoté] Une voix t'appelle du siphon : viens… il flotte, tu sais… tout flotte, en bas."},
+    {"type": "fiche", "pose": "penny_guette", "texte": "[sombre, posé] Ça, c'est Pennywise. Une entité qui se réveille tous les vingt-sept ans. Elle prend la forme de ta pire peur, et elle adore les enfants."},
+    {"type": "regle", "pose": "penny_ballon", "titre": "RÈGLE N°1", "regle": "NE PRENDS JAMAIS LE BALLON ROUGE", "texte": "[tendu] Une seule règle. Quoi qu'il te promette, ne prends jamais le ballon."},
+    {"type": "apparition_tueur", "pose": "penny_ballon", "texte": "[terrifié, chuchoté] Mais tu as tendu la main… et le clown a surgi de l'ombre, le sourire jusqu'aux oreilles."},
+    {"type": "jumpscare_tueur", "pose": "cri", "texte": "[hurlé] Il s'ouvre en deux !"},
+    {"type": "approche", "pose": "cri", "texte": "[paniqué] La porte de la cave claque derrière toi. Il rampe vers toi. Tu as trois secondes."}
+  ],
+  "pose_fin": "cri",
+  "hook_retourne": 0.62,
+  "choix": {"A": ["COURIR", "course"], "B": ["LA LAMPE", "lampe"],
+            "texte": "[tendu, rapide] A : tu cours vers l'escalier sans te retourner. B : tu braques ta lampe sur lui pour lui montrer que tu n'as pas peur."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Si un ballon rouge flotte dans ta cave… ne le prends SURTOUT pas 🎈😱 #shorts",
+  "description": "Pennywise, le clown de « Ça », t'attend dans la cave. A ou B ? Le plus voté décide de la suite 👇\n\n#pennywise #ça #horreur #clown #shorts",
+  "corrections": {"pennywise": "Pennywise", "penny": "Pennywise", "peniwise": "Pennywise", "penniwise": "Pennywise", "pennywhise": "Pennywise", "ballon": "ballon"}
+}
