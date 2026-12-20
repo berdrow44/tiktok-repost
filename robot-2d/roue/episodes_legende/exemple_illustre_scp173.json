@@ -1,0 +1,134 @@
+{
+ "creature": "scp173",
+ "dessins": "dessins/illus173.py",
+ "hud_defaut": {
+  "cam": "CAM-04  CELLULE 173"
+ },
+ "plans": [
+  {
+   "texte": "[chuchoté, inquiétant] Ce prisonnier croit qu'on l'envoie juste nettoyer une cellule."
+  },
+  {
+   "texte": "[sombre] En vrai, on l'enferme avec la seule chose au monde qu'il ne faut jamais quitter des yeux.",
+   "son": "porte"
+  },
+  {
+   "texte": "[chuchoté] Site-19. Cellule 173."
+  },
+  {
+   "texte": "[à voix basse] Il est seul. Avec un seau, une serpillière… et une statue.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[inquiet] Elle est en béton, avec des tiges de fer qui dépassent.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[chuchoté] Et son visage… c'est juste de la peinture en bombe.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[tendu] Dix secondes sans cligner. Facile.",
+   "hud": "compteur",
+   "compteur": "00:10",
+   "son": "coeur"
+  },
+  {
+   "texte": "[tendu] Vingt. Ses yeux commencent à piquer.",
+   "hud": "compteur",
+   "compteur": "00:20",
+   "son": "coeur"
+  },
+  {
+   "texte": "[à voix basse] Trente. Il cligne des yeux… une fraction de seconde.",
+   "hud": "compteur",
+   "compteur": "00:30",
+   "clignement": true,
+   "son": "coeur"
+  },
+  {
+   "texte": "[terrifié, chuchoté] La statue n'est plus dans le coin. Elle est à deux mètres de lui.",
+   "son": "impact"
+  },
+  {
+   "texte": "[sombre, posé] Ça, c'est SCP-173.",
+   "son": "whoosh"
+  },
+  {
+   "texte": "[sombre] Elle ne bouge que quand personne ne la regarde. Mais là, elle va plus vite que tout ce qui existe."
+  },
+  {
+   "texte": "[sombre] Le temps d'un clignement, elle traverse la pièce. Et elle brise la nuque.",
+   "hud": "alarme",
+   "son": "nuque"
+  },
+  {
+   "texte": "[tendu] Mais le pire, c'est ce qu'il y a par terre."
+  },
+  {
+   "texte": "[dégoûté, chuchoté] Une flaque rouge-brun. Elle en produit sans arrêt. Et quelqu'un doit nettoyer.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[inquiet] Alors pourquoi la Fondation ne la détruit pas ?"
+  },
+  {
+   "texte": "[sombre] Parce que personne ne sait ce qu'elle est. Ni d'où elle vient."
+  },
+  {
+   "texte": "[sombre] Le protocole : trois personnes. Deux la regardent, une nettoie. Et avant de cligner, on prévient les autres."
+  },
+  {
+   "texte": "[tendu, à voix basse] Sauf qu'aujourd'hui… il est seul.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[à voix basse] Sur la caméra 4, on a filmé le dernier prisonnier entré seul.",
+   "hud": "camera"
+  },
+  {
+   "texte": "[chuchoté] Il la fixe pendant quatre minutes. Sans cligner.",
+   "hud": "camera",
+   "son": "coeur"
+  },
+  {
+   "texte": "[terrifié] Puis l'image saute. Une seule image noire.",
+   "image": "NOIR",
+   "hud": "camera",
+   "son": "gresillement"
+  },
+  {
+   "texte": "[hurlé] Et quand elle revient… la statue regarde la caméra.",
+   "hud": "camera",
+   "son": "jumpscare"
+  },
+  {
+   "texte": "[paniqué, chuchoté] Quarante-sept secondes. Ses yeux brûlent. Ses paupières tremblent.",
+   "hud": "compteur",
+   "compteur": "00:47",
+   "son": "coeur"
+  }
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Alors ce soir, quand tu éteindras la lumière… compte bien les secondes avant de fermer les yeux."
+ },
+ "cta": "[sombre] Dis-moi en commentaire, A ou B… et abonne-toi pour le prochain SCP.",
+ "corrections": {
+  "scp": "SCP",
+  "scp-073": "SCP-173",
+  "scp-173.": "SCP-173",
+  "173.": "173",
+  "d'inclinement": "CLIGNEMENT"
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi, enfermé avec elle… A : tu la fixes sans jamais cligner. B : tu fonces vers la porte dans le noir.",
+  "A": [
+   "LA FIXER",
+   "img_09.png"
+  ],
+  "B": [
+   "LA PORTE",
+   "img_17.png"
+  ]
+ }
+}
