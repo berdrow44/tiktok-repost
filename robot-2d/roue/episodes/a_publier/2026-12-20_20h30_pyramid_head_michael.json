@@ -1,0 +1,23 @@
+{
+  "tueur": "pyramid_head",
+  "sauveur": "michael",
+  "decor": "foret",
+  "gagnant": "tueur",
+  "corrections": {"pyramid": "Pyramide", "michael": "Maïkeul", "myers": "Maillerse"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Une forêt morte. Une brume épaisse."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Un bruit de métal qui traîne sur le sol."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Ta lampe l'éclaire. Un géant, une pyramide de fer sur la tête."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il traîne une lame énorme. Il avance vers toi."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière un tronc. La lame racle l'écorce."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il lève la lame !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Un homme masqué sort des arbres. Michael Myers."},
+    {"type": "combat", "texte": "[intense] Michael frappe… mais la lame le cloue à un arbre !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Michael ne bouge plus. Le géant se tourne vers toi."}
+  ],
+  "choix": {"A": ["LE COUTEAU", "ic:michael"], "B": ["LE RAVIN", "course"],
+            "texte": "[tendu] A : tu prends le couteau de Michael. B : tu cours vers le ravin."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Pyramid Head veut te tuer… Michael Myers ne peut rien ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #pyramidhead #michaelmyers #shorts"
+}
