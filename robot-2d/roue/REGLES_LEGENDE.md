@@ -17,3 +17,4 @@
 
 ## Journal des changements
 - 2026-12-19 : intégration du format (musique Sigur Rós en .wav, publier_legende.py, règles, gestion des épisodes test).
+- 2026-12-20 : poses slender_guette / slender_tend ajoutées. Note : YouTube est bloqué dans l'environnement planifié (proxy) -> on ne peut choisir qu'une créature dont les vrais sons existent déjà dans sons/.

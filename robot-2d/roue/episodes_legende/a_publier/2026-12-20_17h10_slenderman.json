@@ -1,0 +1,23 @@
+{
+  "creature": "slenderman",
+  "decor": "foret",
+  "fiche": {"nom": "SLENDERMAN", "surnom": "L'HOMME SANS VISAGE", "classe": "LÉGENDE URBAINE", "danger": 5, "origine": "FORÊTS ET PARCS"},
+  "hook": "[chuchoté, inquiétant] Si un soir, en rentrant à pied par le bois, tu vois un homme très grand et très mince, immobile entre les arbres… surtout, ne le regarde pas dans les yeux.",
+  "scenes": [
+    {"type": "ambiance", "pose": "slender_guette", "texte": "[chuchoté] Il est tard. Tu coupes par le bois pour rentrer plus vite. Il n'y a pas un bruit."},
+    {"type": "indice", "pose": "slender_guette", "texte": "[inquiet, à voix basse] Entre deux arbres, une silhouette en costume noir. Trop grande. Trop mince. Et elle n'a pas de visage."},
+    {"type": "pov", "pose": "slender_tend", "texte": "[tendu, chuchoté] Tu clignes des yeux… il est plus près. Ses bras s'allongent vers toi, comme pour t'inviter."},
+    {"type": "fiche", "pose": "slender_guette", "texte": "[sombre, posé] Ça, c'est Slenderman. Une légende née sur internet. Il hante les forêts et il emporte ceux qui le fixent trop longtemps."},
+    {"type": "regle", "pose": "slender_guette", "titre": "RÈGLE N°1", "regle": "NE LE FIXE JAMAIS", "texte": "[tendu] Une seule règle. Si tu le croises, ne le regarde jamais en face."},
+    {"type": "apparition_tueur", "pose": "slender_tend", "texte": "[terrifié, chuchoté] Mais ta lampe a tremblé, et tu as levé les yeux… il est juste devant toi."},
+    {"type": "jumpscare_tueur", "pose": "slender_tend", "texte": "[hurlé] Des tentacules sortent de son dos !"},
+    {"type": "approche", "pose": "slender_tend", "texte": "[paniqué] Tes jambes ne répondent plus. Les arbres se referment autour de toi."}
+  ],
+  "pose_fin": "slender_tend",
+  "choix": {"A": ["COURIR", "course"], "B": ["FERMER YEUX", "lampe"],
+            "texte": "[tendu, rapide] A : tu cours vers la route sans te retourner. B : tu fermes les yeux et tu éteins ta lampe pour ne plus le voir."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Si un homme sans visage t'attend dans le bois… ne le regarde SURTOUT pas 😱 #shorts",
+  "description": "Slenderman, l'homme sans visage de la forêt. A ou B ? Le plus voté décide de la suite 👇\n\n#slenderman #legendeurbaine #horreur #shorts",
+  "corrections": {"slenderman": "Slenderman", "slender man": "Slenderman", "slendermane": "Slenderman", "slender": "Slender"}
+}

@@ -52,6 +52,10 @@ ATTITUDES = {
     # Pennywise : immobile, sourire, un bras tendu qui t'offre le ballon
     "penny_guette": lambda t: dict(shF=6, elF=-4, shB=-6, elB=-4, thF=2, shinF=0, thB=-2, shinB=0, jaw=8, head=10 + math.sin(t * 1.2) * 3, body=4),
     "penny_ballon": lambda t: dict(shF=100, elF=-6, shB=-6, elB=-4, thF=6, shinF=-2, thB=-4, shinB=0, jaw=10, head=16 + math.sin(t * 2) * 3, body=8),
+    # Slenderman : immobile, bras très longs le long du corps, tête légèrement penchée qui te fixe
+    "slender_guette": lambda t: dict(shF=4, elF=-3, shB=-4, elB=-3, thF=2, shinF=0, thB=-2, shinB=0, jaw=0, head=8 + math.sin(t * .6) * 1.5, body=2),
+    # Slenderman : bras tendus vers toi, tête penchée, il t'invite
+    "slender_tend": lambda t: dict(shF=92, elF=-6, shB=80, elB=-6, thF=6, shinF=-2, thB=-6, shinB=0, jaw=0, head=24 + math.sin(t * 1.5) * 2, body=6),
     "cri": lambda t: dict(shF=70 + HA.tremble(t, 10), elF=-20, shB=-50, elB=-20, thF=20, shinF=-20, thB=-20, shinB=-10,
                           jaw=30, head=-25 + HA.tremble(t, 6), body=-8 + HA.tremble(t, 4)),
 }
