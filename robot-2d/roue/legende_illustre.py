@@ -13,7 +13,7 @@ import horreur_auto as HA
 import hud_legende as HL
 E = HA.E
 W, H, FPS, SR = HA.W, HA.H, HA.FPS, HA.SR
-VOLUMES = {"voix": 2.31, "vent": 1.0, "pleurs": 0.15, "effets": 0.24, "musique": 1.4}   # validés par l'utilisateur (20 déc. 2026)
+VOLUMES = {"voix": 2.31, "vent": 1.0, "pleurs": 0.15, "effets": 0.24, "musique": 1.54}   # validés par l'utilisateur (20 déc. 2026)
 
 
 def fabriquer(ep, out):
