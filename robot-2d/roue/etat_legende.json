@@ -1,5 +1,5 @@
 {
- "episode": 6,
+ "episode": 7,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -157,7 +157,33 @@
    },
    "format": "illustre",
    "visibilite": "public",
-   "duree": 97.4
+   "duree": 97.4,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "edo3M68y5yk",
+   "date": "2026-12-21T16:46",
+   "fichier": "2026-12-21_17h38_scp106.json",
+   "titre": "On l'a attaché à une chaise… pour que ses cris attirent SCP-106 😱 #shorts",
+   "creature": "scp106",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi, attaché sur cette chaise, la tache noire dans ton dos… A : tu te tais, sans un bruit. B : tu hurles pour que les gardes viennent te chercher.",
+    "A": [
+     "TE TAIRE",
+     "img_19.png"
+    ],
+    "B": [
+     "HURLER",
+     "img_20.png"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 102.6
   }
  ]
 }
