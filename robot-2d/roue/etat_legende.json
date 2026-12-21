@@ -1,5 +1,5 @@
 {
- "episode": 5,
+ "episode": 6,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -131,7 +131,33 @@
    },
    "format": "illustre",
    "visibilite": "public",
-   "duree": 98.2
+   "duree": 98.2,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "1llUArwJDbQ",
+   "date": "2026-12-21T16:22",
+   "fichier": "2026-12-21_17h16_scp173.json",
+   "titre": "Il n'a JAMAIS cligné des yeux… et la statue a quand même bougé 😱 #shorts",
+   "creature": "scp173",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi, enfermé seul avec elle, et la lampe qui grésille… A : tu la fixes sans jamais cligner. B : tu fonces vers la porte dans le noir.",
+    "A": [
+     "LA FIXER",
+     "img_12.png"
+    ],
+    "B": [
+     "LA PORTE",
+     "img_02.png"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 97.4
   }
  ]
 }
