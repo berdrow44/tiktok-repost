@@ -1,0 +1,55 @@
+{
+ "creature": "scp106",
+ "dessins": "dessins/illusscp106.py",
+ "visibilite": "public",
+ "titre": "On l'a attaché à une chaise… pour que ses cris attirent SCP-106 😱 #shorts",
+ "description": "SCP-106, le Vieil Homme : il traverse les murs, fait pourrir tout ce qu'il touche et emporte ses victimes dans sa dimension de poche. Aucune balle ne l'arrête. Alors la Fondation a créé la Procédure 106… et ce prisonnier croit qu'il vient pour un simple examen médical.\n\nEt toi, attaché sur cette chaise, la tache noire dans ton dos : A (tu te tais, sans un bruit) ou B (tu hurles pour que les gardes viennent) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#scp #scp106 #fondationscp #horreur #creepypasta #shorts",
+ "hud_defaut": {
+  "cam": "CAM-12  SECTEUR 6"
+ },
+ "plans": [
+  {"texte": "[chuchoté, inquiétant] Ce prisonnier croit qu'on l'a choisi pour un simple examen médical."},
+  {"texte": "[sombre] En vrai, on l'attache à une chaise. Il est l'appât. Et la Fondation a besoin qu'il crie.", "son": "porte"},
+  {"texte": "[chuchoté] Une heure plus tôt. Site-19, couloir du secteur 6.", "hud": "camera"},
+  {"texte": "[à voix basse] Un garde fait sa ronde. Sous ses bottes, une petite tache noire apparaît.", "son": "pierre"},
+  {"texte": "[inquiet] Elle grandit. Le béton fond, comme du papier mouillé.", "son": "pierre"},
+  {"texte": "[tendu] Une odeur de pourriture remplit le couloir. Les néons grésillent.", "son": "gresillement"},
+  {"texte": "[terrifié, chuchoté] Puis deux mains noires sortent du sol.", "son": "impact"},
+  {"texte": "[paniqué] Il recule. Trop tard : sa botte s'enfonce dans la flaque.", "son": "pierre"},
+  {"texte": "[hurlé] En deux secondes, il est aspiré à travers le sol.", "hud": "alarme", "son": "nuque"},
+  {"texte": "[sombre, posé] Ça, c'est SCP-106. Le Vieil Homme.", "son": "whoosh"},
+  {"texte": "[sombre] Un vieillard pourri, noir comme du goudron, au sourire figé.", "son": "pierre"},
+  {"texte": "[sombre] Tout ce qu'il touche pourrit. Le métal, la pierre… la peau."},
+  {"texte": "[tendu] Et les murs ne l'arrêtent pas. Il passe au travers.", "son": "pierre"},
+  {"texte": "[tendu] En une heure, trois gardes disparaissent.", "hud": "compteur", "compteur": "3", "compteur_label": "GARDES DISPARUS", "compteur_rouge": true, "son": "coeur"},
+  {"texte": "[inquiet] Mais le pire, c'est où il les emmène : sa dimension de poche. Un labyrinthe où les couloirs changent de place."},
+  {"texte": "[sombre] Il y chasse ses victimes. Pendant des heures. Parfois des jours.", "son": "pierre"},
+  {"texte": "[inquiet] Alors pourquoi la Fondation ne le tue pas ?"},
+  {"texte": "[sombre] Balles, lance-flammes, explosifs… rien. Il revient toujours.", "son": "impact"},
+  {"texte": "[sombre] Une seule chose l'attire : la souffrance humaine. Alors ils ont créé la Procédure 106."},
+  {"texte": "[à voix basse] Un prisonnier attaché. Un micro. Et des haut-parleurs dans tout le site."},
+  {"texte": "[tendu] Le prisonnier, c'est lui. Ses cris résonnent dans tous les haut-parleurs.", "son": "coeur"},
+  {"texte": "[à voix basse] Caméra 3 : le Vieil Homme rentre dans sa cellule. Le piège a marché.", "hud": "camera", "cam": "CAM-03  CELLULE 106"},
+  {"texte": "[chuchoté] Puis quelqu'un regarde la caméra 9. Celle de l'appât. Même heure. Même seconde.", "image": "NOIR", "hud": "camera", "cam": "CAM-09  SALLE APPAT", "son": "gresillement"},
+  {"texte": "[hurlé] Une tache noire s'ouvre sur le mur… juste derrière sa chaise.", "hud": "camera", "cam": "CAM-09  SALLE APPAT", "son": "jumpscare"}
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Alors ce soir, si ça sent la pourriture dans ta chambre… ne regarde surtout pas le sol.",
+  "son": "pierre"
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi, attaché sur cette chaise, la tache noire dans ton dos… A : tu te tais, sans un bruit. B : tu hurles pour que les gardes viennent te chercher.",
+  "A": ["TE TAIRE", "img_19.png"],
+  "B": ["HURLER", "img_20.png"]
+ },
+ "cta": "[sombre] Dis-moi en commentaire, A ou B… et abonne-toi pour le prochain SCP.",
+ "corrections": {
+  "scp": "SCP",
+  "scp-106.": "SCP-106",
+  "scp-206": "SCP-106",
+  "scp-116": "SCP-106",
+  "scp-160": "SCP-106",
+  "106.": "106",
+  "19,": "19"
+ }
+}
