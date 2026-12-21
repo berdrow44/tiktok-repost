@@ -18,6 +18,7 @@ VOLUMES = {"voix": 2.31, "vent": 1.0, "pleurs": 0.15, "effets": 0.24, "musique":
 
 def fabriquer(ep, out):
     os.makedirs(out, exist_ok=True)
+    os.environ["LANGUE"] = ep.get("langue", os.environ.get("LANGUE", "fr"))   # "de" : transcription + textes des dessins en allemand
     plans = ep["plans"] + [ep["fin"]]
     # 1) illustrations : script de dessins de l'épisode (SVG -> PNG)
     if not os.path.exists(os.path.join(out, "img_00.png")):
@@ -175,7 +176,7 @@ def fabriquer(ep, out):
                 fr.alpha_composite(HI.decompte(3 - i_, (t - t_dec) - i_), (W // 2 - 150, 900))
             elif t >= t_dec + 3:
                 kq = E.ease_back(min(1, (t - t_dec - 3) / .4))
-                q = HL.scale(E.texte_img("A OU B ?", 150, fill=HL.JAUNE), max(.05, kq))
+                q = HL.scale(E.texte_img(ep.get("choix_titre", "A OU B ?"), 150, fill=HL.JAUNE), max(.05, kq))
                 fr.alpha_composite(q, (W // 2 - q.width // 2, 930))
                 q2 = E.texte_img(ep.get("choix_ecran", "RÉPONDS EN COMMENTAIRE"), 62)
                 fr.alpha_composite(q2, (W // 2 - q2.width // 2, 1110))
@@ -221,7 +222,8 @@ def fabriquer(ep, out):
         if cm:
             mt = cm[-1]
             kk = E.ease_back((t - mt[1]) / .12)
-            im = HL.scale(E.mot_img(mt[0].upper().strip(",.!?:…")), .7 + .3 * kk)
+            im = E.mot_img(mt[0].upper().strip(",.!?:…"))
+            im = HL.scale(im, min(1, 1000 / im.width) * (.7 + .3 * kk))   # mots longs (allemand) : jamais hors de l'écran
             fr.alpha_composite(im, (W // 2 - im.width // 2, sy - im.height // 2))
         proc.stdin.write(np.asarray(fr.convert("RGB")).tobytes())
     proc.stdin.close()

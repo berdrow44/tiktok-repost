@@ -16,6 +16,8 @@ GOO, GOO_C = "#0a0807", "#5a5248"                               # goudron noir +
 ROUILLE = "#5a3a1e"
 U, U_O = "#2c3742", "#1a222b"                                   # uniforme des gardes
 ARIAL = "Arial Black,Arial"
+DE = os.environ.get("LANGUE", "fr") == "de"                    # version allemande : textes des dessins traduits
+T = (lambda fr, de: de if DE else fr)
 
 EXTRA = """<defs>
  <radialGradient id="oeil106" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6fbe6" stop-opacity="1"/><stop offset=".35" stop-color="#d8e8b0" stop-opacity=".55"/><stop offset="1" stop-color="#90a060" stop-opacity="0"/></radialGradient>
@@ -372,7 +374,7 @@ def odeur(x, y, n=3, col="#8fbf5a"):
 def secteur():
     o = couloir()
     o += ('<rect x="30" y="560" width="330" height="100" fill="#e8c21a" stroke="#141010" stroke-width="8" transform="skewY(18)"/>'
-          f'<text x="195" y="628" font-family="{ARIAL}" font-weight="900" font-size="42" text-anchor="middle" fill="#141010" transform="skewY(18)">SECTEUR 6</text>')
+          f'<text x="195" y="628" font-family="{ARIAL}" font-weight="900" font-size="42" text-anchor="middle" fill="#141010" transform="skewY(18)">{T("SECTEUR 6", "SEKTOR 6")}</text>')
     return o
 
 
@@ -499,10 +501,10 @@ def plans():
     P.append(S('<rect width="1080" height="1920" fill="#15120f"/><path d="M0 1050 L1080 900 L1080 1920 L0 1920 Z" fill="#3b2a1d"/>'
                '<ellipse cx="850" cy="700" rx="420" ry="420" fill="#ffe2a0" opacity=".16" filter="url(#flou)"/>',
                g('<rect x="-360" y="-460" width="720" height="920" fill="#d9c79f" stroke="#141010" stroke-width="8"/>' + photo
-                 + f'<text x="0" y="250" font-family="{ARIAL}" font-weight="900" font-size="74" text-anchor="middle" fill="#141010">PROCÉDURE</text>'
+                 + f'<text x="0" y="250" font-family="{ARIAL}" font-weight="900" font-size="74" text-anchor="middle" fill="#141010">{T("PROCÉDURE", "PROZEDUR")}</text>'
                  + f'<text x="0" y="350" font-family="{ARIAL}" font-weight="900" font-size="96" text-anchor="middle" fill="#b3121a">106</text>'
                  + '<rect x="70" y="-330" width="250" height="90" fill="none" stroke="#b3121a" stroke-width="10" transform="rotate(-12 195 -285)"/>'
-                 + f'<text x="195" y="-268" font-family="{ARIAL}" font-weight="900" font-size="40" text-anchor="middle" fill="#b3121a" transform="rotate(-12 195 -285)">SECRET</text>'
+                 + f'<text x="195" y="-268" font-family="{ARIAL}" font-weight="900" font-size="40" text-anchor="middle" fill="#b3121a" transform="rotate(-12 195 -285)">{T("SECRET", "GEHEIM")}</text>'
                  + ''.join(f'<rect x="-280" y="{y}" width="{w_}" height="16" fill="#7a6a4a" opacity=".6"/>' for y, w_ in ((385, 520), (420, 380))), 540, 1240, 1, -5)))
     # 19 la salle de l'appât : un prisonnier attaché, un micro, des haut-parleurs
     P.append(S(salle_appat(.55), haut_parleur(60, 340, .9), haut_parleur(1020, 340, .9, rot=180).replace('rotate(180)', 'rotate(180) scale(1,-1)'),

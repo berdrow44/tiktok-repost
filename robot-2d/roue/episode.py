@@ -183,7 +183,7 @@ def mots_temps(voix_path):
     m = WhisperModel("small", device="cpu", compute_type="int8")
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", voix_path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
                          capture_output=True, check=True).stdout
-    segs, _ = m.transcribe(np.frombuffer(raw, np.float32), language="fr", word_timestamps=True)
+    segs, _ = m.transcribe(np.frombuffer(raw, np.float32), language=os.environ.get("LANGUE", "fr"), word_timestamps=True)
     out = []
     for s in segs:
         for w in s.words:

@@ -1,0 +1,180 @@
+{
+ "test": true,
+ "langue": "de",
+ "creature": "scp106",
+ "dessins": "dessins/illusscp106.py",
+ "visibilite": "private",
+ "titre": "Sie fesseln ihn an einen Stuhl… damit seine Schreie SCP-106 anlocken 😱 #shorts",
+ "description": "SCP-106, der alte Mann: Er geht durch Wände, lässt alles verrotten, was er berührt, und zieht seine Opfer in seine Taschendimension. Keine Kugel hält ihn auf.\n\nUnd du, gefesselt auf diesem Stuhl: A (du schweigst) oder B (du schreist)? Schreib A oder B in die Kommentare!\n\n#scp #scp106 #horror #creepypasta #shorts",
+ "hud_defaut": {
+  "cam": "CAM-12  SEKTOR 6"
+ },
+ "plans": [
+  {
+   "texte": "[flüsternd, unheimlich] Dieser Häftling glaubt, er wurde für eine einfache medizinische Untersuchung ausgewählt."
+  },
+  {
+   "texte": "[düster] In Wahrheit wird er an einen Stuhl gefesselt. Er ist der Köder. Und die Foundation braucht seine Schreie.",
+   "son": "porte"
+  },
+  {
+   "texte": "[flüsternd] Eine Stunde früher. Site-19, Korridor von Sektor 6.",
+   "hud": "camera"
+  },
+  {
+   "texte": "[leise] Ein Wachmann macht seine Runde. Unter seinen Stiefeln erscheint ein kleiner schwarzer Fleck.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[besorgt] Er wird größer. Der Beton schmilzt wie nasses Papier.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[angespannt] Ein Geruch von Verwesung füllt den Korridor. Die Neonröhren flackern.",
+   "son": "gresillement"
+  },
+  {
+   "texte": "[verängstigt, flüsternd] Dann kommen zwei schwarze Hände aus dem Boden.",
+   "son": "impact"
+  },
+  {
+   "texte": "[panisch] Er weicht zurück. Zu spät: Sein Stiefel versinkt in der Pfütze.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[schreiend] In zwei Sekunden wird er durch den Boden gezogen.",
+   "hud": "alarme",
+   "son": "nuque"
+  },
+  {
+   "texte": "[düster, ruhig] Das ist SCP-106. Der alte Mann.",
+   "son": "whoosh"
+  },
+  {
+   "texte": "[düster] Ein verfaulter Greis, schwarz wie Teer, mit einem starren Grinsen.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[düster] Alles, was er berührt, verrottet. Metall, Stein… Haut."
+  },
+  {
+   "texte": "[angespannt] Und Wände halten ihn nicht auf. Er geht einfach hindurch.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[angespannt] In einer Stunde verschwinden drei Wachen.",
+   "hud": "compteur",
+   "compteur": "3",
+   "compteur_label": "VERSCHWUNDENE WACHEN",
+   "compteur_rouge": true,
+   "son": "coeur"
+  },
+  {
+   "texte": "[besorgt] Aber das Schlimmste ist, wohin er sie bringt: seine Taschendimension. Ein Labyrinth, in dem die Gänge ihren Platz wechseln."
+  },
+  {
+   "texte": "[düster] Dort jagt er seine Opfer. Stundenlang. Manchmal tagelang.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[besorgt] Warum tötet die Foundation ihn nicht einfach?"
+  },
+  {
+   "texte": "[düster] Kugeln, Flammenwerfer, Sprengstoff… nichts. Er kommt immer zurück.",
+   "son": "impact"
+  },
+  {
+   "texte": "[düster] Nur eins lockt ihn an: menschliches Leid. Also wurde die Prozedur 106 erfunden."
+  },
+  {
+   "texte": "[leise] Ein gefesselter Häftling. Ein Mikrofon. Und Lautsprecher im ganzen Gebäude."
+  },
+  {
+   "texte": "[angespannt] Der Häftling ist er. Seine Schreie hallen aus allen Lautsprechern.",
+   "son": "coeur"
+  },
+  {
+   "texte": "[leise] Kamera 3: Der alte Mann kehrt in seine Zelle zurück. Die Falle hat funktioniert.",
+   "hud": "camera",
+   "cam": "CAM-03  ZELLE 106"
+  },
+  {
+   "texte": "[flüsternd] Dann schaut jemand auf Kamera 9. Die vom Köder. Gleiche Uhrzeit. Gleiche Sekunde.",
+   "image": "NOIR",
+   "hud": "camera",
+   "cam": "CAM-09  KÖDER-RAUM",
+   "son": "gresillement"
+  },
+  {
+   "texte": "[schreiend] Ein schwarzer Fleck öffnet sich an der Wand… direkt hinter seinem Stuhl.",
+   "hud": "camera",
+   "cam": "CAM-09  KÖDER-RAUM",
+   "son": "jumpscare"
+  }
+ ],
+ "fin": {
+  "texte": "[düster, unheimlich] Also, wenn es heute Nacht in deinem Zimmer nach Verwesung riecht… schau bloß nicht auf den Boden.",
+  "son": "pierre"
+ },
+ "choix": {
+  "texte": "[angespannt, leise] Und du, gefesselt auf diesem Stuhl, der schwarze Fleck in deinem Rücken… A: Du schweigst, ganz leise. B: Du schreist, damit die Wachen dich holen.",
+  "A": [
+   "SCHWEIGEN",
+   "img_19.png"
+  ],
+  "B": [
+   "SCHREIEN",
+   "img_20.png"
+  ]
+ },
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "cta": "[düster] Schreib mir in die Kommentare, A oder B… und abonnier für das nächste SCP.",
+ "cta_ecran": [
+  [
+   "WELCHES SCP",
+   [
+    255,
+    255,
+    255
+   ],
+   520
+  ],
+  [
+   "IM NÄCHSTEN",
+   [
+    255,
+    215,
+    0
+   ],
+   650
+  ],
+  [
+   "VIDEO?",
+   [
+    255,
+    215,
+    0
+   ],
+   780
+  ],
+  [
+   "SCHREIB ES UNTEN REIN",
+   [
+    255,
+    255,
+    255
+   ],
+   1400
+  ]
+ ],
+ "corrections": {
+  "scp": "SCP",
+  "scp-106.": "SCP-106",
+  "scp-206": "SCP-106",
+  "scp-116": "SCP-106",
+  "106.": "106",
+  "19,": "19",
+  "site-19,": "SITE-19"
+ }
+}
