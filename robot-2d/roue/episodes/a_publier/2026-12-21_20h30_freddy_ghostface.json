@@ -1,0 +1,23 @@
+{
+  "tueur": "freddy",
+  "sauveur": "ghostface",
+  "decor": "maison",
+  "gagnant": "sauveur",
+  "corrections": {"freddy": "Freddy", "ghostface": "Ghostface"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Tu t'endors dans la maison. Le silence est trop lourd."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Des griffes raclent le mur… dans ton rêve."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Tu allumes ta lampe… Freddy sourit dans le couloir."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il avance en traînant ses lames."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière les caisses… il passe tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il est là !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Un masque blanc surgit de l'ombre. Ghostface."},
+    {"type": "combat", "texte": "[intense] Il plante son couteau dans Freddy… et le fait taire !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis Ghostface se tourne vers toi."}
+  ],
+  "choix": {"A": ["LA SORTIE", "porte"], "B": ["LE COUTEAU", "ic:ghostface"],
+            "texte": "[tendu] A : tu t'enfuis par la porte d'entrée. B : tu ramasses le couteau de Ghostface."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Freddy veut te tuer dans ton rêve… Ghostface te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #freddy #ghostface #shorts"
+}
