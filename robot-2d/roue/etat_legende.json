@@ -1,5 +1,5 @@
 {
- "episode": 4,
+ "episode": 5,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -102,7 +102,36 @@
     ],
     "texte": "[tendu, rapide] A : tu cours vers la route sans te retourner. B : tu fermes les yeux et tu éteins ta lampe pour ne plus le voir."
    },
-   "duree": 58.5
+   "duree": 58.5,
+   "votes": {
+    "A": 0,
+    "B": 3,
+    "commentaires": [
+     "B",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "LcrvFV9HwEM",
+   "date": "2026-12-21T11:27",
+   "fichier": "2026-12-21_12h22_loup_garou.json",
+   "titre": "Le roi a dit que la Bête était morte… il avait tort 🐺😱 #shorts",
+   "creature": "loup_garou",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi, seul avec ton troupeau, la Bête sort des herbes… A : tu lui fais face avec ton bâton. B : tu cours vers le village, à un kilomètre.",
+    "A": [
+     "FAIRE FACE",
+     "img_00.png"
+    ],
+    "B": [
+     "LE VILLAGE",
+     "img_02.png"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 98.2
   }
  ]
 }
