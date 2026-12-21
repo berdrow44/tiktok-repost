@@ -1,0 +1,143 @@
+{
+ "creature": "loup_garou",
+ "dessins": "dessins/illusloup_garou.py",
+ "visibilite": "public",
+ "titre": "Le roi a dit que la Bête était morte… il avait tort 🐺😱 #shorts",
+ "description": "1764, Gévaudan : une bête rousse, grosse comme un veau, attaque les bergers. Le roi la déclare morte… et la page blanche du registre se remplit à nouveau.\n\nEt toi, seul avec ton troupeau face à la Bête : A (tu lui fais face avec ton bâton) ou B (tu cours vers le village) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#betedugevaudan #legende #loupgarou #horreur #histoire #shorts",
+ "hud_defaut": {
+  "compteur_label": "VICTIMES"
+ },
+ "plans": [
+  {
+   "texte": "[chuchoté, inquiétant] Cette petite bergère croit que la Bête est morte. Parce que le roi l'a dit."
+  },
+  {
+   "texte": "[sombre] En vrai, quelque chose l'observe déjà, dans les hautes herbes.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[chuchoté] Le Gévaudan, en Lozère. L'été 1764."
+  },
+  {
+   "texte": "[à voix basse] Jeanne, quatorze ans, garde ses vaches à deux pas du village."
+  },
+  {
+   "texte": "[inquiet] Le soir, les villageois ne retrouvent qu'un sabot, dans l'herbe couchée.",
+   "hud": "compteur",
+   "compteur": "1",
+   "compteur_rouge": false,
+   "son": "coeur"
+  },
+  {
+   "texte": "[tendu] Puis cinq. Puis vingt. Presque tous des enfants et des bergères.",
+   "hud": "compteur",
+   "compteur": "20",
+   "compteur_rouge": false,
+   "son": "coeur"
+  },
+  {
+   "texte": "[à voix basse] Les survivants parlent d'une bête grosse comme un veau."
+  },
+  {
+   "texte": "[inquiet] Le pelage roux, une raie noire sur le dos… et une queue immense.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[chuchoté] Et parfois, elle se dresse sur ses pattes arrière. Comme un homme.",
+   "son": "impact"
+  },
+  {
+   "texte": "[sombre, posé] Ça, c'est la Bête du Gévaudan.",
+   "son": "whoosh"
+  },
+  {
+   "texte": "[sombre] Les balles de mousquet ne l'arrêtent pas. Elle tombe, se relève, et repart.",
+   "son": "porte"
+  },
+  {
+   "texte": "[tendu] Mais le pire : elle ignore les moutons. Elle veut le berger.",
+   "son": "pierre"
+  },
+  {
+   "texte": "[inquiet] Alors pourquoi le roi n'envoie pas l'armée ?"
+  },
+  {
+   "texte": "[sombre] Il l'envoie. Cinquante-sept dragons. Puis ses meilleurs chasseurs.",
+   "hud": "compteur",
+   "compteur_label": "DRAGONS DU ROI",
+   "compteur": "57",
+   "compteur_rouge": false
+  },
+  {
+   "texte": "[tendu] Septembre 1765 : le chasseur du roi abat un loup énorme.",
+   "son": "porte"
+  },
+  {
+   "texte": "[sombre] On l'empaille, on l'emmène à Versailles, et le roi déclare : la Bête est morte."
+  },
+  {
+   "texte": "[chuchoté] Les soldats repartent. Les bergères retournent seules aux champs. Comme elle."
+  },
+  {
+   "texte": "[à voix basse] Dans le registre de la paroisse, le curé note chaque victime."
+  },
+  {
+   "texte": "[chuchoté] Après le loup du roi… deux mois de pages blanches.",
+   "son": "coeur"
+  },
+  {
+   "texte": "[terrifié, chuchoté] Puis, le 2 décembre, une nouvelle ligne.",
+   "son": "coeur"
+  },
+  {
+   "texte": "[hurlé] La Bête est revenue. Et elle a toujours faim.",
+   "hud": "alarme",
+   "son": "jumpscare"
+  },
+  {
+   "texte": "[sombre] Elle tuera encore dix-huit mois. Une centaine de victimes en tout.",
+   "hud": "compteur",
+   "compteur": "100",
+   "compteur_rouge": true,
+   "son": "pierre"
+  },
+  {
+   "texte": "[sombre] En juin 1767, Jean Chastel l'abat au mont Mouchet. Avec une balle en argent, dit-on.",
+   "son": "nuque"
+  },
+  {
+   "texte": "[chuchoté] Mais le corps, envoyé à Versailles, pourrit en route. On l'enterre on ne sait où."
+  }
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Personne n'a jamais su ce qu'était la Bête. Et en Lozère, on dit encore aux enfants de rentrer avant la nuit."
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi, seul avec ton troupeau, la Bête sort des herbes… A : tu lui fais face avec ton bâton. B : tu cours vers le village, à un kilomètre.",
+  "A": [
+   "FAIRE FACE",
+   "img_00.png"
+  ],
+  "B": [
+   "LE VILLAGE",
+   "img_02.png"
+  ]
+ },
+ "cta": "[sombre] Dis-moi en commentaire, A ou B… et abonne-toi pour la prochaine légende.",
+ "cta_ecran": [
+  ["QUELLE LÉGENDE", [255, 255, 255], 520],
+  ["AU PROCHAIN", [255, 215, 0], 650],
+  ["ÉPISODE ?", [255, 215, 0], 780],
+  ["DIS-LE EN COMMENTAIRE", [255, 255, 255], 1400]
+ ],
+ "corrections": {
+  "gévodan": "Gévaudan",
+  "gévaudan.": "Gévaudan",
+  "chatel": "Chastel",
+  "châtel": "Chastel",
+  "mouchet.": "Mouchet",
+  "1764.": "1764",
+  "1765": "1765",
+  "1767": "1767"
+ }
+}
