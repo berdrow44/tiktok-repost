@@ -1,0 +1,24 @@
+{
+  "tueur": "pennywise",
+  "sauveur": "leatherface",
+  "decor": "maison",
+  "gagnant": "sauveur",
+  "corrections": {"pennywise": "Pennywise", "leatherface": "Leatherface"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Une vieille maison. Il pleut. Tu entends un rire d'enfant."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Un ballon rouge flotte dans le couloir… sans personne."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Tu éclaires l'escalier… deux yeux jaunes te fixent."},
+    {"type": "apparition_tueur", "texte": "[paniqué, chuchoté] Pennywise sourit. Tu veux flotter, toi aussi ?"},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu te caches derrière le canapé… ses pas s'arrêtent tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il est collé à toi !"},
+    {"type": "jumpscare_tueur", "texte": "[hurlé] Sa bouche s'ouvre… des dents partout !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Un vrombissement. Leatherface défonce la porte, tronçonneuse en main."},
+    {"type": "combat", "texte": "[intense] Il tranche le clown en deux… le rire s'éteint."},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis il se tourne vers toi… la tronçonneuse encore chaude."}
+  ],
+  "choix": {"A": ["LA CAVE", "cave"], "B": ["LA TRONÇONNEUSE", "barre"],
+            "texte": "[tendu] A : tu t'enfermes dans la cave. B : tu lui arraches la tronçonneuse."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Pennywise veut te tuer… Leatherface débarque ?! 🎈😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #pennywise #leatherface #shorts"
+}
