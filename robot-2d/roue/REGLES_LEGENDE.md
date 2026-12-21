@@ -11,7 +11,7 @@
 8. Voix Fish « Le narrateur » (4f2a0684dd0247dda68f339738c780e6), émotion entre crochets devant chaque phrase, vitesse 1.0.
 9. Sous-titres : champ `corrections` avec les variantes mal reconnues du nom/numéro (erreur faite : « SCP-026 » au lieu de 096).
 10. Cartes de choix : libellés ≤ 14 caractères, icône cohérente (lit, porte, course, telephone, voiture, lampe, eau, barre).
-11. Durée 40 s à 1 min. Créatures (depuis le 21 déc. 2026 : SCP UNIQUEMENT, voir FORMAT_ILLUSTRE.md) : clés de SPECS uniquement (SCP 096/173/049/106, Skinwalker, Wendigo, Siren Head, Cartoon Cat, Slenderman, Pennywise, Samara, la Nonne…), jamais un monstre déjà publié sauf pour une SUITE votée.
+11. Durée 40 s à 1 min. Créatures (depuis le 21 déc. 2026 : jamais de créature banale, il faut un pouvoir surnaturel vraiment effrayant, voir FORMAT_ILLUSTRE.md) : clés de SPECS uniquement (SCP 096/173/049/106, Skinwalker, Wendigo, Siren Head, Cartoon Cat, Slenderman, Pennywise, Samara, la Nonne…), jamais un monstre déjà publié sauf pour une SUITE votée.
 
 12. Épisode TEST (`"test": true`) : rendu seulement, vidéo dans GitHub Actions > Artifacts (3 jours), jamais publié ni noté dans etat_legende.json.
 
