@@ -21,3 +21,6 @@ Remplace le format pantins (legende_auto.py) pour les Shorts Légendes. Modèle 
 - Le monstre du jour : le dessiner avec le même niveau de détail que SCP-173 (contours épais, textures, taches, reflets, couleurs du lore).
 - Erreurs déjà faites, à ne pas refaire : personnage à genoux SANS jambes ; plan d'action immobile qu'on ne comprend pas (une attaque, un déplacement = plan ANIMÉ en 3-4 images) ; texte qui dépasse de l'écran (≤ 14 caractères par ligne en 96 px) ; monstre méconnaissable d'un plan à l'autre ; gore (interdit : on suggère avec des ombres).
 - Contrôle : ouvrir chaque PNG / la planche, corriger et refaire tant qu'un plan est raté.
+
+## Journal des demandes du créateur
+- 2026-12-21 : **UNIQUEMENT des SCP** (SCP-049, 106, 682, 035, 939, 999, 1471, 3000…), toujours à la Fondation. Plus JAMAIS de légende urbaine ni de monstre de film (erreur faite : « La Bête du Gévaudan » / loup-garou, pourtant bien fait). Si les vrais sons du SCP choisi manquent et que YouTube est bloqué : prévenir le créateur au lieu de se rabattre sur une créature non-SCP.
