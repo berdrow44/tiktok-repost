@@ -1,5 +1,5 @@
 {
- "episode": 9,
+ "episode": 10,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -154,8 +154,8 @@
     "A": 2,
     "B": 2,
     "commentaires": [
-     "Moi je vais dans l'eau parce que Michael myers ne sait pas nager et il a jamais couru de sa vie à partir de ses 6 ans",
      "B",
+     "Moi je vais dans l'eau parce que Michael myers ne sait pas nager et il a jamais couru de sa vie à partir de ses 6 ans",
      "Je prend la machette",
      "A",
      "B"
@@ -237,7 +237,35 @@
     ],
     "texte": "[tendu] A : tu t'enfermes dans la cave. B : tu lui arraches la tronçonneuse."
    },
-   "duree": 50.1
+   "duree": 50.1,
+   "votes": {
+    "A": 0,
+    "B": 1,
+    "commentaires": [
+     "",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "ZFpwjOIhfvM",
+   "date": "2026-12-21T19:38",
+   "fichier": "2026-12-21_20h30_freddy_ghostface.json",
+   "titre": "Freddy veut te tuer dans ton rêve… Ghostface te sauve ?! 😱 #shorts",
+   "tueur": "freddy",
+   "sauveur": "ghostface",
+   "choix": {
+    "A": [
+     "LA SORTIE",
+     "porte"
+    ],
+    "B": [
+     "LE COUTEAU",
+     "ic:ghostface"
+    ],
+    "texte": "[tendu] A : tu t'enfuis par la porte d'entrée. B : tu ramasses le couteau de Ghostface."
+   },
+   "duree": 42.4
   }
  ]
 }
