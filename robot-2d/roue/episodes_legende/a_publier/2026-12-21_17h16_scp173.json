@@ -1,0 +1,54 @@
+{
+ "creature": "scp173",
+ "dessins": "dessins/illusscp173.py",
+ "visibilite": "public",
+ "titre": "Il n'a JAMAIS cligné des yeux… et la statue a quand même bougé 😱 #shorts",
+ "description": "SCP-173 : une statue de béton qui ne bouge que quand personne ne la regarde. Ce prisonnier croit entrer à trois dans sa cellule… la porte se referme sur lui seul. Et cette nuit, ce n'est pas lui qui cligne des yeux.\n\nEt toi, enfermé seul avec elle : A (tu la fixes sans jamais cligner) ou B (tu fonces vers la porte dans le noir) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#scp #scp173 #fondationscp #horreur #creepypasta #shorts",
+ "hud_defaut": {
+  "cam": "CAM-04  CELLULE 173"
+ },
+ "plans": [
+  {"texte": "[chuchoté, inquiétant] Ce prisonnier croit qu'il va nettoyer une cellule avec deux autres gars."},
+  {"texte": "[sombre] En vrai, la porte se referme derrière lui. Et les deux autres restent dehors.", "son": "porte"},
+  {"texte": "[chuchoté] Site-19. Cellule 173. Trois heures du matin."},
+  {"texte": "[à voix basse] Dans le coin, une statue lui tourne le dos. Immobile.", "son": "pierre"},
+  {"texte": "[inquiet] L'interphone grésille : surtout, ne la quitte jamais des yeux.", "son": "gresillement"},
+  {"texte": "[tendu] Alors il la fixe. Dix secondes. Facile.", "hud": "compteur", "compteur": "00:10", "son": "coeur"},
+  {"texte": "[tendu] Trente secondes. Ses yeux brûlent. Il ne cligne pas.", "hud": "compteur", "compteur": "00:30", "son": "coeur"},
+  {"texte": "[à voix basse] Et là, au-dessus de lui, la lampe se met à grésiller.", "son": "gresillement"},
+  {"texte": "[terrifié, chuchoté] Une seconde de noir complet.", "son": "coeur"},
+  {"texte": "[hurlé] Quand ça se rallume, la statue s'est retournée. Elle le regarde.", "son": "impact"},
+  {"texte": "[sombre, posé] Ça, c'est SCP-173.", "son": "whoosh"},
+  {"texte": "[sombre] Du béton, des tiges de fer rouillées… et un visage peint à la bombe.", "son": "pierre"},
+  {"texte": "[sombre] Tant qu'on la regarde, elle ne peut pas bouger. Pas d'un millimètre."},
+  {"texte": "[tendu] Mais le temps d'un clignement, elle traverse la pièce. Et elle brise la nuque.", "hud": "alarme", "son": "nuque"},
+  {"texte": "[inquiet] Alors pourquoi la Fondation ne la détruit pas ?"},
+  {"texte": "[sombre] Parce que personne ne sait ce qu'elle est. Elle est arrivée au Site-19 en 1993. Origine inconnue."},
+  {"texte": "[sombre] Le protocole : jamais seul. Trois personnes. Deux la regardent pendant que la troisième nettoie."},
+  {"texte": "[chuchoté] Parce que quand la cellule est vide, les gardes entendent gratter. De la pierre contre le béton.", "son": "pierre"},
+  {"texte": "[dégoûté, chuchoté] Et à chaque fois, au sol, une flaque rouge-brun qu'il faut frotter.", "son": "pierre"},
+  {"texte": "[à voix basse] Cette nuit, la caméra 4 filme tout.", "hud": "camera"},
+  {"texte": "[chuchoté] Il la fixe pendant quatre minutes. Sans cligner. Les larmes coulent.", "hud": "camera", "son": "coeur"},
+  {"texte": "[terrifié] Puis l'image saute. Une seule image noire.", "image": "NOIR", "hud": "camera", "son": "gresillement"},
+  {"texte": "[hurlé] Quand elle revient, la statue est juste sous la caméra. Elle regarde l'objectif.", "hud": "camera", "son": "jumpscare"},
+  {"texte": "[terrifié, chuchoté] Lui n'a jamais cligné des yeux. C'est la caméra qui a cligné.", "son": "coeur"}
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Alors ce soir, si ta lampe se met à grésiller… surtout, ne cligne pas des yeux."
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi, enfermé seul avec elle, et la lampe qui grésille… A : tu la fixes sans jamais cligner. B : tu fonces vers la porte dans le noir.",
+  "A": ["LA FIXER", "img_12.png"],
+  "B": ["LA PORTE", "img_02.png"]
+ },
+ "cta": "[sombre] Dis-moi en commentaire, A ou B… et abonne-toi pour le prochain SCP.",
+ "corrections": {
+  "scp": "SCP",
+  "scp-073": "SCP-173",
+  "scp-173.": "SCP-173",
+  "173.": "173",
+  "1993.": "1993",
+  "site-19.": "Site-19",
+  "d'inclinement": "CLIGNEMENT"
+ }
+}
