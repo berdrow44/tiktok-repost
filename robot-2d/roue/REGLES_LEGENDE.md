@@ -18,3 +18,4 @@
 ## Journal des changements
 - 2026-12-19 : intégration du format (musique Sigur Rós en .wav, publier_legende.py, règles, gestion des épisodes test).
 - 2026-12-20 : poses slender_guette / slender_tend ajoutées. Note : YouTube est bloqué dans l'environnement planifié (proxy) -> on ne peut choisir qu'une créature dont les vrais sons existent déjà dans sons/.
+- 2026-12-21 : le créateur a créé l'environnement cloud « YouTube » (accès réseau complet) pour la routine -> TOUJOURS essayer yt-dlp pour les vrais sons du monstre. Seulement si YouTube refuse encore (proxy ou « not a bot ») : prévenir le créateur, ne jamais se rabattre sur une créature banale.
