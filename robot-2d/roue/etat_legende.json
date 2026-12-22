@@ -1,5 +1,5 @@
 {
- "episode": 7,
+ "episode": 8,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -189,6 +189,27 @@
     "B": 0,
     "commentaires": []
    }
+  },
+  {
+   "id": "2zwqczIF2MY",
+   "date": "2026-12-22T11:24",
+   "fichier": "2026-12-22_12h17_scp049.json",
+   "titre": "Il devait juste rendre sa sacoche au Médecin de la Peste… un seul toucher suffit 😱 #shorts",
+   "creature": "scp049",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi, face à lui, sa main à quelques centimètres… A : tu lui tends la sacoche et tu restes poli. B : tu lâches tout et tu cours vers la porte.",
+    "A": [
+     "LA SACOCHE",
+     "img_03.png"
+    ],
+    "B": [
+     "LA PORTE",
+     "img_02.png"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 104.2
   }
  ]
 }
