@@ -57,6 +57,10 @@ def main():
         out = os.path.join(ICI, "build", os.path.basename(f)[:-5])
         final, duree = horreur_auto.fabriquer(ep, out)
         print("Rendu :", final, f"{duree:.1f} s")
+        if ep.get("test"):                  # épisode test : rendu seulement, jamais publié ni compté
+            os.makedirs(os.path.join(ICI, "episodes", "tests"), exist_ok=True)
+            shutil.move(f, os.path.join(ICI, "episodes", "tests", os.path.basename(f)))
+            continue
         if not publier:
             continue
         import youtube

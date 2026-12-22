@@ -48,6 +48,7 @@ jobs:
       - name: Fabriquer et publier
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_VOICE: 77d793491fe74652927f5e278cb1decd   # clone de la voix du créateur (vidéo longue)
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_VILLE }}

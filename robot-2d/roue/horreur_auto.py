@@ -733,6 +733,10 @@ def sons_scene(sfx, S, R, typ, t0, d, ep):
 
 # ------------------------------------------------------------------ fabrication
 def fabriquer(ep, out):
+    if ep.get("dessins"):                                  # QUALITÉ MAX (22 déc. 2026) : même moteur que les Légendes, avec l'intro des 2 roues
+        import legende_illustre, intro_roues
+        sc = ep["scenes"]
+        return legende_illustre.fabriquer({**ep, "volumes": {"musique": 3.3, **ep.get("volumes", {})}, "plans": sc[:-1], "fin": sc[-1], "creature": ep["tueur"]}, out, intro_roues.Intro(ep))
     os.makedirs(out, exist_ok=True)
     T, S_ = ep["tueur"], ep["sauveur"]
     assert T in TUEURS_OK, f"tueur inconnu : {T} (possibles : {TUEURS_OK})"
@@ -953,6 +957,8 @@ def fabriquer(ep, out):
         proc.stdin.write(np.asarray(frame.convert("RGB")).tobytes())
     proc.stdin.close()
     proc.wait()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(out, "short.mp4"), "-vf", "fps=1/2,scale=180:-1,tile=8x4",
+                    "-frames:v", "1", os.path.join(out, "planche.jpg")], check=False)
     return os.path.join(out, "short.mp4"), total
 
 

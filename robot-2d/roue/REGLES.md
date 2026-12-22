@@ -17,13 +17,18 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - Fin : un choix A/B LOGIQUE qui découle de l'histoire et ouvre une suite (ex. : plonger dans l'eau pour te cacher /
   prendre l'arme du perdant). Jamais un choix absurde (« une barre de fer contre Godzilla »), jamais « qui gagne ? ».
 - CTA (toujours le même esprit) : « Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses. »
-- Durée visée : 40 s à 1 min (règle du 18 déc. 2026). Phrases courtes (5 à 12 mots), 9 à 12 scènes. L'histoire doit
+- Durée : 1 minute MINIMUM, viser 1 min 03 à 1 min 10 (règle du 22 déc. 2026, remplace 40 s à 1 min). Phrases courtes (5 à 11 mots), environ 21 scènes. L'histoire doit
   aller vite : pas de blancs, ça bouge tout le temps.
 - Voix : chaque phrase commence par une émotion entre crochets ([chuchoté, inquiétant], [terrifié], [intense]…).
 - DÉCOR : champ "decor" du JSON, à choisir selon l'histoire : "port" (quai de nuit, défaut), "neige" (forêt enneigée + chalet, neige qui tombe),
   "foret" (forêt morte), "maison" (intérieur de maison hantée), "cimetiere". L'histoire doit coller au décor (pas de neige racontée sur un port).
 - Créatures d'horreur uniquement (pas de King Kong, pas de super-héros gentils).
 - Variété : ne pas refaire un duel déjà publié (voir `etat_horreur.json`), alterner les gagnants (tueur ou sauveur).
+
+- Créatures des nouveaux épisodes : SCP (citer la source SCP dans la description), légendes et folklore (loup-garou, Wendigo, Dame blanche…) ou monstres ORIGINAUX avec leur propre nom et leur propre look.
+  Pas de personnages de films, de séries ou de jeux.
+- Décompte de la fin : le chiffre est vers (540, 1050), les cartes A/B de y 300 à 740. Garder les visages en dehors.
+- Au moins 4 expressions différentes par créature. Répliques de créature : phrases complètes de 4 à 8 mots, faciles à comprendre à l'oreille.
 
 ## Série : la suite selon les votes
 - `etat_horreur.json` → `videos[-1].votes` contient le nombre de votes A/B et des commentaires.
@@ -47,3 +52,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 18 déc. 2026 : TOUT EN PREMIÈRE PERSONNE (par défaut, on ne voit jamais ton perso : lampe torche dans le noir, mains levées quand ça tourne mal). Intro : les 2 roues tournent dès la 1re image pendant le hook (« Qui veut te tuer… et qui va te sauver ? »), 8 cases, coup de zoom sur chaque résultat. Plus de transitions floues : coupes franches, plusieurs plans par scène. Nouveaux types : cachette (tu te caches derrière des caisses, il passe tout près) et pov_retourne (tu te retournes : vrai retournement vers le mur d'entrepôt). Chaque phrase doit correspondre à un type de scène qui MONTRE l'action (se cacher = cachette, se retourner = pov_retourne). Ordre conseillé : ambiance, indice, pov, approche, cachette, pov_retourne, arrivee_sauveur, combat, se_tourne.
 - 18 déc. 2026 : durée visée passée à 40 s - 1 min (plus de scènes possibles).
 - 18 déc. 2026 : le décor suit l'histoire (demande du créateur après l'épisode Wendigo : la neige n'apparaissait pas). Nouveau champ "decor" (port, neige, foret, maison, cimetiere) dans decors.py ; toujours le renseigner.
+- 22 déc. 2026 : **QUALITÉ MAX** : ajouter "dessins": "dessins/max_<tueur>_<sauveur>.py" à chaque épisode. Les scènes de l'histoire (et le choix A/B) sont dessinées selon FORMAT_MAX.md. Voir la partie « Roues horreur » de FORMAT_MAX.md (environ 21 scènes courtes, voix de créature, fin animée). Modèle : `episodes/exemple_max_roue.json`. Avec ce moteur, on peut aussi voir ton personnage.

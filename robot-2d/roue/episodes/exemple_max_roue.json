@@ -1,0 +1,302 @@
+{
+ "tueur": "scp096",
+ "sauveur": "loup_garou",
+ "gagnant": "sauveur",
+ "episode": 12,
+ "dessins": "dessins/max_roue_scp096.py",
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Dans un chalet perdu, tu trouves une vieille photo.",
+   "plan": 0
+  },
+  {
+   "texte": "[angoissé, à voix basse] Au fond, un point blanc… c'est un visage.",
+   "son": "coeur",
+   "plan": 1
+  },
+  {
+   "texte": "[effrayé] Tu n'aurais jamais dû le regarder.",
+   "sons": [
+    [
+     "stinger",
+     0.35,
+     0.5
+    ]
+   ],
+   "plan": 2
+  },
+  {
+   "texte": "[chuchoté, terrifié] À des kilomètres, quelque chose se met à pleurer.",
+   "sons": [
+    [
+     "scp096_pleurs",
+     0.35,
+     1.6,
+     3.5
+    ]
+   ],
+   "plan": 3
+  },
+  {
+   "texte": "[grave, inquiétant] SCP-096. Si tu vois son visage, il vient te tuer.",
+   "son": "impact",
+   "plan": 4
+  },
+  {
+   "texte": "[chuchoté, angoissé] Quatre pixels suffisent. Et toi, tu l'as vu.",
+   "sons": [
+    [
+     "stinger",
+     0.55,
+     0.45
+    ]
+   ],
+   "plan": 20
+  },
+  {
+   "texte": "[intense] Rien ne l'arrête. Ni les balles, ni les murs.",
+   "sons": [
+    [
+     "coup_poing",
+     0.42,
+     0.7
+    ],
+    [
+     "coup_poing",
+     0.5,
+     0.7
+    ],
+    [
+     "crash_metal",
+     0.74,
+     0.7
+    ]
+   ],
+   "plan": 5
+  },
+  {
+   "texte": "[paniqué] Et il court déjà vers toi.",
+   "sons": [
+    [
+     "pas_geant",
+     0.1,
+     0.7,
+     2
+    ]
+   ],
+   "hud": "compteur",
+   "compteur": "10 KM",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "plan": 6
+  },
+  {
+   "texte": "[paniqué, chuchoté] Un kilomètre. Les arbres tombent.",
+   "sons": [
+    [
+     "impact",
+     0.55,
+     0.6
+    ],
+    [
+     "seisme",
+     0.55,
+     0.5,
+     2
+    ]
+   ],
+   "hud": "compteur",
+   "compteur": "1 KM",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "plan": 7
+  },
+  {
+   "texte": "[terrifié] Cent mètres. Tu bloques la porte.",
+   "sons": [
+    [
+     "impact",
+     0.8,
+     0.5
+    ]
+   ],
+   "hud": "compteur",
+   "compteur": "100 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true,
+   "plan": 8
+  },
+  {
+   "texte": "[chuchoté, terrifié] Et puis… plus un bruit.",
+   "son": "coeur",
+   "plan": 9
+  },
+  {
+   "texte": "[chuchoté, terrifié] Dehors, ses pas font craquer la neige.",
+   "sons": [
+    [
+     "pas_geant",
+     0.2,
+     0.5,
+     2
+    ]
+   ],
+   "plan": 21
+  },
+  {
+   "texte": "[hurlé] Deux mains blanches traversent la porte !",
+   "sons": [
+    [
+     "crash_metal",
+     0.12,
+     0.9
+    ],
+    [
+     "stinger",
+     0.12,
+     0.6
+    ]
+   ],
+   "plan": 10
+  },
+  {
+   "texte": "[terrifié] Sa mâchoire s'ouvre… et il hurle.",
+   "sons": [
+    [
+     "scp096",
+     0.45,
+     1.6,
+     2.5
+    ]
+   ],
+   "plan": 11
+  },
+  {
+   "texte": "[terrifié] Ses doigts glacés se referment sur ton bras.",
+   "sons": [
+    [
+     "impact",
+     0.3,
+     0.5
+    ]
+   ],
+   "plan": 22
+  },
+  {
+   "texte": "[intense] Mais un loup-garou défonce le toit !",
+   "sons": [
+    [
+     "loup_garou",
+     0.1,
+     0.9,
+     1.6
+    ],
+    [
+     "vitres",
+     0.55,
+     0.7
+    ],
+    [
+     "impact",
+     0.55,
+     0.9
+    ]
+   ],
+   "dit": {
+    "texte": "[growling, deep, menacing] Il est à moi.",
+    "voix": "4f2a0684dd0247dda68f339738c780e6"
+   },
+   "plan": 12
+  },
+  {
+   "texte": "[intense] Griffes contre os. La maison tremble.",
+   "sons": [
+    [
+     "lame",
+     0.1,
+     0.8
+    ],
+    [
+     "coup_poing",
+     0.3,
+     0.9
+    ],
+    [
+     "seisme",
+     0.5,
+     0.6,
+     2
+    ]
+   ],
+   "plan": 13
+  },
+  {
+   "texte": "[intense] SCP-096 le projette contre la cheminée.",
+   "sons": [
+    [
+     "whoosh",
+     0.1,
+     0.7
+    ],
+    [
+     "impact",
+     0.25,
+     0.9
+    ]
+   ],
+   "plan": 23
+  },
+  {
+   "texte": "[intense] Le loup lui jette un sac sur la tête…",
+   "sons": [
+    [
+     "whoosh",
+     0.4,
+     0.8
+    ]
+   ],
+   "plan": 14
+  },
+  {
+   "texte": "[soulagé, à voix basse] et SCP-096 se calme. Tu es sauvé.",
+   "sons": [
+    [
+     "scp096_pleurs",
+     0.1,
+     0.7,
+     2
+    ]
+   ],
+   "plan": 15
+  },
+  {
+   "texte": "[chuchoté, terrifié] Puis le loup se tourne vers toi.",
+   "sons": [
+    [
+     "stinger",
+     0.9,
+     0.6
+    ]
+   ],
+   "dit": {
+    "texte": "[growling, deep, menacing] J'ai encore faim.",
+    "voix": "4f2a0684dd0247dda68f339738c780e6"
+   },
+   "plan": 16
+  }
+ ],
+ "choix": {
+  "A": [
+   "LA PHOTO",
+   "photo"
+  ],
+  "B": [
+   "LE SAC",
+   "sac"
+  ],
+  "texte": "[tendu] A : tu montres la photo au loup. B : tu arraches le sac."
+ },
+ "cta": "[sombre, inquiétant] A ou B, en commentaire ? Le plus voté décide de la suite. Abonne-toi… si t'oses.",
+ "titre": "SCP-096 veut te tuer… un loup-garou te sauve ?! 😱 #shorts",
+ "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #scp096 #loupgarou #shorts"
+}

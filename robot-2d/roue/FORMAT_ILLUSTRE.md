@@ -8,7 +8,7 @@ Remplace le format pantins (legende_auto.py) pour les Shorts Légendes. Modèle 
 - `"dessins": "dessins/illus<creature>.py"` : script qui écrit `img_00.png`… (1080x1920) dans le dossier passé en argument. `img_XX_1.png`, `img_XX_2.png`… = plan ANIMÉ (images enchaînées sur la durée de la phrase). Plan `"image": "NOIR"` = écran noir.
 - **JAMAIS d'IA d'image** (Agnès ou autre) : tout est dessiné en code SVG (resvg), comme illus173.py.
 
-## Script (3e personne, 1 min 15 - 1 min 30, ~24 phrases = 24 plans)
+## Script (3e personne, 1 min 10 - 1 min 20, ~23 phrases ; voir FORMAT_MAX.md)
 1. Hook = une victime + une trahison, au présent : « Ce prisonnier croit qu'on l'envoie juste… En vrai… ».
 2. Escalade chiffrée avec un HUD (chrono, profondeur, compteur…), monstre montré tard (~20 s).
 3. Des chiffres concrets du lore ; une relance toutes les 10-15 s (« Mais le pire… », « Alors pourquoi la Fondation ne… ? »).
@@ -25,3 +25,4 @@ Remplace le format pantins (legende_auto.py) pour les Shorts Légendes. Modèle 
 ## Journal des demandes du créateur
 - 2026-12-21 : **plus JAMAIS de créature banale.** Le monstre doit être vraiment EFFRAYANT et SPÉCIAL : un pouvoir surnaturel, une règle à respecter, quelque chose d'impossible (SCP-096 qu'on ne doit pas regarder, 173 qui bouge quand on cligne, 106 qui traverse les murs, 682 indestructible, 939 qui imite les voix, Siren Head…). Erreur faite : « La Bête du Gévaudan », un loup juste un peu plus gros que la normale, rien de spécial. Test avant de choisir : « qu'est-ce qu'il fait d'IMPOSSIBLE ? » Sans réponse claire, on prend un autre monstre. Les SCP connus restent la priorité ; légendes et monstres de films seulement s'ils passent ce test.
 - 2026-12-21 : **version ALLEMANDE** (demandée par le créateur, sans publication : vidéo envoyée en direct). Champ épisode `"langue": "de"` -> transcription Whisper en allemand + textes des dessins traduits (`LANGUE` lu par le script de dessins) ; `"choix_titre"`, `"choix_ecran"`, `"cta_ecran"` pour les écrans de fin ; sous-titres réduits automatiquement si un mot dépasse 1000 px (mots allemands longs). Exemple : `episodes_legende/tests/…_scp106_de.json` (`"test": true`).
+- 2026-12-22 : **QUALITÉ MAX** pour toutes les vidéos. Les dessins suivent maintenant FORMAT_MAX.md (moteur max2d.py, script dessins/max_<creature>.py), qui remplace les dessins illus*.py. Histoire, sons et fin A/B inchangés.

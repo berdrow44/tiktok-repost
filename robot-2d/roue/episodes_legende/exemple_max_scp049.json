@@ -1,0 +1,177 @@
+{
+ "creature": "scp049",
+ "dessins": "dessins/max_scp049.py",
+ "visibilite": "public",
+ "titre": "Il devait juste rendre sa sacoche au Médecin de la Peste… un seul toucher suffit 😱 #shorts",
+ "description": "SCP-049, le Médecin de la Peste : poli, calme, il parle comme un vrai docteur… mais un seul contact de sa main arrête le cœur. Il est persuadé de soigner une maladie, la « Pestilence ». Et ses patients morts se relèvent. Ce prisonnier croit qu'on l'envoie juste lui rendre sa sacoche…\n\nEt toi, face à lui, sa main gantée à quelques centimètres de ton visage : A (tu lui tends la sacoche et tu restes poli) ou B (tu lâches tout et tu cours vers la porte) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#scp #scp049 #fondationscp #horreur #creepypasta #shorts",
+ "hud_defaut": {
+  "cam": "CAM-02  CELLULE 049"
+ },
+ "plans": [
+  {
+   "texte": "[chuchoté, inquiétant] Ce prisonnier croit juste rendre sa sacoche à un vieux médecin.",
+   "plan": 0
+  },
+  {
+   "texte": "[sombre] En vrai, ce médecin tue d'un seul toucher.",
+   "son": "porte",
+   "plan": 1
+  },
+  {
+   "texte": "[chuchoté] Site-19. Cellule 049.",
+   "plan": 2
+  },
+  {
+   "texte": "[à voix basse] Dans la sacoche : des scalpels, des pinces, une seringue.",
+   "plan": 3
+  },
+  {
+   "texte": "[inquiet] Dans le coin, une silhouette immobile.",
+   "son": "pierre",
+   "plan": 4
+  },
+  {
+   "texte": "[chuchoté] Une robe noire. Un masque à long bec… cousu à sa peau.",
+   "son": "pierre",
+   "plan": 5
+  },
+  {
+   "texte": "[tendu] Trois mètres. Elle se tourne vers lui.",
+   "hud": "compteur",
+   "compteur": "3 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "son": "coeur",
+   "plan": 6
+  },
+  {
+   "texte": "[tendu, à voix basse] Deux mètres. Il parle.",
+   "hud": "compteur",
+   "compteur": "2 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "son": "nuque",
+   "dit": {
+    "texte": "[whispering, deep, menacing] Je sens… la maladie… en toi."
+   },
+   "plan": 7
+  },
+  {
+   "texte": "[à voix basse] Un mètre. Sa main gantée se lève.",
+   "hud": "compteur",
+   "compteur": "1 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true,
+   "son": "coeur",
+   "plan": 8
+  },
+  {
+   "texte": "[sombre] Ça, c'est SCP-049, le Médecin de la Peste.",
+   "son": "whoosh",
+   "plan": 9
+  },
+  {
+   "texte": "[sombre] Un seul contact de sa main… et le cœur s'arrête.",
+   "son": "impact",
+   "plan": 11
+  },
+  {
+   "texte": "[tendu] Le pire ? Il croit sauver des vies.",
+   "plan": 12
+  },
+  {
+   "texte": "[inquiet] Pour lui, une maladie ronge tous les humains.",
+   "son": "pierre",
+   "dit": {
+    "texte": "[deep, calm, threatening] Je suis… le remède."
+   },
+   "plan": 13
+  },
+  {
+   "texte": "[dégoûté, chuchoté] Alors il opère les corps. Et les morts… se relèvent.",
+   "son": "impact",
+   "plan": 14
+  },
+  {
+   "texte": "[sombre] Des corps qui marchent. Sans âme.",
+   "son": "pierre",
+   "plan": 15
+  },
+  {
+   "texte": "[sombre] La Fondation le garde en vie, tant qu'on lui apporte des corps.",
+   "plan": 17
+  },
+  {
+   "texte": "[tendu, à voix basse] Et aujourd'hui, le corps… c'est peut-être lui.",
+   "son": "coeur",
+   "plan": 18
+  },
+  {
+   "texte": "[à voix basse] Caméra 2. Le dernier prisonnier a rendu la sacoche.",
+   "hud": "camera",
+   "plan": 19
+  },
+  {
+   "texte": "[chuchoté] Il est reparti… vivant.",
+   "hud": "camera",
+   "son": "coeur",
+   "dit": {
+    "texte": "[whispering, sinister] Merci… mon ami."
+   },
+   "plan": 20
+  },
+  {
+   "texte": "[terrifié] Puis l'image saute.",
+   "son": "gresillement",
+   "plan": 21
+  },
+  {
+   "texte": "[hurlé] Et quand elle revient… ses yeux sont tout blancs.",
+   "hud": "camera",
+   "son": "jumpscare",
+   "son_a": 0.14,
+   "plan": 22
+  },
+  {
+   "texte": "[paniqué, chuchoté] Retour dans la cellule. Cinquante centimètres.",
+   "hud": "compteur",
+   "compteur": "50 CM",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true,
+   "son": "coeur",
+   "dit": {
+    "texte": "[whispering, deep, menacing] Ne bouge pas…"
+   },
+   "plan": 23
+  }
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Alors si quelqu'un sent la maladie en toi… ne le laisse pas te soigner.",
+  "son": "pierre",
+  "plan": 24
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi, face à lui ? A : tu lui tends la sacoche. B : tu cours vers la porte.",
+  "A": [
+   "LA SACOCHE",
+   "img_03.png"
+  ],
+  "B": [
+   "LA PORTE",
+   "img_02.png"
+  ]
+ },
+ "cta": "[sombre] A ou B, en commentaire ? Et abonne-toi pour le prochain SCP.",
+ "corrections": {
+  "scp": "SCP",
+  "scp-049.": "SCP-049",
+  "scp-049-2.": "SCP-049-2",
+  "scp-49": "SCP-049",
+  "scp-0-49": "SCP-049",
+  "scp-0049": "SCP-049",
+  "scp049": "SCP-049",
+  "049.": "049",
+  "19.": "19"
+ },
+ "test": true
+}
