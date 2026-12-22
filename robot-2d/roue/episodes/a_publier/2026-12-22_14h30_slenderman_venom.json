@@ -1,0 +1,23 @@
+{
+  "tueur": "slenderman",
+  "sauveur": "venom",
+  "decor": "foret",
+  "gagnant": "sauveur",
+  "corrections": {"slenderman": "Slenderman", "venom": "Venom"},
+  "scenes": [
+    {"type": "ambiance", "texte": "[chuchoté, inquiétant] Tu t'es perdu dans la forêt. Plus aucun bruit."},
+    {"type": "indice", "texte": "[angoissé, à voix basse] Des pages collées aux arbres… elles parlent de toi."},
+    {"type": "pov", "texte": "[terrifié, chuchoté] Tu lèves ta lampe… une silhouette sans visage. Slenderman."},
+    {"type": "approche", "texte": "[paniqué, chuchoté] Il se rapproche à chaque clignement de ta lampe."},
+    {"type": "cachette", "texte": "[chuchoté, terrifié] Tu t'accroupis derrière un tronc… il passe tout près."},
+    {"type": "pov_retourne", "texte": "[hurlé] Tu te retournes… il est déjà là !"},
+    {"type": "arrivee_sauveur", "texte": "[intense] Une masse noire jaillit des arbres. Venom !"},
+    {"type": "combat", "texte": "[intense] Il dévore ses tentacules… et l'avale d'un coup !"},
+    {"type": "se_tourne", "texte": "[chuchoté, terrifié] Puis Venom se tourne vers toi… et sourit."}
+  ],
+  "choix": {"A": ["LA ROUTE", "course"], "B": ["LES PAGES", "lampe"],
+            "texte": "[tendu] A : tu cours vers la route avant qu'il te rattrape. B : tu ramasses les pages de Slenderman."},
+  "cta": "[sombre, inquiétant] Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses.",
+  "titre": "Slenderman veut te tuer… Venom te sauve ?! 😱 #shorts",
+  "description": "La roue choisit qui veut te tuer… et qui vient te sauver. A ou B ? Le plus voté décide de la suite 👇\n\n#horreur #slenderman #venom #shorts"
+}
