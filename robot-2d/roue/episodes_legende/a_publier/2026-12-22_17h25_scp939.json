@@ -1,0 +1,59 @@
+{
+ "creature": "scp939",
+ "dessins": "dessins/illusscp939.py",
+ "visibilite": "public",
+ "titre": "Il a entendu son ami l'appeler à l'aide… son ami était mort depuis 3 heures 😱 #shorts",
+ "description": "SCP-939, « Aux Voix Multiples » : un prédateur rouge de 250 kg, sans yeux, qui chasse dans le noir… avec la VOIX de ses victimes. Chaque personne qu'il dévore, il garde sa voix pour attirer la suivante. Et son souffle, l'AMN-C227, efface la mémoire. Ce garde croit qu'il entend son collègue appeler au secours…\n\nEt toi, dans le noir, le monstre devant et une voix familière derrière : A (tu éteins ta lampe et tu ne dis plus un mot) ou B (tu cours vers la voix de ton ami, au cas où ce serait vraiment lui) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#scp #scp939 #fondationscp #horreur #creepypasta #shorts",
+ "hud_defaut": {
+  "cam": "CAM-07  SECTEUR 939"
+ },
+ "plans": [
+  {"texte": "[chuchoté, inquiétant] Ce garde croit qu'il entend son collègue appeler au secours, dans le noir.", "son": "pierre"},
+  {"texte": "[sombre] En vrai, son collègue est mort depuis trois heures. Et ce qui l'appelle… a gardé sa voix.", "son": "porte"},
+  {"texte": "[chuchoté] Site-19. Secteur 939. Panne de courant."},
+  {"texte": "[à voix basse] Une seule lampe torche. Et au bout du couloir, une voix : « Aide-moi… s'il te plaît. »", "son": "pierre"},
+  {"texte": "[inquiet] C'est bien la voix de Marc. Son ami. Celui qui l'a remplacé ce matin."},
+  {"texte": "[chuchoté] Mais Marc répète toujours la même phrase. Exactement pareil.", "son": "pierre"},
+  {"texte": "[tendu] Vingt mètres. La voix se rapproche.", "hud": "compteur", "compteur": "20 M", "compteur_label": "DISTANCE", "compteur_rouge": false, "son": "coeur"},
+  {"texte": "[tendu, à voix basse] Dix mètres. Une odeur sucrée. Une brume rouge flotte dans le couloir.", "hud": "compteur", "compteur": "10 M", "compteur_label": "DISTANCE", "compteur_rouge": false, "son": "coeur"},
+  {"texte": "[à voix basse] Cinq mètres. Sa lampe éclaire quelque chose de rouge… à quatre pattes.", "hud": "compteur", "compteur": "5 M", "compteur_label": "DISTANCE", "compteur_rouge": true, "son": "impact"},
+  {"texte": "[sombre, posé] Ça, c'est SCP-939. Aux Voix Multiples.", "son": "whoosh"},
+  {"texte": "[sombre] Deux mètres de haut. Deux cent cinquante kilos. Une peau rouge, presque transparente. Et aucun œil."},
+  {"texte": "[sombre] Sa gueule est pleine de dents longues comme des doigts. Et ils chassent en meute, dans le noir.", "hud": "alarme", "son": "nuque"},
+  {"texte": "[tendu] Mais le pire… c'est d'où viennent ces voix.", "son": "pierre"},
+  {"texte": "[inquiet] Chaque personne qu'il dévore, il garde sa voix. Et il s'en sert pour attirer la suivante.", "son": "pierre"},
+  {"texte": "[dégoûté, chuchoté] Il ne comprend même pas les mots. Il recrache des bouts de phrases.", "son": "pierre"},
+  {"texte": "[sombre] Et cette brume rouge, c'est son souffle. Un gaz que la Fondation appelle AMN-C227."},
+  {"texte": "[inquiet] Alors pourquoi personne ne se méfie ?"},
+  {"texte": "[sombre] Parce que ce gaz efface la mémoire. On oublie qu'on a déjà entendu la voix. Et que l'ami est mort."},
+  {"texte": "[tendu, à voix basse] Et le garde… ne se souvient plus pourquoi il a peur.", "son": "coeur"},
+  {"texte": "[à voix basse] Sur la caméra 7, on a filmé le dernier garde envoyé dans ce couloir.", "hud": "camera"},
+  {"texte": "[chuchoté] Il appelle à l'aide. Une voix lui répond : « Je suis là, j'arrive. »", "hud": "camera", "son": "pierre"},
+  {"texte": "[terrifié] Puis l'image saute. Une seule image noire.", "image": "NOIR", "hud": "camera", "son": "gresillement"},
+  {"texte": "[hurlé] Et quand elle revient… le couloir est vide. Mais sa voix, elle, continue d'appeler à l'aide.", "hud": "camera", "son": "jumpscare"},
+  {"texte": "[paniqué, chuchoté] Retour dans le couloir. Deux mètres. Et derrière lui, une deuxième voix l'appelle par son prénom.", "hud": "compteur", "compteur": "2 M", "compteur_label": "DISTANCE", "compteur_rouge": true, "son": "coeur"}
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Alors ce soir, si quelqu'un que tu aimes t'appelle depuis une pièce noire… vérifie bien qu'il est vraiment là, avant de répondre.",
+  "son": "pierre"
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi, le monstre devant, une voix familière derrière… A : tu éteins ta lampe et tu ne dis plus un mot. B : tu cours vers la voix de Marc, au cas où ce serait vraiment lui.",
+  "A": ["ÉTEINDRE", "img_03.png"],
+  "B": ["LA VOIX", "img_05.png"]
+ },
+ "cta": "[sombre] Dis-moi en commentaire, A ou B… et abonne-toi pour le prochain SCP.",
+ "corrections": {
+  "scp": "SCP",
+  "scp-939.": "SCP-939",
+  "scp939": "SCP-939",
+  "scp-9-3-9": "SCP-939",
+  "scp-0939": "SCP-939",
+  "939.": "939",
+  "19.": "19",
+  "amn-c227.": "AMN-C227",
+  "amnc227": "AMN-C227",
+  "c227.": "C227",
+  "c-227": "C227"
+ }
+}
