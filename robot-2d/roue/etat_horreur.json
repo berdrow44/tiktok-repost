@@ -1,5 +1,5 @@
 {
- "episode": 11,
+ "episode": 12,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -304,6 +304,26 @@
      "Je meure pas je suis un garçon et splender  man attrape que le fille"
     ]
    }
+  },
+  {
+   "id": "AFWAFTYGHgo",
+   "date": "2026-12-22T19:47",
+   "fichier": "2026-12-22_21h00_scp173_loup_garou.json",
+   "titre": "SCP-173 : ne cligne pas… un loup-garou peut te sauver ?! 😱 #shorts",
+   "tueur": "scp173",
+   "sauveur": "loup_garou",
+   "choix": {
+    "A": [
+     "LE LOUP",
+     "ic:loup_garou"
+    ],
+    "B": [
+     "LA SORTIE",
+     "porte"
+    ],
+    "texte": "[tendu] A : tu réveilles le loup. B : tu recules jusqu'à la sortie."
+   },
+   "duree": 73.0
   }
  ]
 }
