@@ -1,5 +1,5 @@
 {
- "episode": 10,
+ "episode": 11,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -265,7 +265,35 @@
     ],
     "texte": "[tendu] A : tu t'enfuis par la porte d'entrée. B : tu ramasses le couteau de Ghostface."
    },
-   "duree": 42.4
+   "duree": 42.4,
+   "votes": {
+    "A": 0,
+    "B": 2,
+    "commentaires": [
+     "B",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "_vhV3MRzktg",
+   "date": "2026-12-22T12:39",
+   "fichier": "2026-12-22_14h30_slenderman_venom.json",
+   "titre": "Slenderman veut te tuer… Venom te sauve ?! 😱 #shorts",
+   "tueur": "slenderman",
+   "sauveur": "venom",
+   "choix": {
+    "A": [
+     "LA ROUTE",
+     "course"
+    ],
+    "B": [
+     "LES PAGES",
+     "lampe"
+    ],
+    "texte": "[tendu] A : tu cours vers la route avant qu'il te rattrape. B : tu ramasses les pages de Slenderman."
+   },
+   "duree": 44.5
   }
  ]
 }
