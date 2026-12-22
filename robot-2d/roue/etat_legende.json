@@ -1,5 +1,5 @@
 {
- "episode": 8,
+ "episode": 9,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -209,7 +209,33 @@
    },
    "format": "illustre",
    "visibilite": "public",
-   "duree": 104.2
+   "duree": 104.2,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "2wuX-EPeE8M",
+   "date": "2026-12-22T16:35",
+   "fichier": "2026-12-22_17h25_scp939.json",
+   "titre": "Il a entendu son ami l'appeler à l'aide… son ami était mort depuis 3 heures 😱 #shorts",
+   "creature": "scp939",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi, le monstre devant, une voix familière derrière… A : tu éteins ta lampe et tu ne dis plus un mot. B : tu cours vers la voix de Marc, au cas où ce serait vraiment lui.",
+    "A": [
+     "ÉTEINDRE",
+     "img_03.png"
+    ],
+    "B": [
+     "LA VOIX",
+     "img_05.png"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 112.8
   }
  ]
 }
