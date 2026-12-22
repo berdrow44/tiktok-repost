@@ -268,8 +268,9 @@
    "duree": 42.4,
    "votes": {
     "A": 0,
-    "B": 2,
+    "B": 3,
     "commentaires": [
+     "B",
      "B",
      "B"
     ]
@@ -293,7 +294,16 @@
     ],
     "texte": "[tendu] A : tu cours vers la route avant qu'il te rattrape. B : tu ramasses les pages de Slenderman."
    },
-   "duree": 44.5
+   "duree": 44.5,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": [
+     "😅",
+     "Jsp😅😅😅😅😅",
+     "Je meure pas je suis un garçon et splender  man attrape que le fille"
+    ]
+   }
   }
  ]
 }
