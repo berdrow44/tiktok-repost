@@ -1,0 +1,337 @@
+{
+ "test": true,
+ "creature": "krampus",
+ "dessins": "dessins/max_krampus.py",
+ "visibilite": "private",
+ "titre": "Le 5 décembre, si le Krampus frappe à ta cave… ne lui mens SURTOUT pas 🔔😱 #shorts",
+ "description": "La nuit du 5 décembre, dans un village des Alpes, le Krampus fait sa tournée : masque de bois fendu, cornes, chaînes aux poignets, cloche rouillée… et une hotte d'où sortent de petites mains pâles. Caché à la cave avec ta petite sœur, tu l'entends te poser des questions à travers la porte. À chaque mensonge, sa cloche se rapproche…\n\nEt toi, quand la voix de ta sœur t'appelle depuis l'escalier… alors que quelque chose dort contre toi : A (tu réponds à la voix) ou B (tu souffles la bougie) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#krampus #legende #horreur #noel #creepypasta #shorts",
+ "plans": [
+  {
+   "texte": "[chuchoté, inquiétant] Le 5 décembre, si on frappe à ta cave… ne mens surtout pas.",
+   "sons": [
+    [
+     "coup_poing",
+     0.22,
+     0.35
+    ],
+    [
+     "coup_poing",
+     0.42,
+     0.35
+    ]
+   ],
+   "plan": 0
+  },
+  {
+   "texte": "[sombre] Cette nuit-là, le Krampus fait sa tournée.",
+   "sons": [
+    [
+     "pas_geant",
+     0.5,
+     0.18,
+     1.6
+    ]
+   ],
+   "plan": 1
+  },
+  {
+   "texte": "[chuchoté] Un petit village des Alpes, sous la neige.",
+   "plan": 2
+  },
+  {
+   "texte": "[à voix basse] Tu te caches à la cave, une bougie à la main.",
+   "plan": 3
+  },
+  {
+   "texte": "[tendre, chuchoté] Ta petite sœur dort contre toi.",
+   "plan": 4
+  },
+  {
+   "texte": "[inquiet] Dehors, une cloche rouillée. Des chaînes qui traînent.",
+   "sons": [
+    [
+     "lame",
+     0.05,
+     0.07,
+     0.9
+    ],
+    [
+     "lame",
+     0.3,
+     0.05,
+     0.9
+    ]
+   ],
+   "plan": 5
+  },
+  {
+   "texte": "[tendu, à voix basse] Trois coups contre la porte. Puis une voix.",
+   "sons": [
+    [
+     "coup_poing",
+     0.1,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.19,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.28,
+     0.4
+    ]
+   ],
+   "dit": {
+    "texte": "[whispering, deep, menacing] Es-tu seul ?"
+   },
+   "plan": 6
+  },
+  {
+   "texte": "[paniqué, chuchoté] Tu réponds oui. C'est un mensonge.",
+   "son": "coeur",
+   "plan": 7
+  },
+  {
+   "texte": "[tendu] La cloche sonne. Trente mètres.",
+   "hud": "compteur",
+   "compteur": "30 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "lame",
+     0.1,
+     0.08,
+     1.0
+    ]
+   ],
+   "plan": 8
+  },
+  {
+   "texte": "[sombre] Ça, c'est le Krampus. Moitié bouc, moitié démon.",
+   "son": "whoosh",
+   "plan": 9
+  },
+  {
+   "texte": "[sombre] Un masque de bois fendu. Deux cornes, dont une cassée.",
+   "sons": [
+    [
+     "stinger",
+     0.05,
+     0.18
+    ]
+   ],
+   "plan": 10
+  },
+  {
+   "texte": "[chuchoté] Dans sa hotte, de petites mains pâles bougent.",
+   "son": "coeur",
+   "plan": 11
+  },
+  {
+   "texte": "[tendu] Il frappe encore.",
+   "sons": [
+    [
+     "coup_poing",
+     0.05,
+     0.45
+    ],
+    [
+     "coup_poing",
+     0.14,
+     0.45
+    ]
+   ],
+   "dit": {
+    "texte": "[whispering, deep, menacing] As-tu peur ?"
+   },
+   "plan": 12
+  },
+  {
+   "texte": "[à voix basse] Tu dis non. Encore un mensonge.",
+   "son": "coeur",
+   "plan": 13
+  },
+  {
+   "texte": "[paniqué] Dix mètres. Ses chaînes raclent la neige.",
+   "hud": "compteur",
+   "compteur": "10 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "pas_geant",
+     0.2,
+     0.22,
+     1.6
+    ],
+    [
+     "lame",
+     0.55,
+     0.06,
+     0.8
+    ]
+   ],
+   "plan": 14
+  },
+  {
+   "texte": "[chuchoté] Tu murmures : « je dors ». Troisième mensonge.",
+   "son": "coeur",
+   "plan": 15
+  },
+  {
+   "texte": "[terrifié, chuchoté] Trois mètres. Ses sabots sur les marches.",
+   "hud": "compteur",
+   "compteur": "3 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true,
+   "sons": [
+    [
+     "pas_geant",
+     0.05,
+     0.3,
+     1.2
+    ],
+    [
+     "pas_geant",
+     0.35,
+     0.3,
+     1.2
+    ]
+   ],
+   "plan": 16
+  },
+  {
+   "texte": "[soulagé, chuchoté] Puis plus rien. Tu respires. Il est parti ?",
+   "plan": 17
+  },
+  {
+   "texte": "[hurlé] Non. Son masque est là, à dix centimètres.",
+   "son": "jumpscare",
+   "son_a": 0.08,
+   "plan": 18
+  },
+  {
+   "texte": "[tremblant] Ses yeux ambrés fixent ta sœur.",
+   "son": "coeur",
+   "dit": {
+    "texte": "[whispering, deep, menacing] Qui dort contre toi ?"
+   },
+   "plan": 19
+  },
+  {
+   "texte": "[en larmes, chuchoté] Cette fois, tu dis la vérité : ma sœur.",
+   "plan": 20
+  },
+  {
+   "texte": "[chuchoté] Il recule. La cloche s'éloigne. Tu as survécu.",
+   "sons": [
+    [
+     "lame",
+     0.35,
+     0.04,
+     0.9
+    ],
+    [
+     "boom",
+     0.62,
+     0.25
+    ]
+   ],
+   "plan": 21
+  },
+  {
+   "texte": "[inquiet] Alors, en haut de l'escalier, ta sœur t'appelle.",
+   "sons": [
+    [
+     "riser",
+     0.3,
+     0.12,
+     2.0
+    ]
+   ],
+   "plan": 22
+  },
+  {
+   "texte": "[terrifié, chuchoté] Et contre toi… quelque chose ouvre les yeux.",
+   "sons": [
+    [
+     "impact",
+     0.45,
+     0.35
+    ]
+   ],
+   "plan": 23
+  }
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Cette nuit-là, ne mens jamais… il sait toujours qui dort chez toi.",
+  "plan": 24,
+  "sons": [
+   [
+    "lame",
+    0.6,
+    0.05,
+    0.9
+   ]
+  ]
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi ? A : tu réponds à la voix. B : tu souffles la bougie.",
+  "A": [
+   "LA VOIX",
+   "img_22.png"
+  ],
+  "B": [
+   "LA BOUGIE",
+   "img_13.png"
+  ]
+ },
+ "cta": "[sombre] A ou B, en commentaire ? Et abonne-toi… si t'oses.",
+ "cta_ecran": [
+  [
+   "QUELLE LÉGENDE",
+   [
+    255,
+    255,
+    255
+   ],
+   520
+  ],
+  [
+   "AU PROCHAIN",
+   [
+    255,
+    215,
+    0
+   ],
+   650
+  ],
+  [
+   "ÉPISODE ?",
+   [
+    255,
+    215,
+    0
+   ],
+   780
+  ],
+  [
+   "DIS-LE EN COMMENTAIRE",
+   [
+    255,
+    255,
+    255
+   ],
+   1400
+  ]
+ ],
+ "corrections": {
+  "krampus": "Krampus",
+  "krampus.": "Krampus.",
+  "crampus": "Krampus",
+  "kranpus": "Krampus"
+ }
+}
