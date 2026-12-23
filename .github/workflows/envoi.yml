@@ -1,0 +1,29 @@
+name: Envoi temporaire (vidéo chiffrée)
+on:
+  push:
+    branches: ["envoi/video-de"]
+    paths: [".envoi/pub.pem"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: horreur
+          run-id: 51377215647
+          github-token: ${{ github.token }}
+          path: recu
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          f=$(find recu -name short.mp4 | head -1)
+          ffmpeg -loglevel error -i "$f" -vf scale=720:1280 -c:v libx264 -preset medium -crf 24 -maxrate 1800k -bufsize 3600k -c:a aac -b:a 160k -movflags +faststart petit.mp4
+          openssl cms -encrypt -binary -aes-256-cbc -in petit.mp4 -outform DER -out .envoi/video.enc .envoi/pub.pem
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add .envoi/video.enc
+          git commit -qm "Envoi chiffré"
+          git push -q
