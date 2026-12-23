@@ -5,6 +5,10 @@ DE = {
     "S'ABONNER": "ABONNIEREN", "ABONNÉ": "ABONNIERT",
     "SECTEUR 106": "SEKTOR 106", "SORTIE": "AUSGANG", "VERROUILLÉ": "VERRIEGELT", "PROJECTEURS": "SCHEINWERFER",
     "FONDATION SCP": "SCP FOUNDATION", "LE VIEIL HOMME": "DER ALTE MANN", "DANGER : KETER": "GEFAHR: KETER",
+    "INFRAROUGE": "INFRAROT", "JOUR 5": "TAG 5", "VOLEUR DE SOMMEIL": "SCHLAFDIEB", "INVISIBLE": "UNSICHTBAR", "IL A TOUJOURS FAIM": "ER HAT IMMER HUNGER",
     "SCP-096 : VISAGE": "SCP-096: GESICHT", "NE PAS\nREGARDER": "NICHT\nHINSEHEN",
 }
-def L(s): return DE.get(s, s) if os.environ.get("LANGUE") == "de" else s
+def L(s):
+    if os.environ.get("LANGUE") != "de":
+        return s
+    return DE.get(s, "SEKTOR " + s[8:] if s.startswith("SECTEUR ") else s)

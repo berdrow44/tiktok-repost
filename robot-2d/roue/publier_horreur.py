@@ -7,6 +7,8 @@ sys.path.insert(0, ICI)
 sys.path.insert(0, os.path.join(os.path.dirname(ICI), "robot"))
 from common import http
 
+VOIX_DE = "40f470ff12064bf1897215b41819147c"   # « Stoische Gewohnheiten », 1re voix allemande choisie par le créateur (15 déc. 2026) : jamais son clone en allemand
+
 ETAT = os.path.join(ICI, "etat_horreur.json")
 TAGS = ["horreur", "roue", "scp", "creepypasta", "qui veut te tuer", "a ou b", "shorts"]
 
@@ -54,6 +56,16 @@ def main():
     for f in sorted(glob.glob(os.path.join(ICI, "episodes", "a_publier", "*.json"))):
         ep = json.load(open(f, encoding="utf-8"))
         ep.setdefault("episode", e["episode"] + 1)
+        import voix
+        voix.VOIX = ep.get("voix") or (VOIX_DE if ep.get("langue") == "de" else os.environ.get("FISH_VOICE", voix.VOIX))
+        os.environ["LANGUE"] = ep.get("langue", "fr")
+        if ep.get("langue") == "de":
+            ep["test"] = True                               # version allemande : envoyée au créateur, JAMAIS publiée
+            ep.pop("youtube", None)
+        if ep.get("langue") == "de":                        # TikTok allemand : plus d'1 minute ; YouTube français : 20 à 30 s (23 déc. 2026)
+            ep["duree_min"], ep["duree_max"] = ep.get("duree_min", 62), ep.get("duree_max", 90)
+        elif not ep.get("test"):
+            ep["duree_min"], ep["duree_max"] = 18, 33
         out = os.path.join(ICI, "build", os.path.basename(f)[:-5])
         final, duree = horreur_auto.fabriquer(ep, out)
         print("Rendu :", final, f"{duree:.1f} s")

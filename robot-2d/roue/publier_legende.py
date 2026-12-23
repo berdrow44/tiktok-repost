@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(ICI), "robot"))
 from common import http
 os.environ["FISH_VOICE"] = "77d793491fe74652927f5e278cb1decd"   # « Ma voix (clone) », voix de la 1re vidéo longue (choix du créateur, 23 déc. 2026)
 
+VOIX_DE = "40f470ff12064bf1897215b41819147c"   # « Stoische Gewohnheiten », 1re voix allemande choisie par le créateur (15 déc. 2026) : jamais son clone en allemand
+
 ETAT = os.path.join(ICI, "etat_legende.json")
 DOSSIER = os.path.join(ICI, "episodes_legende")
 TAGS = ["scp", "scp fondation", "legende urbaine", "horreur", "creepypasta", "a ou b", "shorts"]
@@ -56,6 +58,15 @@ def main():
     for f in sorted(glob.glob(os.path.join(DOSSIER, "a_publier", "*.json"))):
         ep = json.load(open(f, encoding="utf-8"))
         nom = os.path.basename(f)
+        import voix
+        voix.VOIX = ep.get("voix") or (VOIX_DE if ep.get("langue") == "de" else os.environ.get("FISH_VOICE", voix.VOIX))
+        os.environ["LANGUE"] = ep.get("langue", "fr")
+        if ep.get("langue") == "de":
+            ep["test"] = True                               # version allemande : envoyée au créateur, JAMAIS publiée
+        if ep.get("langue") == "de":                        # TikTok allemand : plus d'1 minute ; YouTube français : 20 à 30 s (23 déc. 2026)
+            ep["duree_min"], ep["duree_max"] = ep.get("duree_min", 62), ep.get("duree_max", 90)
+        elif not ep.get("test"):
+            ep["duree_min"], ep["duree_max"] = 18, 33
         out = os.path.join(ICI, "build_legende", nom[:-5])
         if ep.get("dessins"):                              # format ILLUSTRÉ (dessins en code), validé le 20 déc. 2026
             import legende_illustre

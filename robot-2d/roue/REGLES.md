@@ -27,7 +27,7 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - Fin : un choix A/B LOGIQUE qui découle de l'histoire et ouvre une suite (ex. : plonger dans l'eau pour te cacher /
   prendre l'arme du perdant). Jamais un choix absurde (« une barre de fer contre Godzilla »), jamais « qui gagne ? ».
 - CTA (toujours le même esprit) : « Choisis en commentaire : le plus voté décide de la suite. Abonne-toi… si t'oses. »
-- Durée : 1 minute MINIMUM, viser 1 min 03 à 1 min 10 (règle du 22 déc. 2026, remplace 40 s à 1 min). Phrases courtes (5 à 11 mots), environ 21 scènes. L'histoire doit
+- Durée : voir « DURÉES ET DEUX VERSIONS » en bas (français 20 à 30 s, allemand plus d'1 min). Pour la version longue : Phrases courtes (5 à 11 mots), environ 21 scènes. L'histoire doit
   aller vite : pas de blancs, ça bouge tout le temps.
 - Voix : chaque phrase commence par une émotion entre crochets ([chuchoté, inquiétant], [terrifié], [intense]…).
 - DÉCOR : champ "decor" du JSON, à choisir selon l'histoire : "port" (quai de nuit, défaut), "neige" (forêt enneigée + chalet, neige qui tombe),
@@ -69,3 +69,19 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 23 déc. 2026 : vraie 3D nerveuse, mélange 1re / 2e / 3e personne et 2D, SCP rendus effrayants (999 et 131 remplacés par 610 et 058). Demandes du créateur.
 - 23 déc. 2026 (soir) : retour à la première personne uniquement ; le mélange de points de vue est abandonné (trop de 3e personne).
 - 23 déc. 2026 : bruitages nombreux ; la 3D première personne est validée par le créateur (« c'est magnifique »).
+
+## ⭐ DURÉES ET DEUX VERSIONS (règle du créateur, 23 déc. 2026 ; remplace TOUTE autre durée, dans tous les fichiers)
+Chaque épisode sort en DEUX versions, avec les mêmes dessins :
+- **YouTube, en FRANÇAIS : 20 à 30 secondes**, tout compris (choix et fin inclus). But : garder les gens jusqu'au bout.
+- **TikTok, en ALLEMAND : 1 min 05 à 1 min 20**, jamais moins d'une minute. Envoyée au créateur dans la conversation de la tâche, JAMAIS sur YouTube.
+Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en français et de 62 à 90 s en allemand, avant de dessiner : corrige alors le texte et repousse. On n'accélère et on ne ralentit jamais la voix.
+### Ordre de travail
+1. Écrire et dessiner l'histoire LONGUE (celle de l'allemand).
+2. Version française = les plans les plus forts de cette histoire, dans le même ordre, avec les mêmes dessins : chaque phrase gardée porte `"plan": numéro du dessin` (la « fin » aussi) et ses `"sons"`. Environ 60 à 70 mots en tout. Modèle : `episodes_legende/exemple_court_scp966.json`.
+   Même structure, resserrée : la question (1 phrase), la réponse qui fait peur avec le nom et le pouvoir (2), ça monte (1 ou 2), le piège (1), le choix A / B (très court : « A : tu cours. B : tu ne bouges plus. »), puis « Abonne-toi. Tu cours… ou tu te figes ? ». On doit tout comprendre sans la version longue.
+   Pour les Roues : l'intro des roues prend déjà 7 s et le choix 11 s, donc 3 scènes de 4 à 7 mots, la dernière étant le piège.
+3. Publier la française d'abord. L'allemande part ensuite, dans un autre commit.
+### Version allemande
+- `"langue": "de"`, `"test": true`, `"choix_titre": "A ODER B ?"`, `"choix_ecran": "ANTWORTE IM KOMMENTAR"`, sans champ `"corrections"`. Le moteur met tout seul la voix « Stoische Gewohnheiten » (`40f470ff12064bf1897215b41819147c`). Jamais la voix clonée du créateur en allemand.
+- Tous les textes dessinés passent par `TL("…")` (`from langue import L as TL`), et leur traduction s'ajoute dans `DE` de `langue.py`.
+- Allemand naturel, pas mot à mot. Première et dernière phrase = une question.

@@ -38,7 +38,7 @@ Première personne UNIQUEMENT, tout le temps (ni 3e personne ni vue du SCP) ; d�
 - Texte coupé en bord d'écran, objet qui flotte sans ombre au sol, créature trop sombre pour être reconnue.
 - HUD `alarme` (voile rouge) : il cache les détails, ne pas le mettre sur un plan important.
 
-## Durée des Légendes : 1 min 10 à 1 min 20 (demande du créateur, 22 déc. 2026 ; remplace toute autre durée)
+## Durée : français 20 à 30 s sur YouTube, allemand 1 min 05 à 1 min 20 (23 déc. 2026, voir « DURÉES ET DEUX VERSIONS » dans REGLES_LEGENDE.md). Ce qui suit concerne la version LONGUE
 - 22 à 24 phrases de 4 à 11 mots, 210 à 230 mots en tout avec les répliques, le choix et la fin. On raccourcit le TEXTE, on n'accélère jamais la voix (vitesse 1.0).
 - Modèle : `episodes_legende/exemple_max_scp049.json` (1 min 14). Garder : accroche, approche en mètres, révélation, pouvoir, preuve en vidéo, retour, avertissement, choix A / B.
 - Champ `"plan": n` dans une phrase = numéro du dessin (utile si une phrase est enlevée), avec `PLAN_CHOIX = numéro du choix` dans le script.
@@ -75,8 +75,8 @@ Première personne UNIQUEMENT, tout le temps (ni 3e personne ni vue du SCP) ; d�
 
 ## Roues horreur : même moteur, même qualité (demande du créateur, 22 déc. 2026)
 Modèle à copier : `dessins/max_roue_scp096.py` + `episodes/exemple_max_roue.json`. Tout ce qui est écrit plus haut s'applique. En plus :
-- **Durée : 1 minute MINIMUM, viser 1 min 03 à 1 min 10** (demande du créateur, 22 déc. 2026 : « pas 57 secondes, c'est 1 minute minimum »). Environ 21 scènes COURTES de 5 à 11 mots, 40 à 45 images différentes, une image toutes les 0,7 à 2 s. Si c'est trop court : ajouter des scènes, jamais ralentir la voix.
-- Vérifier la durée de la vidéo finie avant de publier : moins de 60 s = à rallonger.
+- **Durée de la version LONGUE (allemande) : 1 minute MINIMUM, viser 1 min 05 à 1 min 20 ; la version française YouTube fait 20 à 30 s, voir REGLES.md** (demande du créateur, 22 déc. 2026 : « pas 57 secondes, c'est 1 minute minimum »). Environ 21 scènes COURTES de 5 à 11 mots, 40 à 45 images différentes, une image toutes les 0,7 à 2 s. Si c'est trop court : ajouter des scènes, jamais ralentir la voix.
+- Le moteur vérifie la durée tout seul et refuse la vidéo si elle ne va pas.
 - **Intro automatique** (les 2 roues, puis l'écran coupé en deux avec les 2 vrais dessins). Le script doit donner :
   - `ROUES = "nom d'un décor de DEC"` : le décor derrière les roues ;
   - `plan(100, …)` = portrait du tueur, `plan(101, …)` = portrait du sauveur : gros plan, visage au centre de l'image (540, 960).

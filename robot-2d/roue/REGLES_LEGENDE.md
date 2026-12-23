@@ -11,7 +11,7 @@
 8. Voix Fish « Le narrateur » (4f2a0684dd0247dda68f339738c780e6), émotion entre crochets devant chaque phrase, vitesse 1.0.
 9. Sous-titres : champ `corrections` avec les variantes mal reconnues du nom/numéro (erreur faite : « SCP-026 » au lieu de 096).
 10. Cartes de choix : libellés ≤ 14 caractères, icône cohérente (lit, porte, course, telephone, voiture, lampe, eau, barre).
-11. Durée 40 s à 1 min. Créatures (depuis le 21 déc. 2026 : jamais de créature banale, il faut un pouvoir surnaturel vraiment effrayant, voir FORMAT_ILLUSTRE.md) : clés de SPECS uniquement (SCP 096/173/049/106, Skinwalker, Wendigo, Siren Head, Cartoon Cat, Slenderman, Pennywise, Samara, la Nonne…), jamais un monstre déjà publié sauf pour une SUITE votée.
+11. Durée : voir « DURÉES ET DEUX VERSIONS » en bas. Créatures (depuis le 21 déc. 2026 : jamais de créature banale, il faut un pouvoir surnaturel vraiment effrayant, voir FORMAT_ILLUSTRE.md) : clés de SPECS uniquement (SCP 096/173/049/106, Skinwalker, Wendigo, Siren Head, Cartoon Cat, Slenderman, Pennywise, Samara, la Nonne…), jamais un monstre déjà publié sauf pour une SUITE votée.
 
 12. Épisode TEST (`"test": true`) : rendu seulement, vidéo dans GitHub Actions > Artifacts (3 jours), jamais publié ni noté dans etat_legende.json.
 13. MÊME CRÉATURE = NOUVELLE HISTOIRE (demande du créateur, 23 déc. 2026 : « tu le fais à chaque fois que ça tombe sur la même créature ») : quand une créature a déjà été faite (episodes_legende/publies/ ou tests/), on ne bloque pas et on ne répète rien, on écrit une HISTOIRE NEUVE. Lire d'abord les JSON déjà faits de cette créature, puis changer le lieu, la situation, le danger, le twist, les répliques (`dit`), le titre et le choix A/B. Garder le même look (on recopie la fonction de dessin de la créature), mais un nouveau script `dessins/max_<creature>_<mot>.py` (ex. `max_krampus_defile.py`), pour ne jamais écraser l'ancien. Exemple : Krampus n°1 = la cave et les mensonges ; Krampus n°2 = le défilé où tu comptes 13 masques au lieu de 12.
@@ -40,3 +40,19 @@ Style validé (« magnifique ») sur `episodes_legende/exemple_fps_scp966.json` 
 - `dessins/fps_outils.py` : mains, lampe, secousses, coeur, paupières.
 - Modèles à lire : `dessins/max_fps_scp966.py` (chambre vue du lit, caméra infrarouge tenue en main) et `dessins/max_fps_wendigo.py` (forêt, poursuite, cabane). Invente d'autres lieux et d'autres créatures, ne les recopie pas.
 - Pièges : texte posé APRÈS la secousse (sinon coupé au bord), jamais trois mains à l'écran, textures qui se répètent sans couture, scènes de nuit assez claires.
+
+## ⭐ DURÉES ET DEUX VERSIONS (règle du créateur, 23 déc. 2026 ; remplace TOUTE autre durée, dans tous les fichiers)
+Chaque épisode sort en DEUX versions, avec les mêmes dessins :
+- **YouTube, en FRANÇAIS : 20 à 30 secondes**, tout compris (choix et fin inclus). But : garder les gens jusqu'au bout.
+- **TikTok, en ALLEMAND : 1 min 05 à 1 min 20**, jamais moins d'une minute. Envoyée au créateur dans la conversation de la tâche, JAMAIS sur YouTube.
+Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en français et de 62 à 90 s en allemand, avant de dessiner : corrige alors le texte et repousse. On n'accélère et on ne ralentit jamais la voix.
+### Ordre de travail
+1. Écrire et dessiner l'histoire LONGUE (celle de l'allemand).
+2. Version française = les plans les plus forts de cette histoire, dans le même ordre, avec les mêmes dessins : chaque phrase gardée porte `"plan": numéro du dessin` (la « fin » aussi) et ses `"sons"`. Environ 60 à 70 mots en tout. Modèle : `episodes_legende/exemple_court_scp966.json`.
+   Même structure, resserrée : la question (1 phrase), la réponse qui fait peur avec le nom et le pouvoir (2), ça monte (1 ou 2), le piège (1), le choix A / B (très court : « A : tu cours. B : tu ne bouges plus. »), puis « Abonne-toi. Tu cours… ou tu te figes ? ». On doit tout comprendre sans la version longue.
+   Pour les Roues : l'intro des roues prend déjà 7 s et le choix 11 s, donc 3 scènes de 4 à 7 mots, la dernière étant le piège.
+3. Publier la française d'abord. L'allemande part ensuite, dans un autre commit.
+### Version allemande
+- `"langue": "de"`, `"test": true`, `"choix_titre": "A ODER B ?"`, `"choix_ecran": "ANTWORTE IM KOMMENTAR"`, sans champ `"corrections"`. Le moteur met tout seul la voix « Stoische Gewohnheiten » (`40f470ff12064bf1897215b41819147c`). Jamais la voix clonée du créateur en allemand.
+- Tous les textes dessinés passent par `TL("…")` (`from langue import L as TL`), et leur traduction s'ajoute dans `DE` de `langue.py`.
+- Allemand naturel, pas mot à mot. Première et dernière phrase = une question.

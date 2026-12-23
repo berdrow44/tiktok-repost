@@ -69,6 +69,9 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
         P[k] = t
         t += V[k][1] + (.5 if k == "cta" else 3.15 if k == "choix" else .05 if DYN else .12)
     total = t + .6
+    mini, maxi = ep.get("duree_min", 0), ep.get("duree_max", 9999)
+    if not mini <= total <= maxi:                          # vérifié sur les vraies voix, avant de dessiner
+        raise SystemExit(f"DUREE REFUSEE : {total:.1f} s, il faut {mini} à {maxi} s -> change le TEXTE de l'épisode (jamais la vitesse) puis repousse. Phrases : " + ", ".join(f"{k} {V[k][1]:.1f}s" for k, _ in lignes))
     # 3) audio (mêmes volumes que le format validé)
     PI = {n: np.zeros((int((total + 1) * SR), 2), np.float32) for n in ("voix", "vent", "pleurs", "effets", "musique")}
     for k, (f, d) in V.items():
