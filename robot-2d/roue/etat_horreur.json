@@ -348,7 +348,12 @@
     ],
     "texte": "[tendu] A : tu grimpes à l'échelle. B : tu sautes dans la flaque noire."
    },
-   "duree": 73.1
+   "duree": 73.1,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }
