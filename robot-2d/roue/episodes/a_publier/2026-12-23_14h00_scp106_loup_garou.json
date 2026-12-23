@@ -1,0 +1,285 @@
+{
+ "tueur": "scp106",
+ "sauveur": "loup_garou",
+ "gagnant": "sauveur",
+ "episode": 13,
+ "decor": "maison",
+ "dessins": "dessins/max_scp106_loup_garou.py",
+ "corrections": {
+  "SCP 106": "SCP-106",
+  "scp-106": "SCP-106"
+ },
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Cette nuit, tu descends dans un sous-sol interdit.",
+   "plan": 0,
+   "sons": [
+    [
+     "tonnerre",
+     0.1,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Sur le mur, une tache noire s'agrandit.",
+   "plan": 1,
+   "son": "coeur"
+  },
+  {
+   "texte": "[effrayé] L'air sent la rouille et la viande pourrie.",
+   "plan": 2
+  },
+  {
+   "texte": "[grave, inquiétant] C'est SCP-106, que l'on appelle le Vieil Homme.",
+   "plan": 3,
+   "son": "impact"
+  },
+  {
+   "texte": "[chuchoté, angoissé] Il traverse les murs et il collectionne les gens.",
+   "plan": 4,
+   "sons": [
+    [
+     "stinger",
+     0.5,
+     0.45
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Une main noire sort lentement du béton.",
+   "plan": 5,
+   "sons": [
+    [
+     "gresillement",
+     0.1,
+     0.6,
+     2.5
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Puis son visage. Et il te sourit.",
+   "plan": 6,
+   "sons": [
+    [
+     "stinger",
+     0.1,
+     0.7
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Tu cours, mais la porte est verrouillée.",
+   "plan": 7,
+   "sons": [
+    [
+     "crash_metal",
+     0.55,
+     0.5
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué, chuchoté] Tu te caches vite dans un vieux casier.",
+   "plan": 8,
+   "sons": [
+    [
+     "impact",
+     0.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Ses pas collants se rapprochent de toi.",
+   "plan": 9,
+   "son": "coeur",
+   "hud": "compteur",
+   "compteur": "10 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false
+  },
+  {
+   "texte": "[chuchoté, angoissé] Puis plus un bruit. Est-il vraiment parti ?",
+   "plan": 10,
+   "hud": "compteur",
+   "compteur": "3 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false
+  },
+  {
+   "texte": "[hurlé] Sa main traverse le métal, juste derrière toi !",
+   "plan": 11,
+   "sons": [
+    [
+     "crash_metal",
+     0.1,
+     0.8
+    ],
+    [
+     "stinger",
+     0.1,
+     0.6
+    ]
+   ],
+   "hud": "compteur",
+   "compteur": "0 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true
+  },
+  {
+   "texte": "[terrifié] Le sol fond, et tu t'enfonces jusqu'aux genoux.",
+   "plan": 12,
+   "sons": [
+    [
+     "seisme",
+     0.1,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] La grille explose : un loup-garou bondit !",
+   "plan": 13,
+   "sons": [
+    [
+     "vitres",
+     0.05,
+     0.8
+    ],
+    [
+     "loup_garou",
+     0.15,
+     0.9,
+     1.6
+    ]
+   ],
+   "dit": {
+    "texte": "[growling, deep, menacing] Lâche-le, il est à moi.",
+    "voix": "4f2a0684dd0247dda68f339738c780e6"
+   }
+  },
+  {
+   "texte": "[intense] D'un seul coup, il t'arrache à la flaque.",
+   "plan": 14,
+   "sons": [
+    [
+     "whoosh",
+     0.3,
+     0.8
+    ],
+    [
+     "impact",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu] Ses griffes traversent le Vieil Homme… sans effet.",
+   "plan": 15,
+   "sons": [
+    [
+     "lame",
+     0.15,
+     0.9
+    ],
+    [
+     "coup_poing",
+     0.25,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] SCP-106 lui brûle le bras. Le loup hurle.",
+   "plan": 16,
+   "sons": [
+    [
+     "loup_garou",
+     0.55,
+     1.0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu, à voix basse] Alors le loup voit le levier des projecteurs.",
+   "plan": 17,
+   "sons": [
+    [
+     "riser",
+     0.1,
+     0.4,
+     2
+    ],
+    [
+     "crash_metal",
+     0.75,
+     0.7
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] La lumière explose, et le Vieil Homme fume.",
+   "plan": 18,
+   "sons": [
+    [
+     "impact",
+     0.1,
+     0.9
+    ],
+    [
+     "gresillement",
+     0.1,
+     0.7,
+     2.5
+    ]
+   ]
+  },
+  {
+   "texte": "[soulagé, à voix basse] Il hurle et disparaît au fond du sol.",
+   "plan": 19,
+   "sons": [
+    [
+     "scp106_pleurs",
+     0.1,
+     0.8,
+     2.5
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Puis le loup se tourne lentement vers toi.",
+   "plan": 20,
+   "sons": [
+    [
+     "stinger",
+     0.85,
+     0.6
+    ]
+   ],
+   "dit": {
+    "texte": "[growling, deep, menacing] Maintenant, j'ai très faim.",
+    "voix": "4f2a0684dd0247dda68f339738c780e6"
+   }
+  }
+ ],
+ "choix": {
+  "A": [
+   "L'ÉCHELLE",
+   "porte"
+  ],
+  "B": [
+   "LA FLAQUE",
+   "eau"
+  ],
+  "texte": "[tendu] A : tu grimpes à l'échelle. B : tu sautes dans la flaque noire."
+ },
+ "cta": "[sombre, inquiétant] A ou B, en commentaire ? Le plus voté décide de la suite. Abonne-toi… si t'oses.",
+ "titre": "SCP-106 traverse les murs pour te tuer… un loup-garou te sauve ?! 😱 #shorts",
+ "description": "La roue choisit qui veut te tuer… et qui vient te sauver. Cette nuit : SCP-106, le Vieil Homme qui traverse les murs.\n\nA (tu grimpes à l'échelle) ou B (tu sautes dans la flaque noire) ? Vote en commentaire : le plus voté décide de la suite 👇\n\nSource : SCP-106, Fondation SCP (scp-wiki), licence CC BY-SA 3.0. Histoire et dessins originaux.\n\n#horreur #scp #scp106 #loupgarou #shorts"
+}
