@@ -13,6 +13,7 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 
 ### Priorité absolue (demande du créateur, 23 déc. 2026 ; remplace tout ce qui dit le contraire plus bas ou dans la tâche planifiée)
 - **100 % PREMIÈRE PERSONNE, TOUT LE TEMPS** (dernier mot du créateur, 23 déc. 2026) : jamais de 3e personne (on ne te voit jamais), jamais la vue par les yeux du SCP, jamais ton œil ou ton visage vu de l'extérieur. Seulement ce que tu vois : mains, jambes, lampe, paupières. Mélanger décor 3D et plans 2D (dossier, photo, fentes) vus par toi.
+- **BEAUCOUP DE BRUITAGES** (demande du créateur, 23 déc. 2026) : champ `"sons"` sur CHAQUE scène, 3 à 6 bruitages calés sur les actions, `"volumes": {"effets": 0.36}`. Disponibles en plus : respiration, haletement, course_pas, porte_claque, chair, gouttes, grincement, acouphene, grondement, griffes (`sons_fps.py`). Modèle : `episodes/tests/test_fps_scp106_scp096.json`.
 - **TRÈS NERVEUX** : décor en vraie 3D (`fps3d.py`), la caméra marche, court, se retourne d'un coup, tombe, tremble ; deux à trois images différentes par phrase.
 - **SCP EFFRAYANTS, jamais « dessin animé »** : passer chaque créature par `horreur_peau.horreur`, orbites creuses, crocs irréguliers. Pas de SCP mignon (999, 131) sur les roues.
 - **TOUJOURS SCP CONTRE SCP** : le tueur ET le sauveur sont des SCP (les 20 SCP de `scp_catalogue.py` + `roue_scp.MODELES` : 096, 173, 049, 106, 682, 939, 610, 035, 079, 087, 457, 966, 303, 1471, 2521, 3199, 076, 058, 1048, 3008). Les deux roues ne montrent que des SCP. Pas de loup-garou ni d'autre créature. Pour élargir (le créateur en veut beaucoup : en ajouter de temps en temps) : une fonction de buste + une ligne dans `scp_catalogue.CATALOGUE`, rien d'autre. Dans le script de l'épisode, dessiner les 2 SCP EN ENTIER, fidèles à leur buste. Alterner largement les SCP d'un épisode à l'autre. Duel jamais publié, en variant qui gagne.
@@ -67,3 +68,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 23 déc. 2026 : 20 SCP sur les roues (`scp_catalogue.py`), 8 cases par roue tirées dans le catalogue (demande du créateur : « beaucoup, beaucoup de SCP »).
 - 23 déc. 2026 : vraie 3D nerveuse, mélange 1re / 2e / 3e personne et 2D, SCP rendus effrayants (999 et 131 remplacés par 610 et 058). Demandes du créateur.
 - 23 déc. 2026 (soir) : retour à la première personne uniquement ; le mélange de points de vue est abandonné (trop de 3e personne).
+- 23 déc. 2026 : bruitages nombreux ; la 3D première personne est validée par le créateur (« c'est magnifique »).

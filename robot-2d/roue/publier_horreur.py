@@ -61,6 +61,8 @@ def main():
             os.makedirs(os.path.join(ICI, "episodes", "tests"), exist_ok=True)
             cible = os.path.join(ICI, "episodes", "tests", os.path.basename(f))
             shutil.move(f, cible)
+            ep["duree"] = round(duree, 1)
+            json.dump(ep, open(cible, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             if publier and ep.get("youtube") == "unlisted":   # à la demande du créateur : envoi en NON RÉPERTORIÉ, lien noté dans le fichier test
                 import youtube
                 ep["youtube_id"] = youtube.envoyer(final, ep["titre"], ep["description"], TAGS, statut="unlisted")
