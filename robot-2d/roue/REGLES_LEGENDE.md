@@ -24,3 +24,19 @@
 - 2026-12-22 (SCP-049) : yt-dlp a marché pour le 1er téléchargement (recherche « SCP-049 plague doctor voice lines »), puis « not a bot » sur les suivants -> tout prendre dans la 1re vidéo. Sons = vraies répliques du jeu SCP – Containment Breach : « I sense the disease in you » = scp049.wav, comptine « Ring around the rosie » = scp049_pleurs.wav.
 - 2026-12-22 (SCP-939) : YouTube refuse encore (« not a bot » / DRM sur tous les clients). Sons pris dans le jeu SCP – Containment Breach (CC BY-SA, Regalis11/scpcb, SFX/SCP/939) : 0Attack1 + 0Alert1 = scp939.wav, répliques d'appât imitées (0Lure2, 0Lure1, 1Lure1) = scp939_pleurs.wav.
 - 2026-12-23 : règle 13 (même créature = nouvelle histoire). Krampus n°2 (le défilé des 13 masques) fait en épisode test, sans publication.
+
+## 23 déc. 2026 (soir) : RÈGLES DU CRÉATEUR, elles priment sur tout ce qui précède
+Style validé (« magnifique ») sur `episodes_legende/exemple_fps_scp966.json` et `exemple_fps_wendigo.json`.
+1. **Un seul monstre par vidéo**, 100 % première personne, 3D + objets 2D tenus en main.
+2. **Première phrase = une question « Est-ce que tu… »** du quotidien, qui mène au pouvoir du monstre et que la première image montre. **Dernière phrase = la question A/B**, l'abonnement passe avant.
+3. **Structure** : question, réponse qui fait peur (nom, un pouvoir, une règle), tu y es (un lieu, un but), ça monte (trois étapes liées par « donc » ou « mais »), le piège puis le choix. Un seul lieu et un seul moment après « tu y es ». SCP-4666 a été jugé « trop aléatoire, on comprend rien ».
+4. **Voix** : « Ma voix (clone) », réglée dans `publier_legende.py`. **Volumes** : `"volumes": {"musique": 8.0, "effets": 0.36}`.
+5. `"sans_fondu": true` dans l'épisode : la dernière phrase n'est plus assombrie (à mettre toujours, le dernier sursaut doit se voir).
+
+### Outils 3D
+- `fps3d.py` : couloir en béton. Panneaux : `F.TL = lambda s: {"SECTEUR 106": "SECTEUR 966"}.get(s, s)`.
+- `fps_foret.py` : forêt enneigée de nuit. `vue(Cam, t, sprites, traces, sans=clairière)`, `neige(img, t, avance)`.
+- `monstres_fps.py` : exemples de créatures détaillées, `squelette()` réutilisable, `sprite(fn, nom, t, v)` pour les poser dans la 3D.
+- `dessins/fps_outils.py` : mains, lampe, secousses, coeur, paupières.
+- Modèles à lire : `dessins/max_fps_scp966.py` (chambre vue du lit, caméra infrarouge tenue en main) et `dessins/max_fps_wendigo.py` (forêt, poursuite, cabane). Invente d'autres lieux et d'autres créatures, ne les recopie pas.
+- Pièges : texte posé APRÈS la secousse (sinon coupé au bord), jamais trois mains à l'écran, textures qui se répètent sans couture, scènes de nuit assez claires.

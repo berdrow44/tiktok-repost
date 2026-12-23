@@ -306,7 +306,7 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
             if e < .12 and i and not MAX:                               # coupe sèche avec un petit flash
                 fr = Image.blend(fr, noir, .5 * (1 - e / .12))
             fr = HL.hud(fr, {**ep.get("hud_defaut", {}), **p}, t, e)
-            if i == len(plans) - 1 and not INTRO:           # fin : l'image s'assombrit
+            if i == len(plans) - 1 and not INTRO and not ep.get("sans_fondu"):           # fin : l'image s'assombrit
                 fr = Image.blend(fr, noir, min(.7, e / max(1, d) * .7))
             sy = int(H * .63)
         for tb in CL:                                       # clignement d'yeux

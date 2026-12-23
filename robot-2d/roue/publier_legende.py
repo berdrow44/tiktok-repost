@@ -7,6 +7,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 sys.path.insert(0, os.path.join(os.path.dirname(ICI), "robot"))
 from common import http
+os.environ["FISH_VOICE"] = "77d793491fe74652927f5e278cb1decd"   # « Ma voix (clone) », voix de la 1re vidéo longue (choix du créateur, 23 déc. 2026)
 
 ETAT = os.path.join(ICI, "etat_legende.json")
 DOSSIER = os.path.join(ICI, "episodes_legende")
