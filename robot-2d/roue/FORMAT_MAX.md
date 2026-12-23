@@ -3,6 +3,9 @@
 Prime sur FORMAT_ILLUSTRE.md et REGLES.md pour tout ce qui concerne les IMAGES. Les règles d'histoire, de voix, de sons, de volumes et de fin A/B ne changent pas.
 Référence validée (« littéralement parfait ») : l'épisode Skinwalker V3. Modèle à copier ici : `dessins/max_scp049.py` + `episodes_legende/exemple_max_scp049.json`.
 
+## Première personne (demande du créateur, 23 déc. 2026 — Légendes ET Roues)
+On ne voit jamais « toi » : mains, lampe, paupières et ce que tu vois. Ignorer plus bas « on peut voir toi » et « de dos ». Roues : toujours SCP contre SCP. Modèle : `dessins/max_scp106_scp096.py`.
+
 ## Principe
 - **Jamais d'IA d'image.** Tout est dessiné en code (Pillow) avec `max2d.py`.
 - Champ `"dessins": "dessins/max_<creature>.py"` dans le JSON. Le préfixe `max_` active le moteur.

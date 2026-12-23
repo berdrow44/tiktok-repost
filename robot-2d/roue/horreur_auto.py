@@ -48,6 +48,7 @@ XT, XS = 210, 880          # places du tueur / du sauveur
 # créatures utilisables par le moteur (pantins humanoïdes)
 TUEURS_OK = [k for k in HZ.TOUS_TUEURS if k in PH.SPECS]
 SAUVEURS_OK = [k for k in HZ.SAUVEURS if k in PH.SPECS]
+SCP_OK = [k for k in TUEURS_OK if k.startswith("scp")]        # SCP contre SCP (23 déc. 2026) : les deux roues
 TOUTES = {**HZ.TOUS_TUEURS, **HZ.SAUVEURS}
 
 

@@ -14,13 +14,16 @@ class Intro:
     def __init__(self, ep):
         self.T, self.S = T, S = ep["tueur"], ep["sauveur"]
         assert T in HA.TUEURS_OK, f"tueur inconnu : {T} (possibles : {HA.TUEURS_OK})"
-        assert S in HA.SAUVEURS_OK, f"sauveur inconnu : {S} (possibles : {HA.SAUVEURS_OK})"
+        scp = T in HA.SCP_OK and S in HA.SCP_OK and T != S
+        assert scp or S in HA.SAUVEURS_OK, f"sauveur inconnu : {S} (possibles : {HA.SCP_OK})"
         num = int(ep.get("episode", 0))
         ct = [k for k in HA.HZ.selection_tueurs(num) if k in HA.TUEURS_OK and k != T]
         ct = ([T] + ct)[:8]
         random.Random(num).shuffle(ct)
         random.seed(num * 31 + 7)
         self.ct, self.cs = tuple(ct), tuple(HA.SAUVEURS_OK)
+        if scp:                                          # SCP contre SCP : uniquement des SCP sur les deux roues
+            self.ct = self.cs = tuple(HA.SCP_OK)
         self.f1, self.f2 = HA.fin_angle(ct, T, 4), HA.fin_angle(list(self.cs), S, 3)
         self.lignes = [("hook", "[chuchoté, inquiétant] Qui veut te tuer… et qui va te sauver ?"),
                        ("rv", f"[effrayé] {HA.TOUTES[T][4]} veut te tuer… {HA.TOUTES[S][4]} veut te protéger.")]

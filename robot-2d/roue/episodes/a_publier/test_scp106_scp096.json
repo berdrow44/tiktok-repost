@@ -1,0 +1,278 @@
+{
+ "test": true,
+ "tueur": "scp106",
+ "sauveur": "scp096",
+ "gagnant": "sauveur",
+ "episode": 13,
+ "decor": "maison",
+ "dessins": "dessins/max_scp106_scp096.py",
+ "corrections": {
+  "SCP 106": "SCP-106",
+  "SCP 096": "SCP-096"
+ },
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Cette nuit, tu descends seul au sous-sol.",
+   "plan": 0,
+   "sons": [
+    [
+     "tonnerre",
+     0.1,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Sur le mur, une tache noire grandit.",
+   "plan": 1,
+   "son": "coeur"
+  },
+  {
+   "texte": "[effrayé] Ça sent la rouille et la viande pourrie.",
+   "plan": 2
+  },
+  {
+   "texte": "[grave, inquiétant] Ton dossier dit : SCP-106, le Vieil Homme.",
+   "plan": 3,
+   "son": "impact"
+  },
+  {
+   "texte": "[chuchoté, angoissé] Il traverse les murs et collectionne les gens.",
+   "plan": 4,
+   "sons": [
+    [
+     "stinger",
+     0.5,
+     0.45
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Une main noire sort du béton.",
+   "plan": 5,
+   "sons": [
+    [
+     "gresillement",
+     0.1,
+     0.6,
+     2.5
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Puis son visage. Et il te sourit.",
+   "plan": 6,
+   "sons": [
+    [
+     "stinger",
+     0.1,
+     0.7
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Tu cours, mais la porte est verrouillée.",
+   "plan": 7,
+   "sons": [
+    [
+     "crash_metal",
+     0.55,
+     0.5
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué, chuchoté] Tu t'enfermes dans un vieux casier.",
+   "plan": 8,
+   "sons": [
+    [
+     "impact",
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Ses pas collants se rapprochent.",
+   "plan": 9,
+   "son": "coeur",
+   "hud": "compteur",
+   "compteur": "10 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false
+  },
+  {
+   "texte": "[chuchoté, angoissé] Puis plus un bruit. Parti ?",
+   "plan": 10,
+   "hud": "compteur",
+   "compteur": "3 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false
+  },
+  {
+   "texte": "[hurlé] Sa main traverse le métal, contre ton visage !",
+   "plan": 11,
+   "sons": [
+    [
+     "crash_metal",
+     0.1,
+     0.8
+    ],
+    [
+     "stinger",
+     0.1,
+     0.6
+    ]
+   ],
+   "hud": "compteur",
+   "compteur": "0 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true
+  },
+  {
+   "texte": "[terrifié] Tu tombes, et le sol t'avale les jambes.",
+   "plan": 12,
+   "sons": [
+    [
+     "seisme",
+     0.1,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu, à voix basse] Du dossier glisse une photo : SCP-096.",
+   "plan": 13,
+   "sons": [
+    [
+     "riser",
+     0.2,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu] Yeux fermés, tu la montres au Vieil Homme.",
+   "plan": 14,
+   "sons": [
+    [
+     "whoosh",
+     0.15,
+     0.7
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Il la regarde. Au loin, quelqu'un pleure.",
+   "plan": 15,
+   "sons": [
+    [
+     "scp096_pleurs",
+     0.5,
+     1.4,
+     3
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Le mur explose : SCP-096 arrive en hurlant !",
+   "plan": 16,
+   "sons": [
+    [
+     "crash_metal",
+     0.05,
+     0.9
+    ],
+    [
+     "scp096",
+     0.45,
+     1.5,
+     2.5
+    ],
+    [
+     "impact",
+     0.1,
+     0.9
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] SCP-106 lui brûle le bras. Il s'en moque.",
+   "plan": 17,
+   "sons": [
+    [
+     "lame",
+     0.15,
+     0.7
+    ],
+    [
+     "coup_poing",
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Le Vieil Homme fuit. SCP-096 plonge derrière lui.",
+   "plan": 18,
+   "sons": [
+    [
+     "whoosh",
+     0.5,
+     0.8
+    ],
+    [
+     "impact",
+     0.75,
+     0.8
+    ]
+   ]
+  },
+  {
+   "texte": "[soulagé, à voix basse] La flaque se referme. Tu es libre.",
+   "plan": 19,
+   "sons": [
+    [
+     "scp106_pleurs",
+     0.05,
+     0.7,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Puis une main blanche sort… Ne regarde pas.",
+   "plan": 20,
+   "sons": [
+    [
+     "stinger",
+     0.2,
+     0.55
+    ],
+    [
+     "scp096_pleurs",
+     0.55,
+     1.0,
+     2.5
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "YEUX FERMÉS",
+   "lampe"
+  ],
+  "B": [
+   "L'ÉCHELLE",
+   "porte"
+  ],
+  "texte": "[tendu] A : tu gardes les yeux fermés. B : tu cours vers l'échelle."
+ },
+ "cta": "[sombre, inquiétant] A ou B, en commentaire ? Le plus voté décide de la suite. Abonne-toi… si t'oses.",
+ "titre": "SCP-106 contre SCP-096… et toi tu es au milieu 😱 #shorts",
+ "description": "La roue choisit le SCP qui veut te tuer… et celui qui vient te sauver. Cette nuit, tu le vis avec tes propres yeux : SCP-106 contre SCP-096.\n\nA (tu gardes les yeux fermés) ou B (tu cours vers l'échelle) ? Vote en commentaire : le plus voté décide de la suite 👇\n\nSources : SCP-106 et SCP-096, Fondation SCP (scp-wiki), licence CC BY-SA 3.0. Histoire et dessins originaux.\n\n#horreur #scp #scp106 #scp096 #shorts"
+}

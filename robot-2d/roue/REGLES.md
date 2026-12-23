@@ -10,6 +10,12 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 3. Format du JSON : voir `episodes/exemple.json` et l'en-tête de `horreur_auto.py` (types de scènes, icônes).
 
 ## Le format (validé par le créateur)
+
+### Priorité absolue (demande du créateur, 23 déc. 2026 ; remplace tout ce qui dit le contraire plus bas ou dans la tâche planifiée)
+- **TOUJOURS EN VUE PREMIÈRE PERSONNE.** On ne voit JAMAIS ton personnage (pas de `perso()` pour « toi », ni de face ni de dos) : seulement tes mains, tes jambes quand tu baisses les yeux, ta lampe, tes paupières, et ce que tu vois.
+- **TOUJOURS SCP CONTRE SCP** : le tueur ET le sauveur sont des SCP (`horreur_auto.SCP_OK` : SCP-096, 173, 049, 106). Les deux roues ne montrent que des SCP. Pas de loup-garou ni d'autre créature. Pour élargir : ajouter un SCP (pantin + icône). Duel jamais publié, en variant qui gagne.
+- Modèle à copier : `dessins/max_scp106_scp096.py` + `episodes/tests/test_scp106_scp096.json` (fonctions `bras`, `lampe_main`, `marche`, `paupiere`).
+- Source SCP des DEUX créatures dans la description.
 - 2 roues tournent EN MÊME TEMPS : en haut « QUI VEUT TE TUER ? », en bas « QUI VIENT TE SAUVER ? ».
   Le hook et l'annonce sont automatiques (« X veut te tuer… Y veut te protéger. », sans description).
 - Ensuite une mini-histoire d'HORREUR (pas un combat bourrin) : ambiance qui monte, indices, jump scares,
@@ -53,3 +59,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 18 déc. 2026 : durée visée passée à 40 s - 1 min (plus de scènes possibles).
 - 18 déc. 2026 : le décor suit l'histoire (demande du créateur après l'épisode Wendigo : la neige n'apparaissait pas). Nouveau champ "decor" (port, neige, foret, maison, cimetiere) dans decors.py ; toujours le renseigner.
 - 22 déc. 2026 : **QUALITÉ MAX** : ajouter "dessins": "dessins/max_<tueur>_<sauveur>.py" à chaque épisode. Les scènes de l'histoire (et le choix A/B) sont dessinées selon FORMAT_MAX.md. Voir la partie « Roues horreur » de FORMAT_MAX.md (environ 21 scènes courtes, voix de créature, fin animée). Modèle : `episodes/exemple_max_roue.json`. Avec ce moteur, on peut aussi voir ton personnage.
+- 23 déc. 2026 : **tout en première personne** et **toujours SCP contre SCP** (demande du créateur). Les deux roues ne contiennent que des SCP. Vaut aussi pour la vue des Légendes (première personne).
