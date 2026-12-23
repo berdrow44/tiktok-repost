@@ -1,0 +1,381 @@
+{
+ "test": true,
+ "creature": "krampus",
+ "dessins": "dessins/max_krampus_defile.py",
+ "visibilite": "private",
+ "titre": "Le 5 décembre, si tu comptes 13 Krampus au défilé… ne le dis SURTOUT pas 🔔😱 #shorts",
+ "description": "La nuit du 5 décembre, ton village des Alpes fête la Krampusnacht : douze hommes déguisés défilent avec cloches et torches. Mais ce soir, tu comptes treize masques. Le treizième ne fait aucune buée dans le froid… et il laisse des traces de sabots. Réfugié chez ton grand-père, tu crois être à l'abri. Jusqu'à ce qu'on frappe à la porte.\n\nEt toi, qui vas-tu croire : A (tu ouvres la porte) ou B (tu restes avec lui) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#krampus #legende #horreur #noel #creepypasta #shorts",
+ "plans": [
+  {
+   "texte": "[chuchoté, inquiétant] Le 5 décembre, ne compte jamais les Krampus.",
+   "sons": [
+    [
+     "pas_geant",
+     0.3,
+     0.16,
+     1.4
+    ],
+    [
+     "lame",
+     0.55,
+     0.05,
+     0.8
+    ]
+   ],
+   "plan": 0
+  },
+  {
+   "texte": "[sombre] Ce soir-là, ton village des Alpes fête la Krampusnacht.",
+   "sons": [
+    [
+     "pas_geant",
+     0.55,
+     0.18,
+     1.6
+    ]
+   ],
+   "plan": 1
+  },
+  {
+   "texte": "[à voix basse] Douze hommes se déguisent, avec cloches et torches.",
+   "sons": [
+    [
+     "lame",
+     0.55,
+     0.06,
+     0.9
+    ],
+    [
+     "lame",
+     0.75,
+     0.05,
+     0.9
+    ]
+   ],
+   "plan": 2
+  },
+  {
+   "texte": "[inquiet] Tu les regardes passer, près de la fontaine gelée.",
+   "sons": [
+    [
+     "pas_geant",
+     0.5,
+     0.15,
+     1.4
+    ]
+   ],
+   "plan": 3
+  },
+  {
+   "texte": "[chuchoté] Tu comptes les masques. Dix, onze, douze… treize.",
+   "sons": [
+    [
+     "stinger",
+     0.82,
+     0.2
+    ]
+   ],
+   "plan": 4
+  },
+  {
+   "texte": "[tendu] Le treizième ne fait aucune buée dans le froid.",
+   "son": "coeur",
+   "plan": 5
+  },
+  {
+   "texte": "[paniqué, chuchoté] Ses traces dans la neige : des sabots.",
+   "sons": [
+    [
+     "pas_geant",
+     0.55,
+     0.22,
+     1.4
+    ]
+   ],
+   "plan": 6
+  },
+  {
+   "texte": "[sombre] C'est le vrai Krampus. Celui des vieilles histoires.",
+   "son": "whoosh",
+   "plan": 7
+  },
+  {
+   "texte": "[sombre] Masque de bois fendu. Corne cassée, tenue par du fil de fer.",
+   "sons": [
+    [
+     "stinger",
+     0.05,
+     0.18
+    ]
+   ],
+   "plan": 8
+  },
+  {
+   "texte": "[chuchoté] Dans sa hotte, de petites mains pâles s'agrippent.",
+   "son": "coeur",
+   "plan": 9
+  },
+  {
+   "texte": "[terrifié, chuchoté] Il tourne lentement la tête vers toi.",
+   "sons": [
+    [
+     "riser",
+     0.1,
+     0.1,
+     1.6
+    ]
+   ],
+   "dit": {
+    "texte": "[whispering, deep, menacing] Tu m'as compté."
+   },
+   "plan": 10
+  },
+  {
+   "texte": "[paniqué] Tu cours chez ton grand-père.",
+   "sons": [
+    [
+     "pas_geant",
+     0.1,
+     0.12,
+     1.0
+    ],
+    [
+     "pas_geant",
+     0.5,
+     0.12,
+     1.0
+    ]
+   ],
+   "plan": 11
+  },
+  {
+   "texte": "[tendu] Derrière toi, sa cloche rouillée. Cent mètres.",
+   "hud": "compteur",
+   "compteur": "100 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "lame",
+     0.2,
+     0.08,
+     1.0
+    ],
+    [
+     "lame",
+     0.6,
+     0.06,
+     1.0
+    ]
+   ],
+   "plan": 12
+  },
+  {
+   "texte": "[à voix basse, essoufflé] Tu claques la porte. Grand-père tourne la clé.",
+   "sons": [
+    [
+     "impact",
+     0.08,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.7,
+     0.25
+    ]
+   ],
+   "plan": 13
+  },
+  {
+   "texte": "[chuchoté] Il chuchote : il n'entre que si on ouvre.",
+   "plan": 14
+  },
+  {
+   "texte": "[paniqué] Vingt mètres. Ses chaînes raclent les volets.",
+   "hud": "compteur",
+   "compteur": "20 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "lame",
+     0.3,
+     0.08,
+     1.2
+    ],
+    [
+     "lame",
+     0.62,
+     0.07,
+     1.0
+    ]
+   ],
+   "plan": 15
+  },
+  {
+   "texte": "[terrifié, chuchoté] Sur la vitre givrée, un doigt trop long écrit « TOI ».",
+   "son": "coeur",
+   "plan": 16
+  },
+  {
+   "texte": "[tendu] Puis il frappe au carreau.",
+   "sons": [
+    [
+     "coup_poing",
+     0.08,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.2,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.32,
+     0.4
+    ]
+   ],
+   "dit": {
+    "texte": "[whispering, deep, menacing] As-tu été sage ?"
+   },
+   "plan": 17
+  },
+  {
+   "texte": "[terrifié] Deux mètres. Son œil ambré colle à la vitre.",
+   "hud": "compteur",
+   "compteur": "2 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true,
+   "son": "jumpscare",
+   "son_a": 0.05,
+   "plan": 18
+  },
+  {
+   "texte": "[soulagé, chuchoté] La cloche s'éloigne. Grand-père sourit : il est parti.",
+   "sons": [
+    [
+     "lame",
+     0.1,
+     0.04,
+     0.9
+    ]
+   ],
+   "plan": 19
+  },
+  {
+   "texte": "[inquiet, chuchoté] Mais le feu s'est éteint. Ta buée flotte.",
+   "plan": 20
+  },
+  {
+   "texte": "[terrifié, chuchoté] Grand-père, lui, ne fait aucune buée.",
+   "sons": [
+    [
+     "stinger",
+     0.6,
+     0.2
+    ]
+   ],
+   "plan": 21
+  },
+  {
+   "texte": "[hurlé] Dehors, on frappe : « Ouvre, c'est moi, grand-père ! »",
+   "sons": [
+    [
+     "coup_poing",
+     0.08,
+     0.45
+    ],
+    [
+     "coup_poing",
+     0.2,
+     0.45
+    ],
+    [
+     "coup_poing",
+     0.32,
+     0.45
+    ]
+   ],
+   "plan": 22
+  },
+  {
+   "texte": "[tremblant] Derrière toi, son ombre a deux cornes.",
+   "son": "coeur",
+   "dit": {
+    "texte": "[whispering, deep, menacing] Qui vas-tu croire ?"
+   },
+   "plan": 23
+  }
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Le 5 décembre, compte les Krampus… jamais à voix haute.",
+  "plan": 24,
+  "sons": [
+   [
+    "lame",
+    0.6,
+    0.05,
+    0.9
+   ]
+  ]
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi ? A : tu ouvres la porte. B : tu restes avec lui.",
+  "A": [
+   "OUVRIR",
+   "porte"
+  ],
+  "B": [
+   "RESTER",
+   "lampe"
+  ]
+ },
+ "cta": "[sombre] A ou B, en commentaire ? Et abonne-toi… si t'oses.",
+ "cta_ecran": [
+  [
+   "QUELLE LÉGENDE",
+   [
+    255,
+    255,
+    255
+   ],
+   520
+  ],
+  [
+   "AU PROCHAIN",
+   [
+    255,
+    215,
+    0
+   ],
+   650
+  ],
+  [
+   "ÉPISODE ?",
+   [
+    255,
+    215,
+    0
+   ],
+   780
+  ],
+  [
+   "DIS-LE EN COMMENTAIRE",
+   [
+    255,
+    255,
+    255
+   ],
+   1400
+  ]
+ ],
+ "corrections": {
+  "krampus": "Krampus",
+  "krampus.": "Krampus.",
+  "crampus": "Krampus",
+  "kranpus": "Krampus",
+  "krampusnacht": "Krampusnacht",
+  "krampusnacht.": "Krampusnacht."
+ }
+}
