@@ -3,6 +3,7 @@ qualité et les reposte chacun sur sa chaîne YouTube (Shorts). Lancé par GitHu
 
 Les paires TikTok -> YouTube sont dans comptes.json. Pour chaque compte :
   - "tiktok"      : le @ du compte TikTok
+  - "id"          : son identifiant interne (channel_id), qui survit à un changement de @
   - "jeton"       : le nom du secret GitHub qui contient le jeton YouTube de la chaîne
   - "memoire"     : le fichier où sont notées les vidéos déjà traitées
 """
@@ -39,11 +40,17 @@ def save_seen(path, seen):
     path.write_text(json.dumps(sorted(seen), indent=1), encoding="utf-8")
 
 
-def list_recent_videos(username):
+def list_recent_videos(username, identifiant=None):
+    # l'identifiant interne du compte ne change jamais, même si le @ est renommé
+    url = f"tiktokuser:{identifiant}" if identifiant else f"https://www.tiktok.com/@{username}"
     opts = {"extract_flat": True, "playlistend": 15, "quiet": True}
     with yt_dlp.YoutubeDL(opts) as ydl:
-        info = ydl.extract_info(f"https://www.tiktok.com/@{username}", download=False)
+        info = ydl.extract_info(url, download=False)
     return [e for e in info.get("entries", []) if e and e.get("id")]
+
+
+class PasUneVideo(Exception):
+    pass
 
 
 def download(username, video_id):
@@ -57,6 +64,11 @@ def download(username, video_id):
         "quiet": True,
     }
     url = f"https://www.tiktok.com/@{username}/video/{video_id}"
+    # Carrousel photo : TikTok ne donne aucune image vidéo, il n'y a rien à reposter
+    with yt_dlp.YoutubeDL({"quiet": True, "ignore_no_formats_error": True}) as ydl:
+        info = ydl.extract_info(url, download=False)
+    if not any(f.get("vcodec") not in (None, "none") for f in info.get("formats") or []):
+        raise PasUneVideo
     with yt_dlp.YoutubeDL(opts) as ydl:
         info = ydl.extract_info(url, download=True)
     path = DL_DIR / f"{video_id}.mp4"
@@ -110,7 +122,7 @@ def traiter(compte):
         print(f"  ÉCHEC : secret GitHub {compte['jeton']} introuvable")
         return False
 
-    videos = list_recent_videos(username)
+    videos = list_recent_videos(username, compte.get("id"))
     print(f"{len(videos)} vidéos récentes trouvées")
     seen = load_seen(seen_file)
 
@@ -136,6 +148,10 @@ def traiter(compte):
             seen.add(v["id"])
             save_seen(seen_file, seen)
             path.unlink(missing_ok=True)
+        except PasUneVideo:
+            print("  carrousel photo : ignoré")
+            seen.add(v["id"])
+            save_seen(seen_file, seen)
         except Exception as e:  # on réessaiera au prochain passage
             print(f"  ÉCHEC : {e}")
             ok = False
