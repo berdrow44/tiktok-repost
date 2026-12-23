@@ -32,11 +32,14 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
     CH = "choix" in ep                                     # fin A/B (comme les Légendes qui marchent) : cartes + décompte + « A OU B ? »
     lignes = (INTRO.lignes if INTRO else []) + [(f"p{i:02d}", p["texte"]) for i, p in enumerate(plans)] + ([("choix", ep["choix"]["texte"])] if CH else []) + [("cta", ep["cta"])]
     V = {}
+    DE = os.environ["LANGUE"] == "de"
+    if DE:
+        import voix_de
     DYN = os.path.basename(ep["dessins"]).startswith("max_")   # rythme serré : les silences entre les mots sont raccourcis
     for k, txt in lignes:
         f = os.path.join(out, f"v_{k}.mp3")
         if not os.path.exists(f):
-            HA.tts(txt, f)
+            (voix_de.tts if DE else HA.tts)(txt, f)            # allemand : volume -3, chuchoté, x1,5 au montage
         fw = f[:-4] + "_c.wav"
         if not os.path.exists(fw):
             sr_ = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
