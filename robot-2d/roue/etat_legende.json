@@ -1,5 +1,5 @@
 {
- "episode": 10,
+ "episode": 11,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -264,7 +264,35 @@
    },
    "format": "illustre",
    "visibilite": "public",
-   "duree": 74.3
+   "duree": 74.3,
+   "votes": {
+    "A": 0,
+    "B": 1,
+    "commentaires": [
+     "Partie 2 B"
+    ]
+   }
+  },
+  {
+   "id": "DAkPhslnMmY",
+   "date": "2026-12-23T17:24",
+   "fichier": "2026-12-23_18h00_scp4666.json",
+   "titre": "Si un vieillard immense fixe ta maison à Noël… compte SURTOUT les nuits 🎄😱 SCP-4666 #shorts",
+   "creature": "scp4666",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi ? A : tu cours après le sac. B : tu appelles l'équipe.",
+    "A": [
+     "SUIVRE LE SAC",
+     "course"
+    ],
+    "B": [
+     "APPELER",
+     "telephone"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 72.7
   }
  ]
 }
