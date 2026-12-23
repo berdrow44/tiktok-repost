@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from max2d import *
+from langue import L as TL
 import max2d as M
 from max_roue_scp096 import scp096, debris, trou
 from max_scp049 import beton
@@ -39,12 +40,12 @@ def photo096(revele=False):
         z = Image.new("RGB", (W, H), (62, 72, 84)); froid(); scp096(z, 540, 3560, 3000, look=0, jaw=.1)
         im = Image.new("RGB", (640, 800), (232, 224, 204)); g = z.crop((200, 500, 880, 1330)).resize((560, 640), Image.LANCZOS)
         if not revele: g = g.resize((12, 14), Image.BOX).resize((560, 640), Image.NEAREST)
-        im.paste(g, (40, 40)); ImageDraw.Draw(im).text((320, 740), "SCP-096 : VISAGE", font=police(44), fill=(150, 30, 26), anchor="mm"); _P[k] = im.convert("RGBA")
+        im.paste(g, (40, 40)); ImageDraw.Draw(im).text((320, 740), TL("SCP-096 : VISAGE"), font=police(44), fill=(150, 30, 26), anchor="mm"); _P[k] = im.convert("RGBA")
     return _P[k]
 def pose_photo(img, x, y, s, a=0.0, dos=False):
     p = photo096(False).resize((int(640 * s), int(800 * s)), Image.LANCZOS)
     if dos:
-        p = Image.new("RGBA", p.size, (206, 196, 172, 255)); d = ImageDraw.Draw(p); d.text((p.width // 2, p.height // 2), "NE PAS\nREGARDER", font=police(70 * s), fill=(150, 30, 26), anchor="mm", align="center")
+        p = Image.new("RGBA", p.size, (206, 196, 172, 255)); d = ImageDraw.Draw(p); d.text((p.width // 2, p.height // 2), TL("NE PAS\nREGARDER"), font=police(70 * s), fill=(150, 30, 26), anchor="mm", align="center")
     p = p.rotate(a, Image.BICUBIC, expand=True); img.paste(p, (int(x - p.width / 2), int(y - p.height / 2)), p.getchannel("A"))
 def paupiere(img, k):
     if k <= 0: return img
@@ -75,9 +76,9 @@ def v_main_nez(t, e, u):          # ta manche devant ton nez
 def dossier(img, t, y, ronge=0.0):
     ims, d, P = calque(60, 100, 1020, 1900, 1.3); tx = lambda x, yy, s, z, c=(40, 34, 32): d.text(P(x, yy + y), s, font=police(z * 1.3), fill=c, anchor="mm")
     q = lambda pts, c: d.polygon([P(a, b + y) for a, b in pts], fill=c)
-    q([(160, 420), (920, 400), (942, 1500), (180, 1530)], (196, 158, 96)); q([(206, 470), (880, 454), (896, 1460), (222, 1480)], (236, 230, 212)); tx(545, 550, "FONDATION SCP", 40); tx(545, 660, "SCP-106", 106, (150, 30, 26)); tx(545, 770, "LE VIEIL HOMME", 54)
+    q([(160, 420), (920, 400), (942, 1500), (180, 1530)], (196, 158, 96)); q([(206, 470), (880, 454), (896, 1460), (222, 1480)], (236, 230, 212)); tx(545, 550, TL("FONDATION SCP"), 40); tx(545, 660, "SCP-106", 106, (150, 30, 26)); tx(545, 770, TL("LE VIEIL HOMME"), 54)
     d.rectangle([*P(330, 850 + y), *P(760, 1270 + y)], fill=(48, 44, 38)); d.ellipse([*P(440, 900 + y), *P(650, 1170 + y)], fill=(116, 98, 76)); [d.ellipse([*P(x, 990 + y), *P(x + 44, 1030 + y)], fill=(14, 9, 8)) for x in (478, 570)]; d.arc([*P(470, 1030 + y), *P(622, 1130 + y)], 20, 160, fill=(14, 9, 8), width=18)
-    tx(545, 1380, "DANGER : KETER", 62, (150, 30, 26)); relief(img, ims, 60, 100, 900, 1.3)
+    tx(545, 1380, TL("DANGER : KETER"), 62, (150, 30, 26)); relief(img, ims, 60, 100, 900, 1.3)
     if ronge: tache(img, 720, 1150 + y, 300 * ronge, 320 * ronge, t, 9)
     for s in (-1, 1): bras(img, (540 + s * 440, 1500 + y), (540 + s * 640, 2400), 150)
 def v_dossier(t, e, u):           # le dossier, dans tes mains

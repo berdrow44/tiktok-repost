@@ -15,7 +15,7 @@ def envoyer(video, titre, description, tags, miniature=None, statut=None):
     statut = statut or os.environ.get("YT_PRIVACY", "public")
     tok = jeton()
     meta = {"snippet": {"title": titre[:100], "description": description[:4900], "tags": tags[:30],
-                        "categoryId": "1", "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
+                        "categoryId": "1", "defaultLanguage": os.environ.get("LANGUE", "fr"), "defaultAudioLanguage": os.environ.get("LANGUE", "fr")},
             "status": {"privacyStatus": statut, "selfDeclaredMadeForKids": False,
                        "containsSyntheticMedia": True}}
     taille = os.path.getsize(video)

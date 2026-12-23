@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from max2d import *
+from langue import L as TL
 import max2d as M
 from horreur_peau import horreur
 from max_scp049 import beton, sol, lampe, d_couloir
@@ -23,7 +24,7 @@ def tuyaux(c, ys, seed=4):
         for x in range(120, W, 270): c.r((x, y - 8, x + 30, y + 42), (60, 54, 48)); c.l([(x + 14, y + 42), (x + 12, y + 42 + r.uniform(40, 150))], 3, (110, 66, 38, 130))
 def d_soussol():
     c = Cv(); beton(c, 0, 0, W, 1380, (96, 100, 94), 106); sol(c, 1380, (74, 70, 64)); tuyaux(c, (150, 250)); c.r((0, 1352, W, 1384), (40, 40, 38))
-    c.rr((760, 560, 1000, 960), 8, (70, 80, 76)); c.r((782, 590, 978, 700), (216, 180, 44)); c.d.text((1760, 1290), "SECTEUR 106", font=police(46), fill=(30, 26, 20), anchor="mm"); lampe(c, 340, 290, 160)
+    c.rr((760, 560, 1000, 960), 8, (70, 80, 76)); c.r((782, 590, 978, 700), (216, 180, 44)); c.d.text((1760, 1290), TL("SECTEUR 106"), font=police(46), fill=(30, 26, 20), anchor="mm"); lampe(c, 340, 290, 160)
     c.light([(340, 500, 460, 700, CHAUD, .85), (600, 1650, 500, 320, FROID, .55)], (.22, .23, .25)); c.noise(4, 7); return c
 def d_escalier():
     c = Cv(); c.r((0, 0, W, H), (46, 48, 46)); beton(c, 0, 0, W, H, (80, 84, 80), 31)
@@ -38,7 +39,7 @@ def d_porte():
     for _ in range(500): x, y = r.uniform(200, 870), r.uniform(290, 1650); c.e((x, y, x + r.uniform(3, 18), y + r.uniform(3, 30)), (120, 66, 34, int(r.uniform(30, 110))))
     for y in (340, 700, 1240, 1600): [c.e((x - 14, y - 14, x + 14, y + 14), (60, 56, 52)) for x in (226, 854)]
     c.e((420, 820, 660, 1060), None, (50, 46, 42), 26); c.l([(430, 940), (650, 940)], 22, (50, 46, 42)); c.l([(540, 830), (540, 1050)], 22, (50, 46, 42))
-    c.r((300, 1300, 780, 1410), (216, 180, 44)); c.d.text((1080, 2710), "VERROUILLÉ", font=police(92), fill=(40, 20, 16), anchor="mm")
+    c.r((300, 1300, 780, 1410), (216, 180, 44)); c.d.text((1080, 2710), TL("VERROUILLÉ"), font=police(92), fill=(40, 20, 16), anchor="mm")
     c.light([(540, 500, 600, 800, CHAUD, .9)], (.22, .22, .25)); c.noise(4, 6); return c
 def d_vestiaire():
     c = Cv(); beton(c, 0, 0, W, 1420, (80, 88, 86), 44); sol(c, 1420, (68, 68, 64)); tuyaux(c, (130,), 9)
@@ -49,7 +50,7 @@ def d_vestiaire():
     c.light([(540, 300, 700, 700, CHAUD, .75), (540, 1600, 600, 340, FROID, .55)], (.22, .24, .27)); c.noise(4, 5); return c
 def d_levier():
     c = Cv(); beton(c, 0, 0, W, H, (88, 90, 84), 66); tuyaux(c, (180, 1560), 2); c.rr((230, 480, 850, 1340), 22, (84, 94, 90)); c.rr((258, 508, 822, 1312), 14, (112, 124, 118))
-    c.r((300, 540, 780, 650), (216, 180, 44)); c.d.text((1080, 1190), "PROJECTEURS", font=police(92), fill=(30, 24, 18), anchor="mm"); c.r((500, 720, 580, 1200), (30, 32, 32))
+    c.r((300, 540, 780, 650), (216, 180, 44)); c.d.text((1080, 1190), TL("PROJECTEURS"), font=police(92), fill=(30, 24, 18), anchor="mm"); c.r((500, 720, 580, 1200), (30, 32, 32))
     for x in (340, 740): c.e((x - 34, 1220, x + 34, 1288), (150, 34, 28))
     c.light([(540, 900, 620, 760, CHAUD, .95)], (.20, .22, .26)); c.noise(4, 4); return c
 def d_bureau():

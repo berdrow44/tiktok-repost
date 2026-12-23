@@ -5,6 +5,7 @@ import math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import horreur_auto as HA
+from langue import L as TL
 
 E, W, H, FPS, SR = HA.E, HA.W, HA.H, HA.FPS, HA.SR
 SPIN = .1
@@ -31,8 +32,9 @@ class Intro:
                 random.shuffle(l)
                 setattr(self, nom_, tuple(l))
         self.f1, self.f2 = HA.fin_angle(list(self.ct), T, 4), HA.fin_angle(list(self.cs), S, 3)
-        self.lignes = [("hook", "[chuchoté, inquiétant] Qui veut te tuer… et qui va te sauver ?"),
-                       ("rv", f"[effrayé] {HA.TOUTES[T][4]} veut te tuer… {HA.TOUTES[S][4]} veut te protéger.")]
+        de = ep.get("langue") == "de"
+        self.lignes = [("hook", "[chuchoté, inquiétant] Wer will dich töten… und wer rettet dich?" if de else "[chuchoté, inquiétant] Qui veut te tuer… et qui va te sauver ?"),
+                       ("rv", f"[effrayé] {HA.TOUTES[T][4]} will dich töten… {HA.TOUTES[S][4]} will dich beschützen." if de else f"[effrayé] {HA.TOUTES[T][4]} veut te tuer… {HA.TOUTES[S][4]} veut te protéger.")]
 
     def roue(self, cles):
         """roue avec les vrais dessins quand tous les personnages en ont un (roue_scp.MODELES), sinon les icônes"""
@@ -72,7 +74,7 @@ class Intro:
         fd = MAX.mod.fond(MAX.mod.ROUES).filter(ImageFilter.GaussianBlur(5)).convert("RGBA")
         self.bg = Image.blend(fd, Image.new("RGBA", (W, H), (10, 4, 8, 255)), .45)
         self.fl, self.mo = E.fleche().resize((100, 107)), E.moyeu().resize((110, 110))
-        self.b1, self.b2 = E.bandeau("QUI VEUT TE TUER ?", (170, 20, 40)), E.bandeau("QUI VIENT TE SAUVER ?", (30, 140, 50))
+        self.b1, self.b2 = E.bandeau(TL("QUI VEUT TE TUER ?"), (170, 20, 40)), E.bandeau(TL("QUI VIENT TE SAUVER ?"), (30, 140, 50))
         L, d = [], self.fin - self.vs
         for fi in range(int(self.fin * FPS) + 2):
             t = fi / FPS

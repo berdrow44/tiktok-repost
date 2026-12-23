@@ -11,6 +11,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 import horreur_auto as HA
 import hud_legende as HL
+from langue import L as TL
 E = HA.E
 W, H, FPS, SR = HA.W, HA.H, HA.FPS, HA.SR
 VOLUMES = {"voix": 2.31, "vent": 1.0, "pleurs": 0.15, "effets": 0.24, "musique": 3.0}   # validés par l'utilisateur (20 déc. 2026) ; musique montée deux fois à sa demande le 22 déc. (+30 % puis +15 %)
@@ -273,7 +274,7 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
                 fr.alpha_composite(q2, (W // 2 - q2.width // 2, 1110))
             if INTRO and t >= P["cta"]:
                 ab_ok = t >= P["cta"] + V["cta"][1] - 1.2
-                ab = E.bouton("ABONNÉ" if ab_ok else "S'ABONNER", (90, 90, 90) if ab_ok else (204, 0, 0), E.ease_back(min(1, (t - P["cta"]) / .35)), 520)
+                ab = E.bouton(TL("ABONNÉ") if ab_ok else TL("S'ABONNER"), (90, 90, 90) if ab_ok else (204, 0, 0), E.ease_back(min(1, (t - P["cta"]) / .35)), 520)
                 fr.alpha_composite(ab, (W // 2 - ab.width // 2, 1690))
             sy = 1560
         elif t >= P["cta"]:

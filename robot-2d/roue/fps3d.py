@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "dessins"))
 from max2d import *
+from langue import L as TL
 import max2d as M
 from max_scp049 import beton
 
@@ -25,7 +26,7 @@ def textures():
     c.r((0, 560, 1024, 610), (150, 44, 34)); c.r((0, 700, 1024, 800), (52, 54, 50)); c.r((0, 90, 1024, 120), (96, 82, 66)); c.l([(0, 94), (1024, 94)], 4, (168, 150, 120))
     for x in range(100, 1024, 256): c.r((x, 80, x + 26, 132), (58, 52, 46))
     for _ in range(26): x, y = r.uniform(20, 1000), r.uniform(100, 500); c.l([(x, y), (x + r.uniform(-8, 8), y + r.uniform(50, 260))], r.uniform(3, 12), (70, 44, 30, int(r.uniform(40, 110))))
-    c.rr((360, 250, 660, 370), 8, (220, 182, 44)); c.d.text((1020, 620), "SECTEUR 106", font=police(66), fill=(30, 24, 18), anchor="mm"); c.noise(5, 7); _TX["mur"] = np.asarray(c.out())
+    c.rr((360, 250, 660, 370), 8, (220, 182, 44)); c.d.text((1020, 620), TL("SECTEUR 106"), font=police(66), fill=(30, 24, 18), anchor="mm"); c.noise(5, 7); _TX["mur"] = np.asarray(c.out())
     c = Cv(1024, 1024)
     for i in range(4):
         for j in range(4):
@@ -36,7 +37,7 @@ def textures():
     for x in range(0, 1024, 128): c.l([(x, 0), (x, 1024)], 6, (30, 32, 32))
     c.r((0, 380, 1024, 440), (86, 74, 60)); c.r((362, 720, 662, 900), (250, 248, 226)); c.noise(5, 9); _TX["plaf"] = np.asarray(c.out())
     c = Cv(870, 800); beton(c, 0, 0, 870, 800, (92, 94, 88), 12, 300, 300); c.rr((215, 90, 655, 800), 20, (96, 86, 72)); c.rr((240, 115, 630, 800), 12, (128, 112, 92))
-    c.e((360, 330, 510, 480), None, (50, 44, 38), 18); c.l([(370, 405), (500, 405)], 14, (50, 44, 38)); c.l([(435, 340), (435, 470)], 14, (50, 44, 38)); c.r((300, 560, 570, 630), (220, 182, 44)); c.d.text((870, 1190), "SORTIE", font=police(80), fill=(30, 20, 14), anchor="mm")
+    c.e((360, 330, 510, 480), None, (50, 44, 38), 18); c.l([(370, 405), (500, 405)], 14, (50, 44, 38)); c.l([(435, 340), (435, 470)], 14, (50, 44, 38)); c.r((300, 560, 570, 630), (220, 182, 44)); c.d.text((870, 1190), TL("SORTIE"), font=police(80), fill=(30, 20, 14), anchor="mm")
     c.noise(5, 3); _TX["fond"] = np.asarray(c.out())
     y, x = np.mgrid[0:256, 0:256]; g = np.random.default_rng(2)
     _TX["bruit"] = np.asarray(Image.fromarray(g.integers(0, 255, (16, 16), np.uint8)).resize((256, 256), Image.BICUBIC)).astype(np.float32) / 255 - .5

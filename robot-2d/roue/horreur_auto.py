@@ -734,6 +734,7 @@ def sons_scene(sfx, S, R, typ, t0, d, ep):
 
 # ------------------------------------------------------------------ fabrication
 def fabriquer(ep, out):
+    os.environ["LANGUE"] = ep.get("langue", "fr")          # avant l'intro : textes écrits dans la bonne langue
     if ep.get("dessins"):                                  # QUALITÉ MAX (22 déc. 2026) : même moteur que les Légendes, avec l'intro des 2 roues
         import legende_illustre, intro_roues
         sc = ep["scenes"]
