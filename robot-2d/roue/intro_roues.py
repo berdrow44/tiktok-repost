@@ -17,6 +17,7 @@ class Intro:
         scp = T in HA.SCP_OK and S in HA.SCP_OK and T != S
         assert scp or S in HA.SAUVEURS_OK, f"sauveur inconnu : {S} (possibles : {HA.SCP_OK})"
         num = int(ep.get("episode", 0))
+        self.roues = {}
         ct = [k for k in HA.HZ.selection_tueurs(num) if k in HA.TUEURS_OK and k != T]
         ct = ([T] + ct)[:8]
         random.Random(num).shuffle(ct)
@@ -27,6 +28,13 @@ class Intro:
         self.f1, self.f2 = HA.fin_angle(ct, T, 4), HA.fin_angle(list(self.cs), S, 3)
         self.lignes = [("hook", "[chuchoté, inquiétant] Qui veut te tuer… et qui va te sauver ?"),
                        ("rv", f"[effrayé] {HA.TOUTES[T][4]} veut te tuer… {HA.TOUTES[S][4]} veut te protéger.")]
+
+    def roue(self, cles):
+        """roue avec les vrais dessins quand tous les personnages en ont un (roue_scp.MODELES), sinon les icônes"""
+        import roue_scp
+        if cles not in self.roues:
+            self.roues[cles] = roue_scp.roue(cles, HA.RW2) if all(k in roue_scp.MODELES for k in cles) else HA.roue(cles)
+        return self.roues[cles]
 
     def planning(self, P, V):
         P["hook"] = .12
@@ -94,7 +102,7 @@ class Intro:
         fr, shake = fr.convert("RGBA"), 0
         for n, cy, cles, cle, sp, fin, bn in ((1, HA.CY1, self.ct, self.T, self.sp1, self.f1, self.b1), (2, HA.CY2, self.cs, self.S, self.sp2, self.f2, self.b2)):
             k = max(.05, E.ease_back(t / .4 - (0 if n == 1 else .15))) if t < .4 else 1.0
-            r = HA.roue(cles).rotate(-HA.ang(t - SPIN, fin, sp) if t >= SPIN else 0, resample=Image.BICUBIC)
+            r = self.roue(cles).rotate(-HA.ang(t - SPIN, fin, sp) if t >= SPIN else 0, resample=Image.BICUBIC)
             if k != 1:
                 r = r.resize((max(1, int(HA.RW2 * k)),) * 2)
             fr.alpha_composite(r, (W // 2 - r.width // 2, cy - r.height // 2))

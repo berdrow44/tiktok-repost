@@ -57,9 +57,14 @@ def main():
         out = os.path.join(ICI, "build", os.path.basename(f)[:-5])
         final, duree = horreur_auto.fabriquer(ep, out)
         print("Rendu :", final, f"{duree:.1f} s")
-        if ep.get("test"):                  # épisode test : rendu seulement, jamais publié ni compté
+        if ep.get("test"):                  # épisode test : jamais public ni compté dans la série
             os.makedirs(os.path.join(ICI, "episodes", "tests"), exist_ok=True)
-            shutil.move(f, os.path.join(ICI, "episodes", "tests", os.path.basename(f)))
+            cible = os.path.join(ICI, "episodes", "tests", os.path.basename(f))
+            shutil.move(f, cible)
+            if publier and ep.get("youtube") == "unlisted":   # à la demande du créateur : envoi en NON RÉPERTORIÉ, lien noté dans le fichier test
+                import youtube
+                ep["youtube_id"] = youtube.envoyer(final, ep["titre"], ep["description"], TAGS, statut="unlisted")
+                json.dump(ep, open(cible, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             continue
         if not publier:
             continue
