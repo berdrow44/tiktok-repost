@@ -237,9 +237,10 @@
    "visibilite": "public",
    "duree": 112.8,
    "votes": {
-    "A": 1,
+    "A": 2,
     "B": 0,
     "commentaires": [
+     "A",
      "A"
     ]
    }
