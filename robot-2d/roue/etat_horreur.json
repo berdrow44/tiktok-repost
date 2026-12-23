@@ -350,9 +350,12 @@
    },
    "duree": 73.1,
    "votes": {
-    "A": 0,
+    "A": 2,
     "B": 0,
-    "commentaires": []
+    "commentaires": [
+     "A je pense",
+     "A"
+    ]
    }
   }
  ]
