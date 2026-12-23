@@ -1,0 +1,642 @@
+{
+ "tueur": "scp106",
+ "sauveur": "scp682",
+ "gagnant": "tueur",
+ "episode": 14,
+ "decor": "maison",
+ "dessins": "dessins/max_fps_scp106_scp682.py",
+ "volumes": {
+  "effets": 0.36
+ },
+ "langue": "de",
+ "test": true,
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Du hast die Leiter gewählt. Du kletterst hoch.",
+   "plan": 0,
+   "sons": [
+    [
+     "course_pas",
+     0.05,
+     0.3,
+     2.4
+    ],
+    [
+     "haletement",
+     0.2,
+     0.4,
+     2
+    ],
+    [
+     "grincement",
+     0.5,
+     0.45,
+     1.5
+    ],
+    [
+     "grondement",
+     0.7,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Unter dir steigt eine schwarze Pfütze.",
+   "plan": 1,
+   "sons": [
+    [
+     "chair",
+     0.05,
+     0.5,
+     1.6
+    ],
+    [
+     "coeur",
+     0.15,
+     0.6,
+     3
+    ],
+    [
+     "griffes",
+     0.55,
+     0.5,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Du drückst die Klappe auf, in den Flur.",
+   "plan": 2,
+   "sons": [
+    [
+     "grincement",
+     0.05,
+     0.6,
+     1.6
+    ],
+    [
+     "crash_metal",
+     0.4,
+     0.4,
+     1
+    ],
+    [
+     "respiration",
+     0.55,
+     0.4,
+     2.5
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Hinter dir fängt der Boden an zu faulen.",
+   "plan": 3,
+   "sons": [
+    [
+     "whoosh",
+     0.02,
+     0.5
+    ],
+    [
+     "chair",
+     0.25,
+     0.55,
+     1.6
+    ],
+    [
+     "gouttes",
+     0.45,
+     0.5,
+     2
+    ],
+    [
+     "grondement",
+     0.6,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Du rennst zum Ausgang, aber er ist zu.",
+   "plan": 4,
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.5,
+     2
+    ],
+    [
+     "haletement",
+     0.1,
+     0.45,
+     1.8
+    ],
+    [
+     "porte_claque",
+     0.55,
+     0.5,
+     1
+    ],
+    [
+     "coup_poing",
+     0.75,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Hinter einer großen Scheibe schaut dich etwas an.",
+   "plan": 5,
+   "sons": [
+    [
+     "coeur",
+     0.1,
+     0.6,
+     3
+    ],
+    [
+     "gouttes",
+     0.3,
+     0.4,
+     2
+    ],
+    [
+     "acouphene",
+     0.55,
+     0.3,
+     2
+    ],
+    [
+     "stinger",
+     0.6,
+     0.45
+    ]
+   ]
+  },
+  {
+   "texte": "[grave, inquiétant] Das ist SCP-682, ein Reptil, das niemand töten kann.",
+   "plan": 6,
+   "sons": [
+    [
+     "impact",
+     0,
+     0.5
+    ],
+    [
+     "grondement",
+     0.2,
+     0.5,
+     2.2
+    ],
+    [
+     "stinger",
+     0.55,
+     0.4
+    ],
+    [
+     "respiration",
+     0.6,
+     0.3,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Eine schwarze Hand bricht neben dir durch den Boden.",
+   "plan": 7,
+   "sons": [
+    [
+     "chair",
+     0.05,
+     0.6,
+     1.6
+    ],
+    [
+     "stinger",
+     0.3,
+     0.6
+    ],
+    [
+     "griffes",
+     0.5,
+     0.5,
+     1.5
+    ],
+    [
+     "haletement",
+     0.6,
+     0.45,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] SCP-106 kommt langsam hoch und lächelt.",
+   "plan": 8,
+   "sons": [
+    [
+     "grondement",
+     0,
+     0.5,
+     2.2
+    ],
+    [
+     "chair",
+     0.2,
+     0.5,
+     1.6
+    ],
+    [
+     "impact",
+     0.55,
+     0.5
+    ],
+    [
+     "coeur",
+     0.6,
+     0.6,
+     3
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Ein roter Hebel leert den Tank mit Säure.",
+   "plan": 9,
+   "sons": [
+    [
+     "whoosh",
+     0.02,
+     0.45
+    ],
+    [
+     "course_pas",
+     0.1,
+     0.35,
+     1.2
+    ],
+    [
+     "grincement",
+     0.55,
+     0.45,
+     1.5
+    ],
+    [
+     "coeur",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu, à voix basse] Doch befreist du das Monster, frisst es vielleicht dich.",
+   "plan": 10,
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.45,
+     3
+    ],
+    [
+     "coeur",
+     0.2,
+     0.6,
+     3
+    ],
+    [
+     "grondement",
+     0.55,
+     0.5,
+     2
+    ],
+    [
+     "acouphene",
+     0.6,
+     0.25,
+     1.5
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Der alte Mann kommt näher. Du ziehst den Hebel!",
+   "plan": 11,
+   "sons": [
+    [
+     "chair",
+     0.05,
+     0.45,
+     1.4
+    ],
+    [
+     "haletement",
+     0.2,
+     0.5,
+     1.6
+    ],
+    [
+     "crash_metal",
+     0.6,
+     0.55,
+     1.2
+    ],
+    [
+     "impact",
+     0.62,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Die Säure läuft ab. Zwei gelbe Augen gehen auf.",
+   "plan": 12,
+   "sons": [
+    [
+     "gouttes",
+     0,
+     0.6,
+     2.5
+    ],
+    [
+     "gresillement",
+     0.15,
+     0.45,
+     2
+    ],
+    [
+     "stinger",
+     0.65,
+     0.6
+    ],
+    [
+     "grondement",
+     0.7,
+     0.6,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[hurlé] Die Scheibe explodiert, SCP-682 ist frei!",
+   "plan": 13,
+   "sons": [
+    [
+     "vitres",
+     0.2,
+     0.7,
+     1.8
+    ],
+    [
+     "crash_metal",
+     0.25,
+     0.6,
+     1.2
+    ],
+    [
+     "seisme",
+     0.3,
+     0.5,
+     2
+    ],
+    [
+     "scp096",
+     0.6,
+     0.4,
+     1.5
+    ]
+   ],
+   "dit": {
+    "texte": "[growling, deep, menacing] Ihr werdet alle sterben.",
+    "voix": "4f2a0684dd0247dda68f339738c780e6"
+   }
+  },
+  {
+   "texte": "[intense] Er stürzt sich auf den alten Mann.",
+   "plan": 14,
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.55,
+     1.4
+    ],
+    [
+     "impact",
+     0.4,
+     0.7
+    ],
+    [
+     "coup_poing",
+     0.6,
+     0.7
+    ],
+    [
+     "seisme",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Mit riesigen Zähnen packt er ihn.",
+   "plan": 15,
+   "sons": [
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ],
+    [
+     "coup_poing",
+     0.45,
+     0.7
+    ],
+    [
+     "chair",
+     0.5,
+     0.6,
+     1.6
+    ],
+    [
+     "impact",
+     0.75,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Aber der Alte geht einfach durch seine Zähne.",
+   "plan": 16,
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     0.5
+    ],
+    [
+     "chair",
+     0.3,
+     0.55,
+     1.5
+    ],
+    [
+     "stinger",
+     0.6,
+     0.55
+    ],
+    [
+     "grondement",
+     0.65,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Schwarze Fäulnis frisst sich in seine Haut.",
+   "plan": 17,
+   "sons": [
+    [
+     "gresillement",
+     0,
+     0.6,
+     2.5
+    ],
+    [
+     "chair",
+     0.2,
+     0.6,
+     1.6
+    ],
+    [
+     "griffes",
+     0.5,
+     0.45,
+     1.5
+    ],
+    [
+     "coeur",
+     0.6,
+     0.5,
+     2
+    ]
+   ],
+   "dit": {
+    "texte": "[growling, deep, menacing] Du stinkst, alter Mann.",
+    "voix": "4f2a0684dd0247dda68f339738c780e6"
+   }
+  },
+  {
+   "texte": "[tendu, à voix basse] Der Boden wird weich. Seine Krallen rutschen ab.",
+   "plan": 18,
+   "sons": [
+    [
+     "grondement",
+     0,
+     0.6,
+     2.2
+    ],
+    [
+     "chair",
+     0.25,
+     0.5,
+     1.6
+    ],
+    [
+     "griffes",
+     0.55,
+     0.65,
+     1.6
+    ],
+    [
+     "seisme",
+     0.6,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[hurlé] Der alte Mann zieht ihn in die Tiefe!",
+   "plan": 19,
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     0.6
+    ],
+    [
+     "chair",
+     0.2,
+     0.65,
+     1.6
+    ],
+    [
+     "impact",
+     0.5,
+     0.6
+    ],
+    [
+     "gouttes",
+     0.65,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Alles ist still. Dann kommt er allein zurück.",
+   "plan": 20,
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.45,
+     3
+    ],
+    [
+     "coeur",
+     0.25,
+     0.6,
+     3
+    ],
+    [
+     "chair",
+     0.55,
+     0.5,
+     1.6
+    ],
+    [
+     "stinger",
+     0.75,
+     0.7
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "DER TANK",
+   "porte"
+  ],
+  "B": [
+   "DIE SÄURE",
+   "eau"
+  ],
+  "texte": "[tendu] A: Du versteckst dich im Tank. B: Du öffnest die Säure."
+ },
+ "cta": "[sombre, inquiétant] Folgst du uns? Und was nimmst du: Tank oder Säure?",
+ "titre": "SCP-106 folgt dir die Leiter hoch… rettet dich SCP-682? 😱",
+ "description": "Das Rad wählt, wer dich töten will und wer dich rettet. A oder B? Schreib es in die Kommentare.\n\nQuellen (CC BY-SA 3.0): SCP-106, SCP-682, https://scp-wiki.wikidot.com\n\n#horror #scp #scp106 #scp682"
+}
