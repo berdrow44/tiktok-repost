@@ -1,4 +1,4 @@
-# SCP-106 contre SCP-096 en 3D + 2D (fps3d) : tes yeux (1re personne), les yeux du SCP (2e), des plans où on te voit (3e), et des plans 2D.
+# SCP-106 contre SCP-096 en 3D + 2D (fps3d), 100 % PREMIÈRE PERSONNE : tu ne te vois jamais, tu ne vois jamais par les yeux d'un autre.
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -7,7 +7,7 @@ from max2d import *
 import max2d as M
 import fps3d as F
 from max_roue_scp096 import scp096, debris
-from max_scp106_loup_garou import vieux, main_noire, fentes, froid, chaud, v_gouttes, v_oeil
+from max_scp106_loup_garou import vieux, main_noire, fentes, froid, chaud, v_gouttes
 import max_scp106_scp096 as P
 from max_scp106_scp096 import bras, lampe_main, paupiere, pose_photo, base
 
@@ -177,69 +177,27 @@ def v_yeux_noir(t, e, u):
     k = u > .55; c = F.marche(F.Cam(z=2.0, lampe=.35 + .9 * k), t, .2, 1.2)
     img = F.vue(c, t, [(s096(t, 0, "ouvert" if k else "cache", 1.0), 0, 2.6 if k else 7.0, H096)]); return secoue(rouge(img, .7 * k), t, 34 * max(0, 1 - abs(u - .6) / .1))
 
-# ---------- « toi », vu par les autres (2D posé dans la 3D) ----------
-def toi3d(t, v=13, dos=True, expr=None, bras_=None):
-    k = int(t * v / (2 * math.pi) * 8) % 8 if v else 0
-    def d(im):
-        M.horloge(k * .2); kw = dict(back=dos, walk=k * math.pi / 4 if v else None)
-        if expr: kw["expr"] = expr
-        if bras_: kw.update(aL=bras_, aR=bras_)
-        perso(im, 540, 1650, 1200, 'garde', **kw)
-    return F.sprite(("toi", k, dos, expr, bras_, bool(v)), d, 1200)
-def oeil_monstre(img, t, teinte, k=1.0):
-    """vision du SCP : bords rongés, couleur, battement, double image"""
-    d = img.transform((W, H), Image.AFFINE, (1, 0, 16 + 8 * S(t * 7), 0, 1, 0), Image.BILINEAR); img = Image.blend(img, d, .30)
-    g = img.convert("L"); img = Image.merge("RGB", tuple(g.point(lambda v, c=c: min(255, int(v * c))) for c in teinte))
-    m = Image.new("L", (W // 4, H // 4), 255); dm = ImageDraw.Draw(m); j = 6 * S(t * 6)
-    dm.ellipse([8 - j, 60, W // 4 - 8 + j, H // 4 - 60], fill=0); m = m.filter(ImageFilter.GaussianBlur(16)).resize((W, H), Image.BILINEAR)
-    img.paste((8, 0, 2), (0, 0), m); return img
-def v_3e_couloir(t, e, u):        # 3e personne : on te suit dans le couloir
-    z = .5 + 1.5 * e; c = F.marche(F.Cam(x=.5 - .9 * u, y=.25, z=z, lacet=-.12 + .2 * u, tangage=-.08, lampe=1.1), t, .7)
-    return F.vue(c, t, [(toi3d(t, 7), .1, z + 2.6, 1.75)])
-def v_3e_recule(t, e, u):         # 3e personne : tu recules devant la tache
-    c = F.marche(F.Cam(x=.9, y=.3, z=2.2, lacet=-.34, tangage=-.1, champ=80), t, .5, .8)
-    return F.vue(c, t, [(toi3d(t, 9, True, "peur", (46, 60)), -.1, 5.2 - 1.3 * E(u), 1.75)], taches_mur(1.0 + .7 * u, 6.8))
-def v_3e_course(t, e, u):         # 3e personne : tu fonces vers la caméra, lui derrière
-    z = 9.0 - 4.2 * e; c = F.marche(F.Cam(z=z - 2.3, y=.05, roulis=4 * S(t * 3), champ=86, lampe=1.2), t, 2.0, .6)
-    img = F.vue(c, t, [(toi3d(t, 15, False, "peur"), .25 * S(t * 4), z, 1.75), (s106(t, 7), -.3, z + 3.6 - .8 * u, H106)], flou_avant=-.2); return secoue(img, t, 12)
-def v_2e_casier(t, e, u):         # 2e personne : LUI te regarde t'enfuir dans le casier
-    c = F.marche(F.Cam(y=.25, z=1.0 + 1.6 * u, tangage=-.1, champ=88), t, 1.0, 1.0)
-    img = F.vue(c, t, [(toi3d(t, 13, True, "peur"), .2 + 1.2 * E(u), 4.4 + 1.6 * u, 1.75)]); return oeil_monstre(img, t, (1.25, .85, .55))
-def v_3e_aspire(t, e, u):         # 3e personne : le sol t'avale
-    k = E(u); c = F.marche(F.Cam(x=-.7 + .5 * k, y=.5, z=1.2 + .6 * k, lacet=.2 - .12 * k, tangage=-.3), t, .3, 1.4)
-    img = F.vue(c, t, [(toi3d(t, 16, False, "peur", (140, 170)), .05 * S(t * 23), 4.0, 1.75, {"sol": F.SOL - 1.1 * k, "coupe": True})], [("sol", 0, 4.0, .9 + .5 * k, .8 + .4 * k, 1)]); return secoue(img, t, 16)
-def v_2e_photo(t, e, u):          # 2e personne : par ses yeux, toi, paupières serrées, la photo tendue
-    k = E(u); c = F.marche(F.Cam(y=.3, z=1.0 + 1.0 * k, tangage=-.1, champ=74 - 8 * k), t, .5, 1.2)
-    img = F.vue(c, t, [(toi3d(t, 0, False, "peur", (60, 100)), .05 * S(t * 29), 4.2, 1.75)])
-    x, y = 540 + 14 * S(t * 31), 1180 + 60 * S(t * 2); pose_photo(img, x, y, .34 + .1 * k, 4 * S(t * 13)); return oeil_monstre(img, t, (1.25, .85, .55))
-def v_2e_charge(t, e, u):         # 2e personne : 096 fonce, c'est sa vision
-    k = u ** 1.4; c = F.marche(F.Cam(y=.55, z=1.0 + 9.0 * k, champ=92, tangage=-.14), t, 2.2, 2.0)
-    img = F.vue(c, t, [(s106(t, 9, "tend"), .2 * S(t * 9), 13.0, H106)], flou_avant=.5); return oeil_monstre(secoue(img, t, 22), t, (1.3, 1.15, 1.2))
-def v_3e_libre(t, e, u):          # 3e personne : tu cours vers la sortie
-    z = 7.0 + 4.0 * e; c = F.marche(F.Cam(y=-.55, x=.55, z=z - 2.0, tangage=.04, fond=15, champ=80, lampe=1.3), t, 1.6)
-    return F.vue(c, t, [(toi3d(t, 15), 0, min(14.4, z + .4), 1.75)], flou_avant=.14)
-
 SHOTS = {
- 0: [(0, v_descente), (.34, v_3e_couloir), (.66, v_avance)],
- 1: [(0, v_tache), (.55, v_3e_recule)],
+ 0: [(0, v_descente), (.45, v_avance)],
+ 1: [(0, v_tache), (.55, v_recule)],
  2: [(0, v_gouttes), (.45, v_main_nez)],
  3: [(0, P.v_dossier), (.55, P.v_dossier_ronge)],
  4: [(0, v_traverse), (.62, P.v_prisonniers)],
  5: [(0, v_main_mur)],
- 6: [(0, v_visage), (.72, v_oeil)],
- 7: [(0, v_course), (.3, v_3e_course), (.62, v_bloquee)],
- 8: [(0, v_coup_oeil), (.34, v_2e_casier), (.66, v_casier_entre)],
+ 6: [(0, v_visage)],
+ 7: [(0, v_course), (.55, v_bloquee)],
+ 8: [(0, v_coup_oeil), (.5, v_casier_entre)],
  9: [(0, v_fentes), (.55, v_pieds)],
  10: [(0, v_silence), (.6, v_tes_mains)],
  11: [(0, v_bras_cote), (.55, v_face_main)],
- 12: [(0, v_enfonce), (.36, v_3e_aspire), (.68, v_agrippe)],
+ 12: [(0, v_enfonce), (.52, v_agrippe)],
  13: [(0, v_photo_sort), (.55, v_photo_zoom)],
- 14: [(0, v_ferme), (.45, v_2e_photo), (.74, v_tend)],
+ 14: [(0, v_ferme), (.62, v_tend)],
  15: [(0, v_yeux106), (.42, v_pleure)],
- 16: [(0, v_mur), (.34, v_2e_charge), (.62, v_cri)],
+ 16: [(0, v_mur), (.55, v_cri)],
  17: [(0, v_brule), (.45, v_duel)],
  18: [(0, v_fuit), (.45, v_plonge)],
- 19: [(0, v_referme), (.4, v_libre), (.7, v_3e_libre)],
+ 19: [(0, v_referme), (.55, v_libre)],
  20: [(0, v_doigts), (.45, v_regarde_pas)],
  21: [(0, v_optA), (.27, v_optB), (.50, v_decompte)],
  22: [(0, P.v_fentes_proche), (.45, v_yeux_noir)],

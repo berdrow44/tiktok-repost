@@ -4,7 +4,7 @@ Prime sur FORMAT_ILLUSTRE.md et REGLES.md pour tout ce qui concerne les IMAGES. 
 Référence validée (« littéralement parfait ») : l'épisode Skinwalker V3. Modèle à copier ici : `dessins/max_scp049.py` + `episodes_legende/exemple_max_scp049.json`.
 
 ## Points de vue et 3D (demande du créateur, 23 déc. 2026 — Légendes ET Roues)
-Surtout la première personne, mélangée avec la vue du SCP et la 3e personne ; décor 3D (`fps3d.py`) et plans 2D ; rythme très nerveux ; créatures effrayantes (`horreur_peau`). Roues : toujours SCP contre SCP. Modèle : `dessins/max_fps_scp106_scp096.py`.
+Première personne UNIQUEMENT, tout le temps (ni 3e personne ni vue du SCP) ; décor 3D (`fps3d.py`) et plans 2D ; rythme très nerveux ; créatures effrayantes (`horreur_peau`). Roues : toujours SCP contre SCP. Modèle : `dessins/max_fps_scp106_scp096.py`.
 
 ## Principe
 - **Jamais d'IA d'image.** Tout est dessiné en code (Pillow) avec `max2d.py`.
