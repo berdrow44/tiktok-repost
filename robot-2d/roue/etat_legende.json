@@ -1,5 +1,5 @@
 {
- "episode": 9,
+ "episode": 10,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -244,6 +244,27 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "wvFX7kL8ht0",
+   "date": "2026-12-23T12:45",
+   "fichier": "2026-12-23_13h30_krampus.json",
+   "titre": "Le 5 décembre, si tu comptes 13 Krampus au défilé… ne le dis SURTOUT pas 🔔😱 #shorts",
+   "creature": "krampus",
+   "choix": {
+    "texte": "[tendu, à voix basse] Et toi ? A : tu ouvres la porte. B : tu restes avec lui.",
+    "A": [
+     "OUVRIR",
+     "porte"
+    ],
+    "B": [
+     "RESTER",
+     "lampe"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 74.3
   }
  ]
 }
