@@ -1,5 +1,5 @@
 {
- "episode": 12,
+ "episode": 13,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -323,7 +323,32 @@
     ],
     "texte": "[tendu] A : tu réveilles le loup. B : tu recules jusqu'à la sortie."
    },
-   "duree": 73.0
+   "duree": 73.0,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "81DiGhFQWa0",
+   "date": "2026-12-23T12:48",
+   "fichier": "2026-12-23_14h00_scp106_loup_garou.json",
+   "titre": "SCP-106 traverse les murs pour te tuer… un loup-garou te sauve ?! 😱 #shorts",
+   "tueur": "scp106",
+   "sauveur": "loup_garou",
+   "choix": {
+    "A": [
+     "L'ÉCHELLE",
+     "porte"
+    ],
+    "B": [
+     "LA FLAQUE",
+     "eau"
+    ],
+    "texte": "[tendu] A : tu grimpes à l'échelle. B : tu sautes dans la flaque noire."
+   },
+   "duree": 73.1
   }
  ]
 }
