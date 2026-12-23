@@ -1,5 +1,5 @@
 {
- "episode": 13,
+ "episode": 14,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -357,6 +357,26 @@
      "A"
     ]
    }
+  },
+  {
+   "id": "Z3RSeuo-ziI",
+   "date": "2026-12-23T19:41",
+   "fichier": "2026-12-23_21h00_scp106_scp682.json",
+   "titre": "SCP-106 te suit sur l'échelle… SCP-682 peut te sauver ?! 😱 #shorts",
+   "tueur": "scp106",
+   "sauveur": "scp682",
+   "choix": {
+    "A": [
+     "LA CUVE",
+     "porte"
+    ],
+    "B": [
+     "L'ACIDE",
+     "eau"
+    ],
+    "texte": "[tendu] A : tu fuis dans la cuve. B : tu lances l'acide."
+   },
+   "duree": 24.7
   }
  ]
 }
