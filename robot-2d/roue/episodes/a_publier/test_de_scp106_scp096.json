@@ -1,0 +1,758 @@
+{
+ "test": true,
+ "tueur": "scp106",
+ "sauveur": "scp096",
+ "gagnant": "sauveur",
+ "episode": 13,
+ "decor": "maison",
+ "dessins": "dessins/max_fps_scp106_scp096.py",
+ "corrections": {
+  "SCP 106": "SCP-106",
+  "SCP 096": "SCP-096"
+ },
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Heute Nacht gehst du allein in den Keller.",
+   "plan": 0,
+   "sons": [
+    [
+     "tonnerre",
+     0,
+     0.5,
+     2
+    ],
+    [
+     "course_pas",
+     0.05,
+     0.3,
+     2.6
+    ],
+    [
+     "respiration",
+     0.1,
+     0.35,
+     3
+    ],
+    [
+     "grondement",
+     0.45,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] An der Wand wächst ein schwarzer Fleck.",
+   "plan": 1,
+   "sons": [
+    [
+     "whoosh",
+     0.02,
+     0.5
+    ],
+    [
+     "chair",
+     0.2,
+     0.5,
+     1.6
+    ],
+    [
+     "coeur",
+     0.3,
+     0.6,
+     3
+    ],
+    [
+     "whoosh",
+     0.55,
+     0.4
+    ],
+    [
+     "haletement",
+     0.6,
+     0.4,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[effrayé] Es riecht nach Rost und verfaultem Fleisch.",
+   "plan": 2,
+   "sons": [
+    [
+     "gouttes",
+     0,
+     0.6,
+     2
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.6
+    ],
+    [
+     "respiration",
+     0.5,
+     0.55,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[grave, inquiétant] Deine Akte sagt: SCP-106, der Alte Mann.",
+   "plan": 3,
+   "sons": [
+    [
+     "grincement",
+     0,
+     0.35,
+     1.5
+    ],
+    [
+     "impact",
+     0.05,
+     0.35
+    ],
+    [
+     "chair",
+     0.55,
+     0.6,
+     1.4
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, angoissé] Er geht durch Wände und sammelt Menschen.",
+   "plan": 4,
+   "sons": [
+    [
+     "chair",
+     0,
+     0.8,
+     1.6
+    ],
+    [
+     "grondement",
+     0,
+     0.6,
+     2.2
+    ],
+    [
+     "stinger",
+     0.3,
+     0.4
+    ],
+    [
+     "griffes",
+     0.62,
+     0.5,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Eine schwarze Hand kommt aus dem Beton.",
+   "plan": 5,
+   "sons": [
+    [
+     "whoosh",
+     0,
+     0.8
+    ],
+    [
+     "crash_metal",
+     0.1,
+     0.45,
+     1.2
+    ],
+    [
+     "chair",
+     0.15,
+     0.8,
+     1.6
+    ],
+    [
+     "griffes",
+     0.45,
+     0.7,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Dann sein Gesicht. Und er lächelt dich an.",
+   "plan": 6,
+   "sons": [
+    [
+     "riser",
+     0,
+     0.5,
+     1.8
+    ],
+    [
+     "scp106",
+     0.45,
+     0.9,
+     2
+    ],
+    [
+     "stinger",
+     0.72,
+     0.8
+    ],
+    [
+     "impact",
+     0.78,
+     0.7
+    ],
+    [
+     "acouphene",
+     0.8,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Du rennst, aber die Tür ist verriegelt.",
+   "plan": 7,
+   "sons": [
+    [
+     "whoosh",
+     0,
+     0.9
+    ],
+    [
+     "course_pas",
+     0.2,
+     0.9,
+     1.6
+    ],
+    [
+     "haletement",
+     0.2,
+     0.7,
+     2.2
+    ],
+    [
+     "porte_claque",
+     0.55,
+     1.0
+    ],
+    [
+     "crash_metal",
+     0.68,
+     0.6,
+     1
+    ],
+    [
+     "crash_metal",
+     0.82,
+     0.5,
+     1
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué, chuchoté] Du sperrst dich in einen alten Spind.",
+   "plan": 8,
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     0.8
+    ],
+    [
+     "stinger",
+     0.2,
+     0.6
+    ],
+    [
+     "course_pas",
+     0.3,
+     0.6,
+     0.7
+    ],
+    [
+     "porte_claque",
+     0.82,
+     0.8
+    ],
+    [
+     "haletement",
+     0.55,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Seine klebrigen Schritte kommen näher.",
+   "plan": 9,
+   "hud": "compteur",
+   "compteur": "10 M",
+   "compteur_label": "ABSTAND",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.6,
+     2.6
+    ],
+    [
+     "pas_geant",
+     0.1,
+     0.55,
+     2
+    ],
+    [
+     "coeur",
+     0.3,
+     0.7,
+     3
+    ],
+    [
+     "chair",
+     0.55,
+     0.6,
+     1.6
+    ],
+    [
+     "pas_geant",
+     0.65,
+     0.7,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, angoissé] Dann ist es still. Ist er weg?",
+   "plan": 10,
+   "hud": "compteur",
+   "compteur": "3 M",
+   "compteur_label": "ABSTAND",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "acouphene",
+     0,
+     0.25,
+     2.5
+    ],
+    [
+     "respiration",
+     0.15,
+     0.7,
+     2
+    ],
+    [
+     "coeur",
+     0.55,
+     0.8,
+     2.5
+    ],
+    [
+     "grincement",
+     0.6,
+     0.25,
+     1.2
+    ]
+   ]
+  },
+  {
+   "texte": "[hurlé] Seine Hand bricht durch das Metall, vor deinem Gesicht!",
+   "plan": 11,
+   "sons": [
+    [
+     "porte_claque",
+     0.08,
+     0.9
+    ],
+    [
+     "crash_metal",
+     0.08,
+     0.8,
+     1.2
+    ],
+    [
+     "stinger",
+     0.12,
+     0.8
+    ],
+    [
+     "whoosh",
+     0.55,
+     0.9
+    ],
+    [
+     "chair",
+     0.58,
+     0.9,
+     1.4
+    ],
+    [
+     "haletement",
+     0.6,
+     0.8,
+     1.5
+    ]
+   ],
+   "hud": "compteur",
+   "compteur": "0 M",
+   "compteur_label": "ABSTAND",
+   "compteur_rouge": true
+  },
+  {
+   "texte": "[terrifié] Du fällst, und der Boden verschluckt deine Beine.",
+   "plan": 12,
+   "sons": [
+    [
+     "seisme",
+     0,
+     0.7,
+     2
+    ],
+    [
+     "impact",
+     0.2,
+     0.9
+    ],
+    [
+     "chair",
+     0.25,
+     0.9,
+     1.6
+    ],
+    [
+     "haletement",
+     0.5,
+     0.8,
+     2
+    ],
+    [
+     "griffes",
+     0.55,
+     0.8,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu, à voix basse] Aus der Akte rutscht ein Foto: SCP-096.",
+   "plan": 13,
+   "sons": [
+    [
+     "clic",
+     0.02,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.05,
+     0.5
+    ],
+    [
+     "coeur",
+     0.3,
+     0.8,
+     3
+    ],
+    [
+     "respiration",
+     0.4,
+     0.5,
+     2
+    ],
+    [
+     "riser",
+     0.55,
+     0.45,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu] Augen zu, du zeigst es dem Alten Mann.",
+   "plan": 14,
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.6,
+     2.4
+    ],
+    [
+     "grondement",
+     0.2,
+     0.6,
+     2.2
+    ],
+    [
+     "whoosh",
+     0.22,
+     0.6
+    ],
+    [
+     "chair",
+     0.62,
+     0.5,
+     1.4
+    ],
+    [
+     "coeur",
+     0.62,
+     0.9,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Er sieht hin. In der Ferne weint jemand.",
+   "plan": 15,
+   "sons": [
+    [
+     "acouphene",
+     0,
+     0.3,
+     1.6
+    ],
+    [
+     "whoosh",
+     0.42,
+     0.7
+    ],
+    [
+     "scp096_pleurs",
+     0.5,
+     1.4,
+     3
+    ],
+    [
+     "coeur",
+     0.7,
+     0.6,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Die Wand explodiert: SCP-096 kommt schreiend!",
+   "plan": 16,
+   "sons": [
+    [
+     "porte_claque",
+     0.05,
+     1.0
+    ],
+    [
+     "crash_metal",
+     0.05,
+     1.0
+    ],
+    [
+     "impact",
+     0.08,
+     0.9
+    ],
+    [
+     "course_pas",
+     0.15,
+     0.9,
+     1.4
+    ],
+    [
+     "grondement",
+     0.15,
+     0.8,
+     2
+    ],
+    [
+     "scp096",
+     0.55,
+     1.8,
+     2.5
+    ],
+    [
+     "stinger",
+     0.55,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] SCP-106 verätzt seinen Arm. Es ist ihm egal.",
+   "plan": 17,
+   "sons": [
+    [
+     "chair",
+     0,
+     0.9,
+     1.4
+    ],
+    [
+     "lame",
+     0.1,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.8
+    ],
+    [
+     "coup_poing",
+     0.55,
+     0.9
+    ],
+    [
+     "griffes",
+     0.62,
+     0.7,
+     1.4
+    ],
+    [
+     "coup_poing",
+     0.75,
+     0.8
+    ],
+    [
+     "seisme",
+     0.7,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Der Alte Mann flieht. SCP-096 springt hinterher.",
+   "plan": 18,
+   "sons": [
+    [
+     "scp106_pleurs",
+     0,
+     0.9,
+     2
+    ],
+    [
+     "chair",
+     0.1,
+     0.9,
+     1.6
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.9
+    ],
+    [
+     "impact",
+     0.75,
+     0.8
+    ],
+    [
+     "chair",
+     0.78,
+     1.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[soulagé, à voix basse] Die Pfütze schließt sich. Du bist frei.",
+   "plan": 19,
+   "sons": [
+    [
+     "gouttes",
+     0.05,
+     0.5,
+     1.6
+    ],
+    [
+     "respiration",
+     0.1,
+     0.7,
+     2
+    ],
+    [
+     "whoosh",
+     0.55,
+     0.6
+    ],
+    [
+     "course_pas",
+     0.58,
+     0.7,
+     1.6
+    ],
+    [
+     "haletement",
+     0.58,
+     0.6,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Dann kommt eine weiße Hand heraus… Sieh nicht hin.",
+   "plan": 20,
+   "sons": [
+    [
+     "griffes",
+     0.02,
+     0.7,
+     1.4
+    ],
+    [
+     "whoosh",
+     0.15,
+     0.7
+    ],
+    [
+     "chair",
+     0.3,
+     0.6,
+     1
+    ],
+    [
+     "scp096_pleurs",
+     0.45,
+     1.0,
+     2
+    ],
+    [
+     "coeur",
+     0.6,
+     0.9,
+     2
+    ],
+    [
+     "stinger",
+     0.8,
+     0.8
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "AUGEN ZU",
+   "lampe"
+  ],
+  "B": [
+   "DIE LEITER",
+   "porte"
+  ],
+  "texte": "[tendu] A: Du lässt die Augen zu. B: Du rennst zur Leiter."
+ },
+ "cta": "[sombre, inquiétant] A oder B, in die Kommentare? Die Mehrheit entscheidet, wie es weitergeht. Abonniere… wenn du dich traust.",
+ "titre": "SCP-106 gegen SCP-096… und du bist mittendrin 😱 #shorts",
+ "description": "Das Rad entscheidet, welches SCP dich töten will… und welches dich rettet. Heute Nacht erlebst du es mit deinen eigenen Augen: SCP-106 gegen SCP-096.\n\nA (Augen zu) oder B (zur Leiter)? Stimme in den Kommentaren ab 👇\n\nQuellen: SCP-106 und SCP-096, SCP Foundation (scp-wiki), Lizenz CC BY-SA 3.0. Eigene Geschichte und Zeichnungen.\n\n#horror #scp #scp106 #scp096 #shorts",
+ "volumes": {
+  "effets": 0.36
+ },
+ "youtube": "unlisted",
+ "langue": "de",
+ "choix_titre": "A ODER B?",
+ "choix_ecran": "IN DIE KOMMENTARE"
+}
