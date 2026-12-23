@@ -10,6 +10,7 @@ from max_scp173_loup_garou import statue
 from max_scp049 import medecin
 from max_scp106_loup_garou import vieux
 
+from scp_catalogue import CATALOGUE
 W, H, B = 1080, 1920, 900           # B : côté du buste carré découpé
 # cle -> (couleur de la part, dessin du personnage en très grand, tête vers (540, 700))
 MODELES = {
@@ -18,6 +19,17 @@ MODELES = {
     "scp049": ((34, 104, 112), lambda im: medecin(im, 540, 2150, 1800, face=1, yeux=.9)),
     "scp106": ((70, 108, 60), lambda im: vieux(im, 540, 700 + .845 * 2100, 2100, rire=.8, yeux=.9, aL=(20, 14), aR=(20, 14))),
 }
+
+
+MODELES.update(CATALOGUE)
+
+
+def inscrire(toutes):
+    """ajoute les SCP du catalogue au moteur (nom affiché et dit) ; l'icône empruntée est recouverte par le vrai dessin"""
+    for k in MODELES:
+        if k not in toutes:
+            nom = "SCP-" + k[3:]
+            toutes[k] = (nom, "#%02x%02x%02x" % tuple(int(v * .5) for v in MODELES[k][0]), toutes["scp096"][2], "", nom)
 
 
 def buste(cle):

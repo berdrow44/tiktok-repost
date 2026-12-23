@@ -13,19 +13,24 @@ SPIN = .1
 class Intro:
     def __init__(self, ep):
         self.T, self.S = T, S = ep["tueur"], ep["sauveur"]
-        assert T in HA.TUEURS_OK, f"tueur inconnu : {T} (possibles : {HA.TUEURS_OK})"
-        scp = T in HA.SCP_OK and S in HA.SCP_OK and T != S
-        assert scp or S in HA.SAUVEURS_OK, f"sauveur inconnu : {S} (possibles : {HA.SCP_OK})"
+        import roue_scp
+        roue_scp.inscrire(HA.TOUTES)
+        tous = list(roue_scp.MODELES)
+        scp = T in tous and S in tous and T != S             # SCP contre SCP (23 déc. 2026)
+        assert scp or (T in HA.TUEURS_OK and S in HA.SAUVEURS_OK), f"duel inconnu : {T} / {S} (SCP possibles : {tous})"
         num = int(ep.get("episode", 0))
         self.roues = {}
-        ct = [k for k in HA.HZ.selection_tueurs(num) if k in HA.TUEURS_OK and k != T]
+        ct = [] if scp else [k for k in HA.HZ.selection_tueurs(num) if k in HA.TUEURS_OK and k != T]
         ct = ([T] + ct)[:8]
         random.Random(num).shuffle(ct)
         random.seed(num * 31 + 7)
         self.ct, self.cs = tuple(ct), tuple(HA.SAUVEURS_OK)
-        if scp:                                          # SCP contre SCP : uniquement des SCP sur les deux roues
-            self.ct = self.cs = tuple(HA.SCP_OK)
-        self.f1, self.f2 = HA.fin_angle(ct, T, 4), HA.fin_angle(list(self.cs), S, 3)
+        if scp:                                          # uniquement des SCP : 8 cases par roue, tirées dans tout le catalogue
+            for nom_, cle in (("ct", T), ("cs", S)):
+                l = [cle] + random.sample([k for k in tous if k != cle], 7)
+                random.shuffle(l)
+                setattr(self, nom_, tuple(l))
+        self.f1, self.f2 = HA.fin_angle(list(self.ct), T, 4), HA.fin_angle(list(self.cs), S, 3)
         self.lignes = [("hook", "[chuchoté, inquiétant] Qui veut te tuer… et qui va te sauver ?"),
                        ("rv", f"[effrayé] {HA.TOUTES[T][4]} veut te tuer… {HA.TOUTES[S][4]} veut te protéger.")]
 
