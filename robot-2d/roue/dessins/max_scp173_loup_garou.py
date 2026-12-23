@@ -6,6 +6,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from max2d import *
 import max2d as M
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from horreur_peau import horreur
 from max_scp049 import beton, sol, lampe, d_couloir
 from max_roue_scp096 import loup, neige, debris, lune, ciel, sil
 
@@ -89,6 +91,7 @@ def statue(img, x, y, h, incline=0.0, ombre=0.0, yeux=0.0, griffures=0.0, alpha=
             a, b = (-.13 + k * .055, .68 - k * .01), (-.01 + k * .055, .44 - k * .01); m = (a[0] + (b[0] - a[0]) * griffures, a[1] + (b[1] - a[1]) * griffures); li([a, m], (52, 40, 34), q * .016); li([a, m], (250, 242, 222), q * .004)
     if incline: ims = ims.rotate(incline, Image.BICUBIC, center=(X, Y - q * .1))
     if ombre: a = ims.getchannel("A"); ims = Image.blend(ims, Image.new("RGBA", ims.size, (8, 10, 14, 255)), ombre); ims.putalpha(a)
+    ims = horreur(ims, 173, .7, .9)
     relief(img, ims, x0, y0, h, f, alpha)
     if yeux and not incline:
         for s in (-1, 1): lueur(img, x + s * .056 * h, y - .871 * h, max(8, h * .04), (255, 236, 200), yeux)

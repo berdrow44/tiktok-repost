@@ -12,9 +12,12 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 ## Le format (validé par le créateur)
 
 ### Priorité absolue (demande du créateur, 23 déc. 2026 ; remplace tout ce qui dit le contraire plus bas ou dans la tâche planifiée)
-- **TOUJOURS EN VUE PREMIÈRE PERSONNE.** On ne voit JAMAIS ton personnage (pas de `perso()` pour « toi », ni de face ni de dos) : seulement tes mains, tes jambes quand tu baisses les yeux, ta lampe, tes paupières, et ce que tu vois.
-- **TOUJOURS SCP CONTRE SCP** : le tueur ET le sauveur sont des SCP (les 20 SCP de `scp_catalogue.py` + `roue_scp.MODELES` : 096, 173, 049, 106, 682, 939, 999, 035, 079, 087, 457, 966, 303, 1471, 2521, 3199, 076, 131, 1048, 3008). Les deux roues ne montrent que des SCP. Pas de loup-garou ni d'autre créature. Pour élargir (le créateur en veut beaucoup : en ajouter de temps en temps) : une fonction de buste + une ligne dans `scp_catalogue.CATALOGUE`, rien d'autre. Dans le script de l'épisode, dessiner les 2 SCP EN ENTIER, fidèles à leur buste. Alterner largement les SCP d'un épisode à l'autre. Duel jamais publié, en variant qui gagne.
-- Modèle à copier : `dessins/max_scp106_scp096.py` + `episodes/tests/test_scp106_scp096.json` (fonctions `bras`, `lampe_main`, `marche`, `paupiere`).
+- **MÉLANGE DES POINTS DE VUE, en 3D et en 2D** (remplace « toujours première personne ») : surtout tes yeux (1re personne), plus des plans vus par les yeux du SCP (`oeil_monstre`, « 2e personne »), des plans où on te voit (3e personne, `toi3d`), et des plans 2D (dossier, photo, œil, fentes).
+- **TRÈS NERVEUX** : décor en vraie 3D (`fps3d.py`), la caméra marche, court, se retourne d'un coup, tombe, tremble ; deux à trois images différentes par phrase.
+- **SCP EFFRAYANTS, jamais « dessin animé »** : passer chaque créature par `horreur_peau.horreur`, orbites creuses, crocs irréguliers. Pas de SCP mignon (999, 131) sur les roues.
+- **TOUJOURS SCP CONTRE SCP** : le tueur ET le sauveur sont des SCP (les 20 SCP de `scp_catalogue.py` + `roue_scp.MODELES` : 096, 173, 049, 106, 682, 939, 610, 035, 079, 087, 457, 966, 303, 1471, 2521, 3199, 076, 058, 1048, 3008). Les deux roues ne montrent que des SCP. Pas de loup-garou ni d'autre créature. Pour élargir (le créateur en veut beaucoup : en ajouter de temps en temps) : une fonction de buste + une ligne dans `scp_catalogue.CATALOGUE`, rien d'autre. Dans le script de l'épisode, dessiner les 2 SCP EN ENTIER, fidèles à leur buste. Alterner largement les SCP d'un épisode à l'autre. Duel jamais publié, en variant qui gagne.
+- Modèle à copier : `dessins/max_fps_scp106_scp096.py` + `episodes/tests/test_fps_scp106_scp096.json` (3D : `fps3d.Cam`, `marche`, `vue`, `sprite`).
+- Aperçu vidéo muet avant de publier : `python apercu_video.py <episode.json> <sortie.mp4>`.
 - Source SCP des DEUX créatures dans la description.
 - 2 roues tournent EN MÊME TEMPS : en haut « QUI VEUT TE TUER ? », en bas « QUI VIENT TE SAUVER ? ».
   Le hook et l'annonce sont automatiques (« X veut te tuer… Y veut te protéger. », sans description).
@@ -62,3 +65,4 @@ Chaîne YouTube : Moh_Scar. Objectif : des vues (Shorts). 2 épisodes par jour (
 - 23 déc. 2026 : **tout en première personne** et **toujours SCP contre SCP** (demande du créateur). Les deux roues ne contiennent que des SCP. Vaut aussi pour la vue des Légendes (première personne).
 - 23 déc. 2026 : roues SCP avec les VRAIS dessins (`roue_scp.py`, demande du créateur). Ajouter chaque nouveau SCP dans `roue_scp.MODELES`. Un épisode `"test": true` n'est jamais public ; `"youtube": "unlisted"` l'envoie en non répertorié (seulement quand le créateur le demande, épisode par épisode).
 - 23 déc. 2026 : 20 SCP sur les roues (`scp_catalogue.py`), 8 cases par roue tirées dans le catalogue (demande du créateur : « beaucoup, beaucoup de SCP »).
+- 23 déc. 2026 : vraie 3D nerveuse, mélange 1re / 2e / 3e personne et 2D, SCP rendus effrayants (999 et 131 remplacés par 610 et 058). Demandes du créateur.

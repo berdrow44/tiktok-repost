@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from max2d import *
 import max2d as M
+from horreur_peau import horreur
 from max_scp049 import beton, sol, lampe, d_couloir
 from max_roue_scp096 import loup, debris, sil
 from max_scp173_loup_garou import grand_oeil, paupieres
@@ -101,6 +102,7 @@ def vieux(img, x, y, h, aL=(24, 10), aR=(24, 10), walk=None, rire=.4, tilt=0.0, 
     for u, ln in ((-.03, .06), (.022, .09), (.045, .04)): d.line([B(u, .09), B(u, .09 + ln * (1 + .3 * S(N * 2.4 + u * 90)))], fill=NOIR, width=w1 * 2)
     if incline: ims = ims.rotate(incline, Image.BICUBIC, center=(X, Y - q * .1))
     if ombre: a = ims.getchannel("A"); ims = Image.blend(ims, Image.new("RGBA", ims.size, (8, 10, 12, 255)), ombre); ims.putalpha(a)
+    ims = horreur(ims, 106, .8, .85)
     relief(img, ims, x0, y0, h, f, alpha)
     if yeux and not incline:
         for s in (-1, 1): p = B(s * .030, -.008); lueur(img, p[0] / f + x0, p[1] / f + y0, max(7, h * .028), (255, 236, 190), yeux)

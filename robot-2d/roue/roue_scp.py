@@ -35,8 +35,8 @@ def inscrire(toutes):
 def buste(cle):
     """image carrée B x B : le SCP sur sa couleur, halo derrière la tête"""
     col, dessin = MODELES[cle]
-    im = Image.new("RGB", (W, H), tuple(int(v * .55) for v in col))
-    lueur(im, 540, 700, 620, tuple(min(255, int(v * 1.7)) for v in col), .9)
+    im = Image.new("RGB", (W, H), tuple(int(v * .22) for v in col))
+    lueur(im, 540, 700, 520, tuple(min(255, int(v * 1.25)) for v in col), .7)
     horloge(0.0)
     lumiere(d=(-.4, -.8), rim=(255, 236, 200), sh=(14, 10, 20), ks=.66, kr=.55, cast=.25, co=(12, 14))
     dessin(im)
@@ -50,7 +50,7 @@ def roue(cles, taille):
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     for i, cle in enumerate(cles):
         col = MODELES[cle][0]
-        part = Image.new("RGBA", (S, S), tuple(int(v * .55) for v in col) + (255,))
+        part = Image.new("RGBA", (S, S), tuple(int(v * .22) for v in col) + (255,))
         k = int(R * min(1.04, 1.04 * seg / 90))
         b = buste(cle).resize((k, k), Image.LANCZOS)
         fm = Image.new("L", (k, k), 0); ImageDraw.Draw(fm).rectangle([int(k * .10), 0, int(k * .90), k], fill=255)

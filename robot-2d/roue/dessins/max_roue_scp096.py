@@ -6,6 +6,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from max2d import *
 import max2d as M
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from horreur_peau import horreur
 from max_scp049 import beton, masque_flou, d_couloir
 
 S = math.sin
@@ -125,7 +127,7 @@ def scp096(img, x, y, h, aL=(8, 3), aR=(8, 3), walk=None, jaw=0.0, tilt=0.0, inc
     [d.line([B(s * .030, -.055), B(s * .044, -.030), B(s * .040, -.012)], fill=shade_of(PEAU, .14), width=w1 * 2, joint="curve") for s in (-1, 1)]
     if mains: out = {s: bras(s, None) for s in (-1, 1)}
     if sac > 0: poser_sac(d, B, q, 1 - sac, N)
-    pose_calque(img, ims, (X, Y), x0, y0, h, f, incline, ombre, alpha); out["tete"] = (hx / f + x0, hy / f + y0); return out
+    ims = horreur(ims, 96, 1.0, .9); pose_calque(img, ims, (X, Y), x0, y0, h, f, incline, ombre, alpha); out["tete"] = (hx / f + x0, hy / f + y0); return out
 TOILE = (166, 132, 88)
 def poser_sac(d, B, q, haut, N):         # sac en toile de jute, haut = 0 (posé) .. 1 (au-dessus de la tête)
     v = -haut * .20; g = .006 * S(N * 4); w1 = max(1, int(q * .0025)); p = [(-.060, .100 + v), (-.074, .04 + v), (-.070, -.05 + v), (-.040 + g, -.100 + v), (.036 + g, -.104 + v), (.072, -.05 + v), (.074, .04 + v), (.060, .100 + v), (.03, .108 + v), (0, .098 + v), (-.03, .110 + v)]; d.polygon([B(*z) for z in p], fill=TOILE)

@@ -4,6 +4,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from max2d import *
 import max2d as M
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from horreur_peau import horreur
 
 FROID = (.72, .92, 1.0); CHAUD = (1.0, .82, .56); OS = (222, 212, 186); ROBE = (40, 36, 48); CUIR = (52, 46, 54); LAITON = (190, 146, 74)
 
@@ -131,7 +134,7 @@ def medecin(img, x, y, h, face=-1, aL=(10, 4), aR=(10, 4), alpha=1.0, ombre=0.0,
     if ombre:
         a = ims.getchannel("A"); ims = Image.blend(ims, Image.new("RGBA", ims.size, (8, 10, 13, 255)), ombre); ims.putalpha(a)
     if sac: sacoche_petite(ims, (m[face][0] - x0) * f, (m[face][1] - y0) * f + q * .03, q * .17)
-    relief(img, ims, x0, y0, h, f, alpha)
+    ims = horreur(ims, 49, .25, .7); relief(img, ims, x0, y0, h, f, alpha)
     if yeux:
         for u in (-.026, .034): lueur(img, x + face * (.006 + u) * h, y - h * .895, max(8, h * .05), (150, 220, 190), .75 * yeux)
     return {"g": m[-1], "d": m[1], "tete": (x, y - h * .885), "verre": h * .0265}
