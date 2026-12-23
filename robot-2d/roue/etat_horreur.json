@@ -376,7 +376,12 @@
     ],
     "texte": "[tendu] A : tu fuis dans la cuve. B : tu lances l'acide."
    },
-   "duree": 24.7
+   "duree": 24.7,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }
