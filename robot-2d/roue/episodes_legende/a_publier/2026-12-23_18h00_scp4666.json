@@ -1,0 +1,424 @@
+{
+ "creature": "scp4666",
+ "dessins": "dessins/max_scp4666.py",
+ "visibilite": "public",
+ "titre": "Si un vieillard immense fixe ta maison à Noël… compte SURTOUT les nuits 🎄😱 SCP-4666 #shorts",
+ "description": "SCP-4666, l'Homme de Yule. Chaque hiver, pendant douze nuits, du 21 décembre au 1er janvier, il choisit une ferme isolée sous la neige où vit un enfant. Sept nuits, il regarde la maison. Puis on entend ses pas sur le toit. La douzième nuit, il emporte l'enfant dans son sac.\n\nTu es agent de la Fondation à Hoonah, en Alaska, la douzième nuit. Dans la ferme dort Lili, six ans…\n\nEt toi : A (tu cours après le sac) ou B (tu appelles l'équipe) ? Réponds A ou B en commentaire, le plus voté décide de la suite !\n\n#scp #scp4666 #legende #horreur #noel #creepypasta #shorts",
+ "plans": [
+  {
+   "texte": "[chuchoté, inquiétant] À Noël, si un vieillard fixe ta maison… compte les nuits.",
+   "sons": [
+    [
+     "grincement",
+     0.3,
+     0.12,
+     1.4
+    ],
+    [
+     "lame",
+     0.55,
+     0.05,
+     0.8
+    ]
+   ],
+   "plan": 0
+  },
+  {
+   "texte": "[sombre] Tu es agent de la Fondation. Dossier : SCP-4666.",
+   "sons": [
+    [
+     "impact",
+     0.5,
+     0.2
+    ]
+   ],
+   "plan": 1
+  },
+  {
+   "texte": "[à voix basse] On l'appelle l'Homme de Yule.",
+   "son": "whoosh",
+   "plan": 2
+  },
+  {
+   "texte": "[sombre] Chaque hiver, il revient douze nuits.",
+   "sons": [
+    [
+     "lame",
+     0.5,
+     0.06,
+     0.9
+    ]
+   ],
+   "plan": 3
+  },
+  {
+   "texte": "[inquiet] Il choisit une ferme isolée, avec un enfant.",
+   "sons": [
+    [
+     "pas_geant",
+     0.52,
+     0.18,
+     1.2
+    ]
+   ],
+   "plan": 4
+  },
+  {
+   "texte": "[chuchoté] Sept nuits, l'enfant le voit regarder la maison.",
+   "son": "coeur",
+   "plan": 5
+  },
+  {
+   "texte": "[tendu] Puis, quatre nuits, des pas lourds sur le toit.",
+   "sons": [
+    [
+     "pas_geant",
+     0.12,
+     0.3,
+     1.0
+    ],
+    [
+     "pas_geant",
+     0.42,
+     0.3,
+     1.0
+    ],
+    [
+     "pas_geant",
+     0.72,
+     0.3,
+     1.0
+    ]
+   ],
+   "plan": 6
+  },
+  {
+   "texte": "[terrifié, chuchoté] La douzième nuit, il emporte l'enfant dans un sac.",
+   "sons": [
+    [
+     "stinger",
+     0.05,
+     0.18
+    ],
+    [
+     "scp4666_pleurs",
+     0.55,
+     0.5,
+     2.0
+    ]
+   ],
+   "plan": 7
+  },
+  {
+   "texte": "[sombre] Ce soir, c'est la douzième nuit. Hoonah, en Alaska.",
+   "sons": [
+    [
+     "pas_asphalte",
+     0.05,
+     0.15,
+     2.0
+    ]
+   ],
+   "plan": 8
+  },
+  {
+   "texte": "[à voix basse] Dans la ferme dort Lili, six ans.",
+   "sons": [
+    [
+     "grincement",
+     0.1,
+     0.15,
+     1.5
+    ]
+   ],
+   "plan": 9
+  },
+  {
+   "texte": "[tendu] Caméra thermique : une silhouette immense, à un kilomètre.",
+   "hud": "compteur",
+   "compteur": "1 KM",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "gresillement",
+     0.05,
+     0.12,
+     1.5
+    ]
+   ],
+   "plan": 10
+  },
+  {
+   "texte": "[inquiet] Elle ne dégage aucune chaleur.",
+   "son": "coeur",
+   "plan": 11
+  },
+  {
+   "texte": "[paniqué] Une seconde après : cent mètres.",
+   "hud": "compteur",
+   "compteur": "100 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": false,
+   "sons": [
+    [
+     "impact",
+     0.25,
+     0.35
+    ],
+    [
+     "stinger",
+     0.25,
+     0.2
+    ]
+   ],
+   "plan": 12
+  },
+  {
+   "texte": "[sombre] Deux mètres trente. Squelettique. Pieds nus dans la neige.",
+   "sons": [
+    [
+     "scp4666",
+     0.05,
+     0.35,
+     2.5
+    ],
+    [
+     "pas_geant",
+     0.6,
+     0.2,
+     1.4
+    ]
+   ],
+   "plan": 13
+  },
+  {
+   "texte": "[tendu] Ton équipe tire. Il a déjà disparu.",
+   "sons": [
+    [
+     "impact",
+     0.08,
+     0.3
+    ],
+    [
+     "impact",
+     0.18,
+     0.3
+    ],
+    [
+     "impact",
+     0.28,
+     0.3
+    ],
+    [
+     "impact",
+     0.38,
+     0.3
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.25
+    ]
+   ],
+   "plan": 14
+  },
+  {
+   "texte": "[chuchoté] En 2018, on a retrouvé une enfant enlevée.",
+   "sons": [
+    [
+     "parasites_tel",
+     0.5,
+     0.12,
+     2.0
+    ]
+   ],
+   "plan": 15
+  },
+  {
+   "texte": "[à voix basse] Sur la vidéo, elle chuchote.",
+   "sons": [
+    [
+     "parasites_tel",
+     0,
+     0.08,
+     1.4
+    ],
+    [
+     "scp4666_pleurs",
+     0.55,
+     0.3,
+     1.5
+    ]
+   ],
+   "plan": 16
+  },
+  {
+   "texte": "[terrifié, chuchoté] « Quand on ne fait plus les jouets… on devient un jouet. »",
+   "son": "coeur",
+   "sons": [
+    [
+     "stinger",
+     0.5,
+     0.18
+    ]
+   ],
+   "plan": 17
+  },
+  {
+   "texte": "[paniqué] Dix mètres. Des pas sur le toit, au-dessus de Lili.",
+   "hud": "compteur",
+   "compteur": "10 M",
+   "compteur_label": "DISTANCE",
+   "compteur_rouge": true,
+   "sons": [
+    [
+     "pas_geant",
+     0.3,
+     0.3,
+     1.0
+    ],
+    [
+     "pas_geant",
+     0.55,
+     0.3,
+     1.0
+    ],
+    [
+     "pas_geant",
+     0.8,
+     0.3,
+     1.0
+    ]
+   ],
+   "plan": 18
+  },
+  {
+   "texte": "[à voix basse, essoufflé] Tu montes l'escalier. Tu ouvres sa chambre.",
+   "sons": [
+    [
+     "haletement",
+     0.0,
+     0.15,
+     2.0
+    ],
+    [
+     "grincement",
+     0.62,
+     0.25,
+     1.4
+    ]
+   ],
+   "plan": 19
+  },
+  {
+   "texte": "[soulagé, chuchoté] Lili dort. Tu la prends dans tes bras.",
+   "plan": 20
+  },
+  {
+   "texte": "[inquiet, chuchoté] Elle est légère. Trop légère. Elle ne respire pas.",
+   "son": "coeur",
+   "plan": 21
+  },
+  {
+   "texte": "[terrifié, chuchoté] C'est une poupée de bois, avec son visage.",
+   "son": "jumpscare",
+   "son_a": 0.55,
+   "plan": 22
+  },
+  {
+   "texte": "[tremblant] Dehors, dans la neige, il s'éloigne avec un sac qui pleure.",
+   "sons": [
+    [
+     "scp4666_pleurs",
+     0.2,
+     0.6,
+     3.0
+    ]
+   ],
+   "plan": 23
+  }
+ ],
+ "fin": {
+  "texte": "[sombre, inquiétant] Douze nuits par an. Et cette année… elles ont commencé.",
+  "plan": 24,
+  "sons": [
+   [
+    "lame",
+    0.6,
+    0.05,
+    0.9
+   ]
+  ]
+ },
+ "choix": {
+  "texte": "[tendu, à voix basse] Et toi ? A : tu cours après le sac. B : tu appelles l'équipe.",
+  "A": [
+   "SUIVRE LE SAC",
+   "course"
+  ],
+  "B": [
+   "APPELER",
+   "telephone"
+  ]
+ },
+ "cta": "[sombre] A ou B, en commentaire ? Et abonne-toi… si t'oses.",
+ "cta_ecran": [
+  [
+   "QUELLE LÉGENDE",
+   [
+    255,
+    255,
+    255
+   ],
+   520
+  ],
+  [
+   "AU PROCHAIN",
+   [
+    255,
+    215,
+    0
+   ],
+   650
+  ],
+  [
+   "ÉPISODE ?",
+   [
+    255,
+    215,
+    0
+   ],
+   780
+  ],
+  [
+   "DIS-LE EN COMMENTAIRE",
+   [
+    255,
+    255,
+    255
+   ],
+   1400
+  ]
+ ],
+ "corrections": {
+  "4666": "4666",
+  "scp-4666": "SCP-4666",
+  "scp4666": "SCP-4666",
+  "scp-4666.": "SCP-4666.",
+  "4 666": "4666",
+  "hounah": "Hoonah",
+  "houna": "Hoonah",
+  "houna,": "Hoonah,",
+  "hoona": "Hoonah",
+  "hoona,": "Hoonah,",
+  "yul": "Yule",
+  "yul.": "Yule.",
+  "youl": "Yule",
+  "youle.": "Yule.",
+  "yule.": "Yule.",
+  "lily": "Lili",
+  "lily.": "Lili.",
+  "lily,": "Lili,"
+ }
+}
