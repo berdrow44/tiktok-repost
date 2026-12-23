@@ -2,7 +2,8 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fps_outils import *
-F.TL = lambda s: {"SECTEUR 106": "SECTEUR 966"}.get(s, s)
+from langue import L as TL
+F.TL = lambda s: TL({"SECTEUR 106": "SECTEUR 966"}.get(s, s))
 H9 = 1.95
 def m966(t, v=0, **k): return Z.sprite(Z.scp966, "966", t, v, **k)
 ECRAN = (150, 560, 930, 1130)
@@ -22,7 +23,7 @@ def double(c, t, sprites, dy=0, bat=.7, allume=1.0):
     a, f = F._rend(c, t, (), F.RW, F.RH); vide = Image.fromarray(a); ir = vide.copy(); F._colle(ir, c, f, t, sprites)
     img = assombrir(vide.resize((W, H), Image.BICUBIC), .25); x0, y0, x1, y1 = ECRAN
     ims, d, P = calque(0, 300, W, 2800, 1.0, (30, 32, 36)); chaud()
-    d.rounded_rectangle([*P(x0 - 46, y0 - 50 + dy), *P(x1 + 46, y1 + 60 + dy)], 40, fill=(34, 36, 41)); d.rounded_rectangle([*P(x0 - 14, y0 - 14 + dy), *P(x1 + 14, y1 + 14 + dy)], 14, fill=(8, 9, 11)); d.text(P(540, y1 + 37 + dy), "INFRAROUGE", font=police(26), fill=(150, 156, 160), anchor="mm"); relief(img, ims, 0, 300, 600, 1.0)
+    d.rounded_rectangle([*P(x0 - 46, y0 - 50 + dy), *P(x1 + 46, y1 + 60 + dy)], 40, fill=(34, 36, 41)); d.rounded_rectangle([*P(x0 - 14, y0 - 14 + dy), *P(x1 + 14, y1 + 14 + dy)], 14, fill=(8, 9, 11)); d.text(P(540, y1 + 37 + dy), TL("INFRAROUGE"), font=police(26), fill=(150, 156, 160), anchor="mm"); relief(img, ims, 0, 300, 600, 1.0)
     e = infra(ir.resize((W, H), Image.BICUBIC).crop((x0, y0, x1, y1)), t); e = Image.blend(Image.new("RGB", e.size, (4, 8, 6)), e, allume); texte_cam(ImageDraw.Draw(e), t, 0, 0, x1 - x0, y1 - y0, bat); img.paste(e, (x0, int(y0 + dy))); lueur(img, 540, 850 + dy, 620, (90, 220, 130), .13 * allume)
     for s in (-1, 1): bras(img, (540 + s * 455, 1130 + dy + 6 * S(t * 23 + s)), (540 + s * 640, 2350), 165, .8)
     return img
@@ -72,7 +73,7 @@ def v_buee(t, e, u):
     img.paste((214, 226, 232), (0, 0), m.filter(ImageFilter.GaussianBlur(38))); return secoue(torche(img, t), t, 18 * pic(u, .1, .1))
 def v_montre(t, e, u):                  # ta montre : 03:17
     c = F.marche(F.Cam(z=2.4, tangage=-.42), t, .3, .6); img = flou(F.vue(c, t), 7); chaud(); y = 1080 + 700 * (1 - vite(u, 0, .3)) + 10 * S(t * 3); bras(img, (170, y - 40), (1500, y + 620), 330); ims, d, P = calque(0, 300, W, H, 1.0, (26, 28, 32))
-    q = [(430, y - 130), (730, y - 10), (640, y + 250), (330, y + 120)]; d.polygon([P(*p) for p in ((380, y - 330), (560, y - 260), (300, y + 420), (130, y + 330))], fill=(28, 28, 32)); d.rounded_rectangle([*P(180, y - 110), *P(560, y + 170)], 50, fill=(52, 54, 60)); d.rounded_rectangle([*P(212, y - 78), *P(528, y + 138)], 28, fill=(8, 26, 18)); d.text(P(370, y + 14), "03:17", font=police(92), fill=(120, 255, 160), anchor="mm"); d.text(P(370, y + 96), "JOUR 5", font=police(34), fill=(80, 190, 120), anchor="mm"); relief(img, ims, 0, 300, 500, 1.0); lueur(img, 370, y + 20, 260, (90, 230, 140), .3); return paupiere(img, .25 + .5 * vite(u, .7, 1))
+    q = [(430, y - 130), (730, y - 10), (640, y + 250), (330, y + 120)]; d.polygon([P(*p) for p in ((380, y - 330), (560, y - 260), (300, y + 420), (130, y + 330))], fill=(28, 28, 32)); d.rounded_rectangle([*P(180, y - 110), *P(560, y + 170)], 50, fill=(52, 54, 60)); d.rounded_rectangle([*P(212, y - 78), *P(528, y + 138)], 28, fill=(8, 26, 18)); d.text(P(370, y + 14), "03:17", font=police(92), fill=(120, 255, 160), anchor="mm"); d.text(P(370, y + 96), TL("JOUR 5"), font=police(34), fill=(80, 190, 120), anchor="mm"); relief(img, ims, 0, 300, 500, 1.0); lueur(img, 370, y + 20, 260, (90, 230, 140), .3); return paupiere(img, .25 + .5 * vite(u, .7, 1))
 def v_vide(t, e, u):                    # tu balaies à gauche, à droite : personne
     l = -.9 * vite(u, .05, .3) + 1.7 * vite(u, .5, .75); return torche(F.vue(F.marche(F.Cam(z=3.0 + .6 * e, lacet=l), t, .6, .5), t, flou_lacet=.3 * (pic(u, .17, .1) + pic(u, .62, .1))), t)
 def griffures(img, t, k):               # quatre entailles s'ouvrent toutes seules dans le sol
@@ -96,7 +97,7 @@ def portrait():
     z = Image.new("RGB", (W, H), (70, 74, 70)); froid(); Z.scp966(z, 540, 3500, 2900, gueule=.6); return z.crop((180, 420, 900, 1290)).resize((430, 520), Image.LANCZOS)
 def v_dossier(t, e, u):
     img = assombrir(flou(une_fois("dos", lambda: F.vue(F.Cam(z=2.0, tangage=-.3), 1.0)), 9), .3); chaud(); y = 900 * (1 - vite(e, 0, .35)) + 8 * S(t * 3); ims, d, P = calque(60, 100, 1020, 1900, 1.0); q = lambda pts, c: d.polygon([P(a, b + y) for a, b in pts], fill=c); tx = lambda yy, s, z, c=(40, 34, 32): d.text(P(545, yy + y), s, font=police(z), fill=c, anchor="mm")
-    q([(160, 420), (920, 400), (942, 1500), (180, 1530)], (196, 158, 96)); q([(206, 470), (880, 454), (896, 1460), (222, 1480)], (236, 230, 212)); tx(550, "FONDATION SCP", 40); tx(655, "SCP-966", 106, (150, 30, 26)); tx(755, "VOLEUR DE SOMMEIL", 42); ph = ImageOps.colorize(une_fois("p966", portrait).convert("L"), (4, 12, 8), (220, 250, 222)); ims.paste(ph, tuple(int(v) for v in P(330, 805 + y))); tx(1390, "INVISIBLE", 62, (150, 30, 26)); relief(img, ims, 60, 100, 900, 1.0)
+    q([(160, 420), (920, 400), (942, 1500), (180, 1530)], (196, 158, 96)); q([(206, 470), (880, 454), (896, 1460), (222, 1480)], (236, 230, 212)); tx(550, TL("FONDATION SCP"), 40); tx(655, "SCP-966", 106, (150, 30, 26)); tx(755, TL("VOLEUR DE SOMMEIL"), 42); ph = ImageOps.colorize(une_fois("p966", portrait).convert("L"), (4, 12, 8), (220, 250, 222)); ims.paste(ph, tuple(int(v) for v in P(330, 805 + y))); tx(1390, TL("INVISIBLE"), 62, (150, 30, 26)); relief(img, ims, 60, 100, 900, 1.0)
     for s in (-1, 1): bras(img, (540 + s * 440, 1500 + y), (540 + s * 640, 2400), 150)
     return cam(img, t, 1.0 + .35 * vite(u, .45, .62), (545, 1080))
 def v_sommeil(t, e, u):                 # il te regarde lutter : tes paupières tombent
