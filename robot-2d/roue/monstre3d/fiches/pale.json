@@ -1,0 +1,37 @@
+{
+ "note": "Grand corps blanc sans nez ni cheveux, yeux noirs vides : The Rake, SCP-096, homme pâle, voleur de visage",
+ "peau": [
+  0.74,
+  0.72,
+  0.7
+ ],
+ "peau2": [
+  0.5,
+  0.5,
+  0.54
+ ],
+ "nez": false,
+ "tete": [
+  0.92,
+  0.96,
+  1.12
+ ],
+ "oeil_taille": 1.12,
+ "iris": false,
+ "bouche": [
+  0.3,
+  0.02,
+  0.03
+ ],
+ "dents": 0.8,
+ "habit": [
+  0.6,
+  0.585,
+  0.57
+ ],
+ "habit2": [
+  0.34,
+  0.33,
+  0.36
+ ]
+}

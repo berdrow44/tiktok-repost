@@ -1,0 +1,49 @@
+{
+ "note": "Femme aux longs cheveux noirs, robe blanche : Samara, La Llorona, Dame blanche, Kayako, Hachishakusama",
+ "peau": [
+  0.66,
+  0.68,
+  0.7
+ ],
+ "peau2": [
+  0.4,
+  0.45,
+  0.52
+ ],
+ "tete": [
+  0.84,
+  0.9,
+  1.04
+ ],
+ "nez": false,
+ "iris": [
+  0.85,
+  0.88,
+  0.95
+ ],
+ "iris_lueur": 1.4,
+ "iris_taille": 0.7,
+ "cheveux": [
+  0.01,
+  0.009,
+  0.012
+ ],
+ "cheveux_long": 2.1,
+ "cheveux_devant": true,
+ "bouche": [
+  0.16,
+  0.01,
+  0.02
+ ],
+ "dents": 0.75,
+ "habit": [
+  0.6,
+  0.6,
+  0.62
+ ],
+ "habit2": [
+  0.3,
+  0.32,
+  0.36
+ ]
+}

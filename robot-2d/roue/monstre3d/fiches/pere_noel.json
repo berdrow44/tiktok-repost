@@ -1,0 +1,40 @@
+{
+ "note": "Père Noël monstre (essai du 24 déc. 2026, validé : « exceptionnel »)",
+ "bonnet": [
+  0.36,
+  0.018,
+  0.022
+ ],
+ "col": [
+  0.5,
+  0.46,
+  0.38
+ ],
+ "barbe": [
+  0.62,
+  0.59,
+  0.5
+ ],
+ "sourcils": [
+  0.62,
+  0.59,
+  0.5
+ ],
+ "lueur": [
+  0.25,
+  1,
+  0.42
+ ],
+ "lueur_force": 260,
+ "habit": [
+  0.34,
+  0.017,
+  0.02
+ ],
+ "habit2": [
+  0.07,
+  0.008,
+  0.012
+ ],
+ "ceinture": true
+}
