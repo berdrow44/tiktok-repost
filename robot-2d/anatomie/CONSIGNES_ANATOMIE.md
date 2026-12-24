@@ -10,6 +10,10 @@ LE FORMAT (choix du créateur, 24 déc. 2026)
 - Voix : celle qui crie, choisie par le créateur AVEC son accent. voix.py s'en occupe, ne change ni la voix ni la vitesse. Aucun blanc.
 - Créatures IMPRESSIONNANTES et belles : prends celles de la bibliothèque, elles sont déjà faites. Jamais goofy.
 - Attaques propres : le prédateur vient de côté, mord le flanc, ne traverse jamais le corps et n'attaque jamais l'arrière. Pas de sang, pas de cruauté : c'est une expérience de dessin animé.
+- LE RENDU (comparé image par image à la vidéo de référence, 406 500 vues) : plein jour, ciel bleu, sol clair couleur sable, muscles rouges lisses et brillants, os ivoire, gros yeux noirs du squelette. moteur.py et animaux.py le font déjà : ne change ni les matières, ni la lumière. Préfère les décors de jour (desert, ville, jurassique, neige, foret) ; ville_nuit et volcan sont sombres, à garder pour de rares vidéos.
+- LE CADRAGE : la créature remplit au moins la moitié de la hauteur (ou toute la largeur si elle est couchée), jamais petite au milieu d'un grand vide. Pendant les 3 premières secondes, sa tête reste sous 25 % de la hauteur, car le titre et le compteur sont au-dessus.
+- LE DÉBUT : la transformation commence dès la première image, pas après une seconde d'attente. LA FIN est forte : la vraie créature écrase ou attaque quelque chose, puis gros plan, rugissement, elle fonce sur la caméra.
+- Une jauge qui est dangereuse quand elle est pleine (chaleur, poison, pression) prend "danger": "haut" : elle est rouge en haut, verte en bas.
 - La première image est déjà intéressante, et la première catastrophe arrive avant 2 secondes. Aucun plan de plus de 2,5 secondes sans vrai changement à l'image. La tête de l'animal reste dans le cadre.
 
 ÉTAPES
@@ -25,7 +29,7 @@ LE FORMAT (choix du créateur, 24 déc. 2026)
 4. SCÈNE dans episodes/<nom>/scene.py : copie les premières lignes du modèle kaiju, puis decor("…"), K = Animal("…", taille), un plan(i, u, e, t) par phrase, et lancer(plan). NE SCULPTE PAS de créature : choisis-la.
 - pose() fait tout : couche="os" / "muscle" / "peau" ; cache=("plaques", …) enlève une pièce (print(K.pieces()) donne la liste) ; etire={"queue": (longueur, grosseur)} raccourcit, allonge ou grossit une partie ((.01, .01) la fait disparaître) ; plie={"trompe": (haut-bas, gauche-droite)} ; marche, gueule, tete, cou, queue, nage, aile ; plat (écrasé), penche (basculé), ou et cap (position, direction).
 - Les parties s'appellent corps, cou, queue, avg / avd (devant ou bras), arg / ard (derrière), aileg / ailed, trompe, brasa…brash (kraken), coub / couc (autres cous de l'hydre et du cerbère), jambeag… (araignée).
-- decor() : jurassique, volcan, ville, mer, neige, desert, foret. Une seule fois, hors de plan(). mosasaure et megalodon : decor("mer"), nage=1, marche=0.
+- decor() : jurassique, volcan, ville (de jour), ville_nuit, mer, neige, desert, foret. Une seule fois, hors de plan(). mosasaure et megalodon : decor("mer"), nage=1, marche=0.
 - Attaquant : crée une deuxième créature avec Animal() (t_rex contre triceratops, mosasaure contre megalodon…). Pour la cacher : B.pose(t, cache=B.pieces()). Deux créatures au plus, pour ne pas ralentir. Le renard ne sert plus.
 - marque("nom", point) place les étoiles des chocs, K.point("tete") donne la position de la tête, volent(ECL, …) fait voler des os. Tu peux ajouter des pièces dans ta scène avec K.ajoute(piece, couche, formes, matière, os), sans modifier animaux.py ni moteur.py.
 - La caméra reste entre y = -5.8 et y = -1.5, et la créature près de y = 0.

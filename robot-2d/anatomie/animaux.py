@@ -44,6 +44,8 @@ def mc(nom, rug=.8, bosse=.25, ech=30, spec=.25, vor=False):      # matière qui
     if nom not in _M: _M[nom] = mat(nom, (.5, .5, .5), None, ech, rug, bosse, spec=spec, vor=vor, motif=True)
     return _M[nom]
 def uni(c, rug=.5, bosse=.15, spec=.5): return _M.setdefault((c, rug, bosse), mat("uni", c, tuple(x * .65 for x in c), 9, rug, bosse, spec=spec))
+def fibre(P, m):                                         # muscle debout : les fibres montent ; muscle couché : elles vont de la tête à la queue
+    P = _p4(P); d = V(P[-1][:3]) - V(P[0][:3]); return ({MUS: MUZ, CHAIR: CHAIZ}[m]) if abs(d.z) > max(abs(d.x), abs(d.y)) else m
 def mel(a, b, k): k = min(1, max(0, k)); return tuple(x + (y - x) * k for x, y in zip(a, b))
 
 # ---------------- robes ----------------
@@ -125,7 +127,7 @@ class Animal:
     # -- tronc et cou
     def _corps(self):
         F = self.F; ey = F.get("large", .85); Q = courbe(F["corps"], 8); n = len(Q)
-        self.ajoute("chair", "muscle", [tube(F["corps"], 8, 110, ey, F.get("faisceaux", 30), .085, .90)], CHAIR, seuls=["corps"])
+        self.ajoute("chair", "muscle", [tube(F["corps"], 8, 110, ey, F.get("faisceaux", 30), .085, .90)], fibre(F["corps"], CHAIR), seuls=["corps"])
         mou = F.get("sans_os"); L = []; dv = max(1, n // F.get("vertebres", 15)); r_ = max(r for _, r in Q)
         for i in range(0, n, dv): c, r = Q[i]; h = dos(Q, i); p = c + h * r * .90; e = .10 * r_ + .02; L += [ell(p, (e, e, e), nu=14, nv=10), fus(p, p + h * e * 1.9, [(0, e * .5), (1, e * .28)], 10), osl(p + V((0, -e * 2, 0)), p + V((0, e * 2, 0)), e * .28)]
         if not mou: self.ajoute("colonne", "os", L, OS, seuls=["corps"])
@@ -137,7 +139,7 @@ class Animal:
         if nc: self.ajoute("cotes", "os", L, OS, seuls=["corps"])
         for k in ("cou", "queue") + tuple(F.get("chaines", {})):
             if k not in self.chaines: continue
-            P = self.chaines[k]; Q = courbe(P, 6); self.ajoute(k, "muscle", [tube(P, 6, 60, 1, 14, .11, .80)], MUS, seuls=[k])
+            P = self.chaines[k]; Q = courbe(P, 6); self.ajoute(k, "muscle", [tube(P, 6, 60, 1, 14, .11, .80)], fibre(P, MUS), seuls=[k])
             if mou or k in F.get("mous", ()): continue
             L = []; pas = 0; prec = None
             for iq, (c, r) in enumerate(Q):
@@ -154,7 +156,7 @@ class Animal:
             P = _p4(self.chaines[k]); B = self.C[k]; n = len(B); L = []; av = k[0:2] == "av"
             for i in range(n):
                 p, q = V(P[i][:3]), V(P[i + 1][:3]); r = (P[i][3] + P[i + 1][3]) / 2; self.ajoute(k, "os", [osl(p, q, r * .40 + .008)], OS, B[i])
-                if i < n - 1 or n < 3: self.ajoute(k, "muscle", faisceau(p.lerp(q, -.12), p.lerp(q, .96), max(P[i][3], r) * .78, 6), MUS, B[i])
+                if i < n - 1 or n < 3: self.ajoute(k, "muscle", faisceau(p.lerp(q, -.12), p.lerp(q, .96), max(P[i][3], r) * .78, 6), fibre([P[i], P[i + 1]], MUS), B[i])
                 else: self.ajoute(k, "muscle", [chaine([p + V((x * r * .45, y * r * .45, 0)), p.lerp(q, .5) + V((x * r * .5, y * r * .5, 0)), q + V((x * r * .4, y * r * .4, 0))], [r * .10, r * .17, r * .10], 8) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))], TEND, B[i])
             s = -1 if k[2] == "g" else 1; c = V(P[0][:3]); r = P[0][3]
             self.ajoute(k, "os", [ell(c + V((-.1 * r, -s * r * .35, r * .45)), (r * .75, r * .20, r * .80), (0, -.35 if av else .5, 0))], OS, self._pres(c)); self._pied(k, V(P[-1][:3]), P[-1][3], B[-1], s)
@@ -186,6 +188,7 @@ class Animal:
         A_("tete", "os", [ell(c, (R_ * .92, R_ * .80 * lg, R_ * .80)), osl((R_ * .1, -R_ * .72 * lg, -.1 * R_), (R_ * 1.3, -R_ * .60 * lg, -.12 * R_), R_ * .11), osl((R_ * .1, R_ * .72 * lg, -.1 * R_), (R_ * 1.3, R_ * .60 * lg, -.12 * R_), R_ * .11)] + ([] if bec else [fus((R_ * .8, 0, zm + .1 * R_), (x1, 0, zm), [(0, m0 * .92), (.5, (m0 + m1) * .40), (.92, m1 * .80), (1, m1 * .45)], 20)]), CHAIR if F.get("sans_os") else OS, voxel=R_ * .07, lisse=4)
         for s in (-1, 1):
             o = V((ox, s * oy, oz)); cp = V((R_ * .62, 0, R_ * .12)); q = o - cp; v = math.sqrt((q.x / 1.02) ** 2 + (q.y / (.95 * lg)) ** 2 + (q.z / .95) ** 2) / R_; o = cp + q * (.95 / v if v < .95 else 1); d = V((T_.get("regard", .40), s * .90, .10)).normalized(); A_("yeux", "commun", [ell(o - d * or_ * .15, (or_ * 1.12,) * 3)], BRUN); A_("yeux", "commun", [ell(o + d * or_ * .24, (or_ * .93,) * 3, nu=30, nv=20)], uni(T_["iris"], .1, .02, .9) if "iris" in T_ else IRIS); A_("yeux", "commun", [ell(o + d * or_ * .46, (or_ * .75,) * 3, nu=30, nv=20)], NOIR)
+            A_("tete", "os", [ell(o + d * or_ * .10, (or_ * 1.42,) * 3, nu=30, nv=20)], NOIR); A_("tete", "os", [ell(o + (d + V((.10, 0, .55))).normalized() * or_ * 1.50, (or_ * .20,) * 3, nu=12, nv=8)], ECLAT)      # squelette : gros œil noir brillant
             u_ = d.cross(V((0, 0, 1))).normalized() * -s; A_("yeux", "commun", [ell(o + (d + u_ * a * .6 + V((0, 0, b * .8))).normalized() * or_ * 1.19, (or_ * g,) * 3, nu=12, nv=8) for a, b, g in ((.34, .42, .21), (-.34, -.30, .10))], ECLAT)
             if T_.get("mechant"): A_("tete", "peau", [ell(o + V((.10 * or_, -s * .10 * or_, or_ * .95)), (or_ * 1.9, or_ * .95, or_ * .55), (0, .38, s * -.25))], uni(T_.get("paupiere", mel(F["couleur"], (0, 0, 0), .35)), .7, .4))
             if not T_.get("sans_paupiere"): A_("tete", "peau", [ell(o + V((-.02 * R_, 0, or_ * .50)), (or_ * 1.28, or_ * .86, or_ * .72), (s * -.30, .12, 0))], uni(T_.get("paupiere", mel(F["couleur"], (0, 0, 0), .25)), .7, .2))
@@ -424,7 +427,7 @@ def _retire(*q):                                          # "herbe", "arbres", "
         d = o.data.name if o.data else ""
         if o.type == "MESH" and any(d.split(".")[0].rstrip("0123456789") == x for k in q for x in noms[k]) and not o.parent: CACHE(o, True)
 def decor(nom):
-    """foret (par défaut), jurassique, volcan, ville, mer, neige, desert"""
+    """foret (par défaut), jurassique, volcan, ville (plein jour), ville_nuit, mer, neige, desert"""
     g = random.Random(11)
     if nom == "jurassique":
         _ciel((.16, .34, .50), (.86, .74, .50)); _soleil((1, .86, .62), 4.8); _retire("arbres"); m = uni((.055, .20, .03), .7, .2); t = uni((.16, .09, .045), .9, .9)
@@ -439,14 +442,17 @@ def decor(nom):
         _ciel((.05, .02, .03), (.75, .20, .05), .75, (.16, .07, .06)); _soleil((1, .55, .30), 4.2); _teint(TERRE, (.075, .055, .05), (.03, .024, .024)); _bord((.045, .032, .03)); _retire("herbe", "arbres"); _teint(COLL, (.05, .035, .035), (.03, .02, .022)); _montagne(((-3, 34, 15, 15, True), (17, 44, 14, 10, True)), (.055, .040, .040)); L = []
         for x, y, l in ((-4, 5.5, 5), (3, 7, 6), (-1, 10, 9), (7, 13, 8)): L.append(chaine([V((x + l * (i / 5 - .5), y + .8 * S(i * 1.9 + x), .06)) for i in range(6)], [.05, .20, .14, .24, .16, .04], 8, 6))
         joint("lave", L, lueur((1.0, .20, .015), 5))
-    elif nom == "ville":
-        _ciel((.05, .09, .22), (.85, .42, .22), .8, (.55, .32, .30)); _soleil((1, .72, .50), 4.2); _teint(TERRE, (.085, .085, .09), (.055, .055, .06)); _bord((.12, .12, .125)); _retire("herbe", "arbres", "collines"); V_ = lueur((1.0, .66, .28), 1.8)
+    elif nom in ("ville", "ville_nuit"):
+        nuit = nom == "ville_nuit"; _retire("herbe", "arbres", "collines")
+        if nuit: _ciel((.05, .09, .22), (.85, .42, .22), .8, (.55, .32, .30)); _soleil((1, .72, .50), 4.2); _teint(TERRE, (.085, .085, .09), (.055, .055, .06)); _bord((.12, .12, .125))
+        else: _ciel((.055, .21, .58), (.50, .70, .90), .85); _soleil((1, .92, .78), 4.8); _teint(TERRE, (.60, .35, .145), (.48, .265, .10)); _bord((.55, .315, .125)); _rides()
+        V_ = lueur((1.0, .66, .28), 1.8) if nuit else uni((.16, .34, .50), .12, 0, .9)
         for i in range(46):
-            rang = i % 4; x = -15 + 30 * ((i // 4) + g.uniform(.1, .7)) / 11.5; y = (5.5, 9, 14, 20)[rang] + g.uniform(-.5, .5); w, p, h = g.uniform(.8, 1.3) * (1 + rang * .25), g.uniform(.8, 1.2) * (1 + rang * .25), g.uniform(1.4, 3.0) * (1 + rang * .65); c = g.choice(((.20, .19, .20), (.26, .20, .17), (.13, .16, .20), (.30, .28, .25))); B = lambda x, y, z, a, b, c_: ([V((x + a * u, y + b * v, z + c_ * k)) for k in (0, 1) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+            rang = i % 4; x = -15 + 30 * ((i // 4) + g.uniform(.1, .7)) / 11.5; y = (5.5, 9, 14, 20)[rang] + g.uniform(-.5, .5); w, p, h = g.uniform(.8, 1.3) * (1 + rang * .25), g.uniform(.8, 1.2) * (1 + rang * .25), g.uniform(1.4, 3.0) * (1 + rang * .65); c = g.choice(((.20, .19, .20), (.26, .20, .17), (.13, .16, .20), (.30, .28, .25)) if nuit else ((.58, .42, .27), (.52, .27, .17), (.62, .52, .38), (.36, .40, .44))); B = lambda x, y, z, a, b, c_: ([V((x + a * u, y + b * v, z + c_ * k)) for k in (0, 1) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
             o = joint("immeuble", [B(x, y, -.1, w, p, h), B(x + w * .2, y, h - .1, w * .45, p * .45, .22)], uni(c, .7, .1)); o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons)); L, L2 = [], []; nx = max(3, int(w * 5))
             for b in range(int(h / .24) - 1):
                 for a in range(nx): (L if g.random() < .55 else L2).append(([V((x - w + 2 * w * (a + u) / nx, y - p - .012, .18 + b * .24 + v)) for u, v in ((.22, 0), (.78, 0), (.78, .14), (.22, .14))], [(0, 1, 2, 3)]))
-            joint("fenetres", L, V_); joint("vitres", L2, uni((.03, .045, .07), .15, 0, .9))
+            joint("fenetres", L, V_); joint("vitres", L2, uni((.03, .045, .07) if nuit else (.09, .20, .31), .15, 0, .9))
         for i in range(12):
             x = -6.6 + 1.2 * i; c = g.choice(((.55, .05, .04), (.75, .60, .08), (.10, .22, .48), (.62, .62, .62))); joint("voiture", [ell((x, 2.6, .10), (.21, .095, .055)), ell((x - .02, 2.6, .155), (.115, .080, .055))], uni(c, .25, 0, .8)); joint("roue", [ell((x + a, 2.6 + b, .05), (.042, .02, .042)) for a in (-.12, .12) for b in (-.085, .085)], NOIR)
         joint("ligne", [([V((-9 + i * .9 + a, 1.75 + b, .035)) for a, b in ((0, 0), (.5, 0), (.5, .06), (0, .06))], [(0, 1, 2, 3)]) for i in range(20)], uni((.80, .78, .70), .7, 0))
@@ -459,7 +465,10 @@ def decor(nom):
     elif nom == "neige":
         _ciel((.20, .36, .58), (.80, .86, .92)); _soleil((1, .95, .90), 3.6); _teint(TERRE, (.74, .78, .84), (.62, .68, .78)); _bord((.76, .80, .86)); _retire("herbe"); _teint(COLL, (.72, .77, .84), (.58, .65, .76)); _teint(FEUIL, (.10, .17, .13), (.62, .68, .74)); joint("flocons", [ell((g.uniform(-3, 3), g.uniform(-2, 6), g.uniform(.1, 4)), (e,) * 3, nu=6, nv=5) for e in [g.uniform(.007, .018) for _ in range(260)]], ECLAT)
     elif nom == "desert":
-        _ciel((.09, .28, .60), (.90, .78, .58)); _soleil((1, .88, .66), 5.0); _teint(TERRE, (.66, .40, .17), (.54, .30, .12)); _bord((.62, .37, .15)); _retire("herbe", "arbres"); _teint(COLL, (.62, .36, .15), (.50, .27, .10))
+        _ciel((.09, .28, .60), (.90, .78, .58)); _soleil((1, .88, .66), 5.0); _teint(TERRE, (.66, .40, .17), (.54, .30, .12)); _bord((.62, .37, .15)); _retire("herbe", "arbres"); _teint(COLL, (.62, .36, .15), (.50, .27, .10)); _rides()
+def _rides():                                            # vagues de sable, comme la vidéo de référence
+    p = TERRE.node_tree.nodes["Principled BSDF"]; N, L = TERRE.node_tree.nodes, TERRE.node_tree.links; b0 = p.inputs["Normal"].links[0].from_node; q = N.new("ShaderNodeNewGeometry"); w_ = N.new("ShaderNodeTexWave"); w_.bands_direction = "Y"; w_.inputs["Scale"].default_value = 1.1; w_.inputs["Distortion"].default_value = 3.0; w_.inputs["Detail"].default_value = 1.5; w_.inputs["Detail Scale"].default_value = .6
+    b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = .55; b.inputs["Distance"].default_value = .10; L.new(q.outputs["Position"], w_.inputs["Vector"]); L.new(w_.outputs[1], b.inputs["Height"]); L.new(b0.outputs[0], b.inputs["Normal"]); L.new(b.outputs[0], p.inputs["Normal"])
 def _montagne(L, c):
     for x, y, r, h, feu in L:
         vs, fs = [], []; n, k = 72, 20

@@ -29,9 +29,9 @@ def mat(nom, c, c2=None, ech=6, rug=.55, bosse=.15, etire=None, sss=0, spec=.5, 
         L.new(e.outputs[2], p.inputs["Base Color"])
     b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = bosse; b.inputs["Distance"].default_value = .05; L.new(f, b.inputs["Height"]); L.new(b.outputs[0], p.inputs["Normal"])
     return m
-OS = mat("os", (.86, .72, .49), (.66, .49, .28), 7, .42, .35, creux=(.20, .09, .035), spec=.5)
-MUS = mat("muscle", (.78, .045, .035), (.30, .008, .012), 11, .30, .9, (.30, 5, 5), spec=.7, creux=(.10, .002, .006)); MUZ = mat("muscle_z", (.78, .045, .035), (.30, .008, .012), 11, .30, .9, (5, 5, .30), spec=.7, creux=(.10, .002, .006))
-CHAIR = mat("chair", (.60, .03, .028), (.24, .006, .010), 9, .36, .8, (.30, 5, 5), spec=.6, creux=(.07, .002, .005)); TEND = mat("tendon", (.90, .80, .68), rug=.3, bosse=.1, spec=.7)
+OS = mat("os", (.90, .86, .75), (.74, .68, .55), 9, .45, .22, creux=(.40, .27, .17), spec=.45)      # ivoire clair, comme la vidéo de référence
+MUS = mat("muscle", (.70, .022, .018), (.40, .008, .010), 11, .28, .22, (.12, 5, 5), spec=.6, creux=(.20, .004, .008)); MUZ = mat("muscle_z", (.70, .022, .018), (.40, .008, .010), 11, .28, .22, (5, 5, .12), spec=.6, creux=(.20, .004, .008))      # lisse et brillant, fibres fines dans le sens du muscle
+CHAIR = mat("chair", (.52, .018, .016), (.28, .006, .009), 9, .32, .22, (.12, 5, 5), spec=.55, creux=(.14, .003, .006)); CHAIZ = mat("chair_z", (.52, .018, .016), (.28, .006, .009), 9, .32, .22, (5, 5, .12), spec=.55, creux=(.14, .003, .006)); TEND = mat("tendon", (.90, .80, .68), rug=.3, bosse=.1, spec=.7)
 POU = mat("poumon", (.86, .42, .42), (.72, .26, .28), 9, .35, .25, sss=.25, spec=.6)
 NOIR = mat("noir", (.006, .006, .008), rug=.12, bosse=0, spec=.8)
 PEAU = mat("peau", (.13, .17, .045), (.46, .47, .17), 27, .5, .55, vor=True, creux=(.05, .06, .015), spec=.45)
@@ -215,7 +215,7 @@ def marque(nom, p):                                     # position à l'écran, 
 sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = int(os.environ.get("SPP", 6)); cy.use_adaptive_sampling = False; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_prefilter = "FAST"; cy.denoising_quality = "BALANCED"
 cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.caustics_reflective = cy.caustics_refractive = False; cy.use_light_tree = False
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, int(os.environ.get("PCT", 67)); sc.render.use_motion_blur = False; sc.render.use_persistent_data = True
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - High Contrast"; sc.view_settings.exposure = -.12; sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - High Contrast"; sc.view_settings.exposure = -.02; sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
 def lancer(plan):                                       # plan(i, u, e, t) : i = numéro de phrase, u = 0 à 1 dans la phrase, e = secondes depuis son début, t = temps total
     def image(i, u, t, f): MARQ.clear(); [CACHE(o, 1) for o in ECL + DTS]; renard(); plan(i, u, u * (DUR[i] + (FIN_S if i == len(DUR) - 1 else 0)), t); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
     if A[0] == "apercu":                                # apercu "0:.5,3:.8" [part parts]

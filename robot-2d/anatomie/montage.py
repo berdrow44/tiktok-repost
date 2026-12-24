@@ -33,8 +33,8 @@ def croix(img, k, ok=False):
     for w, c in ((62, (0, 0, 0)), (38, VERT if ok else ROUGE)): [d.line(l, fill=c, width=w, joint="curve") for l in L]
 
 
-def jauge(img, v, nom):
-    v = min(1, max(.05, v)); d = ImageDraw.Draw(img); d.rounded_rectangle([80, 330, 150, 800], 35, fill=(255, 255, 255), outline=(0, 0, 0), width=9); d.rounded_rectangle([93, 785 - 440 * v, 137, 787], 21, fill=VERT if v > .45 else ROUGE)
+def jauge(img, v, nom, danger_haut=False):               # danger_haut : pleine = rouge (chaleur, poison) ; sinon vide = rouge (air, énergie)
+    v = min(1, max(.05, v)); bon = v < .6 if danger_haut else v > .45; d = ImageDraw.Draw(img); d.rounded_rectangle([80, 330, 150, 800], 35, fill=(255, 255, 255), outline=(0, 0, 0), width=9); d.rounded_rectangle([93, 785 - 440 * v, 137, 787], 21, fill=VERT if bon else ROUGE)
     f = P(44); w = d.textlength(nom, f); d.text((max(115, w / 2 + 24), 850), nom, font=f, fill=BLANC, stroke_width=6, stroke_fill=(0, 0, 0), anchor="mm")
 
 
@@ -44,18 +44,18 @@ def vite(u, a, d): x = min(1, max(0, (u - a) / d)); return x * x * (3 - 2 * x)
 def image(f):
     t = f / FPS; i = max(k for k in range(len(D)) if DEB[k] <= t + 1e-6); d_ = duree(i); u = min(1, (t - DEB[i]) / d_); img = Image.open(f"{W}/img/{f:04d}.jpg").convert("RGB"); mq = json.load(open(f"{W}/img/{f:04d}.json"))
     if img.size != (1080, 1920): img = img.resize((1080, 1920), Image.LANCZOS)
-    if t < 3.0: L = EP["titre"]; ecrit(img, [(L[0], BLANC)], 215, 82); ecrit(img, [(L[1], JAUNE)], 315, 86)
+    if t < 3.0: L = EP["titre"]; ecrit(img, [(L[0], BLANC)], 195, 74); ecrit(img, [(L[1], JAUNE)], 285, 78)
     for x in EP.get("effets", []):
         if x["phrase"] != i: continue
         y, a, z = x["type"], x.get("u", 0), x.get("fin", 1); e = (u - a) * d_
         if y == "etoile" and x["marque"] in mq and 0 <= e < .26: p = mq[x["marque"]]; etoile(img, p[0] * 1080, p[1] * 1920, e / .26)
         elif y in ("croix", "ok") and a < u <= z: croix(img, e, y == "ok")
-        elif y == "compteur": ecrit(img, [(f"{round(x['de'] + (x['a'] - x['de']) * vite(u, a, z - a))} {x['mot']}", JAUNE if u > z else BLANC)], 460 if sum(D[:x["phrase"]]) < 3.0 else 300, 100, 1 + .25 * max(0, 1 - abs(u - z) * 14))
+        elif y == "compteur": ecrit(img, [(f"{round(x['de'] + (x['a'] - x['de']) * vite(u, a, z - a))} {x['mot']}", JAUNE if u > z else BLANC)], 400 if sum(D[:x["phrase"]]) < 3.0 else 300, 88, 1 + .25 * max(0, 1 - abs(u - z) * 14))
         elif y == "texte" and a < u <= z: ecrit(img, [(x["texte"], JAUNE)], 500 if sum(D[:x["phrase"]]) < 3.0 else 330, 150, min(1, (u - a) * 9) * (1 + .06 * math.sin(t * 40) * (e < .5)))
-        elif y == "jauge": q = x["points"]; jauge(img, float(np.interp(u, [b[0] for b in q], [b[1] for b in q])), x["nom"])
+        elif y == "jauge": q = x["points"]; jauge(img, float(np.interp(u, [b[0] for b in q], [b[1] for b in q])), x["nom"], x.get("danger") == "haut" or x["nom"].upper() in ("HITZE", "GIFT", "DRUCK", "GEWICHT"))
         elif y == "flash" and abs(u - a) < .10: img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), .95 * (1 - abs(u - a) / .10))
     g = [x for x in G if x[0] <= t + .02]
-    if g and t < sum(D) + .35: t0, j, mots = g[-1]; ecrit(img, [(w.upper().strip(".,:"), JAUNE if net(w) in FORT[j] else BLANC) for w in mots], 1400, 100, .86 + .14 * min(1, (t - t0 + .034) / .09))
+    if g and t < sum(D) + .35: t0, j, mots = g[-1]; ecrit(img, [(w.upper().strip(".,:"), JAUNE if net(w) in FORT[j] else BLANC) for w in mots], 1400, 86, .86 + .14 * min(1, (t - t0 + .034) / .09))
     return img.tobytes()
 
 
