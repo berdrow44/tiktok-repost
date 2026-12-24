@@ -1,0 +1,222 @@
+{
+ "creature": "kuchisake",
+ "dessins": "dessins/max_kuchisake.py",
+ "volumes": {
+  "musique": 8.0,
+  "effets": 0.36
+ },
+ "sans_fondu": true,
+ "plans": [
+  {
+   "plan": 0,
+   "texte": "[chuchoté, inquiétant] Est-ce que tu as déjà croisé, la nuit, une femme masquée ?",
+   "sons": [
+    [
+     "pas_asphalte",
+     0,
+     0.5,
+     2.5
+    ],
+    [
+     "gresillement",
+     0.3,
+     0.4,
+     1
+    ],
+    [
+     "riser",
+     0.5,
+     0.4,
+     1.5
+    ],
+    [
+     "respiration",
+     0.7,
+     0.6,
+     1.4
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[chuchoté, grave] Kuchisake-onna, la femme à la bouche fendue.",
+   "sons": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ],
+    [
+     "clic",
+     0.3,
+     0.6
+    ],
+    [
+     "impact",
+     0.32,
+     0.4
+    ],
+    [
+     "grondement",
+     0.5,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[chuchoté, terrifié] Si tu la fuis, elle est toujours devant toi.",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.6,
+     1.2
+    ],
+    [
+     "stinger",
+     0.42,
+     1.0
+    ],
+    [
+     "impact",
+     0.44,
+     0.9
+    ],
+    [
+     "respiration",
+     0.6,
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 16,
+   "texte": "[chuchoté, tendu] Elle se penche vers toi.",
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.8,
+     2
+    ],
+    [
+     "riser",
+     0.2,
+     0.4,
+     1.5
+    ],
+    [
+     "coeur",
+     0.3,
+     0.7,
+     3
+    ],
+    [
+     "acouphene",
+     0.55,
+     0.3,
+     2
+    ]
+   ],
+   "dit": {
+    "texte": "[whispering, deep, menacing] Suis-je belle ?"
+   }
+  },
+  {
+   "plan": 26,
+   "texte": "[chuchoté, paniqué] Ni oui, ni non : tu murmures « normale »… et tu cours.",
+   "sons": [
+    [
+     "coeur",
+     0,
+     0.7,
+     3
+    ],
+    [
+     "respiration",
+     0.2,
+     0.6,
+     1.2
+    ],
+    [
+     "course_pas",
+     0.55,
+     0.9,
+     1.6
+    ],
+    [
+     "haletement",
+     0.6,
+     0.6,
+     1.4
+    ]
+   ]
+  }
+ ],
+ "fin": {
+  "plan": 27,
+  "texte": "[chuchoté, terrifié] Mais en haut, elle t'attend, sans masque.",
+  "sons": [
+   [
+    "course_pas",
+    0,
+    0.6,
+    1
+   ],
+   [
+    "stinger",
+    0.3,
+    1.0
+   ],
+   [
+    "impact",
+    0.31,
+    0.9
+   ],
+   [
+    "chair",
+    0.5,
+    0.5,
+    1.4
+   ],
+   [
+    "riser",
+    0.6,
+    0.5,
+    1.2
+   ],
+   [
+    "acouphene",
+    0.8,
+    0.3,
+    2
+   ]
+  ],
+  "dit": {
+   "texte": "[whispering, deep, menacing] Et maintenant ?"
+  }
+ },
+ "choix": {
+  "texte": "[chuchoté, tendu] A : tu dis oui. B : tu cours.",
+  "A": [
+   "DIRE OUI",
+   "a"
+  ],
+  "B": [
+   "COURIR",
+   "b"
+  ]
+ },
+ "cta": "[chuchoté, sombre] Abonne-toi. Tu dis oui… ou tu cours ?",
+ "titre": "Si une femme masquée te demande si elle est belle… ne réponds SURTOUT pas oui 😱 #shorts",
+ "description": "Kuchisake-onna, la femme à la bouche fendue : légende urbaine japonaise. Dessins originaux, 100 % en code. A ou B ? Réponds en commentaire !",
+ "visibilite": "public",
+ "corrections": {
+  "kuchisaké": "Kuchisake",
+  "kushisake": "Kuchisake",
+  "kuchi": "Kuchi"
+ }
+}
