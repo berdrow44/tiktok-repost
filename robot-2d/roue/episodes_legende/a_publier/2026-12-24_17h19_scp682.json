@@ -1,0 +1,234 @@
+{
+ "creature": "scp682",
+ "dessins": "dessins/max_scp682.py",
+ "volumes": {
+  "musique": 8.0,
+  "effets": 0.36
+ },
+ "sans_fondu": true,
+ "plans": [
+  {
+   "plan": 0,
+   "texte": "[chuchoté, intrigué] Est-ce que tu sais pourquoi une égratignure guérit toute seule ?",
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.6,
+     2
+    ],
+    [
+     "coeur",
+     0.2,
+     0.5,
+     3
+    ],
+    [
+     "shine",
+     0.55,
+     0.4
+    ],
+    [
+     "grondement",
+     0.6,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 27,
+   "texte": "[chuchoté, grave] SCP-682, lui, guérit de tout. Impossible à tuer.",
+   "sons": [
+    [
+     "chair",
+     0,
+     0.6,
+     1.4
+    ],
+    [
+     "gouttes",
+     0.1,
+     0.4,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.6
+    ],
+    [
+     "impact",
+     0.5,
+     0.5
+    ],
+    [
+     "godzilla",
+     0.7,
+     0.45,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[chuchoté, tendu] Une seule règle : l'acide doit le recouvrir.",
+   "sons": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ],
+    [
+     "impact",
+     0.1,
+     0.4
+    ],
+    [
+     "coeur",
+     0.3,
+     0.5,
+     2
+    ],
+    [
+     "gouttes",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 26,
+   "texte": "[chuchoté, inquiet] Cette nuit, tu le gardes… et la pompe lâche.",
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.5,
+     1.5
+    ],
+    [
+     "grondement",
+     0.1,
+     0.4,
+     1.5
+    ],
+    [
+     "crash_metal",
+     0.55,
+     0.5,
+     0.8
+    ],
+    [
+     "gresillement",
+     0.6,
+     0.5,
+     1
+    ],
+    [
+     "impact",
+     0.85,
+     0.6
+    ]
+   ]
+  },
+  {
+   "plan": 17,
+   "texte": "[chuchoté, effrayé] Tu verses plus d'acide… mais il s'y habitue.",
+   "sons": [
+    [
+     "grincement",
+     0,
+     0.8,
+     1.2
+    ],
+    [
+     "haletement",
+     0.1,
+     0.6,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.5
+    ],
+    [
+     "gouttes",
+     0.5,
+     0.6,
+     2
+    ],
+    [
+     "grondement",
+     0.7,
+     0.4,
+     1.5
+    ]
+   ]
+  }
+ ],
+ "fin": {
+  "plan": 28,
+  "texte": "[chuchoté, terrifié] Couvert d'acide, il se lève et te sourit.",
+  "sons": [
+   [
+    "seisme",
+    0,
+    0.5,
+    1.5
+   ],
+   [
+    "godzilla",
+    0.2,
+    0.7,
+    1.5
+   ],
+   [
+    "whoosh",
+    0.42,
+    0.6
+   ],
+   [
+    "stinger",
+    0.45,
+    0.8
+   ],
+   [
+    "vitres",
+    0.75,
+    0.9,
+    1.5
+   ],
+   [
+    "impact",
+    0.76,
+    0.8
+   ]
+  ],
+  "dit": {
+   "texte": "[whispering, deep, menacing] Dégoûtant."
+  }
+ },
+ "choix": {
+  "texte": "[chuchoté, tendu] A : tu cours. B : tu verses l'acide.",
+  "A": [
+   "TU COURS",
+   "a"
+  ],
+  "B": [
+   "L'ACIDE",
+   "b"
+  ]
+ },
+ "cta": "[chuchoté, sombre] Abonne-toi. Tu cours… ou tu verses l'acide ?",
+ "titre": "SCP-682 ne meurt jamais… et cette nuit, c'est TOI qui le gardes 😱 #shorts",
+ "description": "SCP-682, le reptile indestructible (Fondation SCP, scp-wiki, CC BY-SA 3.0). Dessins originaux, 100 % en code. A ou B ? Réponds en commentaire !",
+ "visibilite": "public",
+ "corrections": {
+  "scp682": "SCP-682",
+  "scp-682.": "SCP-682",
+  "scp-682,": "SCP-682"
+ }
+}
