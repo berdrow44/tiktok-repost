@@ -13,7 +13,7 @@ K.ajoute("nuque", "commun", [chaine([V((-.08, 0, 2.12)), V((.02, 0, 2.32)), V((.
 DEDANS = ("coeur", "artere", "sacs", "nuque"); PLAQ = ("plaques", "lueur", "semelle") + DEDANS; NU = ("plaques", "lueur") + DEDANS; FINI = DEDANS
 def gonfle(o, c, k): o.scale = (k, k, k); o.location = c * (1 - k)      # grossit une pièce autour de son centre
 OUVERT = {"cou": "os"}                                    # cou transparent ; avec "chair" cachée, on voit dans le ventre
-SIG = joint("signal", [ell((0, 0, 0), (.11, .11, .11))], lueur((1.0, .75, .05), 5)); CHEMIN = [f"queue{i}" for i in (3, 2, 1, 0)] + ["corps0", "corps1", "corps2", "cou0", "cou1", "tete"]
+SIG = joint("signal", [ell((0, 0, 0), (.085, .085, .085))], lueur((1.0, .75, .05), 5)); CHEMIN = [f"queue{i}" for i in (3, 2, 1, 0)] + ["corps0", "corps1", "corps2", "cou0", "cou1", "tete"]
 def signal(u):                                            # boule jaune qui remonte du bout de la queue à la tête (u de 0 à 1)
     CACHE(SIG, not 0 <= u < 1)
     if 0 <= u < 1: q = u * (len(CHEMIN) - 1); a = int(q); SIG.location = K.point(CHEMIN[a], .5).lerp(K.point(CHEMIN[a + 1], .5), q - a) + V((0, -.16 - .40 * S(pi * min(1, u * 1.15)), 0))
@@ -21,8 +21,27 @@ def signal(u):                                            # boule jaune qui remo
 AUTO = joint("auto", [ell((0, 0, .10), (.27, .125, .075)), ell((-.03, 0, .185), (.15, .105, .075))], uni((.80, .60, .04), .25, 0, .8)); joint("auto_r", [ell((x, y, .055), (.055, .028, .055)) for x in (-.16, .16) for y in (-.11, .11)], NOIR, AUTO)
 def auto(x, y, z=0, rot=(0, 0, 0)): CACHE(AUTO, 0); CACHE(AUTO.children[0], 0); AUTO.location = (x, y, z); AUTO.rotation_euler = rot; AUTO.scale = (1, 1, 1)
 
+# GROS PLANS : numéro du plan -> [(début, fin, caméra départ, caméra arrivée, visée départ, visée arrivée, focale)] ; on zoome toujours sur la pièce qui casse ou qui se transforme
+ZOOMS = {1: [(.36, .64, (1.1, -2.1, .75), (1.0, -1.8, .65), (0, -.2, .75), (0, -.2, .55), 32)],
+ 2: [(.16, .56, (1.2, -2.3, .7), (1.4, -2.6, .8), (0, -.2, .65), (0, -.1, .85), 32)],
+ 3: [(.18, .52, (1.1, -2.2, .55), (1.0, -2.0, .5), (0, -.2, .40), (0, -.2, .25), 32)],
+ 4: [(.14, .54, (1.2, -2.3, .7), (1.3, -2.5, .6), (0, -.2, .15), (.05, -.2, .30), 32)],
+ 7: [(0, .42, (.75, -1.9, 2.05), (.6, -1.55, 2.0), (.10, -.2, 1.98), (.12, -.25, 1.95), 32)],
+ 8: [(.16, .74, (.75, -1.9, 2.0), (.85, -2.0, 2.05), (.12, -.25, 1.95), (.12, -.25, 1.95), 32)],
+ 9: [(.08, .66, (.85, -1.9, 1.95), (1.25, -1.9, 2.95), (.15, -.2, 2.0), (.50, -.1, 2.85), 32)],
+ 10: [(.34, .74, (.2, -2.2, 1.8), (.1, -1.9, 1.8), (-.10, -.2, 1.85), (-.12, -.2, 1.80), 32)],
+ 11: [(.14, .78, (0, -1.9, 1.35), (.25, -2.0, 2.4), (-.25, -.2, 1.40), (-.05, -.2, 2.25), 32)],
+ 13: [(.12, .46, (-1.5, -2.1, 2.6), (-1.7, -2.3, 2.4), (-.5, 0, 2.0), (-.7, 0, 1.9), 30)],
+ 15: [(.12, .44, (-2.3, -2.7, .85), (-2.4, -2.4, .75), (-2.55, 0, .42), (-2.5, 0, .40), 30)],
+ 18: [(.30, .62, (1.0, -1.9, 1.9), (1.1, -2.1, 2.0), (.1, -.2, 1.8), (.15, -.2, 1.9), 32)]}
+_filme = filme; ICI_ = [0, 0]
+def filme(p0, p1, c0, c1, u, foc=50, sec=0, t=0):
+    for a, b, *z in ZOOMS.get(ICI_[0], []):
+        if a <= ICI_[1] < b: return _filme(*z[:4], (ICI_[1] - a) / (b - a), z[4], min(sec, .015), t)
+    _filme(p0, p1, c0, c1, u, foc, sec, t)
+
 def plan(i, u, e, t):
-    CACHE(AUTO, 1); CACHE(AUTO.children[0], 1); CACHE(SIG, 1)
+    ICI_[:] = [i, u]; CACHE(AUTO, 1); CACHE(AUTO.children[0], 1); CACHE(SIG, 1)
     if i == 0:                                            # il grandit au milieu de la ville
         k = .38 + .62 * rebond(u, .03, .75); K.taille = T0 * k; K.pose(t, couche="muscle", cache=PLAQ, etire={**MAIGRE, **COURTE}, gueule=.12 + .4 * vite(u, .6, .2), tete=(-.1, -.35)); K.taille = T0
         filme((2.2, -4.6, .45), (2.5, -5.1, .6), (0, 0, 1.95), (0, 0, 2.12), vite(u, .0, .55), 34, .014, t)
@@ -54,10 +73,10 @@ def plan(i, u, e, t):
         gonfle(COEUR, C_C, 1.08 * (1 + .09 * S(t * 11))); g = vite(u, .15, .4); K.pose(t, couche="muscle", couches=OUVERT, cache=("plaques", "lueur", "chair", "avg", "sacs"), marche=0, gueule=.10 + .45 * vite(u, .65, .15), tete=(-.25 * g, -.45))
         filme((1.3, -2.9, 1.9), (1.9, -3.3, 2.7), (.15, 0, 2.0), (.45, 0, 2.75), vite(u, .05, .75), 36)
     elif i == 10:                                         # il étouffe
-        gonfle(COEUR, C_C, 1.0 + .07 * S(t * 9)); [gonfle(o, c, .22) for o, c in zip(SACS, SAC)]; K.pose(t, couche="muscle", couches=OUVERT, cache=("plaques", "lueur", "chair", "avg"), marche=0, gueule=.40 + .22 * S(t * 11), tete=(-.45 + .12 * S(t * 5), -.45), cou=(-.15, .12 * S(t * 4)), respire=3)
+        gonfle(COEUR, C_C, 1.0 + .07 * S(t * 9)); [gonfle(o, c, .42 + .05 * S(t * 11)) for o, c in zip(SACS, SAC)]; K.pose(t, couche="muscle", couches=OUVERT, cache=("plaques", "lueur", "chair", "avg"), marche=0, gueule=.40 + .22 * S(t * 11), tete=(-.45 + .12 * S(t * 5), -.45), cou=(-.15, .12 * S(t * 4)), respire=3)
         filme((2.3, -4.0, 1.5), (1.9, -3.2, 2.2), (.05, 0, 1.9), (.25, 0, 2.3), u, 32, .008, t)
     elif i == 11:                                         # les sacs d'air se gonflent l'un après l'autre
-        gonfle(COEUR, C_C, .95 + .06 * S(t * 9)); [gonfle(o, c, .22 + .80 * rebond(u, .22 + .13 * k, .30) + .06 * S(t * 3 + k)) for k, (o, c) in enumerate(zip(SACS, SAC))]; K.pose(t, couche="muscle", couches=OUVERT, cache=("plaques", "lueur", "chair", "avg"), marche=0, gueule=.25, tete=(-.15, -.35), respire=2)
+        gonfle(COEUR, C_C, .95 + .06 * S(t * 9)); [gonfle(o, c, .42 + .60 * rebond(u, .22 + .13 * k, .30) + .06 * S(t * 3 + k)) for k, (o, c) in enumerate(zip(SACS, SAC))]; K.pose(t, couche="muscle", couches=OUVERT, cache=("plaques", "lueur", "chair", "avg"), marche=0, gueule=.25, tete=(-.15, -.35), respire=2)
         filme((.7, -3.2, 1.6), (1.5, -4.0, 1.7), (0, 0, 1.6), (.1, 0, 1.85), u, 32)
     elif i == 12:                                          # il chauffe : il halète, le corps tremble
         K.pose(t, couche="muscle", cache=NU, gueule=.35 + .20 * S(t * 16), tete=(-.12, -.55), respire=2.5, cou=(0, -.25), marche=0); filme((2.1, -3.2, 1.7), (1.5, -2.3, 2.6), (.1, 0, 2.0), (.55, 0, 3.0), u, 32, .010, t)
