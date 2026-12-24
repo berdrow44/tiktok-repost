@@ -1,0 +1,98 @@
+name: Monstre 3D
+
+# Dès qu'une fiche est poussée dans robot-2d/roue/monstre3d/fiches/ : sculpte le monstre, calcule ses images, les range dans rendus/<nom>/ (aucune publication)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/roue/monstre3d/fiches/**"
+  workflow_dispatch:
+    inputs:
+      monstre:
+        description: "Nom de la fiche (vide = toutes celles qui n'ont pas d'images)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monstre3d
+  cancel-in-progress: false
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      noms: ${{ steps.l.outputs.noms }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          CHOIX: ${{ github.event.inputs.monstre }}
+        run: |
+          cd robot-2d/roue/monstre3d
+          python3 - <<'FIN' >> "$GITHUB_OUTPUT"
+          import glob, json, os
+          c = os.environ.get("CHOIX") or ""
+          n = [os.path.basename(f)[:-5] for f in sorted(glob.glob("fiches/*.json"))]
+          print("noms=" + json.dumps([x for x in n if (x == c if c else not glob.glob(f"rendus/{x}/*.webp"))][:4]))
+          FIN
+
+  images:
+    needs: liste
+    if: needs.liste.outputs.noms != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        nom: ${{ fromJSON(needs.liste.outputs.noms) }}
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: robot-2d/roue/monstre3d/besoins.txt
+      - name: Outils 3D
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null
+          pip install -q -r robot-2d/roue/monstre3d/besoins.txt
+      - name: Sculpter et calculer
+        env:
+          PART: ${{ matrix.part }}/8
+        run: |
+          cd robot-2d/roue/monstre3d
+          python - "${{ matrix.nom }}" <<'FIN'
+          import sys; sys.path.insert(0, "."); import fabrique; fabrique.calculer(sys.argv[1])
+          FIN
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m3d-${{ matrix.nom }}-${{ matrix.part }}
+          path: robot-2d/roue/monstre3d/travail/${{ matrix.nom }}/png/
+          retention-days: 1
+
+  ranger:
+    needs: [liste, images]
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        nom: ${{ fromJSON(needs.liste.outputs.noms) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: m3d-${{ matrix.nom }}-*
+          merge-multiple: true
+          path: robot-2d/roue/monstre3d/travail/${{ matrix.nom }}/png
+      - run: |
+          pip install -q pillow
+          python robot-2d/roue/monstre3d/fabrique.py "${{ matrix.nom }}" --ranger
+          git config user.name "robot-3d"
+          git config user.email "robot-3d@users.noreply.github.com"
+          git add robot-2d/roue/monstre3d/rendus
+          git diff --cached --quiet || (git commit -m "Monstre 3D : images de ${{ matrix.nom }}" && git pull -q --rebase && git push)

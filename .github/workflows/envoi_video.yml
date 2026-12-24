@@ -1,6 +1,6 @@
 name: Envoi de la vidéo allemande (chiffrée)
 
-# Lancé quand la session Claude pousse envoi/demande.json : reprend la vidéo d'un passage « horreur »
+# Lancé quand la session Claude pousse envoi/demande.json : reprend la vidéo d'un passage « horreur » ou « legende »
 # et la dépose, chiffrée, sur la branche envoi-video (une seule vidéo à la fois, sans historique).
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: horreur
+          pattern: "{horreur,legende}"      # vidéo des « Et si… » ou des Légendes
           run-id: ${{ steps.demande.outputs.run_id }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/art
