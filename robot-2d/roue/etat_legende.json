@@ -318,7 +318,12 @@
    },
    "format": "illustre",
    "visibilite": "public",
-   "duree": 26.5
+   "duree": 26.5,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }
