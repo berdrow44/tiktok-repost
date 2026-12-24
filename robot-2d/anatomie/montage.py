@@ -69,7 +69,9 @@ def son():
     def lib(x, d):
         L = [p for p in (f"{R}/sons_lib/{x}.wav", f"{R}/sons/{x}.wav") if os.path.exists(p)]
         if not L: print("SON ABSENT :", x); return np.zeros(10)
-        v = lit(L[0])[:int(d * SR)].copy(); v /= max(.01, np.abs(v).max()); k = min(len(v), 2000); v[-k:] *= np.linspace(1, 0, k); return v
+        v = lit(L[0])[:int(d * SR)].copy();
+        if not len(v): print("SON VIDE :", x); return np.zeros(10)                 # un fichier vide ne doit jamais bloquer une vidéo
+        v /= max(.01, np.abs(v).max()); k = min(len(v), 2000); v[-k:] *= np.linspace(1, 0, k); return v
     for i in range(1, len(D)): pose(souffle(), DEB[i] - .12, .38)      # petit souffle à chaque changement de plan
     for nom, i, u, v, *d in EP.get("sons", []):
         t = DEB[i] + u * duree(i); d = d[0] if d else 1.0
