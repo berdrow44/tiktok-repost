@@ -9,13 +9,14 @@ Le créateur a refusé un essai « trop aléatoire, trop speed » (4,5 mots par 
 - **Zéro blanc** : `"zero_blanc": true` coupe tous les silences des phrases. JAMAIS de `"pause"`, dans aucun des deux formats (demande du créateur, 24 déc. 2026) : les phrases s'enchaînent.
 - **La première image et le premier mot sont déjà dans l'action** : pas de titre, pas de roue, pas de présentation. Un cri, un coup ou le monstre dans la première seconde.
 - Chaque phrase montre exactement ce qu'elle dit. Six à huit phrases en français, pas plus.
-- Durées inchangées : 20 à 30 s en français, 1 min 05 à 1 min 20 en allemand (voix et réglages allemands inchangés, `voix_de.py`).
+- Durées inchangées : 20 à 30 s en français, 1 min 05 à 1 min 20 en allemand (190 à 210 mots). L'allemand CRIE aussi, avec `"zero_blanc": true` (demande du 24 déc. 2026, `voix_de.py`).
 - La fin reste le choix A / B, puis l'abonnement, puis la question en tout dernier. Avec `zero_blanc`, le décompte passe pendant la dernière phrase.
 
 ## 2. Format « Et si… » (tâche Roues horreur ; la roue n'existe plus)
 - **Idée** : « Et si tu te réveillais dans la peau de X ? » ou « Et si X voulait attaquer Y ? ». X = SCP, super-méchant, super-héros, monstre. Tu ES X, 100 % première personne : on voit tes mains, tes armes, ce que tu frappes.
 - **Actu + dérive** : une fois sur deux, pars d'un sujet dont tout le monde parle en ce moment (film, jeu, fête, sortie) et fais-le déraper avec un invité inattendu. Exemple du créateur : « Et si Docteur Doom voulait attaquer le Père Noël ? » (Avengers Doomsday + Noël). Cherche l'actualité avec WebSearch avant de choisir. Jamais de personne réelle, jamais de drame réel.
-- **Accroche** : dès l'image 1, tu attrapes un garde (ou un robot, un soldat) et tu l'arraches en deux. On voit les mains se FERMER, tirer, puis le morceau céder. Le liquide n'est JAMAIS rouge : encre noire, verte, violette ou bleue. Style dessin animé, ni organe, ni agonie, jamais d'enfant.
+- **Accroche** : dès l'image 1, dans les DEUX langues, tu attrapes un garde (ou un robot, un soldat) et tu l'arraches en deux. On voit les mains se FERMER, tirer, puis le morceau céder. Le liquide n'est JAMAIS rouge : encre noire, verte, violette ou bleue. Style dessin animé, ni organe, ni agonie, jamais d'enfant.
+- **BEAUCOUP de démembrements, tout le long** (demande du créateur, 24 déc. 2026) : au moins 3 en français et 6 en allemand, jamais plus de 10 secondes sans un. Jamais deux fois le même geste : bras, jambe, tête de robot, corps en deux, deux gardes d'un coup, contre un mur, avec une porte. Chacun fait avancer l'histoire : il ouvre un passage, vole un badge, arrête une arme.
 - **Beaucoup de monde** en face de toi (10 soldats au moins), et chaque coup reçu se voit à l'écran.
 - **Voix** : le moteur met tout seul « Crier ». Elle crie du début à la fin : `[shouting, angry]` devant chaque phrase. Un gémissement (`[moaning]`) seulement juste avant le NOM du personnage, une fois.
 - **JSON** : comme avant (`tueur` = qui tu es, `sauveur` = ta cible, `scenes`, `choix`, `cta`), avec `"sans_roues": true` et `"zero_blanc": true`. Les noms sont libres (plus besoin d'être dans TOUS_TUEURS ni MODELES). Modèle : `episodes/exemple_et_si.json`.
@@ -42,6 +43,6 @@ Le créateur a refusé un essai « trop aléatoire, trop speed » (4,5 mots par 
 ## 4. Contrôle avant de pousser (les deux formats)
 1. Lis le script seul, sans les images : on comprend tout, une seule idée, aucune phrase inutile.
 2. `apercu.py` sur tous les plans, puis REGARDE les planches : première image forte, monstre jamais coupé par le bord, mains attachées aux bras, texte entier.
-3. Dans le journal du workflow : `RYTHME` sous 3,4, et chaque ligne `voix FR … clarté` au-dessus de 0.80, sinon reformule la phrase.
+3. Dans le journal du workflow : `RYTHME` sous 3,4, et chaque ligne `voix FR … clarté` et `voix DE … clarté` au-dessus de 0.80, sinon reformule la phrase.
 4. Textes des cartes A / B : 10 lettres au maximum (« NE PLUS BOUGER » dépassait).
 5. Bruitages : 3 à 6 par phrase, aucun trou. Nouveaux sons : `clochettes`, `croque`, `toctoc`, `telephone`.

@@ -41,9 +41,9 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
     for k, txt in lignes:
         f = os.path.join(out, f"v_{k}.mp3")
         if not os.path.exists(f):
-            (voix_de.tts if DE else voix_fr.tts)(txt, f)            # allemand : volume -3, chuchoté, x1,5 au montage
+            (voix_de.tts if DE else voix_fr.tts)(txt, f)            # les deux langues crient (24 déc. 2026)
         fw = f[:-4] + "_c.wav"
-        if not os.path.exists(fw) and ZB and not DE and not ep.get("respire"):
+        if not os.path.exists(fw) and ZB and not ep.get("respire"):
             voix_fr.serrer(f, fw)
         if not os.path.exists(fw):
             sr_ = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"

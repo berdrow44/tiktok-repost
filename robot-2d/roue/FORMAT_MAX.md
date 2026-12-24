@@ -39,7 +39,7 @@ Première personne UNIQUEMENT, tout le temps (ni 3e personne ni vue du SCP) ; d�
 - HUD `alarme` (voile rouge) : il cache les détails, ne pas le mettre sur un plan important.
 
 ## Durée : français 20 à 30 s sur YouTube, allemand 1 min 05 à 1 min 20 (23 déc. 2026, voir « DURÉES ET DEUX VERSIONS » dans REGLES_LEGENDE.md). Ce qui suit concerne la version LONGUE
-- 25 à 28 phrases de 4 à 11 mots, 200 à 220 mots en tout avec les répliques, le choix et la fin. On change le TEXTE, jamais la vitesse (l'allemand est déjà accéléré en x1,5 par le moteur, voir voix_de.py).
+- 23 à 26 phrases de 4 à 11 mots, 190 à 210 mots en tout avec les répliques, le choix et la fin. On change le TEXTE, jamais la vitesse (les deux voix crient, à 1.0).
 - Modèle : `episodes_legende/exemple_max_scp049.json` (1 min 14). Garder : accroche, approche en mètres, révélation, pouvoir, preuve en vidéo, retour, avertissement, choix A / B.
 - Champ `"plan": n` dans une phrase = numéro du dessin (utile si une phrase est enlevée), avec `PLAN_CHOIX = numéro du choix` dans le script.
 - Avant le rendu : `python planche_rapide.py dessins/max_x.py <dossier des voix> <episode.json>` donne la vraie durée de chaque image (viser 0,7 à 3 s) et 3 images par plan.

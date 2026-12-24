@@ -45,7 +45,7 @@ Style validé (« magnifique ») sur `episodes_legende/exemple_fps_scp966.json` 
 Chaque épisode sort en DEUX versions, avec les mêmes dessins :
 - **YouTube, en FRANÇAIS : 20 à 30 secondes**, tout compris (choix et fin inclus). But : garder les gens jusqu'au bout.
 - **TikTok, en ALLEMAND : 1 min 05 à 1 min 20**, jamais moins d'une minute. Envoyée au créateur dans la conversation de la tâche, JAMAIS sur YouTube.
-Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en français et de 62 à 90 s en allemand, avant de dessiner : corrige alors le texte et repousse. Ne change jamais la vitesse toi-même : l'allemand est déjà accéléré en x1,5 par le moteur, le français reste à 1.0.
+Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en français et de 62 à 90 s en allemand, avant de dessiner : corrige alors le texte et repousse. Ne change jamais la vitesse toi-même : les deux voix restent à 1.0.
 ### Ordre de travail
 1. Écrire et dessiner l'histoire LONGUE (celle de l'allemand).
 2. Version française = les plans les plus forts de cette histoire, dans le même ordre, avec les mêmes dessins : chaque phrase gardée porte `"plan": numéro du dessin` (la « fin » aussi) et ses `"sons"`. Environ 60 à 70 mots en tout. Modèle : `episodes_legende/exemple_court_scp966.json`.
@@ -53,7 +53,7 @@ Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en fran
    Pour les Roues : l'intro des roues prend déjà 7 s et le choix 11 s, donc 3 scènes de 4 à 7 mots, la dernière étant le piège.
 3. Publier la française d'abord. L'allemande part ensuite, dans un autre commit.
 ### Version allemande
-- `"langue": "de"`, `"test": true`, `"choix_titre": "A ODER B ?"`, `"choix_ecran": "ANTWORTE IM KOMMENTAR"`, sans champ `"corrections"`. Le moteur met tout seul la voix allemande choisie par le créateur (`voix_de.py` : volume -3, chuchotée, x1,5 au montage). Les émotions entre crochets y sont remplacées par un chuchotement pur. LONGUEUR : 25 à 28 phrases, 200 à 220 mots en tout avec le choix et la fin (environ 3,3 mots par seconde). Jamais la voix clonée du créateur en allemand.
+- `"langue": "de"`, `"test": true`, `"choix_titre": "A ODER B ?"`, `"choix_ecran": "ANTWORTE IM KOMMENTAR"`, sans champ `"corrections"`. Le moteur met tout seul la voix allemande choisie par le créateur (`voix_de.py` : elle CRIE du début à la fin, vitesse 1.0, demande du 24 déc. 2026). Mets aussi `"zero_blanc": true`. LONGUEUR : 23 à 26 phrases, 190 à 210 mots en tout avec le choix et la fin (environ 2,8 mots par seconde). Jamais la voix clonée du créateur en allemand.
 - Tous les textes dessinés passent par `TL("…")` (`from langue import L as TL`), et leur traduction s'ajoute dans `DE` de `langue.py`.
 - Allemand naturel, pas mot à mot. Première et dernière phrase = une question.
 
