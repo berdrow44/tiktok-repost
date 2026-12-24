@@ -1,0 +1,796 @@
+{
+ "creature": "scp682",
+ "dessins": "dessins/max_scp682.py",
+ "volumes": {
+  "musique": 8.0,
+  "effets": 0.36
+ },
+ "sans_fondu": true,
+ "plans": [
+  {
+   "plan": 0,
+   "texte": "[whispering] Hast du dich mal gefragt, warum ein Kratzer von selbst heilt?",
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.6,
+     2
+    ],
+    [
+     "coeur",
+     0.2,
+     0.5,
+     3
+    ],
+    [
+     "shine",
+     0.55,
+     0.4
+    ],
+    [
+     "grondement",
+     0.6,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[whispering] Stell dir ein Monster vor, das jede Wunde heilt.",
+   "sons": [
+    [
+     "pas_asphalte",
+     0,
+     0.5,
+     1.5
+    ],
+    [
+     "gouttes",
+     0.2,
+     0.5,
+     2
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.5
+    ],
+    [
+     "chair",
+     0.6,
+     0.5,
+     1.4
+    ],
+    [
+     "grondement",
+     0.7,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[whispering] Er heißt SCP-682. Niemand kann ihn töten.",
+   "sons": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ],
+    [
+     "clic",
+     0.3,
+     0.5
+    ],
+    [
+     "impact",
+     0.35,
+     0.5
+    ],
+    [
+     "godzilla",
+     0.6,
+     0.45,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 3,
+   "texte": "[whispering] Und alles, was ihn einmal verletzt hat, wirkt nie wieder.",
+   "sons": [
+    [
+     "clic",
+     0.1,
+     0.6
+    ],
+    [
+     "impact",
+     0.25,
+     0.4
+    ],
+    [
+     "impact",
+     0.42,
+     0.4
+    ],
+    [
+     "impact",
+     0.59,
+     0.4
+    ],
+    [
+     "impact",
+     0.76,
+     0.5
+    ],
+    [
+     "riser",
+     0.7,
+     0.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[whispering] Die Foundation hat nur eine Regel: Die Säure muss ihn bedecken.",
+   "sons": [
+    [
+     "whoosh",
+     0,
+     0.6
+    ],
+    [
+     "impact",
+     0.1,
+     0.4
+    ],
+    [
+     "coeur",
+     0.3,
+     0.5,
+     2
+    ],
+    [
+     "gouttes",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 5,
+   "texte": "[whispering] Heute Nacht bewachst du allein seinen Säuretank.",
+   "sons": [
+    [
+     "porte_claque",
+     0,
+     0.9
+    ],
+    [
+     "haletement",
+     0.2,
+     0.5,
+     1.4
+    ],
+    [
+     "whoosh",
+     0.42,
+     0.6
+    ],
+    [
+     "pas_asphalte",
+     0.65,
+     0.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 6,
+   "texte": "[whispering] Deine Aufgabe: Halte die Säure über der roten Linie.",
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.5,
+     2
+    ],
+    [
+     "gouttes",
+     0.3,
+     0.5,
+     2
+    ],
+    [
+     "clic",
+     0.55,
+     0.4
+    ],
+    [
+     "grincement",
+     0.7,
+     0.3,
+     1
+    ]
+   ]
+  },
+  {
+   "plan": 7,
+   "texte": "[whispering] Bis zum Morgen. Ohne Pause.",
+   "sons": [
+    [
+     "vent_sombre",
+     0,
+     0.5,
+     2.5
+    ],
+    [
+     "clic",
+     0.05,
+     0.5,
+     0.12
+    ],
+    [
+     "clic",
+     0.3,
+     0.5,
+     0.12
+    ],
+    [
+     "clic",
+     0.55,
+     0.5,
+     0.12
+    ],
+    [
+     "clic",
+     0.8,
+     0.5,
+     0.12
+    ]
+   ]
+  },
+  {
+   "plan": 8,
+   "texte": "[whispering] Aber mitten in der Nacht bleibt die Pumpe stehen.",
+   "sons": [
+    [
+     "grondement",
+     0,
+     0.5,
+     1.5
+    ],
+    [
+     "crash_metal",
+     0.35,
+     0.5,
+     0.8
+    ],
+    [
+     "gresillement",
+     0.45,
+     0.5,
+     1
+    ],
+    [
+     "impact",
+     0.74,
+     0.6
+    ],
+    [
+     "sirenes",
+     0.76,
+     0.25,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 9,
+   "texte": "[whispering] Also sinkt die Säure, Zentimeter für Zentimeter.",
+   "sons": [
+    [
+     "sirenes",
+     0,
+     0.25,
+     2.5
+    ],
+    [
+     "gouttes",
+     0.2,
+     0.5,
+     2
+    ],
+    [
+     "coeur",
+     0.4,
+     0.5,
+     2.5
+    ],
+    [
+     "riser",
+     0.7,
+     0.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 10,
+   "texte": "[whispering] Sein Kopf taucht aus der grünen Säure auf.",
+   "sons": [
+    [
+     "plouf",
+     0.05,
+     0.7
+    ],
+    [
+     "gouttes",
+     0.3,
+     0.6,
+     2
+    ],
+    [
+     "grondement",
+     0.5,
+     0.5,
+     2
+    ],
+    [
+     "respiration",
+     0.7,
+     0.4,
+     1.4
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[whispering] Vor deinen Augen wächst seine verbrannte Haut nach.",
+   "sons": [
+    [
+     "chair",
+     0,
+     0.7,
+     1.6
+    ],
+    [
+     "grondement",
+     0.3,
+     0.4,
+     2
+    ],
+    [
+     "chair",
+     0.5,
+     0.6,
+     1.4
+    ],
+    [
+     "acouphene",
+     0.6,
+     0.3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 12,
+   "texte": "[whispering] Ein gelbes Auge öffnet sich. Es starrt dich an.",
+   "sons": [
+    [
+     "riser",
+     0,
+     0.4,
+     1
+    ],
+    [
+     "stinger",
+     0.55,
+     0.9
+    ],
+    [
+     "impact",
+     0.57,
+     0.7
+    ],
+    [
+     "godzilla",
+     0.6,
+     0.5,
+     1.5
+    ],
+    [
+     "acouphene",
+     0.75,
+     0.3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 13,
+   "texte": "[whispering] Also drehst du das Notventil, so fest du kannst.",
+   "sons": [
+    [
+     "grincement",
+     0,
+     0.8,
+     1.5
+    ],
+    [
+     "haletement",
+     0.2,
+     0.6,
+     2
+    ],
+    [
+     "grincement",
+     0.55,
+     0.7,
+     1.2
+    ],
+    [
+     "gouttes",
+     0.6,
+     0.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 14,
+   "texte": "[whispering] Die Säure steigt. Seine Haut raucht, er taucht ab.",
+   "sons": [
+    [
+     "gouttes",
+     0,
+     0.6,
+     2
+    ],
+    [
+     "chair",
+     0.3,
+     0.6,
+     1.4
+    ],
+    [
+     "godzilla",
+     0.38,
+     0.6,
+     1.4
+    ],
+    [
+     "plouf",
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "plan": 15,
+   "texte": "[whispering] Aber etwas stimmt nicht: Der Rauch wird weniger.",
+   "sons": [
+    [
+     "gouttes",
+     0,
+     0.4,
+     2
+    ],
+    [
+     "respiration",
+     0.2,
+     0.5,
+     1.6
+    ],
+    [
+     "riser",
+     0.5,
+     0.3,
+     1.2
+    ],
+    [
+     "coeur",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 16,
+   "texte": "[whispering] Die Säure brennt ihn fast nicht mehr.",
+   "sons": [
+    [
+     "pas_asphalte",
+     0,
+     0.4,
+     1.4
+    ],
+    [
+     "grondement",
+     0.3,
+     0.5,
+     2
+    ],
+    [
+     "coeur",
+     0.5,
+     0.5,
+     2.5
+    ],
+    [
+     "respiration",
+     0.7,
+     0.4,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 17,
+   "texte": "[whispering] Je mehr Säure du gibst, desto mehr gewöhnt er sich.",
+   "sons": [
+    [
+     "grincement",
+     0,
+     0.8,
+     1.2
+    ],
+    [
+     "haletement",
+     0.1,
+     0.6,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.5
+    ],
+    [
+     "gouttes",
+     0.5,
+     0.6,
+     2
+    ],
+    [
+     "grondement",
+     0.7,
+     0.4,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 18,
+   "texte": "[whispering] Seine Kralle kratzt langsam über das Glas.",
+   "sons": [
+    [
+     "griffes",
+     0,
+     0.9,
+     1.6
+    ],
+    [
+     "vitres",
+     0.3,
+     0.4,
+     1
+    ],
+    [
+     "griffes",
+     0.55,
+     0.8,
+     1.4
+    ],
+    [
+     "coeur",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 19,
+   "texte": "[whispering] Ein Riss läuft quer durch die Scheibe.",
+   "sons": [
+    [
+     "vitres",
+     0,
+     0.8,
+     1.5
+    ],
+    [
+     "impact",
+     0.15,
+     0.6
+    ],
+    [
+     "stinger",
+     0.5,
+     0.6
+    ],
+    [
+     "course_pas",
+     0.6,
+     0.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 20,
+   "texte": "[whispering] Dann spricht er zu dir.",
+   "sons": [
+    [
+     "grondement",
+     0,
+     0.6,
+     2
+    ],
+    [
+     "riser",
+     0.2,
+     0.4,
+     1
+    ],
+    [
+     "coeur",
+     0.3,
+     0.4,
+     2
+    ],
+    [
+     "acouphene",
+     0.6,
+     0.3,
+     1.5
+    ]
+   ],
+   "dit": {
+    "texte": "[whispering, deep, menacing] Widerlich."
+   }
+  },
+  {
+   "plan": 21,
+   "texte": "[whispering] Du drückst den Knopf und leerst die ganze Reserve.",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.5,
+     1
+    ],
+    [
+     "clic",
+     0.5,
+     0.8
+    ],
+    [
+     "impact",
+     0.52,
+     0.9
+    ],
+    [
+     "plouf",
+     0.6,
+     0.8
+    ],
+    [
+     "seisme",
+     0.6,
+     0.4,
+     1.5
+    ],
+    [
+     "gouttes",
+     0.7,
+     0.7,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 22,
+   "texte": "[whispering] Er raucht nicht mehr. Er steht einfach auf.",
+   "sons": [
+    [
+     "gouttes",
+     0,
+     0.6,
+     2
+    ],
+    [
+     "seisme",
+     0.1,
+     0.5,
+     2
+    ],
+    [
+     "godzilla",
+     0.45,
+     0.8,
+     2
+    ],
+    [
+     "stinger",
+     0.5,
+     0.7
+    ],
+    [
+     "vitres",
+     0.7,
+     0.5,
+     1
+    ]
+   ]
+  }
+ ],
+ "fin": {
+  "plan": 23,
+  "texte": "[whispering] Er ist voller Säure… und er lächelt dich an.",
+  "sons": [
+   [
+    "riser",
+    0,
+    0.4,
+    1
+   ],
+   [
+    "godzilla",
+    0.3,
+    0.8,
+    2
+   ],
+   [
+    "vitres",
+    0.7,
+    1.0,
+    1.5
+   ],
+   [
+    "impact",
+    0.72,
+    0.9
+   ],
+   [
+    "stinger",
+    0.72,
+    0.9
+   ],
+   [
+    "acouphene",
+    0.85,
+    0.3,
+    1.5
+   ]
+  ]
+ },
+ "choix": {
+  "texte": "[whispering] A: Du rennst zur Tür. B: Du gibst noch mehr Säure.",
+  "A": [
+   "RENNEN",
+   "a"
+  ],
+  "B": [
+   "MEHR SÄURE",
+   "b"
+  ]
+ },
+ "cta": "[whispering] Abonnier den Kanal. Rennst du… oder gibst du mehr Säure?",
+ "titre": "SCP-682 kann man nicht töten… und heute Nacht bewachst DU ihn 😱 #scp #horror",
+ "description": "SCP-682, das unzerstörbare Reptil (SCP Foundation, scp-wiki, CC BY-SA 3.0). Originale Zeichnungen. A oder B? Schreib es in die Kommentare.",
+ "langue": "de",
+ "test": true,
+ "visibilite": "private",
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR"
+}
