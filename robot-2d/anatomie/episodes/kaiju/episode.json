@@ -1,0 +1,226 @@
+{
+ "nom": "kaiju",
+ "titre": [
+  "KANN EIN MONSTER",
+  "WIRKLICH LEBEN?"
+ ],
+ "phrases": [
+  {
+   "texte": "Bau eine Riesenechse, hundert Meter hoch!",
+   "forts": [
+    "Riesenechse",
+    "hundert"
+   ]
+  },
+  {
+   "texte": "Problem: Die Knochen brechen unter dem Gewicht!",
+   "forts": [
+    "Knochen",
+    "Gewicht"
+   ]
+  },
+  {
+   "texte": "Also machst du die Beine dick wie Türme.",
+   "forts": [
+    "Beine",
+    "Türme"
+   ]
+  },
+  {
+   "texte": "Aber sie kippt nach vorne!",
+   "forts": [
+    "kippt"
+   ]
+  },
+  {
+   "texte": "Also gibst du ihr einen riesigen Schwanz.",
+   "forts": [
+    "Schwanz"
+   ]
+  },
+  {
+   "texte": "Aber innen wird sie viel zu heiß!",
+   "forts": [
+    "heiß"
+   ]
+  },
+  {
+   "texte": "Also wachsen Platten auf dem Rücken. Die kühlen das Blut.",
+   "forts": [
+    "Platten",
+    "kühlen"
+   ]
+  },
+  {
+   "texte": "Glückwunsch! Du hast ein Monster gebaut.",
+   "forts": [
+    "Monster"
+   ]
+  }
+ ],
+ "effets": [
+  {
+   "type": "compteur",
+   "phrase": 0,
+   "de": 2,
+   "a": 100,
+   "u": 0.3,
+   "fin": 0.85,
+   "mot": "METER"
+  },
+  {
+   "type": "etoile",
+   "phrase": 1,
+   "u": 0.5,
+   "marque": "crac"
+  },
+  {
+   "type": "croix",
+   "phrase": 1,
+   "u": 0.62
+  },
+  {
+   "type": "etoile",
+   "phrase": 3,
+   "u": 0.74,
+   "marque": "boum"
+  },
+  {
+   "type": "croix",
+   "phrase": 3,
+   "u": 0.8
+  },
+  {
+   "type": "jauge",
+   "phrase": 5,
+   "nom": "HITZE",
+   "points": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.9,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "jauge",
+   "phrase": 6,
+   "nom": "HITZE",
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     0.55,
+     1
+    ],
+    [
+     0.95,
+     0.25
+    ]
+   ]
+  },
+  {
+   "type": "etoile",
+   "phrase": 6,
+   "u": 0.24,
+   "marque": "dos"
+  },
+  {
+   "type": "flash",
+   "phrase": 7,
+   "u": 0.3
+  }
+ ],
+ "sons": [
+  [
+   "grincement",
+   0,
+   0.3,
+   0.3,
+   0.8
+  ],
+  [
+   "impact",
+   1,
+   0.44,
+   0.6,
+   1
+  ],
+  [
+   "croque",
+   1,
+   0.44,
+   0.6,
+   0.6
+  ],
+  [
+   "pop",
+   2,
+   0.3,
+   0.3
+  ],
+  [
+   "ding",
+   2,
+   0.7,
+   0.22
+  ],
+  [
+   "impact",
+   3,
+   0.72,
+   0.6,
+   1
+  ],
+  [
+   "souffle",
+   4,
+   0.25,
+   0.5,
+   0.6
+  ],
+  [
+   "ding",
+   4,
+   0.75,
+   0.22
+  ],
+  [
+   "haletement",
+   5,
+   0.1,
+   0.4,
+   1.6
+  ],
+  [
+   "croque",
+   6,
+   0.22,
+   0.5,
+   0.5
+  ],
+  [
+   "boum",
+   6,
+   0.55,
+   0.4
+  ],
+  [
+   "bravo",
+   7,
+   0.3,
+   0.2
+  ],
+  [
+   "boum",
+   7,
+   0.5,
+   0.5
+  ]
+ ]
+}
