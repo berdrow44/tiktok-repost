@@ -44,7 +44,7 @@ def vite(u, a, d): x = min(1, max(0, (u - a) / d)); return x * x * (3 - 2 * x)
 def image(f):
     t = f / FPS; i = max(k for k in range(len(D)) if DEB[k] <= t + 1e-6); d_ = duree(i); u = min(1, (t - DEB[i]) / d_); img = Image.open(f"{W}/img/{f:04d}.jpg").convert("RGB"); mq = json.load(open(f"{W}/img/{f:04d}.json"))
     if img.size != (1080, 1920): img = img.resize((1080, 1920), Image.LANCZOS)
-    if t < 3.0: L = EP["titre"]; ecrit(img, [(L[0], BLANC)], 195, 74); ecrit(img, [(L[1], JAUNE)], 285, 78)
+    if t < 3.0 and i == 0 or t < 1.8: L = EP["titre"]; ecrit(img, [(L[0], BLANC)], 195, 74); ecrit(img, [(L[1], JAUNE)], 285, 78)
     for x in EP.get("effets", []):
         if x["phrase"] != i: continue
         y, a, z = x["type"], x.get("u", 0), x.get("fin", 1); e = (u - a) * d_

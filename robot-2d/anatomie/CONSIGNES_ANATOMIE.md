@@ -6,7 +6,7 @@ LE FORMAT (choix du créateur, 24 déc. 2026)
 - Montre qu'elle est ÉNORME : caméra basse, objectif large (26 à 32), immeubles, voitures ou palmiers dans le cadre, secousse à chaque pas et à chaque chute.
 - LA RÈGLE QUI FAIT RESTER LES GENS : un problème, une solution, un problème, une solution… Chaque solution crée le problème suivant. « Problem: … » / « Aber … » pour le problème, « Also … » pour la solution. Jamais une phrase qui n'est ni un problème, ni une solution, ni l'accroche, ni la fin.
 - Le titre est une question (« Kann ein Monster wirklich leben? »). La réponse n'arrive que dans la toute dernière phrase.
-- Durée : 1 MIN 02 À 1 MIN 15 (les exemples kaiju et tortue, plus courts, ne servent que de modèles). La voix dit environ 2,1 mots par seconde : 125 à 150 mots, 18 à 24 phrases très courtes, 5 à 7 couples problème/solution.
+- Durée : 1 MIN 02 À 1 MIN 15 OBLIGATOIRE, jamais moins d'une minute (rappel du créateur). La voix qui crie dit environ 2,5 mots par seconde : 165 à 185 mots, 20 à 24 phrases très courtes, 8 à 9 couples problème/solution, comme l'exemple kaiju (175 mots). Vérifie la ligne DUREE avant de publier : sous 62 s, ajoute un couple problème/solution.
 - Voix : celle qui crie, choisie par le créateur AVEC son accent. voix.py s'en occupe, ne change ni la voix ni la vitesse. Aucun blanc.
 - Créatures IMPRESSIONNANTES et belles : prends celles de la bibliothèque, elles sont déjà faites. Jamais goofy.
 - Attaques propres : le prédateur vient de côté, mord le flanc, ne traverse jamais le corps et n'attaque jamais l'arrière. Pas de sang, pas de cruauté : c'est une expérience de dessin animé.
