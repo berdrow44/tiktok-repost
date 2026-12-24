@@ -1,0 +1,421 @@
+{
+ "nom": "tortue",
+ "titre": [
+  "KANN SIE OHNE",
+  "PANZER LEBEN?"
+ ],
+ "phrases": [
+  {
+   "texte": "Nimm eine Schildkröte.",
+   "forts": [
+    "Schildkröte"
+   ]
+  },
+  {
+   "texte": "Jetzt reiß ihr den Panzer ab!",
+   "forts": [
+    "Panzer"
+   ]
+  },
+  {
+   "texte": "Problem: Ihre Wirbelsäule hängt daran fest. Sie sackt zusammen!",
+   "forts": [
+    "Wirbelsäule",
+    "zusammen"
+   ]
+  },
+  {
+   "texte": "Also gibst du ihr normale Rippen.",
+   "forts": [
+    "Rippen"
+   ]
+  },
+  {
+   "texte": "Aber ein Fuchs beißt einfach durch!",
+   "forts": [
+    "Fuchs"
+   ]
+  },
+  {
+   "texte": "Also machst du die Rippen breit, bis sie verschmelzen.",
+   "forts": [
+    "breit",
+    "verschmelzen"
+   ]
+  },
+  {
+   "texte": "Fünfzig Knochen, ein Panzer!",
+   "forts": [
+    "Fünfzig",
+    "Panzer"
+   ]
+  },
+  {
+   "texte": "Aber jetzt kann sie nicht atmen: Die Rippen sind starr!",
+   "forts": [
+    "atmen",
+    "starr"
+   ]
+  },
+  {
+   "texte": "Also spannst du Muskeln unter die Lunge. Die pumpen die Luft.",
+   "forts": [
+    "Muskeln",
+    "Luft"
+   ]
+  },
+  {
+   "texte": "Aber der Kopf schaut noch raus!",
+   "forts": [
+    "Kopf"
+   ]
+  },
+  {
+   "texte": "Also faltest du den Hals wie ein S. Zack, weg ist er!",
+   "forts": [
+    "Hals",
+    "S",
+    "weg"
+   ]
+  },
+  {
+   "texte": "Glückwunsch! Du hast eine Schildkröte gebaut.",
+   "forts": [
+    "Schildkröte"
+   ]
+  },
+  {
+   "texte": "Kann sie ohne Panzer leben? Nein. Er ist ihr Skelett!",
+   "forts": [
+    "Panzer",
+    "Nein",
+    "Skelett"
+   ]
+  }
+ ],
+ "effets": [
+  {
+   "type": "etoile",
+   "phrase": 1,
+   "u": 0.46,
+   "marque": "pan"
+  },
+  {
+   "type": "croix",
+   "phrase": 2,
+   "u": 0.6
+  },
+  {
+   "type": "etoile",
+   "phrase": 4,
+   "u": 0.7,
+   "marque": "crac"
+  },
+  {
+   "type": "croix",
+   "phrase": 4,
+   "u": 0.76
+  },
+  {
+   "type": "compteur",
+   "phrase": 5,
+   "de": 16,
+   "a": 50,
+   "u": 0.2,
+   "fin": 0.85,
+   "mot": "KNOCHEN"
+  },
+  {
+   "type": "etoile",
+   "phrase": 6,
+   "u": 0.46,
+   "marque": "tong"
+  },
+  {
+   "type": "texte",
+   "phrase": 6,
+   "u": 0.46,
+   "texte": "KLONG!"
+  },
+  {
+   "type": "jauge",
+   "phrase": 7,
+   "nom": "LUFT",
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     0.9,
+     0.07
+    ]
+   ]
+  },
+  {
+   "type": "jauge",
+   "phrase": 8,
+   "nom": "LUFT",
+   "points": [
+    [
+     0,
+     0.07
+    ],
+    [
+     0.5,
+     0.07
+    ],
+    [
+     0.75,
+     0.9
+    ],
+    [
+     1,
+     0.85
+    ]
+   ]
+  },
+  {
+   "type": "etoile",
+   "phrase": 10,
+   "u": 0.716,
+   "marque": "clac"
+  },
+  {
+   "type": "ok",
+   "phrase": 10,
+   "u": 0.8
+  },
+  {
+   "type": "flash",
+   "phrase": 11,
+   "u": 0.34
+  },
+  {
+   "type": "croix",
+   "phrase": 12,
+   "u": 0.42,
+   "fin": 0.62
+  }
+ ],
+ "sons": [
+  [
+   "grincement",
+   1,
+   0.15,
+   0.3,
+   0.6
+  ],
+  [
+   "impact",
+   1,
+   0.46,
+   0.55,
+   1
+  ],
+  [
+   "croque",
+   1,
+   0.46,
+   0.5,
+   0.5
+  ],
+  [
+   "souffle",
+   1,
+   0.46,
+   0.7,
+   0.5
+  ],
+  [
+   "impact",
+   2,
+   0.57,
+   0.4,
+   0.8
+  ],
+  [
+   "pop",
+   3,
+   0.22,
+   0.24
+  ],
+  [
+   "pop",
+   3,
+   0.36,
+   0.24
+  ],
+  [
+   "pop",
+   3,
+   0.5,
+   0.24
+  ],
+  [
+   "pop",
+   3,
+   0.64,
+   0.24
+  ],
+  [
+   "chien",
+   4,
+   0.06,
+   0.32,
+   0.9
+  ],
+  [
+   "croque",
+   4,
+   0.42,
+   0.55,
+   0.5
+  ],
+  [
+   "croque",
+   4,
+   0.7,
+   0.8,
+   0.8
+  ],
+  [
+   "impact",
+   4,
+   0.7,
+   0.4,
+   0.8
+  ],
+  [
+   "pop",
+   5,
+   0.22,
+   0.24
+  ],
+  [
+   "pop",
+   5,
+   0.36,
+   0.24
+  ],
+  [
+   "pop",
+   5,
+   0.5,
+   0.24
+  ],
+  [
+   "pop",
+   5,
+   0.64,
+   0.24
+  ],
+  [
+   "ding",
+   5,
+   0.86,
+   0.22
+  ],
+  [
+   "chien",
+   6,
+   0.05,
+   0.28,
+   0.7
+  ],
+  [
+   "cloche",
+   6,
+   0.46,
+   0.55
+  ],
+  [
+   "impact",
+   6,
+   0.46,
+   0.35,
+   0.6
+  ],
+  [
+   "haletement",
+   7,
+   0.45,
+   0.4,
+   1.4
+  ],
+  [
+   "boum",
+   8,
+   0.12,
+   0.35
+  ],
+  [
+   "boum",
+   8,
+   0.2,
+   0.35
+  ],
+  [
+   "boum",
+   8,
+   0.28,
+   0.35
+  ],
+  [
+   "souffle",
+   8,
+   0.5,
+   0.35,
+   0.7
+  ],
+  [
+   "chien",
+   9,
+   0.45,
+   0.26,
+   0.8
+  ],
+  [
+   "souffle",
+   10,
+   0.2,
+   0.5,
+   0.3
+  ],
+  [
+   "pop",
+   10,
+   0.5,
+   0.3
+  ],
+  [
+   "croque",
+   10,
+   0.716,
+   0.5,
+   0.3
+  ],
+  [
+   "ding",
+   10,
+   0.8,
+   0.22
+  ],
+  [
+   "bravo",
+   11,
+   0.34,
+   0.2
+  ],
+  [
+   "boum",
+   12,
+   0.42,
+   0.4
+  ]
+ ]
+}
