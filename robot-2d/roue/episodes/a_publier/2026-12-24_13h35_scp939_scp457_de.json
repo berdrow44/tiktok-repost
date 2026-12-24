@@ -1,0 +1,671 @@
+{
+ "tueur": "scp939",
+ "sauveur": "scp457",
+ "gagnant": "sauveur",
+ "decor": "maison",
+ "dessins": "dessins/max_fps_scp939_scp457.py",
+ "volumes": {
+  "effets": 0.36
+ },
+ "langue": "de",
+ "test": true,
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Nachts im Keller. Plötzlich geht das Licht aus.",
+   "plan": 0,
+   "sons": [
+    [
+     "gresillement",
+     0.05,
+     0.5,
+     2
+    ],
+    [
+     "grondement",
+     0.3,
+     0.4,
+     2.2
+    ],
+    [
+     "impact",
+     0.55,
+     0.4
+    ],
+    [
+     "respiration",
+     0.65,
+     0.35,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Du hast nur noch drei Streichhölzer.",
+   "plan": 1,
+   "sons": [
+    [
+     "clic",
+     0.35,
+     0.6
+    ],
+    [
+     "lance_flammes",
+     0.4,
+     0.25,
+     0.8
+    ],
+    [
+     "coeur",
+     0.5,
+     0.5,
+     2.5
+    ],
+    [
+     "gouttes",
+     0.6,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Aus dem Dunkeln ruft jemand deinen Namen.",
+   "plan": 2,
+   "sons": [
+    [
+     "gouttes",
+     0,
+     0.4,
+     2
+    ],
+    [
+     "acouphene",
+     0.3,
+     0.25,
+     1.5
+    ],
+    [
+     "scp939_pleurs",
+     0.45,
+     0.35,
+     2
+    ],
+    [
+     "whoosh",
+     0.55,
+     0.5
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Es ist Mama. Sie sagt: Hilf mir!",
+   "plan": 3,
+   "sons": [
+    [
+     "grincement",
+     0.1,
+     0.35,
+     1.5
+    ],
+    [
+     "coeur",
+     0.2,
+     0.6,
+     3
+    ],
+    [
+     "scp939_pleurs",
+     0.4,
+     0.3,
+     2
+    ],
+    [
+     "stinger",
+     0.65,
+     0.35
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu, à voix basse] Langsam gehst du auf die Stimme zu.",
+   "plan": 4,
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.3,
+     2.4
+    ],
+    [
+     "respiration",
+     0.2,
+     0.4,
+     2.5
+    ],
+    [
+     "gouttes",
+     0.55,
+     0.4,
+     2
+    ],
+    [
+     "grincement",
+     0.7,
+     0.35,
+     1.5
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Da klingelt dein Handy. Mama ruft von zu Hause an!",
+   "plan": 5,
+   "sons": [
+    [
+     "parasites_tel",
+     0,
+     0.3,
+     1.5
+    ],
+    [
+     "parasites_tel",
+     0.4,
+     0.3,
+     1.5
+    ],
+    [
+     "coeur",
+     0.35,
+     0.5,
+     2
+    ],
+    [
+     "stinger",
+     0.55,
+     0.45
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Aber wer ruft dich dann aus dem Dunkeln?",
+   "plan": 6,
+   "sons": [
+    [
+     "coeur",
+     0,
+     0.6,
+     3
+    ],
+    [
+     "grondement",
+     0.3,
+     0.45,
+     2
+    ],
+    [
+     "griffes",
+     0.55,
+     0.4,
+     1.5
+    ],
+    [
+     "respiration",
+     0.6,
+     0.35,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Das Licht zeigt rote Haut und lange Zähne.",
+   "plan": 7,
+   "sons": [
+    [
+     "clic",
+     0.05,
+     0.5
+    ],
+    [
+     "whoosh",
+     0.15,
+     0.5
+    ],
+    [
+     "stinger",
+     0.5,
+     0.55
+    ],
+    [
+     "scp939",
+     0.6,
+     0.45,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[grave, inquiétant] Das ist SCP-939. Es stiehlt Stimmen, um dich zu fangen.",
+   "plan": 8,
+   "sons": [
+    [
+     "impact",
+     0,
+     0.45
+    ],
+    [
+     "grondement",
+     0.25,
+     0.45,
+     2
+    ],
+    [
+     "scp939",
+     0.55,
+     0.3,
+     1.5
+    ],
+    [
+     "acouphene",
+     0.6,
+     0.2,
+     1.5
+    ]
+   ]
+  },
+  {
+   "texte": "[angoissé, à voix basse] Es hat keine Augen, aber es hört alles.",
+   "plan": 9,
+   "sons": [
+    [
+     "respiration",
+     0,
+     0.4,
+     2.5
+    ],
+    [
+     "griffes",
+     0.3,
+     0.4,
+     1.5
+    ],
+    [
+     "coeur",
+     0.45,
+     0.55,
+     2.5
+    ],
+    [
+     "gouttes",
+     0.6,
+     0.35,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Du hältst den Atem an. Es steht direkt vor dir.",
+   "plan": 10,
+   "sons": [
+    [
+     "haletement",
+     0,
+     0.4,
+     1.4
+    ],
+    [
+     "coeur",
+     0.2,
+     0.7,
+     3
+    ],
+    [
+     "grondement",
+     0.55,
+     0.5,
+     2
+    ],
+    [
+     "chair",
+     0.7,
+     0.35,
+     1.2
+    ]
+   ]
+  },
+  {
+   "texte": "[hurlé] Da verbrennt das Streichholz deinen Finger. Du schreist!",
+   "plan": 11,
+   "sons": [
+    [
+     "gresillement",
+     0.1,
+     0.35,
+     1.5
+    ],
+    [
+     "coeur",
+     0.3,
+     0.5,
+     2
+    ],
+    [
+     "stinger",
+     0.65,
+     0.7
+    ],
+    [
+     "scp939",
+     0.72,
+     0.5,
+     1.6
+    ]
+   ]
+  },
+  {
+   "texte": "[paniqué] Es springt los, und du rennst um dein Leben.",
+   "plan": 12,
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.55,
+     2
+    ],
+    [
+     "griffes",
+     0.2,
+     0.5,
+     1.5
+    ],
+    [
+     "haletement",
+     0.35,
+     0.5,
+     2
+    ],
+    [
+     "impact",
+     0.6,
+     0.45
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Die Tür ist zu. Und jetzt sind es drei!",
+   "plan": 13,
+   "sons": [
+    [
+     "porte_claque",
+     0,
+     0.5,
+     1
+    ],
+    [
+     "coup_poing",
+     0.2,
+     0.6
+    ],
+    [
+     "coup_poing",
+     0.35,
+     0.6
+    ],
+    [
+     "scp939",
+     0.65,
+     0.4,
+     1.8
+    ],
+    [
+     "grondement",
+     0.6,
+     0.5,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[tendu, à voix basse] Im alten Ofen brennt eine kleine Flamme. Nicht öffnen!",
+   "plan": 14,
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     0.4
+    ],
+    [
+     "lance_flammes",
+     0.35,
+     0.2,
+     2
+    ],
+    [
+     "gresillement",
+     0.5,
+     0.3,
+     2
+    ],
+    [
+     "coeur",
+     0.6,
+     0.45,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[grave, inquiétant] Das ist SCP-457, ein Wesen aus lebendem Feuer.",
+   "plan": 15,
+   "sons": [
+    [
+     "lance_flammes",
+     0,
+     0.3,
+     2
+    ],
+    [
+     "impact",
+     0.35,
+     0.45
+    ],
+    [
+     "stinger",
+     0.55,
+     0.4
+    ],
+    [
+     "grondement",
+     0.6,
+     0.4,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[hurlé] Die Monster springen. Du schlägst das Glas kaputt!",
+   "plan": 16,
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.45,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.2,
+     0.5
+    ],
+    [
+     "vitres",
+     0.5,
+     0.8,
+     1.8
+    ],
+    [
+     "impact",
+     0.52,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Die Flamme frisst altes Papier und wird riesig.",
+   "plan": 17,
+   "sons": [
+    [
+     "lance_flammes",
+     0.05,
+     0.4,
+     2.5
+    ],
+    [
+     "whoosh",
+     0.4,
+     0.6
+    ],
+    [
+     "seisme",
+     0.55,
+     0.5,
+     2
+    ],
+    [
+     "impact",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[intense] Der Feuermann packt das erste Monster. Es schreit mit Mamas Stimme.",
+   "plan": 18,
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     0.5
+    ],
+    [
+     "coup_poing",
+     0.4,
+     0.7
+    ],
+    [
+     "lance_flammes",
+     0.55,
+     0.45,
+     2
+    ],
+    [
+     "scp939",
+     0.6,
+     0.6,
+     2
+    ]
+   ]
+  },
+  {
+   "texte": "[soulagé, à voix basse] Die anderen fliehen ins Dunkle. Du bist gerettet.",
+   "plan": 19,
+   "sons": [
+    [
+     "griffes",
+     0.05,
+     0.5,
+     1.5
+    ],
+    [
+     "course_pas",
+     0.2,
+     0.35,
+     2
+    ],
+    [
+     "respiration",
+     0.55,
+     0.45,
+     2.5
+    ],
+    [
+     "gresillement",
+     0.65,
+     0.3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Aber dann dreht er sich zu dir. Er wird immer kleiner.",
+   "plan": 20,
+   "sons": [
+    [
+     "grondement",
+     0,
+     0.45,
+     2
+    ],
+    [
+     "lance_flammes",
+     0.3,
+     0.25,
+     1.5
+    ],
+    [
+     "coeur",
+     0.5,
+     0.6,
+     2.5
+    ],
+    [
+     "stinger",
+     0.75,
+     0.4
+    ]
+   ]
+  },
+  {
+   "texte": "[terrifié] Er will mehr. Und deine Jacke fängt an zu brennen.",
+   "plan": 21,
+   "sons": [
+    [
+     "whoosh",
+     0.15,
+     0.4
+    ],
+    [
+     "gresillement",
+     0.45,
+     0.5,
+     2
+    ],
+    [
+     "haletement",
+     0.55,
+     0.45,
+     2
+    ],
+    [
+     "stinger",
+     0.7,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "LÖSCHEN",
+   "porte"
+  ],
+  "B": [
+   "FÜTTERN",
+   "lampe"
+  ],
+  "texte": "[tendu] A: Du löschst ihn. B: Du fütterst ihn."
+ },
+ "cta": "[sombre, inquiétant] Folgst du uns? Und was machst du: löschen oder füttern?",
+ "titre": "Mama ruft dich im Dunkeln… aber sie ist es NICHT 😱",
+ "description": "Das Rad wählt, wer dich töten will und wer dich rettet. A oder B? Schreib es in die Kommentare.\n\nQuellen (CC BY-SA 3.0): SCP-939, SCP-457, https://scp-wiki.wikidot.com\n\n#horror #scp #scp939 #scp457"
+}
