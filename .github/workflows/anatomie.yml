@@ -1,0 +1,170 @@
+name: Anatomie 3D
+
+# Se lance quand robot-2d/anatomie/a_faire.json est poussé : {"episode": "tortue", "mode": "apercu" ou "video", "plans": "0:.5,1:.6"}
+# apercu : calcule quelques images et range la planche dans robot-2d/anatomie/apercus/<nom>.jpg
+# video  : voix, toutes les images (18 parties en parallèle), montage -> artifact « anatomie » (short.mp4). Aucune publication.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/anatomie/a_faire.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anatomie
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: robot-2d/anatomie
+
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    outputs:
+      nom: ${{ steps.l.outputs.nom }}
+      mode: ${{ steps.l.outputs.mode }}
+      plans: ${{ steps.l.outputs.plans }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          python3 - <<'FIN' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          d = json.load(open("a_faire.json")); n, m, p = d["episode"], d["mode"], d.get("plans") or "0:.5"
+          assert re.fullmatch(r"[a-z0-9_]+", n) and m in ("apercu", "video") and re.fullmatch(r"[0-9:.,]+", p) and os.path.exists(f"episodes/{n}/scene.py")
+          print(f"nom={n}\nmode={m}\nplans={p}")
+          FIN
+
+  apercu:
+    needs: lire
+    if: needs.lire.outputs.mode == 'apercu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: robot-2d/anatomie/besoins.txt
+      - name: Outils 3D
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null
+          pip install -q -r besoins.txt
+      - name: Calculer la planche
+        env:
+          NOM: ${{ needs.lire.outputs.nom }}
+          PLANS: ${{ needs.lire.outputs.plans }}
+          PCT: "40"
+        run: |
+          python "episodes/$NOM/scene.py" -- apercu "$PLANS"
+          python - "$NOM" <<'FIN'
+          import glob, os, sys
+          from PIL import Image, ImageDraw
+          L = sorted(glob.glob(f"episodes/{sys.argv[1]}/travail/ap/*.jpg")); assert L, "aucune image"; W = Image.new("RGB", (400 * min(5, len(L)), 711 * ((len(L) + 4) // 5)))
+          for i, f in enumerate(L): W.paste(Image.open(f).resize((400, 711)), (i % 5 * 400, i // 5 * 711)); ImageDraw.Draw(W).text((i % 5 * 400 + 8, i // 5 * 711 + 6), os.path.basename(f)[:-4], fill=(255, 0, 0))
+          os.makedirs("apercus", exist_ok=True); W.save(f"apercus/{sys.argv[1]}.jpg", quality=88)
+          FIN
+          git config user.name "robot-3d"
+          git config user.email "robot-3d@users.noreply.github.com"
+          git add apercus
+          git diff --cached --quiet || (git commit -m "Anatomie 3D : planche de $NOM" && git pull -q --rebase && git push)
+
+  voix:
+    needs: lire
+    if: needs.lire.outputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/anatomie/besoins.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow numpy faster-whisper resvg-py
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
+      - env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          NOM: ${{ needs.lire.outputs.nom }}
+        run: python voix.py "$NOM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ana-voix
+          path: robot-2d/anatomie/episodes/${{ needs.lire.outputs.nom }}/travail/
+          retention-days: 1
+
+  images:
+    needs: [lire, voix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: robot-2d/anatomie/besoins.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ana-voix
+          path: robot-2d/anatomie/episodes/${{ needs.lire.outputs.nom }}/travail
+      - name: Outils 3D
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null
+          pip install -q -r besoins.txt
+      - name: Calculer
+        env:
+          NOM: ${{ needs.lire.outputs.nom }}
+          PART: ${{ matrix.part }}
+        run: python "episodes/$NOM/scene.py" -- rendu "$PART" 18 | grep --line-buffered -E "IMG|Error|Traceback" ; test "${PIPESTATUS[0]}" = 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ana-img-${{ matrix.part }}
+          path: robot-2d/anatomie/episodes/${{ needs.lire.outputs.nom }}/travail/img/
+          retention-days: 1
+
+  montage:
+    needs: [lire, images]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: ana-voix
+          path: robot-2d/anatomie/episodes/${{ needs.lire.outputs.nom }}/travail
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ana-img-*
+          merge-multiple: true
+          path: robot-2d/anatomie/episodes/${{ needs.lire.outputs.nom }}/travail/img
+      - env:
+          NOM: ${{ needs.lire.outputs.nom }}
+        run: python montage.py "$NOM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anatomie
+          path: robot-2d/anatomie/episodes/${{ needs.lire.outputs.nom }}/travail/short.mp4
+          retention-days: 3

@@ -28,7 +28,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          pattern: "{horreur,legende}"      # vidéo des « Et si… » ou des Légendes
+          pattern: "{horreur,legende,anatomie}"      # vidéo des « Et si… », des Légendes ou de l'Anatomie 3D
           run-id: ${{ steps.demande.outputs.run_id }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/art
