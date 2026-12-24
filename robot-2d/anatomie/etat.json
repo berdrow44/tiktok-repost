@@ -1,5 +1,18 @@
 {
  "episodes": [
-  {"nom": "tortue", "titre": "Kann sie ohne Panzer leben?", "fabrique": "2026-12-24", "publie": null, "note": "épisode modèle, pas programmé"}
+  {
+   "nom": "tortue",
+   "titre": "Kann sie ohne Panzer leben?",
+   "fabrique": "2026-12-24",
+   "publie": null,
+   "note": "épisode modèle, pas programmé"
+  },
+  {
+   "nom": "kaiju",
+   "titre": "Kann ein Monster wirklich leben?",
+   "fabrique": "2026-12-24",
+   "publie": null,
+   "note": "modèle court avec la bibliothèque, pas programmé : cette créature peut encore avoir un vrai épisode complet"
+  }
  ]
 }
