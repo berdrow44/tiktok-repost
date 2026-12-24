@@ -430,7 +430,12 @@
     ],
     "texte": "[shouting, angry] A : la ville. B : tu libères SCP-096 !"
    },
-   "duree": 22.0
+   "duree": 22.0,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }

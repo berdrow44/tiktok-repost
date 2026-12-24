@@ -574,5 +574,9 @@
   ],
   "texte": "[shouting, angry] A: du gehst in die Stadt. B: du befreist SCP-096!"
  },
- "cta": "[shouting, angry] Folge mir! Was machst du: A oder B?"
+ "cta": "[shouting, angry] Folge mir! Was machst du: A oder B?",
+ "episode": 17,
+ "duree_min": 62,
+ "duree_max": 90,
+ "duree": 68.7
 }
