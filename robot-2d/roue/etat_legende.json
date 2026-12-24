@@ -1,5 +1,5 @@
 {
- "episode": 11,
+ "episode": 12,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -292,7 +292,33 @@
    },
    "format": "illustre",
    "visibilite": "public",
-   "duree": 72.7
+   "duree": 72.7,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
+  },
+  {
+   "id": "cn4sNwx33uo",
+   "date": "2026-12-24T11:23",
+   "fichier": "2026-12-24_12h17_kuchisake.json",
+   "titre": "Si une femme masquée te demande si elle est belle… ne réponds SURTOUT pas oui 😱 #shorts",
+   "creature": "kuchisake",
+   "choix": {
+    "texte": "[chuchoté, tendu] A : tu dis oui. B : tu cours.",
+    "A": [
+     "DIRE OUI",
+     "a"
+    ],
+    "B": [
+     "COURIR",
+     "b"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 26.5
   }
  ]
 }
