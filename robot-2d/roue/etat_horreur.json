@@ -401,7 +401,12 @@
     ],
     "texte": "[tendu] A : tu l'éteins. B : tu le nourris."
    },
-   "duree": 25.2
+   "duree": 25.2,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }
