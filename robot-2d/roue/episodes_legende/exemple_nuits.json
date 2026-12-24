@@ -4,7 +4,6 @@
  "test": true,
  "visibilite": "private",
  "zero_blanc": true,
- "respire": true,
  "sans_fondu": true,
  "volumes": {
   "musique": 8.0,
@@ -15,8 +14,7 @@
  "plans": [
   {
    "plan": 0,
-   "pause": 0.7,
-   "texte": "[scared, quiet] Mon fils m'avait prévenu. Quelqu'un venait, la nuit.",
+   "texte": "[shouting, scared] Mon fils m'avait prévenu. Quelqu'un venait, la nuit.",
    "sons": [
     [
      "stinger",
@@ -45,8 +43,7 @@
   },
   {
    "plan": 1,
-   "pause": 0.7,
-   "texte": "[calm] La première nuit, il était au fond du jardin.",
+   "texte": "[shouting, scared] La première nuit, il était au fond du jardin.",
    "sons": [
     [
      "impact",
@@ -69,8 +66,7 @@
   },
   {
    "plan": 2,
-   "pause": 0.7,
-   "texte": "[calm] La deuxième, près de la balançoire.",
+   "texte": "[shouting, scared] La deuxième, près de la balançoire.",
    "sons": [
     [
      "impact",
@@ -99,8 +95,7 @@
   },
   {
    "plan": 3,
-   "pause": 0.7,
-   "texte": "[nervous] La troisième, collé à sa fenêtre. Moi, je n'ai vu personne.",
+   "texte": "[shouting, scared] La troisième, collé à sa fenêtre. Moi, je n'ai vu personne.",
    "sons": [
     [
      "impact",
@@ -129,8 +124,7 @@
   },
   {
    "plan": 4,
-   "pause": 0.7,
-   "texte": "[calm] La quatrième, plus rien dehors. J'étais rassuré.",
+   "texte": "[shouting, scared] La quatrième, plus rien dehors. J'étais rassuré.",
    "sons": [
     [
      "impact",
@@ -154,8 +148,7 @@
  ],
  "fin": {
   "plan": 5,
-  "pause": 0.6,
-  "texte": "[scared, quiet] Mais ses traces allaient vers la maison. Il était déjà entré.",
+  "texte": "[shouting, scared] Mais les traces menaient chez nous ! Il était déjà entré !",
   "sons": [
    [
     "grondement",
@@ -183,7 +176,7 @@
   ]
  },
  "choix": {
-  "texte": "[whispering, scared] A : je me retourne. B : je ne bouge plus.",
+  "texte": "[shouting, scared] A : je me retourne. B : je ne bouge plus.",
   "A": [
    "REGARDER",
    "a"
@@ -193,5 +186,5 @@
    "b"
   ]
  },
- "cta": "[scared, quiet] Abonne-toi. Je me retourne… ou pas ?"
+ "cta": "[shouting, scared] Abonne-toi. Je me retourne… ou pas ?"
 }
