@@ -27,6 +27,20 @@
    ]
   },
   {
+   "texte": "Aber der Boden hält sie nicht! Sie sinkt ein!",
+   "forts": [
+    "Boden",
+    "sinkt"
+   ]
+  },
+  {
+   "texte": "Also bekommt sie breite Füße, wie ein Elefant.",
+   "forts": [
+    "Füße",
+    "Elefant"
+   ]
+  },
+  {
    "texte": "Aber sie kippt nach vorne!",
    "forts": [
     "kippt"
@@ -36,6 +50,40 @@
    "texte": "Also gibst du ihr einen riesigen Schwanz.",
    "forts": [
     "Schwanz"
+   ]
+  },
+  {
+   "texte": "Aber das Herz ist zu schwach! Kein Blut im Kopf!",
+   "forts": [
+    "Herz",
+    "Blut"
+   ]
+  },
+  {
+   "texte": "Also baust du ein Herz, so groß wie ein Lastwagen.",
+   "forts": [
+    "Herz",
+    "Lastwagen"
+   ]
+  },
+  {
+   "texte": "Jetzt pumpt es das Blut bis ganz nach oben in den Kopf.",
+   "forts": [
+    "Blut",
+    "Kopf"
+   ]
+  },
+  {
+   "texte": "Aber der riesige Körper braucht viel mehr Luft!",
+   "forts": [
+    "Luft"
+   ]
+  },
+  {
+   "texte": "Also bekommt sie Luftsäcke im ganzen Körper, wie ein Vogel.",
+   "forts": [
+    "Luftsäcke",
+    "Vogel"
    ]
   },
   {
@@ -49,6 +97,40 @@
    "forts": [
     "Platten",
     "kühlen"
+   ]
+  },
+  {
+   "texte": "Aber die Nerven sind zu langsam!",
+   "forts": [
+    "Nerven",
+    "langsam"
+   ]
+  },
+  {
+   "texte": "Ein Auto fährt über den Schwanz. Sie merkt es erst eine Sekunde später!",
+   "forts": [
+    "Schwanz",
+    "Sekunde"
+   ]
+  },
+  {
+   "texte": "Also reagiert das Rückenmark selbst. Ganz ohne Gehirn!",
+   "forts": [
+    "Rückenmark",
+    "Gehirn"
+   ]
+  },
+  {
+   "texte": "Aber ohne Haut trocknet sie in der Sonne aus!",
+   "forts": [
+    "Haut",
+    "Sonne"
+   ]
+  },
+  {
+   "texte": "Also bekommt sie dicke, harte Schuppen.",
+   "forts": [
+    "Schuppen"
    ]
   },
   {
@@ -84,22 +166,78 @@
   {
    "type": "croix",
    "phrase": 1,
-   "u": 0.62
+   "u": 0.62,
+   "fin": 1
+  },
+  {
+   "type": "croix",
+   "phrase": 3,
+   "u": 0.7,
+   "fin": 1
   },
   {
    "type": "etoile",
-   "phrase": 3,
+   "phrase": 4,
+   "u": 0.45,
+   "marque": "pied"
+  },
+  {
+   "type": "etoile",
+   "phrase": 5,
    "u": 0.74,
    "marque": "boum"
   },
   {
    "type": "croix",
-   "phrase": 3,
-   "u": 0.8
+   "phrase": 5,
+   "u": 0.8,
+   "fin": 1
+  },
+  {
+   "type": "croix",
+   "phrase": 7,
+   "u": 0.65,
+   "fin": 1
   },
   {
    "type": "jauge",
-   "phrase": 5,
+   "phrase": 10,
+   "nom": "LUFT",
+   "points": [
+    [
+     0,
+     0.9
+    ],
+    [
+     0.9,
+     0.08
+    ]
+   ],
+   "danger": ""
+  },
+  {
+   "type": "jauge",
+   "phrase": 11,
+   "nom": "LUFT",
+   "points": [
+    [
+     0,
+     0.08
+    ],
+    [
+     0.25,
+     0.08
+    ],
+    [
+     0.8,
+     1
+    ]
+   ],
+   "danger": ""
+  },
+  {
+   "type": "jauge",
+   "phrase": 12,
    "nom": "HITZE",
    "points": [
     [
@@ -115,7 +253,7 @@
   },
   {
    "type": "jauge",
-   "phrase": 6,
+   "phrase": 13,
    "nom": "HITZE",
    "points": [
     [
@@ -135,24 +273,59 @@
   },
   {
    "type": "etoile",
-   "phrase": 6,
+   "phrase": 13,
    "u": 0.24,
    "marque": "dos"
   },
   {
-   "type": "flash",
-   "phrase": 7,
-   "u": 0.26
+   "type": "etoile",
+   "phrase": 15,
+   "u": 0.3,
+   "marque": "queue"
+  },
+  {
+   "type": "texte",
+   "phrase": 15,
+   "texte": "AUA!",
+   "u": 0.84,
+   "fin": 1
   },
   {
    "type": "etoile",
-   "phrase": 7,
+   "phrase": 16,
+   "u": 0.42,
+   "marque": "coup"
+  },
+  {
+   "type": "jauge",
+   "phrase": 17,
+   "nom": "WASSER",
+   "points": [
+    [
+     0,
+     0.9
+    ],
+    [
+     0.9,
+     0.06
+    ]
+   ],
+   "danger": ""
+  },
+  {
+   "type": "flash",
+   "phrase": 18,
+   "u": 0.4
+  },
+  {
+   "type": "etoile",
+   "phrase": 19,
    "u": 0.61,
    "marque": "crash"
   },
   {
    "type": "croix",
-   "phrase": 8,
+   "phrase": 20,
    "u": 0.4,
    "fin": 0.55
   }
@@ -186,99 +359,213 @@
    0.3
   ],
   [
-   "ding",
-   2,
-   0.7,
-   0.22
+   "seisme",
+   3,
+   0.25,
+   0.5,
+   1.6
+  ],
+  [
+   "pop",
+   4,
+   0.3,
+   0.3
+  ],
+  [
+   "pas_geant",
+   4,
+   0.45,
+   0.6
   ],
   [
    "impact",
-   3,
+   5,
    0.72,
    0.6,
    1
   ],
   [
    "souffle",
-   4,
+   6,
    0.25,
    0.5,
    0.6
   ],
   [
    "ding",
-   4,
+   6,
+   0.75,
+   0.22
+  ],
+  [
+   "coeur",
+   7,
+   0.0,
+   0.35,
+   1.6
+  ],
+  [
+   "boum",
+   7,
+   0.7,
+   0.4
+  ],
+  [
+   "coeur",
+   8,
+   0.4,
+   0.8,
+   2
+  ],
+  [
+   "coeur",
+   9,
+   0,
+   0.7,
+   3
+  ],
+  [
+   "ding",
+   9,
    0.75,
    0.22
   ],
   [
    "haletement",
-   5,
+   10,
+   0.1,
+   0.5,
+   2
+  ],
+  [
+   "respiration",
+   11,
+   0.3,
+   0.5,
+   2
+  ],
+  [
+   "haletement",
+   12,
    0.1,
    0.4,
    1.6
   ],
   [
    "croque",
-   6,
+   13,
    0.22,
    0.5,
    0.5
   ],
   [
    "boum",
-   6,
+   13,
    0.55,
    0.4
   ],
   [
+   "gresillement",
+   14,
+   0.3,
+   0.3,
+   1
+  ],
+  [
+   "vitres",
+   15,
+   0.3,
+   0.5
+  ],
+  [
+   "gresillement",
+   15,
+   0.35,
+   0.25,
+   1.6
+  ],
+  [
+   "yeti",
+   15,
+   0.84,
+   0.45,
+   0.8
+  ],
+  [
+   "souffle",
+   16,
+   0.3,
+   0.7,
+   0.4
+  ],
+  [
+   "impact",
+   16,
+   0.42,
+   0.8
+  ],
+  [
+   "alarme_voiture",
+   16,
+   0.5,
+   0.2,
+   1
+  ],
+  [
+   "haletement",
+   17,
+   0.1,
+   0.5,
+   2
+  ],
+  [
    "bravo",
-   7,
-   0.26,
+   18,
+   0.4,
    0.2
   ],
   [
    "pas_geant",
-   7,
+   19,
    0.61,
    0.9
   ],
   [
    "vitres",
-   7,
+   19,
    0.61,
    0.7
   ],
   [
    "alarme_voiture",
-   7,
+   19,
    0.68,
    0.22,
-   1.0
+   1
   ],
   [
    "pas_geant",
-   8,
+   20,
    0.05,
    0.5
   ],
   [
    "yeti",
-   8,
+   20,
    0.4,
    0.55,
    1.6
   ],
   [
    "grondement",
-   8,
+   20,
    0.38,
    0.8,
    2
   ],
   [
    "impact",
-   8,
+   20,
    0.92,
    0.8
   ]
