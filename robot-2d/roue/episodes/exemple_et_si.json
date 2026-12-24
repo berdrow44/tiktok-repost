@@ -1,0 +1,194 @@
+{
+ "tueur": "doom",
+ "sauveur": "pere_noel",
+ "gagnant": "tueur",
+ "dessins": "dessins/max_peau_doom.py",
+ "test": true,
+ "sans_roues": true,
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "volumes": {
+  "musique": 6.0,
+  "effets": 0.36
+ },
+ "cta_ecran": [
+  [
+   "DOOM",
+   [
+    120,
+    255,
+    150
+   ],
+   500
+  ],
+  [
+   "OU PÈRE NOËL ?",
+   [
+    255,
+    215,
+    0
+   ],
+   650
+  ],
+  [
+   "EN COMMENTAIRE",
+   [
+    255,
+    255,
+    255
+   ],
+   1400
+  ]
+ ],
+ "titre": "Et si Docteur Doom attaquait le Père Noël ? 😱 #shorts",
+ "description": "Parodie de fan, dessins originaux.",
+ "note": "Modèle de ton et de JSON (10 s) : un vrai épisode dure 20 à 30 s et finit par un choix A / B.",
+ "scenes": [
+  {
+   "plan": 0,
+   "texte": "[shouting, screaming] Et si Docteur Doom voulait attaquer… le Père Noël ?!",
+   "sons": [
+    [
+     "tonnerre",
+     0,
+     1.5,
+     1.2
+    ],
+    [
+     "gresillement",
+     0,
+     1.0,
+     2
+    ],
+    [
+     "impact",
+     0.36,
+     1.3
+    ],
+    [
+     "riser",
+     0.38,
+     0.6,
+     1.2
+    ],
+    [
+     "clochettes",
+     0.4,
+     1.0,
+     1.6
+    ],
+    [
+     "stinger",
+     0.72,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting] Tu lui envoies ta foudre ! Mais lui, il mange tout !",
+   "sons": [
+    [
+     "whoosh",
+     0.02,
+     1.2
+    ],
+    [
+     "tonnerre",
+     0.05,
+     1.8,
+     1.4
+    ],
+    [
+     "gresillement",
+     0.08,
+     1.4,
+     1.8
+    ],
+    [
+     "whoosh",
+     0.42,
+     1.4
+    ],
+    [
+     "impact",
+     0.66,
+     1.2
+    ],
+    [
+     "croque",
+     0.69,
+     1.6,
+     0.5
+    ],
+    [
+     "croque",
+     0.77,
+     1.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting] Ses rennes foncent sur toi ! Et ils t'arrachent les bras !",
+   "sons": [
+    [
+     "seisme",
+     0,
+     1.0,
+     1.4
+    ],
+    [
+     "course_pas",
+     0,
+     1.3,
+     1.6
+    ],
+    [
+     "clochettes",
+     0,
+     0.8,
+     1.2
+    ],
+    [
+     "griffes",
+     0.44,
+     1.2,
+     0.4
+    ],
+    [
+     "grincement",
+     0.48,
+     1.8,
+     0.7
+    ],
+    [
+     "chair",
+     0.5,
+     1.8,
+     0.5
+    ],
+    [
+     "chair",
+     0.676,
+     3.0,
+     1.0
+    ],
+    [
+     "crash_metal",
+     0.676,
+     1.5,
+     1.0
+    ],
+    [
+     "impact",
+     0.676,
+     1.6
+    ]
+   ]
+  }
+ ],
+ "cta": "[shouting] Dis-moi en commentaire ! Qui va gagner ?!",
+ "corrections": {}
+}
