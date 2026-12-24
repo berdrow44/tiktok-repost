@@ -75,8 +75,8 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
             continue
         P[k] = t
         t += V[k][1] + (0 if ZB else .5 if k == "cta" else 3.15 if k == "choix" else .05 if DYN else .12) + (float(plans[int(k[1:])].get("pause", 0)) if k[1:].isdigit() else 0)
-    PAS = min(1.0, max(.45, (V["cta"][1] - .8) / 3)) if ZB else 1.0      # zéro blanc : le décompte 3-2-1 passe PENDANT la dernière phrase
-    total = t + (.1 if ZB else .6)
+    PAS = min(1.0, max(.4, (V["cta"][1] - 1.5) / 3)) if ZB else 1.0      # zéro blanc : le décompte 3-2-1 passe PENDANT la dernière phrase
+    total = t + (.35 if ZB and CH else .1 if ZB else .6)
     n_mots = sum(len(re.findall(r"\w+", re.sub(r"\[.*?\]", "", x))) for _, x in lignes)
     print(f"RYTHME : {n_mots / total:.1f} mots par seconde" + ("  -> trop rapide, enlève des mots ou ajoute des pauses" if not DE and n_mots / total > 3.4 else ""), flush=True)
     mini, maxi = ep.get("duree_min", 0), ep.get("duree_max", 9999)
