@@ -1,0 +1,117 @@
+{
+ "tueur": "scp939",
+ "sauveur": "scp457",
+ "gagnant": "sauveur",
+ "decor": "maison",
+ "dessins": "dessins/max_fps_scp939_scp457.py",
+ "volumes": {
+  "effets": 0.36
+ },
+ "corrections": {
+  "SCP 939": "SCP-939",
+  "SCP 457": "SCP-457",
+  "scp-939": "SCP-939",
+  "scp-457": "SCP-457"
+ },
+ "scenes": [
+  {
+   "texte": "[chuchoté, inquiétant] Maman t'appelle ? C'est un piège !",
+   "plan": 3,
+   "sons": [
+    [
+     "grincement",
+     0.1,
+     0.35,
+     1.5
+    ],
+    [
+     "coeur",
+     0.2,
+     0.6,
+     3
+    ],
+    [
+     "scp939_pleurs",
+     0.4,
+     0.3,
+     2
+    ],
+    [
+     "stinger",
+     0.65,
+     0.35
+    ]
+   ]
+  },
+  {
+   "texte": "[hurlé] Tu libères SCP-457, le feu vivant !",
+   "plan": 16,
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.45,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.2,
+     0.5
+    ],
+    [
+     "vitres",
+     0.5,
+     0.8,
+     1.8
+    ],
+    [
+     "impact",
+     0.52,
+     0.6
+    ]
+   ]
+  },
+  {
+   "texte": "[chuchoté, terrifié] Mais le feu a faim… de toi.",
+   "plan": 21,
+   "sons": [
+    [
+     "whoosh",
+     0.15,
+     0.4
+    ],
+    [
+     "gresillement",
+     0.45,
+     0.5,
+     2
+    ],
+    [
+     "haletement",
+     0.55,
+     0.45,
+     2
+    ],
+    [
+     "stinger",
+     0.7,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "L'ÉTEINDRE",
+   "porte"
+  ],
+  "B": [
+   "LE NOURRIR",
+   "lampe"
+  ],
+  "texte": "[tendu] A : tu l'éteins. B : tu le nourris."
+ },
+ "cta": "[sombre, inquiétant] Abonne-toi. L'éteindre… ou le nourrir ?",
+ "titre": "Maman t'appelle dans le noir… mais ce n'est PAS elle 😱 #shorts",
+ "description": "La roue choisit SCP-939, le voleur de voix… et SCP-457, le feu vivant, pour te sauver. Mais le feu a faim.\nL'éteindre (A) ou le nourrir (B) ? Votez en commentaire, le plus voté décide de la suite 👇\n\nSources (CC BY-SA 3.0) : SCP-939, https://scp-wiki.wikidot.com/scp-939 ; SCP-457, https://scp-wiki.wikidot.com/scp-457\n\n#horreur #scp #scp939 #scp457 #shorts"
+}
