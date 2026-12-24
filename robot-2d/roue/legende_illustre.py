@@ -3,7 +3,7 @@ Illustrations DESSINÉES EN CODE (SVG, jamais d'IA d'image) : un script de dessi
 qui écrit img_00.png… (img_XX_1.png… = plan animé). Narration 3e personne, plans de 3-4 s, HUD, sous-titres jaunes.
 Usage : python legende_illustre.py <episode.json> <dossier_sortie>      (env : FISH_API_KEY, FISH_VOICE, LANGUE)
 """
-import os, sys, json, math, subprocess
+import os, re, sys, json, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -35,12 +35,16 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
     DE = os.environ["LANGUE"] == "de"
     if DE:
         import voix_de
+    import voix_fr
+    ZB = bool(ep.get("zero_blanc"))                        # aucun silence dans les phrases ; "pause": 0.4 sur une phrase = souffle après elle, rempli par un son
     DYN = os.path.basename(ep["dessins"]).startswith("max_")   # rythme serré : les silences entre les mots sont raccourcis
     for k, txt in lignes:
         f = os.path.join(out, f"v_{k}.mp3")
         if not os.path.exists(f):
-            (voix_de.tts if DE else HA.tts)(txt, f)            # allemand : volume -3, chuchoté, x1,5 au montage
+            (voix_de.tts if DE else voix_fr.tts)(txt, f)            # allemand : volume -3, chuchoté, x1,5 au montage
         fw = f[:-4] + "_c.wav"
+        if not os.path.exists(fw) and ZB and not DE and not ep.get("respire"):
+            voix_fr.serrer(f, fw)
         if not os.path.exists(fw):
             sr_ = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-af", f"{sr_},areverse,{sr_},areverse" + (",silenceremove=stop_periods=-1:stop_duration=0.26:stop_threshold=-38dB:stop_silence=0.16" if DYN else ""), fw], check=True)
@@ -63,15 +67,18 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
             dd = HA.duree(base + "_c.wav")
             DIT[k] = (base + "_fx.wav", base + "_c.wav", V[k][1] + .18, dd)
             V[k] = (V[k][0], V[k][1] + .18 + dd + .25)
-    P, t = {}, .1
+    P, t = {}, 0 if ZB else .1
     if INTRO:
         t = INTRO.planning(P, V)
     for k, _ in lignes:
         if k in P:
             continue
         P[k] = t
-        t += V[k][1] + (.5 if k == "cta" else 3.15 if k == "choix" else .05 if DYN else .12)
-    total = t + .6
+        t += V[k][1] + (0 if ZB else .5 if k == "cta" else 3.15 if k == "choix" else .05 if DYN else .12) + (float(plans[int(k[1:])].get("pause", 0)) if k[1:].isdigit() else 0)
+    PAS = min(1.0, max(.45, (V["cta"][1] - .8) / 3)) if ZB else 1.0      # zéro blanc : le décompte 3-2-1 passe PENDANT la dernière phrase
+    total = t + (.1 if ZB else .6)
+    n_mots = sum(len(re.findall(r"\w+", re.sub(r"\[.*?\]", "", x))) for _, x in lignes)
+    print(f"RYTHME : {n_mots / total:.1f} mots par seconde" + ("  -> trop rapide, enlève des mots ou ajoute des pauses" if not DE and n_mots / total > 3.4 else ""), flush=True)
     mini, maxi = ep.get("duree_min", 0), ep.get("duree_max", 9999)
     if not mini <= total <= maxi:                          # vérifié sur les vraies voix, avant de dessiner
         raise SystemExit(f"DUREE REFUSEE : {total:.1f} s, il faut {mini} à {maxi} s -> change le TEXTE de l'épisode (jamais la vitesse) puis repousse. Phrases : " + ", ".join(f"{k} {V[k][1]:.1f}s" for k, _ in lignes))
@@ -145,8 +152,8 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
         t_dec = P["choix"] + V["choix"][1] + .15
         clic = os.path.join(E.SONS_R, "clic.wav")
         for i in range(3):
-            sfx(clic, t_dec + i, .2, dmax=.12)
-        sfx(S("impact"), t_dec + 3, .14)
+            sfx(clic, t_dec + i * PAS, .2, dmax=.12)
+        sfx(S("impact"), t_dec + 3 * PAS, .14)
     mix = os.path.join(out, "audio.wav")
     import remix
     remix.sauver_pistes(PI, os.path.join(out, "pistes"), SR)
@@ -269,11 +276,12 @@ def fabriquer(ep, out, INTRO=None):                       # INTRO : intro_roues.
                     cc = HL.scale(carte(lt, tx, kd), kb * .8 * (1 + .04 * math.sin(t * 6 + j_ * 3)))
                     fr.alpha_composite(cc, (W // 2 - 260 + j_ * 520 - cc.width // 2, 300))
             t_dec = P["choix"] + V["choix"][1] + .15
-            if t_dec <= t < t_dec + 3:
-                i_ = int(t - t_dec)
-                fr.alpha_composite(HI.decompte(3 - i_, (t - t_dec) - i_), (W // 2 - 150, 900))
-            elif t >= t_dec + 3:
-                kq = E.ease_back(min(1, (t - t_dec - 3) / .4))
+            if t_dec <= t < t_dec + 3 * PAS:
+                x_ = (t - t_dec) / PAS
+                i_ = min(2, int(x_))
+                fr.alpha_composite(HI.decompte(3 - i_, x_ - i_), (W // 2 - 150, 900))
+            elif t >= t_dec + 3 * PAS:
+                kq = E.ease_back(min(1, (t - t_dec - 3 * PAS) / .4))
                 q = HL.scale(E.texte_img(ep.get("choix_titre", "A OU B ?"), 150, fill=HL.JAUNE), max(.05, kq))
                 fr.alpha_composite(q, (W // 2 - q.width // 2, 930))
                 q2 = E.texte_img(ep.get("choix_ecran", "RÉPONDS EN COMMENTAIRE"), 62)

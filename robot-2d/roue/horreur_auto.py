@@ -738,7 +738,7 @@ def fabriquer(ep, out):
     if ep.get("dessins"):                                  # QUALITÉ MAX (22 déc. 2026) : même moteur que les Légendes, avec l'intro des 2 roues
         import legende_illustre, intro_roues
         sc = ep["scenes"]
-        return legende_illustre.fabriquer({**ep, "volumes": {"musique": 3.3, **ep.get("volumes", {})}, "plans": sc[:-1], "fin": sc[-1], "creature": ep["tueur"]}, out, intro_roues.Intro(ep))
+        return legende_illustre.fabriquer({**ep, "volumes": {"musique": 3.3, **ep.get("volumes", {})}, "plans": sc[:-1], "fin": sc[-1], "creature": ep["tueur"]}, out, None if ep.get("sans_roues") else intro_roues.Intro(ep))   # "sans_roues": true = format « Et si… » (24 déc. 2026)
     os.makedirs(out, exist_ok=True)
     T, S_ = ep["tueur"], ep["sauveur"]
     assert T in TUEURS_OK, f"tueur inconnu : {T} (possibles : {TUEURS_OK})"

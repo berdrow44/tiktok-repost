@@ -92,3 +92,8 @@ Le téléchargement des artifacts est bloqué par le réseau de la session. À c
 2. Attendre la fin de `envoi_video.yml`, puis `python3 envoi.py recevoir <scratchpad>/cle <scratchpad>/short_de.mp4`.
 3. Vérifier avec ffprobe (plus de 60 s), regarder quelques images, compresser si plus de 28 Mo, envoyer avec SendUserFile.
 La clé privée reste dans le scratchpad : ne jamais la commiter. La vidéo n'est déposée que chiffrée (branche `envoi-video`, écrasée à chaque fois), jamais en clair.
+
+## ⭐⭐ 24 déc. 2026 : NOUVEAU FORMAT, voir `FORMAT_3D.md` (il prime sur tout ce fichier)
+- La roue est SUPPRIMÉE. Chaque épisode est un « Et si… » vécu dans la peau du personnage (partie 2 de `FORMAT_3D.md`). Les personnages connus (super-héros, super-méchants, Père Noël) sont autorisés en parodie, avec des dessins originaux. Remplace « toujours SCP contre SCP ».
+- Zéro blanc, première image dans l'action, une seule idée par histoire, 2,5 à 3 mots par seconde (le créateur a refusé un essai « trop aléatoire, trop speed »).
+- Durées, version allemande et envoi de la vidéo : inchangés.

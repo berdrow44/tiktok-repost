@@ -56,3 +56,8 @@ Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en fran
 - `"langue": "de"`, `"test": true`, `"choix_titre": "A ODER B ?"`, `"choix_ecran": "ANTWORTE IM KOMMENTAR"`, sans champ `"corrections"`. Le moteur met tout seul la voix allemande choisie par le créateur (`voix_de.py` : volume -3, chuchotée, x1,5 au montage). Les émotions entre crochets y sont remplacées par un chuchotement pur. LONGUEUR : 25 à 28 phrases, 200 à 220 mots en tout avec le choix et la fin (environ 3,3 mots par seconde). Jamais la voix clonée du créateur en allemand.
 - Tous les textes dessinés passent par `TL("…")` (`from langue import L as TL`), et leur traduction s'ajoute dans `DE` de `langue.py`.
 - Allemand naturel, pas mot à mot. Première et dernière phrase = une question.
+
+## ⭐⭐ 24 déc. 2026 : NOUVEAU FORMAT, voir `FORMAT_3D.md` (il prime sur tout ce fichier)
+- Monde dessiné en 2D, monstre en vraie 3D, histoire racontée par un personnage, nuits comptées par des traits (partie 3 de `FORMAT_3D.md`). Remplace le « 100 % première personne » et la question « Est-ce que tu… » du début.
+- Zéro blanc, première image dans l'action, une seule idée par histoire, 2,5 à 3 mots par seconde (le créateur a refusé un essai « trop aléatoire, trop speed »).
+- Durées, version allemande et envoi de la vidéo : inchangés.

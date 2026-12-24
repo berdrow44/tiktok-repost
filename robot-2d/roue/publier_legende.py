@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(ICI), "robot"))
 from common import http
 os.environ["FISH_VOICE"] = "77d793491fe74652927f5e278cb1decd"   # « Ma voix (clone) », voix de la 1re vidéo longue (choix du créateur, 23 déc. 2026)
 
+import voix_fr
+os.environ["FISH_VOICE"] = voix_fr.RACONTE      # voix française de ce format (choix du créateur, 24 déc. 2026)
 from voix_de import VOIX_DE   # voix allemande choisie par le créateur (réglages dans voix_de.py) : jamais son clone en allemand
 
 ETAT = os.path.join(ICI, "etat_legende.json")
