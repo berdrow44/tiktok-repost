@@ -50,8 +50,8 @@ def image(f):
         y, a, z = x["type"], x.get("u", 0), x.get("fin", 1); e = (u - a) * d_
         if y == "etoile" and x["marque"] in mq and 0 <= e < .26: p = mq[x["marque"]]; etoile(img, p[0] * 1080, p[1] * 1920, e / .26)
         elif y in ("croix", "ok") and a < u <= z: croix(img, e, y == "ok")
-        elif y == "compteur": ecrit(img, [(f"{round(x['de'] + (x['a'] - x['de']) * vite(u, a, z - a))} {x['mot']}", JAUNE if u > z else BLANC)], 300, 100, 1 + .25 * max(0, 1 - abs(u - z) * 14))
-        elif y == "texte" and a < u <= z: ecrit(img, [(x["texte"], JAUNE)], 330, 150, min(1, (u - a) * 9) * (1 + .06 * math.sin(t * 40) * (e < .5)))
+        elif y == "compteur": ecrit(img, [(f"{round(x['de'] + (x['a'] - x['de']) * vite(u, a, z - a))} {x['mot']}", JAUNE if u > z else BLANC)], 460 if sum(D[:x["phrase"]]) < 3.0 else 300, 100, 1 + .25 * max(0, 1 - abs(u - z) * 14))
+        elif y == "texte" and a < u <= z: ecrit(img, [(x["texte"], JAUNE)], 500 if sum(D[:x["phrase"]]) < 3.0 else 330, 150, min(1, (u - a) * 9) * (1 + .06 * math.sin(t * 40) * (e < .5)))
         elif y == "jauge": q = x["points"]; jauge(img, float(np.interp(u, [b[0] for b in q], [b[1] for b in q])), x["nom"])
         elif y == "flash" and abs(u - a) < .10: img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), .95 * (1 - abs(u - a) / .10))
     g = [x for x in G if x[0] <= t + .02]
