@@ -1,0 +1,578 @@
+{
+ "tueur": "scp173",
+ "sauveur": "gardes",
+ "gagnant": "tueur",
+ "dessins": "dessins/max_peau_scp173_noel.py",
+ "sans_roues": true,
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "volumes": {
+  "effets": 0.36
+ },
+ "langue": "de",
+ "test": true,
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "titre": "Und wenn du an Weihnachten als SCP-173 aufwachst? 😱",
+ "description": "Fan-Parodie, eigene Zeichnungen. SCP-173: scp-wiki, CC BY-SA 3.0. #scp #scp173 #weihnachten",
+ "scenes": [
+  {
+   "plan": 0,
+   "texte": "[shouting, angry] Und wenn du als SCP-173 aufwachst und diesem Wächter den Arm abnimmst?!",
+   "sons": [
+    [
+     "stinger",
+     0,
+     0.8
+    ],
+    [
+     "grincement",
+     0.12,
+     1.2,
+     1.0
+    ],
+    [
+     "chair",
+     0.32,
+     0.5,
+     0.5
+    ],
+    [
+     "pop",
+     0.31,
+     3.0
+    ],
+    [
+     "impact",
+     0.31,
+     1.2
+    ],
+    [
+     "zombie",
+     0.6,
+     0.35,
+     0.8
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting, angry] Du kannst dich nur bewegen, wenn dich niemand ansieht!",
+   "sons": [
+    [
+     "coeur",
+     0,
+     1.2,
+     2.5
+    ],
+    [
+     "riser",
+     0.1,
+     0.3,
+     1.5
+    ],
+    [
+     "respiration",
+     0.5,
+     0.8,
+     1.5
+    ],
+    [
+     "gouttes",
+     0.6,
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting, angry] Da blinzelt einer! Du packst ihn, und sein Kopf springt weg wie ein Korken!",
+   "sons": [
+    [
+     "whoosh",
+     0.1,
+     2.0
+    ],
+    [
+     "grincement",
+     0.38,
+     1.2,
+     0.7
+    ],
+    [
+     "pop",
+     0.56,
+     3.2
+    ],
+    [
+     "crash_metal",
+     0.57,
+     0.5,
+     0.6
+    ],
+    [
+     "impact",
+     0.56,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 3,
+   "texte": "[shouting, angry] Die anderen schießen und reißen dabei die Augen weit auf!",
+   "sons": [
+    [
+     "coup_poing",
+     0.05,
+     0.6,
+     0.4
+    ],
+    [
+     "crash_metal",
+     0.2,
+     0.5,
+     0.5
+    ],
+    [
+     "coup_poing",
+     0.35,
+     0.6,
+     0.4
+    ],
+    [
+     "impact",
+     0.55,
+     0.8
+    ],
+    [
+     "crash_metal",
+     0.75,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[shouting, angry] Sie heben ihre Schilde und schreien: Bitte tu uns nichts!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.9,
+     1.0
+    ],
+    [
+     "crash_metal",
+     0.2,
+     0.6,
+     0.6
+    ],
+    [
+     "coeur",
+     0.4,
+     1.0,
+     2
+    ],
+    [
+     "respiration",
+     0.6,
+     0.8,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 5,
+   "texte": "[shouting, angry] Aber du greifst den Schild, und seine beiden Arme bleiben daran hängen!",
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     2.0
+    ],
+    [
+     "grincement",
+     0.22,
+     1.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.48,
+     3.0
+    ],
+    [
+     "crash_metal",
+     0.49,
+     1.0,
+     0.8
+    ],
+    [
+     "impact",
+     0.48,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 6,
+   "texte": "[shouting, angry] Der Letzte knallt die Panzertür zu und dreht sich um, um Hilfe zu rufen!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.9,
+     0.8
+    ],
+    [
+     "porte_claque",
+     0.2,
+     1.4
+    ],
+    [
+     "toctoc",
+     0.45,
+     0.8,
+     0.8
+    ],
+    [
+     "telephone",
+     0.68,
+     0.6,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 8,
+   "texte": "[shouting, angry] Du hämmerst auf die Tür, bis sie in tausend Stücke zerspringt!",
+   "sons": [
+    [
+     "coup_poing",
+     0.02,
+     1.4,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.16,
+     1.4,
+     0.4
+    ],
+    [
+     "impact",
+     0.3,
+     1.0
+    ],
+    [
+     "boom",
+     0.34,
+     1.6
+    ],
+    [
+     "vitres",
+     0.34,
+     0.7,
+     1.2
+    ],
+    [
+     "crash_metal",
+     0.38,
+     1.2,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 9,
+   "texte": "[shouting, angry] Er rennt los, aber du drückst ihn platt wie einen Pfannkuchen!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     1.2,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.5,
+     2.2
+    ],
+    [
+     "impact",
+     0.6,
+     1.8
+    ],
+    [
+     "chair",
+     0.6,
+     0.4,
+     0.4
+    ],
+    [
+     "pop",
+     0.63,
+     2.0
+    ],
+    [
+     "poele",
+     0.62,
+     0.8,
+     0.8
+    ]
+   ]
+  },
+  {
+   "plan": 10,
+   "texte": "[shouting, angry] Der Nächste hält dich mit seiner Taschenlampe fest im Blick!",
+   "sons": [
+    [
+     "lampe",
+     0.02,
+     1.6,
+     0.6
+    ],
+    [
+     "coeur",
+     0.15,
+     1.0,
+     2
+    ],
+    [
+     "gresillement",
+     0.3,
+     0.5,
+     1.5
+    ],
+    [
+     "riser",
+     0.5,
+     0.3,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[shouting, angry] Ein Schnipser, und seine Hand fliegt samt Lampe davon!",
+   "sons": [
+    [
+     "whoosh",
+     0.15,
+     2.0
+    ],
+    [
+     "pop",
+     0.42,
+     3.0
+    ],
+    [
+     "impact",
+     0.42,
+     1.0
+    ],
+    [
+     "crash_metal",
+     0.65,
+     0.5,
+     0.6
+    ],
+    [
+     "gresillement",
+     0.7,
+     0.6,
+     0.8
+    ]
+   ]
+  },
+  {
+   "plan": 13,
+   "texte": "[shouting, angry] Einer klammert sich an dein Bein, du ziehst, und seins ist ab!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     0.7,
+     0.6
+    ],
+    [
+     "grincement",
+     0.45,
+     1.3,
+     0.9
+    ],
+    [
+     "pop",
+     0.65,
+     3.0
+    ],
+    [
+     "impact",
+     0.65,
+     1.2
+    ],
+    [
+     "zombie",
+     0.75,
+     0.35,
+     0.7
+    ]
+   ]
+  },
+  {
+   "plan": 14,
+   "texte": "[shouting, angry] Der Chef hält sich die Augen auf, doch sie brennen, und er blinzelt!",
+   "sons": [
+    [
+     "coeur",
+     0,
+     1.2,
+     2.5
+    ],
+    [
+     "respiration",
+     0.2,
+     0.8,
+     1.5
+    ],
+    [
+     "gouttes",
+     0.55,
+     1.0,
+     1.0
+    ],
+    [
+     "riser",
+     0.5,
+     0.3,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 15,
+   "texte": "[shouting, angry] Schon trennst du ihn in zwei Hälften, wie eine kaputte Puppe!",
+   "sons": [
+    [
+     "grincement",
+     0.05,
+     1.6,
+     1.0
+    ],
+    [
+     "riser",
+     0.1,
+     0.4,
+     0.9
+    ],
+    [
+     "pop",
+     0.44,
+     3.2
+    ],
+    [
+     "chair",
+     0.44,
+     0.5,
+     0.5
+    ],
+    [
+     "crash_metal",
+     0.46,
+     0.9,
+     0.8
+    ],
+    [
+     "impact",
+     0.44,
+     1.6
+    ]
+   ]
+  },
+  {
+   "plan": 17,
+   "texte": "[shouting, angry] Nur der Weihnachtsbaum leuchtet noch, also reißt du den Stecker raus!",
+   "sons": [
+    [
+     "clochettes",
+     0,
+     1.0,
+     1.4
+    ],
+    [
+     "coeur",
+     0.2,
+     1.0,
+     1.2
+    ],
+    [
+     "grincement",
+     0.5,
+     1.0,
+     0.6
+    ],
+    [
+     "gresillement",
+     0.62,
+     1.6,
+     0.8
+    ],
+    [
+     "boom",
+     0.64,
+     1.0
+    ],
+    [
+     "respiration",
+     0.75,
+     0.8,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 18,
+   "texte": "[shouting, angry] Draußen schneit es, und niemand auf der ganzen Welt kann dich sehen!",
+   "sons": [
+    [
+     "vent_sombre",
+     0,
+     1.0,
+     3
+    ],
+    [
+     "course_pas",
+     0.2,
+     0.5,
+     1.2
+    ],
+    [
+     "clochettes",
+     0.55,
+     0.8,
+     1.5
+    ],
+    [
+     "scp173",
+     0.7,
+     0.4,
+     1.5
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "DIE STADT",
+   "course"
+  ],
+  "B": [
+   "SCP-096",
+   "porte"
+  ],
+  "texte": "[shouting, angry] A: du gehst in die Stadt. B: du befreist SCP-096!"
+ },
+ "cta": "[shouting, angry] Folge mir! Was machst du: A oder B?"
+}
