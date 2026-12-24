@@ -1,5 +1,5 @@
 {
- "episode": 12,
+ "episode": 13,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -322,8 +322,31 @@
    "votes": {
     "A": 0,
     "B": 0,
-    "commentaires": []
+    "commentaires": [
+     "Oui puis je cours"
+    ]
    }
+  },
+  {
+   "id": "HqTTBPWXeBc",
+   "date": "2026-12-24T16:23",
+   "fichier": "2026-12-24_17h19_scp682.json",
+   "titre": "SCP-682 ne meurt jamais… et cette nuit, c'est TOI qui le gardes 😱 #shorts",
+   "creature": "scp682",
+   "choix": {
+    "texte": "[chuchoté, tendu] A : tu cours. B : tu verses l'acide.",
+    "A": [
+     "TU COURS",
+     "a"
+    ],
+    "B": [
+     "L'ACIDE",
+     "b"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 28.9
   }
  ]
 }
