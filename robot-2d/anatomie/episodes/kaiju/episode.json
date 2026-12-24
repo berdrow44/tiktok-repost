@@ -56,6 +56,13 @@
    "forts": [
     "Monster"
    ]
+  },
+  {
+   "texte": "Kann es wirklich leben? Nein! Aber schau lieber hinter dich!",
+   "forts": [
+    "Nein",
+    "hinter"
+   ]
   }
  ],
  "effets": [
@@ -133,7 +140,19 @@
   {
    "type": "flash",
    "phrase": 7,
-   "u": 0.3
+   "u": 0.26
+  },
+  {
+   "type": "etoile",
+   "phrase": 7,
+   "u": 0.61,
+   "marque": "crash"
+  },
+  {
+   "type": "croix",
+   "phrase": 8,
+   "u": 0.4,
+   "fin": 0.55
   }
  ],
  "sons": [
@@ -213,14 +232,53 @@
   [
    "bravo",
    7,
-   0.3,
+   0.26,
    0.2
   ],
   [
-   "boum",
+   "pas_geant",
    7,
-   0.5,
+   0.61,
+   0.9
+  ],
+  [
+   "crash_metal",
+   7,
+   0.61,
+   0.7
+  ],
+  [
+   "alarme_voiture",
+   7,
+   0.68,
+   0.22,
+   1.0
+  ],
+  [
+   "pas_geant",
+   8,
+   0.05,
    0.5
+  ],
+  [
+   "yeti",
+   8,
+   0.4,
+   0.55,
+   1.6
+  ],
+  [
+   "grondement",
+   8,
+   0.38,
+   0.8,
+   2
+  ],
+  [
+   "impact",
+   8,
+   0.92,
+   0.8
   ]
  ]
 }

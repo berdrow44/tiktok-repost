@@ -5,7 +5,10 @@ from moteur import *; from animaux import *
 
 decor("ville"); K = Animal("kaiju", 1.35); T0 = K.taille; PLAQ = ("plaques", "lueur"); MAIGRE = {"arg": (1, .62), "ard": (1, .62)}; COURTE = {"queue": (.10, .55)}
 
+AUTO = joint("auto", [ell((0, 0, .10), (.27, .125, .075)), ell((-.03, 0, .185), (.15, .105, .075))], uni((.80, .60, .04), .25, 0, .8)); joint("auto_r", [ell((x, y, .055), (.055, .028, .055)) for x in (-.16, .16) for y in (-.11, .11)], NOIR, AUTO); AUTO.location = (.30, -.42, 0)
+
 def plan(i, u, e, t):
+    CACHE(AUTO, 1); CACHE(AUTO.children[0], i != 7)
     if i == 0:                                            # il grandit au milieu de la ville
         k = .22 + .78 * rebond(u, .30, .55); K.taille = T0 * k; K.pose(t, couche="muscle", cache=PLAQ, etire={**MAIGRE, **COURTE}, gueule=.12 + .4 * vite(u, .6, .2), tete=(-.1, -.35)); K.taille = T0
         filme((1.7, -3.6, .5), (2.3, -5.2, .6), (0, 0, .5), (0, 0, 1.75), vite(u, .25, .5), 30, .012 * (u > .3), t)
@@ -26,8 +29,12 @@ def plan(i, u, e, t):
     elif i == 6:                                          # les plaques sortent du dos et s'allument
         n = vite(u, .22, .10) > .5; l = u > .55; K.pose(t, couche="muscle", cache=() if l else ("lueur",) if n else PLAQ, gueule=.1, tete=(0, -.3), marche=0)
         filme((-2.6, -4.2, 2.2), (-1.8, -4.9, 1.2), (-.4, 0, 1.6), (-.2, 0, 1.6), u, 30, .02 * (u > .22) * (u < .34), t); marque("dos", (-.75, -.3, 2.2))
-    else:                                                 # le vrai monstre marche dans la ville et rugit
-        f = u > .30; K.pose(t, ou=(-.5 + .5 * u, 0, 0), couche="peau" if f else "muscle", marche=.7, vitesse=4.5, gueule=.12 + .5 * vite(u, .5, .15), tete=(-.25 * vite(u, .5, .15), -.45), cou=(0, -.2))
-        filme((2.5, -4.5, .45), (2.0, -4.7, .35), (0, 0, 1.6), (0, 0, 1.85), u, 29, .02 * (u > .5), t)
+    elif i == 7:                                          # le vrai monstre lève la patte et écrase une voiture
+        CACHE(AUTO, 0); f = u > .26; lev = vite(u, .10, .28) * (1 - vite(u, .56, .07) ** 2); b = u > .61; AUTO.scale = (1.12, 1.12, .16) if b else (1, 1, 1); AUTO.rotation_euler = (0, 0, .5 + (.12 if b else 0))
+        K.pose(t, couche="peau" if f else "muscle", marche=0, plie={"arg": (-1.0 * lev, 0)}, penche=(0, -.05 * lev), gueule=.12 + .3 * b, tete=(.25, -.4), cou=(.1, -.2)); volent(DTS, (u - .61) * DUR[7], (.35, -.45, .15), .8, 5)
+        filme((2.3, -3.6, .32), (1.9, -3.1, .26), (.1, -.1, 1.05), (.15, -.2, .75), u, 28, .055 * b * (1 - vite(u, .70, .2)), t); marque("crash", (.35, -.5, .25))
+    else:                                                 # gros plan : il se tourne vers nous, rugit, puis fonce sur la caméra
+        r_ = vite(u, .38, .10); fin = vite(u, .80, .20) ** 2; K.pose(t, ou=(.55 * fin, -.45 * fin, 0), couche="peau", marche=0, gueule=.08 + .62 * r_ + .05 * S(t * 40) * r_, tete=(-.12 * r_ + .1, -.55), cou=(.12 + .25 * fin, -.45), respire=1.5)
+        filme((2.5, -2.5, 2.35), (1.9, -1.9, 2.55), (.55, -.15, 2.75), (.68, -.25, 2.95), vite(u, 0, .75), 38, .022 * r_, t)
 
 lancer(plan)
