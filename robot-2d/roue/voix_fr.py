@@ -1,5 +1,5 @@
 """voix_fr : voix des versions FRANÇAISES (24 déc. 2026). 3 prises par phrase, on garde la plus claire ; serrer() enlève tous les blancs.
-CRIER = voix qui crie (format « Et si… », validée : « elle est nickel, on garde celle-là »). RACONTE = narrateur calme (histoires où un personnage raconte)."""
+CRIER = voix qui crie (les deux formats, validée : « elle est nickel, on garde celle-là »). RACONTE = narrateur calme (plus utilisé)."""
 import os, re, sys, difflib, subprocess, unicodedata, wave
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np

@@ -6,7 +6,7 @@ Pourquoi : les gens partaient après 2 secondes. Le début était trop lent (la 
 Le créateur a refusé un essai « trop aléatoire, trop speed » (4,5 mots par seconde, 11 scènes en 27 s, idées sans lien).
 - **Une seule idée par histoire**, résumable en une phrase. Chaque détail prépare la suite. Entre deux phrases : « donc » ou « mais », jamais « et puis ».
 - **2,5 à 3 mots par seconde** en français. Le moteur affiche `RYTHME` dans son journal : au-dessus de 3,4, enlève des mots.
-- **Zéro blanc** : `"zero_blanc": true` coupe tous les silences des phrases. Une respiration se fait exprès avec `"pause": 0.4` sur la phrase, et un son la remplit TOUJOURS (vent, pas, cœur, respiration, grincement).
+- **Zéro blanc** : `"zero_blanc": true` coupe tous les silences des phrases. JAMAIS de `"pause"`, dans aucun des deux formats (demande du créateur, 24 déc. 2026) : les phrases s'enchaînent.
 - **La première image et le premier mot sont déjà dans l'action** : pas de titre, pas de roue, pas de présentation. Un cri, un coup ou le monstre dans la première seconde.
 - Chaque phrase montre exactement ce qu'elle dit. Six à huit phrases en français, pas plus.
 - Durées inchangées : 20 à 30 s en français, 1 min 05 à 1 min 20 en allemand (voix et réglages allemands inchangés, `voix_de.py`).
@@ -28,9 +28,9 @@ Le créateur a refusé un essai « trop aléatoire, trop speed » (4,5 mots par 
 - **Le spectateur voit ce que le narrateur ne voit pas** : le monstre est derrière lui, sur le toit, à la vitre, pendant qu'il parle d'autre chose.
 - **Les nuits sont comptées** par des traits à la craie, comme dans Five Nights at Freddy's (`traits_nuits`). À chaque nuit, il est plus près.
 - **Le monstre en entier et de près seulement à la fin.** Avant : loin, dans le noir, coupé par un mur, une main, un reflet.
-- **Voix** : le moteur met tout seul le narrateur calme. Émotions simples : `[calm]`, `[nervous]`, `[scared, quiet]`.
+- **Voix** : le moteur met tout seul « Crier », comme pour « Et si… » (demande du créateur, 24 déc. 2026) : le narrateur panique et CRIE du début à la fin, `[shouting, scared]` devant chaque phrase.
 - **Trame** (6 à 8 phrases) : 1. l'aveu du narrateur (« Mon fils m'avait prévenu »). 2 à 4. les nuits, il se rapproche. 5. le détail que le narrateur comprend mal. 6. la phrase qui retourne tout, avec le monstre derrière lui. Puis le choix.
-- **JSON** : `"zero_blanc": true` et `"respire": true` (garde les petites respirations du narrateur), une `"pause"` de 0.5 à 0.8 sur la plupart des phrases. Modèle : `episodes_legende/exemple_nuits.json` et `dessins/max_nuits_pale.py`, à lire en entier. Ne recopie pas son histoire.
+- **JSON** : `"zero_blanc": true`, jamais `"respire"` ni `"pause"`. Modèle : `episodes_legende/exemple_nuits.json` et `dessins/max_nuits_pale.py`, à lire en entier. Ne recopie pas son histoire.
 
 ### Le monstre 3D
 - **Prêts à l'emploi** : `python -c "import m3d; print(m3d.prets())"`, puis regarde `monstre3d/rendus/<nom>/planche.jpg`. `pere_noel` (Noël), `pale` (corps blanc, yeux vides : The Rake, SCP-096, voleur de visage), `demon` (cornes, yeux de braise : Krampus, diable), `dame` (longs cheveux noirs : Samara, La Llorona, Dame blanche, Kayako).
