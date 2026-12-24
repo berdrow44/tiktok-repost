@@ -1,0 +1,46 @@
+name: Envoi de la vidéo allemande (chiffrée)
+
+# Lancé quand la session Claude pousse envoi/demande.json : reprend la vidéo d'un passage « horreur »
+# et la dépose, chiffrée, sur la branche envoi-video (une seule vidéo à la fois, sans historique).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/roue/envoi/demande.json"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: envoi-video
+  cancel-in-progress: false
+
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: demande
+        run: echo "run_id=$(jq -r '.run_id | tonumber' robot-2d/roue/envoi/demande.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: horreur
+          run-id: ${{ steps.demande.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/art
+
+      - name: Chiffrer et déposer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          video=$(find "$RUNNER_TEMP/art" -name short.mp4 | head -n 1)
+          python3 robot-2d/roue/envoi.py chiffrer "$video" "$RUNNER_TEMP/envoi"
+          cd "$RUNNER_TEMP/envoi"
+          git init -q
+          git add -A
+          git -c user.name=robot-horreur -c user.email=robot-horreur@users.noreply.github.com commit -q -m "Vidéo chiffrée"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/envoi-video

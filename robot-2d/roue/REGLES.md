@@ -85,3 +85,10 @@ Le moteur refuse la vidéo (« DUREE REFUSEE ») en dehors de 18 à 33 s en fran
 - `"langue": "de"`, `"test": true`, `"choix_titre": "A ODER B ?"`, `"choix_ecran": "ANTWORTE IM KOMMENTAR"`, sans champ `"corrections"`. Le moteur met tout seul la voix allemande choisie par le créateur (`voix_de.py` : volume -3, chuchotée, x1,5 au montage). Les émotions entre crochets y sont remplacées par un chuchotement pur. LONGUEUR : 25 à 28 phrases, 200 à 220 mots en tout avec le choix et la fin (environ 3,3 mots par seconde). Jamais la voix clonée du créateur en allemand.
 - Tous les textes dessinés passent par `TL("…")` (`from langue import L as TL`), et leur traduction s'ajoute dans `DE` de `langue.py`.
 - Allemand naturel, pas mot à mot. Première et dernière phrase = une question.
+
+## ⭐ ENVOI DE LA VIDÉO ALLEMANDE DANS LE CHAT (demande du créateur, 24 déc. 2026 ; remplace « télécharge l'artifact avec gh api »)
+Le téléchargement des artifacts est bloqué par le réseau de la session. À chaque épisode, quand le passage horreur.yml de la version allemande a réussi :
+1. `cd robot-2d/roue && python3 envoi.py demander <run_id> <scratchpad>/cle` puis commit de `envoi/demande.json`, `git push origin HEAD:main` (lance `envoi_video.yml`, environ 1 min). Une nouvelle clé à chaque fois.
+2. Attendre la fin de `envoi_video.yml`, puis `python3 envoi.py recevoir <scratchpad>/cle <scratchpad>/short_de.mp4`.
+3. Vérifier avec ffprobe (plus de 60 s), regarder quelques images, compresser si plus de 28 Mo, envoyer avec SendUserFile.
+La clé privée reste dans le scratchpad : ne jamais la commiter. La vidéo n'est déposée que chiffrée (branche `envoi-video`, écrasée à chaque fois), jamais en clair.
