@@ -122,12 +122,14 @@ jobs:
         env:
           NOM: ${{ needs.voix.outputs.nom }}
         run: |
+          git fetch -q origin main && git reset -q --hard origin/main
           mkdir -p resultats
           cp "$RUNNER_TEMP/t/planche.jpg" "resultats/${NOM}_planche.jpg"
           git config user.name "robot-horreur"
           git config user.email "robot-horreur@users.noreply.github.com"
           git add resultats
-          git diff --cached --quiet || (git commit -q -m "Horreur film : planche de $NOM" && git pull -q --rebase && git push -q)
+          git diff --cached --quiet && exit 0
+          (git commit -q -m "Horreur film : planche de $NOM" && for k in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1)
 
   montage:
     needs: [voix, images]
@@ -136,6 +138,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -178,4 +182,5 @@ jobs:
           git config user.name "robot-horreur"
           git config user.email "robot-horreur@users.noreply.github.com"
           git add resultats; [ -f etat.json ] && git add etat.json
-          git diff --cached --quiet || (git commit -q -m "Horreur film : $NOM" && git pull -q --rebase && git push -q)
+          git diff --cached --quiet && exit 0
+          (git commit -q -m "Horreur film : $NOM" && for k in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1)
