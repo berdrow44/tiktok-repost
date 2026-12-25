@@ -1,5 +1,5 @@
 {
- "episode": 14,
+ "episode": 15,
  "videos": [
   {
    "id": "wihz1ivQFNk",
@@ -349,7 +349,7 @@
    "duree": 28.9,
    "votes": {
     "A": 0,
-    "B": 2,
+    "B": 3,
     "commentaires": [
      "B après A 😂",
      "Cour"
@@ -378,9 +378,33 @@
    "duree": 21.6,
    "votes": {
     "A": 0,
-    "B": 0,
-    "commentaires": []
+    "B": 2,
+    "commentaires": [
+     "B",
+     "Prems b"
+    ]
    }
+  },
+  {
+   "id": "nAzFdrLblQQ",
+   "date": "2026-12-25T16:16",
+   "fichier": "2026-12-25_17h12_scp303.json",
+   "titre": "SCP-303 m'a enfermé… et chaque nuit, il est plus près de ma porte 😱 #shorts",
+   "creature": "scp303",
+   "choix": {
+    "texte": "[shouting, scared] A : j'ouvre la porte. B : je ne bouge plus.",
+    "A": [
+     "OUVRIR",
+     "a"
+    ],
+    "B": [
+     "SE FIGER",
+     "b"
+    ]
+   },
+   "format": "illustre",
+   "visibilite": "public",
+   "duree": 22.9
   }
  ]
 }
