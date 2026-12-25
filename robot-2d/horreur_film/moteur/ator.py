@@ -183,7 +183,7 @@ class Ator:
         for a_ in s.pis:
             if a_<=q<a_+4 and f.get('o') not in ('feliz','dorme','fecho'): f['o']='sono' if q in (a_,a_+3) and f.get('o')=='lido' else 'fecho'
         if tr in (0,) and f.get('o') not in ('feliz','dorme'): f['o']='fecho'
-        if f.get('b') in ('falo','grito') and s.fala and s.fala[0]<=q<=s.fala[1]: f['fala']=CTX['boca'][min(q,len(CTX['boca'])-1)]
+        if (f.get('b') in ('falo','grito') or f.get('parle')) and s.fala and s.fala[0]<=q<=s.fala[1]: f['fala']=CTX['boca'][min(q,len(CTX['boca'])-1)]
         p.cara=f; p.hp=-p.sobe*60; s.J=J_; s.L=L; s.m=m; s.Hc=Hc; s.N=N; [p.__setitem__(k,v) for k,v in s.extra.items() if k not in ('h','zE','zD','mE','mD')]
         if s.tras: p.tras=lambda c,g_:s.tras(c,s,q)
         if s.meio: p.meio=lambda c,g_:s.meio(c,s,q)

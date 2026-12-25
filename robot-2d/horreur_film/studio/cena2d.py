@@ -28,7 +28,9 @@ B.cabeca = cabeca
 VIS = dict(neutre='neutro', calme='calmo', content='feliz', sourire='sorri', fier='orgulho', malin='esperto', colere='furia', crie='grita', choque='susto', peur='medo', triste='triste', fatigue='cansado', doute='duvida', concentre='foco', emerveille='uau', perdu='confuso', fige=M.FIGE)
 def joue(i, a, k):
     """une action -> (trajet, gestes, visages, options)"""
-    q0, q1 = TPS['plans'][i]; n = q1 - q0; ac = a.get('action', 'parle'); x, y = place(a); R = random.Random(i * 31 + k * 7); s = -1 if x > .05 else 1 if x < -.05 else (-1) ** k; t = q0 + int(n * a.get('a', .4)) if a.get('a', .4) <= 1 else q0 + int(a['a']); rep = dict(E=(-.44, .88), D=(.44, .88)); base = s * 14 if len(PL[i].get('acteurs', [])) > 1 else s * 5; visage = VIS[a.get('visage', 'fige' if ac in ('fige', 'fonce', 'dos_puis_fige') else 'neutre')]
+    q0, q1 = TPS['plans'][i]; n = q1 - q0; ac = a.get('action', 'parle'); pos = plano.possede(a['qui'], i); parle = any(l['plan'] == i and l['qui'] == a['qui'] for l in TPS['repliques'])
+    if ac == 'parle' and not parle: ac = 'attend'                       # celui qui se tait ne fait pas semblant de parler
+    x, y = place(a); R = random.Random(i * 31 + k * 7); s = -1 if x > .05 else 1 if x < -.05 else (-1) ** k; t = q0 + int(n * a.get('a', .4)) if a.get('a', .4) <= 1 else q0 + int(a['a']); rep = dict(E=(-.44, .88), D=(.44, .88)); base = s * 14 if len(PL[i].get('acteurs', [])) > 1 else s * 5; visage = VIS[a.get('visage', 'fige' if ac in ('fige', 'fonce', 'dos_puis_fige') else 'neutre')]
     K = {q0 - 30: dict(rep, r=base, cab=0, inc=0, fr=0)}; W = [(q0 - 30, (x, y, 0)), (q1 + 30, (x, y, 0))]; C_ = [(0, visage)]; op = {}
     if ac in ('parle', 'montre', 'peur', 'arrache'):
         q = q0 + R.randint(0, 5); j = 0
@@ -56,6 +58,7 @@ def joue(i, a, k):
     for g in a.get('gestes', []): q = q0 + int(g['a'] * n); K[q] = {k_: (tuple(v) if isinstance(v, list) else v) for k_, v in g.items() if k_ != 'a'}
     for v, qa, qb in [(l['visage'], *l['q']) for l in TPS['repliques'] if l['plan'] == i and l['qui'] == a['qui']]:        # il parle : la bouche suit la voix
         cri = v in ('crie', 'choque', 'peur', 'colere'); C_ = [c for c in C_ if not qa - 1 <= c[0] <= qb] + [(qa - 1, 'grita' if cri else dict(c='fala', o='meio' if v == 'triste' else 'lido')), (qb + 1, VIS.get(v, 'neutro') if cri else C_[-1][1])]; K[qa] = dict(K.get(qa, {}), D=(.60, .0), E=(-.56, .2), cab=s * 8, ramp=4)
+    if pos: C_ = [(0, M.FIGE)] + [c for l in TPS['repliques'] if l['plan'] == i and l['qui'] == a['qui'] for c in ((l['q'][0] - 1, dict(M.FIGE, parle=1)), (l['q'][1] + 1, M.FIGE))]      # possede : le sourire ne part jamais, meme quand il parle
     return W, K, sorted(C_, key=lambda c: c[0]), op
 @uma
 def _plan(i):

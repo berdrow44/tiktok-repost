@@ -20,16 +20,22 @@ Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux
   - chaque plan est la CONSÉQUENCE du précédent. Entre deux phrases, on doit pouvoir dire « donc » ou « mais », jamais « et puis ». Si on peut enlever ou déplacer un plan sans rien casser, il est mauvais ;
   - trame : la règle → un proche la casse → on voit ce que ça fait → ça se tourne contre moi → j'essaie de m'en sortir et je découvre le prix → le choix. Pas de « toute la ville est touchée » sorti de nulle part ;
   - le choix A/B est un vrai dilemme né de l'histoire (sauver un ami ou soi-même), jamais « courir ou rester ».
+- ON SAIT TOUJOURS QUI PARLE (demande du créateur, 25 déc. 2026) :
+  - le narrateur, c'est moi. Tous les autres personnages parlent avec LEUR voix (choisie toute seule), jamais racontés par moi ;
+  - une phrase = soit la narration, soit le dialogue d'UNE personne, jamais les deux mélangés. Mauvais : « Tom arrive. Tom, va-t'en ! » ;
+  - une seule personne parle par plan, elle est à l'image, de face, seule ou au premier plan. Son nom s'affiche tout seul ;
+  - un personnage nouveau est présenté tout de suite après (« C'est Tom, mon meilleur pote ! »).
+- UN ÉTAT NE S'ANNULE JAMAIS : quelqu'un de possédé, blessé ou mort le reste jusqu'à la fin. Mets `"possede": true` dans `acteurs` (ou le numéro du plan où ça commence, ex. `"possede": 6`) : le sourire reste collé, même quand il parle, et sa voix devient double. Un mort ne revient pas à l'image. Quelqu'un qui est derrière un autre y reste au plan suivant.
 - AVANT d'écrire le fichier, écris l'histoire en 5 lignes reliées par « donc » ou « mais ». Relis-la comme quelqu'un qui ne sait rien : qui, où, pourquoi, qu'est-ce qu'il risque ? Si une réponse manque, réécris.
 - L'abonnement vient avant la fin, collé à l'histoire (« Abonne-toi si tu veux survivre ! »). La question A/B est la toute dernière chose, rien après.
 - FR : 85 à 120 mots en tout. DE : 190 à 215 mots, écrits en allemand naturel, pas traduits mot à mot ; mêmes étapes, plus d'étapes, jamais de remplissage.
-- Les voix sont choisies toutes seules (une par langue) : n'y touche jamais. Elles crient ; les blancs sont coupés. Le voix.py ajoute l'émotion ; tu peux en mettre une autre entre crochets au début d'une phrase (ex. « [whispering, terrified] »), rarement.
+- Les voix sont choisies toutes seules (narrateur + une par personnage) : n'y touche jamais. Au maximum, en français : 2 femmes, 3 hommes et 1 monstre qui parlent ; en allemand : 1 femme, 3 hommes, 1 monstre. Elles crient ; les blancs sont coupés. Le voix.py ajoute l'émotion ; tu peux en mettre une autre entre crochets au début d'une phrase (ex. « [whispering, terrified] »), rarement.
 - Restrictions : liquide toujours VIOLET, jamais rouge. Démembrement de dessin animé possible (action « arrache »), mais jamais d'organes, d'os ni de squelette. Texte sobre : pas de détails de blessures. Pas de suicide, pas d'enfant blessé, pas de vraie personne ni de vraie marque.
 
 ## 3. Le fichier `episodes/AAAA-MM-JJ_HHh_<concept>_fr.json` (puis `_de.json`)
 Pars de `episodes/modele_fr.json` et `episodes/modele_de.json`. Champs : `langue` (fr/de), `test` (false pour la FR à publier, true pour l'allemand et les essais), `concept`, `titre` (avec #shorts en français), `description`, `tags`, `ma_manche` (couleur de mes manches), `acteurs`, `choix`, `plans`.
 
-`acteurs` : `coiffure` (longs, chignon, ou rien = cheveux courts), `cheveux`, `couleur` (habit), `habit` (pull, costume, robe, blouse), `chapeau` (casquette, chapeau, quepe), `taille` (1 = normal), `carrure`, `monstre: true` (grande silhouette noire aux yeux vides). Couleurs vives et différentes pour chacun, nouvelles à chaque épisode. Choix : `{"a": "SOURIRE", "b": ["COURIR", "DEHORS"]}` (1 ou 2 lignes, mots très courts).
+`acteurs` : `coiffure` (longs, chignon, ou rien = cheveux courts), `cheveux`, `couleur` (habit), `habit` (pull, costume, robe, blouse), `chapeau` (casquette, chapeau, quepe), `taille` (1 = normal), `carrure`, `nom` (affiché quand il parle), `possede`, `monstre: true` (grande silhouette noire aux yeux vides). Couleurs vives et différentes pour chacun, nouvelles à chaque épisode. Choix : `{"a": "SOURIRE", "b": ["COURIR", "DEHORS"]}` (1 ou 2 lignes, mots très courts).
 
 Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cadre à chaque plan.
 | Champ | Valeurs |

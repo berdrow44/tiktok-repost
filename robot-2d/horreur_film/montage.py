@@ -46,17 +46,26 @@ for m in P.T['mots']:
     if Z and (m['r'] != Z[-1]['r'] or len(Z) >= 3 or sum(len(x['m']) for x in Z) + len(m['m']) > 15 or re.search(r'[.,!?…:]$', Z[-1]['m'])): G.append(Z); Z = []
     Z.append(m)
 Z and G.append(Z); choix = next((i for i, p in enumerate(PL) if p.get('choix')), None); Y = 1430
+def couleur(r):
+    q = P.T['repliques'][r]['qui']
+    if q == 'narrateur': return 0xFFC77DFF
+    h = P.D['acteurs'][q].get('couleur', '#F47A28'); v = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; v = [int(x + (255 - x) * .35) for x in v]; return 0xFF000000 | v[0] << 16 | v[1] << 8 | v[2]
+def etiquette(c, r):
+    """le nom de celui qui parle, a sa couleur, juste au-dessus du sous-titre"""
+    q = P.T['repliques'][r]['qui']
+    if q == 'narrateur': return
+    a = P.D['acteurs'][q].get('nom', q).upper(); f = skia.Font(FT, 46); w = f.measureText(a); R_ = skia.Rect.MakeXYWH(540 - w / 2 - 30, Y - 158, w + 60, 66); c.drawRoundRect(R_, 33, 33, skia.Paint(AntiAlias=True, Color=0xFF0C0610, Style=skia.Paint.kStroke_Style, StrokeWidth=12)); c.drawRoundRect(R_, 33, 33, skia.Paint(AntiAlias=True, Color=couleur(r))); c.drawTextBlob(skia.TextBlob.MakeFromString(a, f), 540 - w / 2, Y - 108, skia.Paint(AntiAlias=True, Color=0xFF160A20))
 def titre(q):
     s = q / FP; g = next((i for i in range(len(G)) if G[i][0]['a'] - .03 <= s < min(G[i][-1]['b'] + .12, G[i + 1][0]['a'] - .03 if i + 1 < len(G) else 1e9)), None); S_ = skia.Surface(1080, 1920); c = S_.getCanvas()
     if g is None: return None
     L = [(m['m'].upper() if LG_CRI(m) else m['m'], m) for m in G[g]]; t = 84; f = skia.Font(FT, t); w = [f.measureText(a) for a, _ in L]; e = f.measureText(' '); tot = sum(w) + e * (len(L) - 1); k = min(1, 930 / tot); u = s - G[g][0]['a'] + .03; k *= 1 + .12 * np.exp(-u * 22)
-    c.translate(540, Y); c.scale(float(k), float(k)); x = -tot / 2; act = max((j for j, (_, m) in enumerate(L) if s >= m['a'] - .02), default=0)
+    etiquette(c, G[g][0]['r']); c.translate(540, Y); c.scale(float(k), float(k)); x = -tot / 2; act = max((j for j, (_, m) in enumerate(L) if s >= m['a'] - .02), default=0)
     for p_ in (0, 1):
         x = -tot / 2
         for j, (a, m) in enumerate(L):
             b = skia.TextBlob.MakeFromString(a, f)
             if p_ == 0: c.drawTextBlob(b, x, 0, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=22, StrokeJoin=skia.Paint.kRound_Join, Color=0xFF0C0610))
-            else: c.drawTextBlob(b, x, 0, skia.Paint(AntiAlias=True, Color=0xFFC77DFF if j == act else 0xFFFFFFFF))
+            else: c.drawTextBlob(b, x, 0, skia.Paint(AntiAlias=True, Color=couleur(m['r']) if j == act else 0xFFFFFFFF))
             x += w[j] + e
     return S_.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32)
 def LG_CRI(m): return P.T['repliques'][m['r']]['visage'] in ('crie', 'choque')

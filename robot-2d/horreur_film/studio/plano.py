@@ -18,10 +18,12 @@ def borne(d, x): L = ETROIT.get(d, 99.); return max(-L, min(L, x))
 for _p in D['plans']:
     for _a in _p.get('acteurs', []):
         x, y = place(_a); _a['place'] = [borne(_p['decor'], x), y]
+def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and i + 1 >= (1 if v is True else v)
 def camera(p, a, b, i):
     """le cadre voulu -> deux cles de camera qui glissent doucement"""
-    c = p.get('cadre', 'moyen'); A = p.get('acteurs', []); cible = next((x for x in A if x['qui'] == p.get('sur')), A[0] if A else None); X, Y = place(cible) if cible else (0., 4.); m = p.get('mouvement', 'avance'); s = (-1) ** i
-    if c == 'moyen' and not p.get('sur') and len(A) > 1: X = sum(place(x)[0] for x in A[:3]) / len(A[:3])
+    c = p.get('cadre', 'moyen'); A = p.get('acteurs', []); voix = next((r['qui'] for r in p.get('repliques', []) if r.get('qui', 'narrateur') != 'narrateur'), None); sur = p.get('sur') or voix          # on cadre toujours celui qui parle
+    cible = next((x for x in A if x['qui'] == sur), A[0] if A else None); X, Y = place(cible) if cible else (0., 4.); m = p.get('mouvement', 'avance'); s = (-1) ** i
+    if c == 'moyen' and not sur and len(A) > 1: X = sum(place(x)[0] for x in A[:3]) / len(A[:3])
     d, zc, za, f = dict(large=(4.6, 1.70, 1.22, 1330), moyen=(3.5, 1.55, 1.32, 1800), gros=(2.4, 1.55, 1.46, 1750), dessous=(2.9, .55, 1.50, 1350), dessus=(3.6, 2.9, 1.10, 1420), yeux=(3.0, 1.62, 1.28, 1420))[c]
     dedans = p['decor'] in DEDANS; dx = .30 * s if c not in ('gros', 'yeux') else .14 * s; y0 = Y - d
     if dedans: zc = min(zc, 2.55); dx = max(-.5, min(.5, dx))

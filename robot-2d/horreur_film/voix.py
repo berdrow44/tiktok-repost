@@ -5,13 +5,31 @@ ICI = os.path.dirname(os.path.abspath(__file__)); EP, W = sys.argv[1], os.path.a
 D = json.load(open(f'{ICI}/episodes/{EP}.json', encoding='utf-8')); LG = D['langue']; json.dump(D, open(W + '/episode.json', 'w', encoding='utf-8'), ensure_ascii=False)
 for a, b in (('.py', 'extra.py'), ('_decor.py', 'extra_decor.py')):
     if os.path.exists(f'{ICI}/episodes/{EP}{a}'): open(f'{W}/{b}', 'w', encoding='utf-8').write(open(f'{ICI}/episodes/{EP}{a}', encoding='utf-8').read())
-VOIX = dict(fr='1be6987ed92549dba884ac01aec8c2b8', de='8aff879ba6b74cc0b484b61500d99cc7')[LG]      # regle du createur : une seule voix par langue, ne jamais les echanger
+VOIX = dict(fr='1be6987ed92549dba884ac01aec8c2b8', de='8aff879ba6b74cc0b484b61500d99cc7')[LG]      # LE NARRATEUR (moi). Regle du createur : ne jamais echanger les langues
+PERSOS = dict(                                                                                  # les personnages : chacun la sienne (demande du createur, 25 dec. 2026)
+    fr=dict(femme=['bfec6ad61a074485af726842f9f1baee', '5567200c7d8341738f0892bbacd3be3c'], homme=['40ad19b4fd224295bcf1de9f8bde5e52', 'c5f74e42893b48988ef01e2b1b76c49b', 'caac19b986fa4c91905eb499f2aa3001'], monstre=['e7c6d66c759b4e8e80eb1226ddc0c854']),
+    de=dict(femme=['693f341f13af4242947e174a58b3baaa'], homme=['a20517d0d23048319e4ced960899187e', '9c03054b93ee4eda8c1db08767fd8d45', 'bfed3a1478974e10baeacfa09fc762f1'], monstre=['7fe5fd9c72f74d748e7296792f41f83b']))[LG]
+AVOIX = {'narrateur': VOIX}; _n = {}
+def genre(a): return a.get('voix') or ('monstre' if a.get('monstre') else 'femme' if a.get('coiffure') in ('longs', 'chignon') else 'homme')
+for _p in D['plans']:
+    _q = {r.get('qui', 'narrateur') for r in _p.get('repliques', [])}
+    if len(_q) > 1: raise SystemExit(f'::error::une seule personne parle par plan : {_q}')
+    for q in _q - {'narrateur'}:
+        if q not in D['acteurs'] or q not in [a['qui'] for a in _p.get('acteurs', [])]: raise SystemExit(f'::error::{q} parle sans etre a l image')
+        if q not in AVOIX:
+            g = genre(D['acteurs'][q]); k = _n.get(g, 0); _n[g] = k + 1
+            if k >= len(PERSOS[g]): raise SystemExit(f'::error::trop de personnages qui parlent ({g}) : {len(PERSOS[g])} au maximum')
+            AVOIX[q] = PERSOS[g][k]
+def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and i + 1 >= (1 if v is True else v)
+def demon(x):
+    """la meme phrase, avec une voix tres grave par-dessous"""
+    y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'rubberband=pitch=0.56', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32); z = np.zeros(len(x)); z[:min(len(x), len(y))] = y[:len(x)]; return x * .75 + z * .8
 BLANC = .07; nu = lambda s: re.sub(r'\[.*?\]\s*', '', s).strip()
 L = [dict(r, plan=i) for i, p in enumerate(D['plans']) for r in p.get('repliques', [])]
 def prise(a):
     n, r, k = a; o = f'{W}/voix/{n:02d}_{k}'; t = r['texte'] if r['texte'].startswith('[') else ('[screaming, terrified] ' if LG == 'fr' else '[shouting, scared] ') + r['texte']
     if not os.path.exists(o + '.mp3'):
-        c = json.dumps(dict(text=t, reference_id=VOIX, format='mp3', latency='normal', temperature=(.8, .95, .85, .9)[k] if LG == 'fr' else .7, top_p=.85 if LG == 'fr' else .7, prosody=dict(speed=1.0, volume=0))).encode(); err = None
+        c = json.dumps(dict(text=t, reference_id=AVOIX[r.get('qui', 'narrateur')], format='mp3', latency='normal', temperature=(.8, .95, .85, .9)[k] if LG == 'fr' else .7, top_p=.85 if LG == 'fr' else .7, prosody=dict(speed=1.0, volume=0))).encode(); err = None
         for e in range(4):
             try: x = urllib.request.urlopen(urllib.request.Request('https://api.fish.audio/v1/tts', data=c, headers={'Authorization': 'Bearer ' + os.environ['FISH_API_KEY'].strip(), 'Content-Type': 'application/json', 'model': 's2.1-pro-free'}), timeout=90).read(); open(o + '.mp3', 'wb').write(x); break
             except Exception as z: err = z
@@ -37,12 +55,13 @@ V = []; R = []; PLA = []; MOTS = []; t = .04; DOUTE = []
 for i, p in enumerate(D['plans']):
     q0 = t if i else 0.; suivi = p.get('repliques', []); t += p.get('avant', 0.)
     for r in suivi:
+        if R and R[-1]['qui'] != r.get('qui', 'narrateur'): t += .14                             # on change de personne : une petite respiration
         n = next(k for k, l in enumerate(L) if l['plan'] == i and l.get('ok') is None); L[n]['ok'] = 1; C = []
         for k in range(4):
                 if k > 1: prise((n, r, k))                    # mal comprise deux fois : deux prises de plus
                 x = lis(n, k); w = ecoute(x); C.append((difflib.SequenceMatcher(None, nor(nu(r['texte'])), nor(' '.join(a for a, _, _ in w))).ratio(), -len(x), k, x, w))
                 if C[0][0] >= .93 or (k and max(c[0] for c in C) >= .8): break
-        b = max(C, key=lambda c: (min(c[0], .88), c[1])); x, w = b[3], b[4]; x = np.tanh(x * (.13 / max(1e-4, np.sqrt((x[np.abs(x) > .012] ** 2).mean()))) * 1.2) / 1.15; d = len(x) / SR; b[0] < .72 and DOUTE.append((round(b[0], 2), nu(r['texte']), ' '.join(a for a, _, _ in w)))
+        b = max(C, key=lambda c: (min(c[0], .88), c[1])); x, w = b[3], b[4]; x = demon(x) if possede(r.get('qui'), i) else x; x = np.tanh(x * (.13 / max(1e-4, np.sqrt((x[np.abs(x) > .012] ** 2).mean()))) * 1.2) / 1.15; d = len(x) / SR; b[0] < .72 and DOUTE.append((round(b[0], 2), nu(r['texte']), ' '.join(a for a, _, _ in w)))
         M = nu(r['texte']).split(); M = [m + (' ' + M[j + 1] if j + 1 < len(M) and not re.search(r'\w', M[j + 1]) else '') for j, m in enumerate(M) if re.search(r'\w', m)] or M                    # les mots du script, au moment ou ils sont dits
         if len(M) == len(w): Z = [(m, t + a, t + e) for m, (_, a, e) in zip(M, w)]
         else: c = np.cumsum([0] + [len(m) + 1.5 for m in M]); c = c / c[-1] * d; Z = [(m, t + c[j], t + c[j + 1]) for j, m in enumerate(M)]

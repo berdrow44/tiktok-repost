@@ -15,7 +15,9 @@
   "lea": {
    "coiffure": "longs",
    "cheveux": "#D8702E",
-   "couleur": "#F8BE30"
+   "couleur": "#F8BE30",
+   "nom": "Léa",
+   "possede": true
   },
   "max": {
    "cheveux": "#2E2428",
@@ -156,7 +158,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Je fonce dans le couloir ! Dix ! Neuf ! Huit ! Elle me suit !",
+     "texte": "Je fonce dans le couloir ! Elle me suit !",
      "visage": "crie"
     }
    ],
@@ -183,43 +185,65 @@
    ],
    "repliques": [
     {
+     "qui": "tom",
+     "texte": "Hé ! Pourquoi tu cours comme ça ?",
+     "visage": "content"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "tom",
+     "place": "pres_droite",
+     "action": "attend",
+     "visage": "content"
+    },
+    {
+     "qui": "lea",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
      "qui": "narrateur",
-     "texte": "Mon meilleur pote arrive. Tom, va-t'en !",
+     "texte": "C'est Tom, mon meilleur pote ! Et Léa est juste derrière lui !",
      "visage": "crie"
     }
    ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.45
+    }
+   ],
+   "sur": "tom",
+   "peur": true,
    "mes_mains": true
   },
   {
    "decor": "couloir",
    "cadre": "moyen",
-   "mouvement": "gauche",
+   "mouvement": "fonce",
    "acteurs": [
     {
      "qui": "lea",
-     "place": "fond_droite",
+     "place": "centre",
      "action": "fige"
-    },
-    {
-     "qui": "tom",
-     "place": "pres_gauche",
-     "action": "peur"
     }
    ],
    "repliques": [
     {
      "qui": "lea",
-     "texte": "Souris-lui, et c'est lui qui meurt à ta place !",
+     "texte": "Souris-lui, et il mourra à ta place !",
      "visage": "crie"
     }
    ],
-   "sur": "lea",
-   "effets": [
-    {
-     "quoi": "noir",
-     "a": 0.1
-    }
-   ]
+   "peur": true
   },
   {
    "decor": "couloir",

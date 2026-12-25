@@ -14,7 +14,9 @@
   "lea": {
    "coiffure": "longs",
    "cheveux": "#D8702E",
-   "couleur": "#F8BE30"
+   "couleur": "#F8BE30",
+   "nom": "Lea",
+   "possede": true
   },
   "max": {
    "cheveux": "#2E2428",
@@ -64,8 +66,13 @@
     {
      "qui": "lea",
      "place": "centre",
-     "action": "parle",
-     "visage": "content"
+     "action": "fige"
+    },
+    {
+     "qui": "max",
+     "place": "fond_gauche",
+     "action": "attend",
+     "visage": "doute"
     }
    ],
    "repliques": [
@@ -74,7 +81,8 @@
      "texte": "Lea ist meine Kollegin. Gestern war sie noch ganz normal!",
      "visage": "crie"
     }
-   ]
+   ],
+   "sur": "lea"
   },
   {
    "decor": "studio",
@@ -299,62 +307,65 @@
    ],
    "repliques": [
     {
-     "qui": "narrateur",
-     "texte": "Da kommt Tom, mein bester Freund. Tom, lauf weg!",
-     "visage": "crie"
-    }
-   ],
-   "mes_mains": true
-  },
-  {
-   "decor": "couloir",
-   "cadre": "gros",
-   "mouvement": "fixe",
-   "acteurs": [
-    {
      "qui": "tom",
-     "place": "centre",
-     "action": "parle"
-    }
-   ],
-   "repliques": [
-    {
-     "qui": "tom",
-     "texte": "Warum denn? Was ist los mit dir?",
-     "visage": "doute"
+     "texte": "Hey! Warum rennst du so?",
+     "visage": "content"
     }
    ]
   },
   {
    "decor": "couloir",
    "cadre": "moyen",
-   "mouvement": "gauche",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "tom",
+     "place": "pres_droite",
+     "action": "attend",
+     "visage": "content"
+    },
+    {
+     "qui": "lea",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Das ist Tom, mein bester Freund! Und Lea steht direkt hinter ihm!",
+     "visage": "crie"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.45
+    }
+   ],
+   "sur": "tom",
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
    "acteurs": [
     {
      "qui": "lea",
-     "place": "fond_droite",
+     "place": "centre",
      "action": "fige"
-    },
-    {
-     "qui": "tom",
-     "place": "pres_gauche",
-     "action": "peur"
     }
    ],
    "repliques": [
     {
      "qui": "lea",
-     "texte": "Lächle ihn an! Dann stirbt er, und du darfst leben!",
+     "texte": "Lächle ihn an! Dann stirbt er an deiner Stelle!",
      "visage": "crie"
     }
    ],
-   "sur": "lea",
-   "effets": [
-    {
-     "quoi": "noir",
-     "a": 0.1
-    }
-   ]
+   "peur": true
   },
   {
    "decor": "couloir",
@@ -370,7 +381,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Jetzt verstehe ich es! Lea wollte nur selbst überleben!",
+     "texte": "Jetzt verstehe ich es! Das ist nicht mehr Lea!",
      "visage": "crie"
     }
    ],
@@ -384,17 +395,17 @@
     {
      "qui": "lea",
      "place": "centre",
-     "action": "parle",
-     "visage": "triste"
+     "action": "fige"
     }
    ],
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Jemand hat sie angelächelt, und sie hat es weitergegeben!",
+     "texte": "Etwas benutzt ihr Gesicht. Und es will immer weiter!",
      "visage": "peur"
     }
-   ]
+   ],
+   "peur": true
   },
   {
    "decor": "couloir",
@@ -404,7 +415,13 @@
     {
      "qui": "tom",
      "place": "centre",
-     "action": "peur"
+     "action": "attend",
+     "visage": "doute"
+    },
+    {
+     "qui": "lea",
+     "place": "fond_gauche",
+     "action": "fige"
     }
    ],
    "repliques": [
@@ -437,7 +454,7 @@
    "repliques": [
     {
      "qui": "tom",
-     "texte": "Bitte nicht! Ich habe zwei Kinder zu Hause!",
+     "texte": "Was hast du? Du machst mir Angst!",
      "visage": "peur"
     }
    ]
@@ -461,7 +478,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Fünf! Vier! Lea steht direkt hinter ihm und wartet!",
+     "texte": "Fünf! Vier! Lea steht hinter ihm und wartet!",
      "visage": "crie"
     }
    ],
