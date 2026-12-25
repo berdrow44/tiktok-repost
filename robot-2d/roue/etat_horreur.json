@@ -1,5 +1,5 @@
 {
- "episode": 16,
+ "episode": 17,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -404,11 +404,13 @@
    "duree": 25.2,
    "votes": {
     "A": 0,
-    "B": 2,
+    "B": 4,
     "commentaires": [
      "",
+     "J'ai trop peur donc je dirais b",
      "B",
-     "B!!!!!!!!!!!!!!"
+     "B!!!!!!!!!!!!!!",
+     "B"
     ]
    }
   },
@@ -436,6 +438,26 @@
     "B": 0,
     "commentaires": []
    }
+  },
+  {
+   "id": "IiUqbHbV3MI",
+   "date": "2026-12-25T11:47",
+   "fichier": "2026-12-25_12h45_scp682_gardes.json",
+   "titre": "Et si tu te réveillais en SCP-682, dans l'acide ? 😱 #shorts",
+   "tueur": "scp682",
+   "sauveur": "gardes",
+   "choix": {
+    "A": [
+     "LE CANON",
+     "a"
+    ],
+    "B": [
+     "LE TOIT",
+     "b"
+    ],
+    "texte": "[shouting, angry] A : tu avales leur canon ! B : tu casses le toit !"
+   },
+   "duree": 23.2
   }
  ]
 }
