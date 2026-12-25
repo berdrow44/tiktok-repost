@@ -1,0 +1,29 @@
+name: Mise à jour Horreur film
+
+# Le créateur dépose robot-2d/horreur_film_maj.zip : son contenu est rangé dans robot-2d/horreur_film/, puis le zip est retiré.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/horreur_film_maj.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  ranger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: robot-2d
+        run: |
+          [ -f horreur_film_maj.zip ] || exit 0
+          if unzip -Z1 horreur_film_maj.zip | grep -vq '^horreur_film/' || unzip -Z1 horreur_film_maj.zip | grep -q '\.\.'; then echo "zip refusé"; exit 1; fi
+          unzip -q -o horreur_film_maj.zip
+          git rm -q --cached horreur_film_maj.zip && rm horreur_film_maj.zip
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add -A horreur_film
+          git commit -q -m "Horreur film : mise à jour du moteur 2.5D"
+          git pull -q --rebase && git push -q

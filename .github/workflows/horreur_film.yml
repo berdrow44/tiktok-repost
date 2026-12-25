@@ -1,0 +1,181 @@
+name: Horreur film (2.5D)
+
+# Se lance quand robot-2d/horreur_film/a_faire.json est poussé : {"episode": "2026-12-26_12h_sourire", "mode": "apercu" ou "video"}
+# apercu : voix + deux images par plan -> resultats/<episode>_planche.jpg
+# video  : voix, images (18 machines), montage -> artifact « legende » (short.mp4) + resultats/<episode>.jpg/.json
+#          puis YouTube, seulement si "langue" = "fr" et "test" = false
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/horreur_film/a_faire.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: horreur-film
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: robot-2d/horreur_film
+
+env:
+  PYTHONUTF8: "1"
+  QJPG: "94"
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      nom: ${{ steps.l.outputs.nom }}
+      mode: ${{ steps.l.outputs.mode }}
+      parts: ${{ steps.l.outputs.parts }}
+      publier: ${{ steps.l.outputs.publier }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: l
+        run: |
+          python - <<'FIN' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          d = json.load(open("a_faire.json")); n, m = d["episode"], d["mode"]
+          assert re.fullmatch(r"[A-Za-z0-9_-]+", n) and m in ("apercu", "video") and os.path.exists(f"episodes/{n}.json")
+          e = json.load(open(f"episodes/{n}.json", encoding="utf-8")); assert e["langue"] in ("fr", "de")
+          print(f"nom={n}\nmode={m}\nparts={json.dumps(list(range(18 if m == 'video' else 1)))}\npublier={'oui' if m == 'video' and e['langue'] == 'fr' and e.get('test', True) is False else 'non'}")
+          FIN
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q "numpy<2.4" faster-whisper
+      - env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          NOM: ${{ steps.l.outputs.nom }}
+        run: |
+          python voix.py "$NOM" "$RUNNER_TEMP/t"
+          rm -rf "$RUNNER_TEMP/t/voix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hf-voix
+          path: ${{ runner.temp }}/t
+          retention-days: 2
+
+  images:
+    needs: voix
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        part: ${{ fromJSON(needs.voix.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/horreur_film/besoins.txt
+      - name: Outils
+        env:
+          P311: ${{ steps.p311.outputs.python-path }}
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null) &
+          ("$P311" -m venv "$RUNNER_TEMP/b" && "$RUNNER_TEMP/b/bin/pip" install -q bpy==5.0.1) &
+          pip install -q -r besoins.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          wait
+          "$RUNNER_TEMP/b/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: hf-voix
+          path: ${{ runner.temp }}/t
+      - name: Calculer
+        env:
+          PART: ${{ matrix.part }}
+          MODE: ${{ needs.voix.outputs.mode }}
+          OUVRIERS: "4"
+        run: |
+          export BPY="$RUNNER_TEMP/b/bin/python"
+          if [ "$MODE" = "apercu" ]; then python lot.py "$RUNNER_TEMP/t" planche; else python lot.py "$RUNNER_TEMP/t" "$PART" 18; fi
+      - if: needs.voix.outputs.mode == 'video'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hf-images-${{ matrix.part }}
+          path: ${{ runner.temp }}/t/images
+          retention-days: 1
+          compression-level: 0
+      - name: Ranger la planche
+        if: needs.voix.outputs.mode == 'apercu'
+        env:
+          NOM: ${{ needs.voix.outputs.nom }}
+        run: |
+          mkdir -p resultats
+          cp "$RUNNER_TEMP/t/planche.jpg" "resultats/${NOM}_planche.jpg"
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add resultats
+          git diff --cached --quiet || (git commit -q -m "Horreur film : planche de $NOM" && git pull -q --rebase && git push -q)
+
+  montage:
+    needs: [voix, images]
+    if: needs.voix.outputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/horreur_film/besoins.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          pip install -q -r besoins.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hf-voix
+          path: ${{ runner.temp }}/t
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hf-images-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/t/images
+      - run: python montage.py "$RUNNER_TEMP/t"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legende
+          path: ${{ runner.temp }}/t/short.mp4
+          retention-days: 14
+      - name: YouTube (version française seulement)
+        if: needs.voix.outputs.publier == 'oui'
+        env:
+          NOM: ${{ needs.voix.outputs.nom }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_VILLE }}
+        run: python publier.py "$NOM" "$RUNNER_TEMP/t/short.mp4"
+      - name: Ranger le contrôle
+        if: always()
+        env:
+          NOM: ${{ needs.voix.outputs.nom }}
+        run: |
+          mkdir -p resultats
+          cp "$RUNNER_TEMP/t/controle.jpg" "resultats/$NOM.jpg" && cp "$RUNNER_TEMP/t/controle.json" "resultats/$NOM.json" || exit 0
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add resultats; [ -f etat.json ] && git add etat.json
+          git diff --cached --quiet || (git commit -q -m "Horreur film : $NOM" && git pull -q --rebase && git push -q)
