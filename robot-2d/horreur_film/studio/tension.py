@@ -1,15 +1,15 @@
 # tension.py : musique + vrais sons (montees, coups, violons, coeur, tic-tac) poses tout seuls sur les moments forts.
-# Les sons sont dans le dossier SONS (hors du depot). Sans ce dossier, la video garde les bruitages fabriques.
+# Les sons sont dans le dossier SONS (horreur_film/sons). Sans ce dossier, la video garde les bruitages fabriques.
 import os, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 SR = 48000; FP = 24
 def pistes(P, N, en, V):
     """-> (musique + sons, liste des moments) ou (None, []) ; en = presence de la voix (0 a 1), V = voix"""
-    D = os.environ.get('SONS') or os.path.abspath(os.path.join(os.path.dirname(__file__), '../../horreur_film_sons'))
-    if not os.path.exists(D + '/musique.flac'): return None, []
+    D = os.environ.get('SONS') or os.path.abspath(os.path.join(os.path.dirname(__file__), '../sons'))
+    if not os.path.exists(D + '/musique.ogg'): return None, []
     lit = {}
     def S(n):
-        if n not in lit: lit[n] = sf.read(f'{D}/{n}.flac', always_2d=True, dtype='float32')[0]
+        if n not in lit: lit[n] = sf.read(f'{D}/{n}.ogg', always_2d=True, dtype='float32')[0]
         return lit[n]
     def pic(x): k = len(x) // 1200; e = (x[:k * 1200].mean(1).reshape(k, 1200) ** 2).mean(1); return int(np.argmax(e)) * 1200
     E = np.zeros((N, 2), np.float32); PL = P.D['plans']; Q = P.T['plans']; n_ = lambda q: int(q / FP * SR)
@@ -67,7 +67,7 @@ def pistes(P, N, en, V):
         if f == 3: g[max(0, n_(q) - int(.42 * SR)):n_(q)] = 0
     if deb is not None: g[n_(deb):] *= 1.18
     li = lambda v, k: np.convolve(v, np.ones(k, np.float32) / k, 'same').astype(np.float32); t = li(t, 4800)[:, None]; g = li(g, 960)[:, None]; mu = (x * (1 - t) + sourd * 1.7 * t) * g
-    rms = lambda z, w: np.sqrt((z[w] ** 2).mean() + 1e-12); w = en > .5; v = rms(V, w); mu *= v / rms(mu.mean(1), w) * 10 ** (-10 / 20); mu *= (1.7 - .7 * en)[:, None]      # sous la voix, remonte dans les silences
+    rms = lambda z, w: np.sqrt((z[w] ** 2).mean() + 1e-12); w = en > .5; v = rms(V, w); mu *= v / rms(mu.mean(1), w) * 10 ** (-12.5 / 20); mu *= (1.7 - .7 * en)[:, None]      # sous la voix, remonte dans les silences
     c = np.ones(N, np.float32)
     for q, f, n in R_: i = n_(q); c[max(0, i - 1200):i + int(.32 * SR)] = 0                         # un coup garde sa force, meme pendant une phrase
     E *= (1 - .5 * en * li(c, 1920))[:, None]; E *= v / .14
