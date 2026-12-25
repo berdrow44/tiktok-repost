@@ -13,6 +13,11 @@ def ton(p):
     d = p['decor']; return TON['feu' if d == 'rue_feu' else 'jour' if d.endswith('_jour') else 'dedans' if d in DEDANS else p.get('ton', 'nuit')]
 PLACES = dict(gauche=(-.62, 4.), centre=(0., 4.), droite=(.62, 4.), tout_pres=(0., 2.5), pres_gauche=(-.45, 2.9), pres_droite=(.45, 2.9), fond=(0., 6.6), fond_gauche=(-1.1, 6.4), fond_droite=(1.1, 6.4), loin=(0., 10.), loin_gauche=(-1.6, 10.), loin_droite=(1.6, 10.))
 def place(a): v = a.get('place', 'centre'); return tuple(PLACES[v]) if isinstance(v, str) else (float(v[0]), float(v[1]))
+ETROIT = dict(couloir=.72, metro=.42, hopital=.70)                                            # demi-largeur ou l'on peut se tenir
+def borne(d, x): L = ETROIT.get(d, 99.); return max(-L, min(L, x))
+for _p in D['plans']:
+    for _a in _p.get('acteurs', []):
+        x, y = place(_a); _a['place'] = [borne(_p['decor'], x), y]
 def camera(p, a, b, i):
     """le cadre voulu -> deux cles de camera qui glissent doucement"""
     c = p.get('cadre', 'moyen'); A = p.get('acteurs', []); cible = next((x for x in A if x['qui'] == p.get('sur')), A[0] if A else None); X, Y = place(cible) if cible else (0., 4.); m = p.get('mouvement', 'avance'); s = (-1) ** i
@@ -27,9 +32,13 @@ def camera(p, a, b, i):
     elif m == 'droite': C0, C1, f1 = [X - .55, y0, zc], [X + .45, y0 + .1, zc], f
     elif m == 'fixe': C1, f1 = [C0[0], C0[1] + .08, C0[2]], f * 1.01
     elif m == 'survol': C0, C1, f1 = [X + 1.5, y0 - 3.5, 5.6], [X, y0, zc], f
+    if p['decor'] in ETROIT:
+        for C in (C0, C1): C[0] = borne(p['decor'], C[0] * .75)
     g = p.get('penche', 2.2 if p.get('peur') else 1.) * s; cam = [(a, tuple(C0), (X, Y, za if m != 'survol' else za + .3), f, 'pico', -g * .4), (b, tuple(C1), (X, Y, za), f1, 'pico', g)]
     if p.get('camera'): n = len(p['camera']); cam = [(a + (b - a) * (k['a'] if 'a' in k else j / max(1, n - 1)), tuple(k['de']), tuple(k['vers']), k.get('zoom', 1200), 'pico', k.get('penche', 0)) for j, k in enumerate(p['camera'])]
-    n = lambda C: max(1.2, Y - C[1]); return cam, [(a, n(cam[0][1]) + .15), (b, n(cam[-1][1]))]
+    n = lambda C: max(1.2, Y - C[1])
+    if p.get('camera'): h = lambda k: max(1.2, sum((u - v) ** 2 for u, v in zip(k[1], k[2])) ** .5); return cam, [(a, h(cam[0])), (b, h(cam[-1]))]
+    return cam, [(a, n(cam[0][1]) + .15), (b, n(cam[-1][1]))]
 def quand(e, i): a, b = T['plans'][i]; v = e.get('a', 0.); return int(round(a + v * (b - a))) if v <= 1 else int(a + v)
 CLIPES = {}
 for i, p in enumerate(D['plans']):

@@ -9,12 +9,18 @@ Chaque passage livre DEUX versions de la même histoire :
 ## 1. Choisir le concept
 Pars du CONCEPT d'un film d'horreur connu (une seule règle, simple et terrifiante) et invente une histoire neuve autour : autres personnages, autre lieu, autre fin. Ne recopie ni les personnages, ni les dialogues, ni les scènes, ni le titre du film.
 Exemples de règles : ne pas faire de bruit ; ne pas regarder dehors ; ne pas s'endormir ; une malédiction qui passe à celui qui la voit ; quelque chose te suit en marchant, sans jamais s'arrêter ; ton double prend ta place ; une cassette et sept jours ; la mort revient chercher ceux qui lui ont échappé ; une nuit où tout est permis ; un jeu qui se joue en vrai ; tout le village sourit trop ; la maison change de forme ; l'un de nous n'est plus humain ; une voix connue appelle depuis le noir ; un jour qui recommence.
-Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux fois le même concept. Le sourire contagieux (modèle) et le mot qui tue sont déjà pris.
+Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux fois le même concept. Le sourire qui tue (modèle) et le mot qui tue sont déjà pris.
 
 ## 2. Écrire (le plus important)
-- 1re phrase = la règle, dite en criant, avec déjà quelque chose qui fait peur à l'image. Ex. : « Si quelqu'un te sourit comme ça, t'es le prochain ! »
+- 1re phrase = la règle, dite en criant, avec déjà quelque chose qui fait peur à l'image. Ex. : « Si Léa te sourit, il te reste dix secondes à vivre ! »
 - Une seule idée. Phrases très courtes, mots simples, dialogues très courts. On comprend tout sans connaître le film.
-- Ça monte : la règle → quelqu'un la casse → la conséquence → ça s'étend → c'est ton tour.
+- UNE VRAIE HISTOIRE QUI SE SUIT (demande du créateur, 25 déc. 2026 : « il n'y a pas de corrélation, comment ils passent de dehors à l'école ? »). C'est le défaut à éviter avant tous les autres :
+  - un seul lieu principal, et 2 lieux au maximum en français, 3 en allemand. Ils se touchent (le bureau puis son couloir, la maison puis sa rue). On ne change de lieu que si on VOIT ou si on ENTEND le héros y aller (« Je fonce dans le couloir ! ») ;
+  - un héros (moi, « je »), qui veut UNE chose (survivre, sauver un ami, sortir), et 2 à 4 personnages, présentés en trois mots (« mon meilleur pote »), qu'on retrouve du début à la fin ;
+  - chaque plan est la CONSÉQUENCE du précédent. Entre deux phrases, on doit pouvoir dire « donc » ou « mais », jamais « et puis ». Si on peut enlever ou déplacer un plan sans rien casser, il est mauvais ;
+  - trame : la règle → un proche la casse → on voit ce que ça fait → ça se tourne contre moi → j'essaie de m'en sortir et je découvre le prix → le choix. Pas de « toute la ville est touchée » sorti de nulle part ;
+  - le choix A/B est un vrai dilemme né de l'histoire (sauver un ami ou soi-même), jamais « courir ou rester ».
+- AVANT d'écrire le fichier, écris l'histoire en 5 lignes reliées par « donc » ou « mais ». Relis-la comme quelqu'un qui ne sait rien : qui, où, pourquoi, qu'est-ce qu'il risque ? Si une réponse manque, réécris.
 - L'abonnement vient avant la fin, collé à l'histoire (« Abonne-toi si tu veux survivre ! »). La question A/B est la toute dernière chose, rien après.
 - FR : 85 à 120 mots en tout. DE : 190 à 215 mots, écrits en allemand naturel, pas traduits mot à mot ; mêmes étapes, plus d'étapes, jamais de remplissage.
 - Les voix sont choisies toutes seules (une par langue) : n'y touche jamais. Elles crient ; les blancs sont coupés. Le voix.py ajoute l'émotion ; tu peux en mettre une autre entre crochets au début d'une phrase (ex. « [whispering, terrified] »), rarement.
@@ -31,6 +37,7 @@ Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cad
 | `decor` | studio, couloir, chambre, salon, classe, hopital, metro, foret, rue, rue_feu, rue_jour |
 | `cadre` | large, moyen, gros, dessous, dessus, yeux ; `sur` = l'acteur à cadrer |
 | `mouvement` | avance, recule, fonce, gauche, droite, fixe, survol (dehors seulement) |
+| `camera` | seulement si aucun cadre ne convient : liste de 2 clés `{"de": [x, y, z], "vers": [x, y, z], "zoom": 1200}` (ex. la porte rouge au fond du couloir : vers [0, 18.8, 1.3]) |
 | `peur`, `mes_mains`, `pluie`, `alarme`, `choix` | true si besoin. `mes_mains` = c'est moi qui vois |
 | `acteurs` | liste de `{qui, place, action, a, visage}` ; `a` = moment dans le plan (0 à 1) |
 | place | gauche, centre, droite, tout_pres, pres_gauche, pres_droite, fond, fond_gauche, fond_droite, loin, loin_gauche, loin_droite, ou [x, y] en mètres |
@@ -41,7 +48,7 @@ Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cad
 | `repliques` | `{qui, texte, visage}` ; `qui` = narrateur ou un acteur présent (sa bouche bouge). En allemand, écris « A » et « B » seuls dans la phrase du choix |
 | `duree`, `avant`, `apres` | secondes, seulement si le plan doit durer plus que la voix (0,4 maximum) |
 
-L'image montre toujours ce que dit la phrase. Au moins 3 décors en français et 4 en allemand. Un moment fort toutes les 5 secondes. Le personnage principal reste reconnaissable d'un plan à l'autre.
+L'image montre toujours ce que dit la phrase. Peu de décors, mais un cadre différent à chaque plan. Un moment fort toutes les 5 secondes. Le personnage principal reste reconnaissable d'un plan à l'autre.
 
 Besoin d'autre chose (objet, créature, lieu) ? Sans toucher à `moteur/` ni `studio/` :
 - `episodes/<nom>.py` : `def dessine(Q, q, i, acteurs)` dessine par-dessus le plan i (premier = 0) à l'image q. Commence par `from acteurs import *` et `import plano` ; `plano.T['plans'][i]` donne la première et la dernière image. Exemples de dessins dans `studio/cena2d.py` et `studio/acteurs.py`.

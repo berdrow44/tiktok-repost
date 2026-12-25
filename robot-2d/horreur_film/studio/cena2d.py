@@ -65,7 +65,7 @@ def _plan(i):
     f = P.get('foule')
     if f:
         R = random.Random(i + 3); G = [n for n in EPI['acteurs'] if not EPI['acteurs'][n].get('monstre') and not EL['x_' + n].arrache and n not in [a['qui'] for a in P.get('acteurs', [])]] or list(EPI['acteurs']); z = [(x, y) for y in (6.2, 7.6, 9.2, 11., 13.5, 16.) for x in (-2.0, -1.1, -.2, .75, 1.7)]; pro = f.get('distance', 0)
-        for k, (x, y) in enumerate(z[:min(30, f.get('nombre', 12))]): e = dict(qui=G[k % len(G)], place=[x + R.uniform(-.25, .25), y + pro + R.uniform(-.4, .4)], action=f.get('action', 'fige'), a=min(.98, f.get('a', .4) + R.uniform(0, .10)), visage=f.get('visage', 'fige' if f.get('action', 'fige') in ('fige', 'fonce', 'dos_puis_fige') else 'neutre')); W, K, C_, op = joue(i, e, k); op.setdefault('anda', False); L.append(Ator('x_' + e['qui'], W, K, C_, q0 - 2, q1 + 2, U=.60 * EL['x_' + e['qui']].taille * R.uniform(.94, 1.05), sem=k * 5 + 2, fala=(0, 0), sombra=.35, pisca=False, apaga=.12, **op))
+        for k, (x, y) in enumerate(z[:min(30, f.get('nombre', 12))]): e = dict(qui=G[k % len(G)], place=[plano.borne(P['decor'], x + R.uniform(-.25, .25)), y + pro + R.uniform(-.4, .4)], action=f.get('action', 'fige'), a=min(.98, f.get('a', .4) + R.uniform(0, .10)), visage=f.get('visage', 'fige' if f.get('action', 'fige') in ('fige', 'fonce', 'dos_puis_fige') else 'neutre')); W, K, C_, op = joue(i, e, k); op.setdefault('anda', False); L.append(Ator('x_' + e['qui'], W, K, C_, q0 - 2, q1 + 2, U=.60 * EL['x_' + e['qui']].taille * R.uniform(.94, 1.05), sem=k * 5 + 2, fala=(0, 0), sombra=.35, pisca=False, apaga=.12, **op))
     return L
 # ---------------------------------------------------------------- mes mains (premiere personne)
 def mains(Q, q, peur):
