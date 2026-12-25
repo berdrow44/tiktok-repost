@@ -289,7 +289,7 @@ def v_gele(t, e, u):
     peau(1); img = hall(t, 2.0, 0, []); coller(img, tireur(), 300, 1230, 0, .7, PIED); coller(img, tireur(), 790, 1260, 0, .74, PIED); o = Image.new("L", (W, H), 0); d = ImageDraw.Draw(o); r = np.random.default_rng(int(t * 24)); k = vite(u, .1, .4)
     for x, y in ((300, 760), (790, 760)):
         for i in range(34):
-            v = (i / 34 + t * 2.2) % 1 * k; X, Y = lerp((x, y), (540, 1800), v); R = 30 + 230 * v; d.ellipse([X + r.uniform(-60, 60) - R, Y - R, X + r.uniform(-60, 60) + R, Y + R], fill=int(130 * k))
+            v = (i / 34 + t * 2.2) % 1 * k; X, Y = lerp((x, y), (540, 1800), v); R = 30 + 230 * v; X += r.uniform(-60, 60); d.ellipse([X - R, Y - R, X + R, Y + R], fill=int(130 * k))
     img.paste((226, 244, 255), (0, 0), o.filter(ImageFilter.GaussianBlur(20))); pattes(img, t, 1520, 310, 250, 4 + 30 * (1 - u)); img = givre(img, vite(u, .3, .95)); bulle(img, 540, 330, "GELEZ-LE !", pop(u, .02, .75), (0, 100)); return secoue(img, t, 7)
 def v_fourrure(t, e, u):
     g = u > .38; peau(2 if g else 1); img = hall(t, 2.4 + .6 * u, 5); k = vite(u, .38, .9)
