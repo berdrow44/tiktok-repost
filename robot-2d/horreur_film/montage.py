@@ -40,6 +40,17 @@ for i, p in enumerate(PL):
         elif n == 'bulle': X(pop(300, 900), t, -13); X(norm(np.sin(2000 * np.pi * T(.45))), t + 2, -16)
         elif n in ('son_porte', 'son_verre', 'son_craque', 'son_rire'): X(dict(son_porte=lambda: madeira(180, .5), son_verre=lambda: tinido(3100, .8), son_craque=lambda: fibra(.5, t), son_rire=lambda: risada(1.3, t, 120))[n](), t, -7)
     if p.get('choix'): [X(madeira(700 + 90 * j, .25), P.T.get(k, a + 6), -7) for j, k in enumerate(('q_a', 'q_b'))]
+PDE = {q: i for i, (a, b) in enumerate(P.T['plans']) for q in range(a, b)}
+def compte(i, q):
+    """le compte a rebours : [debut, fin] dans le plan, reparti sur sa duree (et celle de ses morceaux)"""
+    v = PL[i].get('compte')
+    if not v: return None
+    n = PL[i].get('n'); g = [j for j in range(len(PL)) if PL[j].get('n') == n] if n else [i]; a, b = P.T['plans'][g[0]][0], P.T['plans'][g[-1]][1]; u = (q - a) / max(1, b - a); k = v[0] + (v[1] - v[0]) * u; return int(np.ceil(k - 1e-6)), k
+_tic = None
+for q in range(NQ):
+    h = compte(PDE.get(q, 0), q); h = h and h[0]
+    if h and h != _tic: X(clique(.06, 1800, 7000, .006, q), q, -9); X(baque(.12, 70, q), q, -13)
+    _tic = h or _tic
 V = np.fromfile(W + '/voix.raw', np.int16) / 32768.; V = np.pad(V, (0, max(0, N - len(V))))[:N]; niv = lambda x: np.sqrt(uniform_filter1d(x ** 2, 7200) + 1e-12); en = uniform_filter1d(np.clip(niv(V) / .03, 0, 1), 4800)
 fx = E[:N] * (1 - .55 * en)[:, None] * .60 + A[:N] * (1 - .35 * en)[:, None]; sf.write(W + '/brut.wav', np.clip(st(V) + fx, -3, 3) * .5, SR, subtype='FLOAT'); RAP = 20 * np.log10(np.sqrt((V ** 2).mean()) / (np.sqrt((fx ** 2).mean()) + 1e-9))
 # ---------------------------------------------------------------- sous-titres : 2 ou 3 mots, le mot dit est en couleur
@@ -57,6 +68,16 @@ def etiquette(c, r):
     q = P.T['repliques'][r]['qui']
     if q == 'narrateur': return
     a = P.D['acteurs'][q].get('nom', q).upper(); f = skia.Font(FT, 46); w = f.measureText(a); R_ = skia.Rect.MakeXYWH(540 - w / 2 - 30, Y - 158, w + 60, 66); c.drawRoundRect(R_, 33, 33, skia.Paint(AntiAlias=True, Color=0xFF0C0610, Style=skia.Paint.kStroke_Style, StrokeWidth=12)); c.drawRoundRect(R_, 33, 33, skia.Paint(AntiAlias=True, Color=couleur(r))); c.drawTextBlob(skia.TextBlob.MakeFromString(a, f), 540 - w / 2, Y - 108, skia.Paint(AntiAlias=True, Color=0xFF160A20))
+def ecrit(c, a, y, t, cor, k=1.):
+    f = skia.Font(FT, t); b = skia.TextBlob.MakeFromString(a, f); w = f.measureText(a); c.save(); c.translate(540, y); c.scale(float(k), float(k)); c.drawTextBlob(b, -w / 2, 0, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=t * .24, StrokeJoin=skia.Paint.kRound_Join, Color=0xFF0C0610)); c.drawTextBlob(b, -w / 2, 0, skia.Paint(AntiAlias=True, Color=cor)); c.restore()
+def haut(q):
+    """en haut de l'image : le carton (HIER...) et le compte a rebours"""
+    i = PDE.get(q, 0); p = PL[i]; h = compte(i, q)
+    if not p.get('carton') and not h: return None
+    S_ = skia.Surface(1080, 420); c = S_.getCanvas()
+    if p.get('carton'): a = P.T['plans'][i][0]; ecrit(c, p['carton'].upper(), 300, 120, 0xFFFFE07A, 1 + .25 * np.exp(-(q - a) * .5) if not p.get('suite') else 1.)
+    else: n, k = h; u = n - k; ecrit(c, str(n), 330, 210, 0xFFFF4256 if n <= 5 else 0xFFFFFFFF, 1 + .28 * np.exp(-u * 9))
+    return S_.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32)
 def titre(q):
     s = q / FP; g = next((i for i in range(len(G)) if G[i][0]['a'] - .03 <= s < min(G[i][-1]['b'] + .12, G[i + 1][0]['a'] - .03 if i + 1 < len(G) else 1e9)), None); S_ = skia.Surface(1080, 1920); c = S_.getCanvas()
     if g is None: return None
@@ -76,6 +97,8 @@ pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fm
 for q in range(NQ):
     im = cv2.imread(f'{W}/images/{QC[q]}/q{q:04d}.jpg'); assert im is not None, f'image {q} manquante'; pt = im[::16, ::16].astype(np.float32); pt.mean() < 6 and noir.append(q); av is not None and np.abs(pt - av).mean() < .02 and gele.append(q); av = pt; s = titre(q)
     if s is not None: z = s[1200:1600]; al = z[..., 3:] / 255; im[1200:1600] = np.clip(im[1200:1600] * (1 - al) + z[..., :3], 0, 255).astype(np.uint8)
+    z = haut(q)
+    if z is not None: al = z[..., 3:] / 255; im[:420] = np.clip(im[:420] * (1 - al) + z[..., :3], 0, 255).astype(np.uint8)
     pr.stdin.write(im.tobytes()); q in [int((k + .5) * NQ / 12) for k in range(12)] and PG.append(cv2.resize(im, (300, 533)))
 pr.stdin.close(); assert pr.wait() == 0, 'ffmpeg'
 cv2.imwrite(W + '/controle.jpg', np.vstack([np.hstack(PG[:6]), np.hstack(PG[6:12])]), [1, 88]); e = niv(V); mu = e < .006; bl = cur_ = 0

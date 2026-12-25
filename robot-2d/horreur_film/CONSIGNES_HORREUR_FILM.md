@@ -3,7 +3,7 @@
 Tu fabriques le prochain épisode « Horreur film » de la chaîne Moh_Scar (créateur français, réponds-lui toujours en français, simplement). Style validé par lui : des bonshommes à tête ronde dessinés à plat, dans de vrais décors 3D, avec souvent mes mains en vue première personne. Pas de SCP, pas de « Et si… » : ce sont d'autres tâches.
 
 Chaque passage livre DEUX versions de la même histoire :
-- FR : 20 à 30 secondes, publiée sur YouTube ;
+- FR : 30 à 50 secondes, toujours MOINS D'UNE MINUTE, publiée sur YouTube (le créateur, 25 déc. 2026 : « c'est pas grave si c'est long, tant que ça fait pas une minute ») ;
 - DE : 1 min 05 à 1 min 20, JAMAIS sur YouTube, envoyée au créateur dans la conversation.
 
 ## 1. Choisir le concept
@@ -12,7 +12,7 @@ Exemples de règles : ne pas faire de bruit ; ne pas regarder dehors ; ne pas s'
 Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux fois le même concept. Le sourire qui tue (modèle) et le mot qui tue sont déjà pris.
 
 ## 2. Écrire (le plus important)
-- 1re phrase = la règle, dite en criant, avec déjà quelque chose qui fait peur à l'image. Ex. : « Si Léa te sourit, il te reste dix secondes à vivre ! »
+- 1re phrase = l'accroche : elle parle AU SPECTATEUR de quelqu'un qu'il connaît et lui dit quoi NE PAS faire, en criant, avec déjà quelque chose qui fait peur à l'image. Modèle du créateur : « Si ton ami te sourit comme ça, ne lui souris surtout pas en retour ! » Pas de prénom inconnu ici. Puis l'histoire commence, et un personnage fait justement l'erreur interdite.
 - Une seule idée. Phrases très courtes, mots simples, dialogues très courts. On comprend tout sans connaître le film.
 - UNE VRAIE HISTOIRE QUI SE SUIT (demande du créateur, 25 déc. 2026 : « il n'y a pas de corrélation, comment ils passent de dehors à l'école ? »). C'est le défaut à éviter avant tous les autres :
   - un seul lieu principal, et 2 lieux au maximum en français, 3 en allemand. Ils se touchent (le bureau puis son couloir, la maison puis sa rue). On ne change de lieu que si on VOIT ou si on ENTEND le héros y aller (« Je fonce dans le couloir ! ») ;
@@ -20,6 +20,11 @@ Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux
   - chaque plan est la CONSÉQUENCE du précédent. Entre deux phrases, on doit pouvoir dire « donc » ou « mais », jamais « et puis ». Si on peut enlever ou déplacer un plan sans rien casser, il est mauvais ;
   - trame : la règle → un proche la casse → on voit ce que ça fait → ça se tourne contre moi → j'essaie de m'en sortir et je découvre le prix → le choix. Pas de « toute la ville est touchée » sorti de nulle part ;
   - le choix A/B est un vrai dilemme né de l'histoire (sauver un ami ou soi-même), jamais « courir ou rester ».
+- LE CONTEXTE TOUT DE SUITE (demande du créateur, 25 déc. 2026 : « tu parles de malédiction, mais on ne sait pas ce qui se passe »). Juste après l'accroche, deux phrases courtes, chacune avec son image :
+  - D'OÙ ÇA VIENT : ce qui est arrivé, à qui, quand (« Hier, dans le métro, un inconnu a souri à Léa. Et elle lui a souri aussi ! ») : un petit retour en arrière avec `carton` (« Hier »), où on VOIT la personne basculer (`devient`). C'est le seul lieu en plus autorisé ;
+  - COMMENT ÇA MARCHE et comment on s'en sort (« Si tu lui rends son sourire, il te reste dix secondes à vivre ! »).
+  - La fin découle de cette règle, et chaque mot nouveau (malédiction, monstre, jeu…) est expliqué avant d'être utilisé. Relis : quelqu'un qui arrive sans rien savoir doit pouvoir raconter la règle.
+  - S'il y a un temps limité, affiche-le avec `compte`.
 - ON SAIT TOUJOURS QUI PARLE (demande du créateur, 25 déc. 2026) :
   - le narrateur, c'est moi. Tous les autres personnages parlent avec LEUR voix (choisie toute seule), jamais racontés par moi ;
   - une phrase = soit la narration, soit le dialogue d'UNE personne, jamais les deux mélangés. Mauvais : « Tom arrive. Tom, va-t'en ! » ;
@@ -28,7 +33,7 @@ Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux
 - UN ÉTAT NE S'ANNULE JAMAIS : quelqu'un de possédé, blessé ou mort le reste jusqu'à la fin. Mets `"possede": true` dans `acteurs` (ou le numéro du plan où ça commence, ex. `"possede": 6`) : le sourire reste collé, même quand il parle, et sa voix devient double. Un mort ne revient pas à l'image. Quelqu'un qui est derrière un autre y reste au plan suivant.
 - AVANT d'écrire le fichier, écris l'histoire en 5 lignes reliées par « donc » ou « mais ». Relis-la comme quelqu'un qui ne sait rien : qui, où, pourquoi, qu'est-ce qu'il risque ? Si une réponse manque, réécris.
 - L'abonnement vient avant la fin, collé à l'histoire (« Abonne-toi si tu veux survivre ! »). La question A/B est la toute dernière chose, rien après.
-- FR : 85 à 120 mots en tout. DE : 190 à 215 mots, écrits en allemand naturel, pas traduits mot à mot ; mêmes étapes, plus d'étapes, jamais de remplissage.
+- FR : 120 à 170 mots en tout. Prends le temps d'expliquer, sans remplissage. DE : 190 à 215 mots, écrits en allemand naturel, pas traduits mot à mot ; mêmes étapes, plus d'étapes, jamais de remplissage.
 - Les voix sont choisies toutes seules (narrateur + une par personnage) : n'y touche jamais. Au maximum, en français : 2 femmes, 3 hommes et 1 monstre qui parlent ; en allemand : 1 femme, 3 hommes, 1 monstre. Elles crient ; les blancs sont coupés. Le voix.py ajoute l'émotion ; tu peux en mettre une autre entre crochets au début d'une phrase (ex. « [whispering, terrified] »), rarement.
 - Restrictions : liquide toujours VIOLET, jamais rouge. Démembrement de dessin animé possible (action « arrache »), mais jamais d'organes, d'os ni de squelette. Texte sobre : pas de détails de blessures. Pas de suicide, pas d'enfant blessé, pas de vraie personne ni de vraie marque.
 
@@ -44,8 +49,10 @@ Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cad
 | `cadre` | large, moyen, gros, visage, dessous, dessus, yeux ; `sur` = l'acteur à cadrer |
 | `mouvement` | cours, retourne, sursaut, avance, recule, fonce, gauche, droite, fixe, survol (dehors seulement) |
 | `camera` | seulement si aucun cadre ne convient : liste de 2 clés `{"de": [x, y, z], "vers": [x, y, z], "zoom": 1200}` (ex. la porte rouge au fond du couloir : vers [0, 18.8, 1.3]) |
+| `carton` | un mot en haut de l'image : « Hier », « 3 h du matin »… |
+| `compte` | compte à rebours en haut : `[début, fin]`, ex. `[10, 8]` ; continue au plan suivant avec `[8, 6]` |
 | `peur`, `mes_mains`, `pluie`, `alarme`, `choix` | true si besoin. `mes_mains` = c'est moi qui vois |
-| `acteurs` | liste de `{qui, place, action, a, visage}` ; `a` = moment dans le plan (0 à 1) |
+| `acteurs` | liste de `{qui, place, action, a, visage}` ; `a` = moment dans le plan (0 à 1) ; `devient` = moment où il bascule (sourire possédé) ; `normal: true` = pas encore possédé dans ce plan (retour en arrière) |
 | place | gauche, centre, droite, tout_pres, pres_gauche, pres_droite, fond, fond_gauche, fond_droite, loin, loin_gauche, loin_droite, ou [x, y] en mètres |
 | action | parle, montre, peur, fige (sourire géant), attend, dos, dos_puis_fige, fonce (vers moi), poursuit (derrière moi), fuit, marche (avec `vers`), surgit, tombe, arrache (la mâchoire : un seul acteur par épisode) |
 | visage | neutre, calme, content, sourire, fier, malin, colere, crie, choque, peur, triste, fatigue, doute, concentre, emerveille, perdu, fige |

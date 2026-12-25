@@ -1,9 +1,9 @@
 {
  "langue": "fr",
  "test": true,
- "concept": "le sourire qui tue en dix secondes, sauf si on le passe à quelqu’un",
- "titre": "Si elle te sourit, il te reste 10 secondes 😱 #horreur #shorts",
- "description": "Tu souris à ton meilleur pote, ou tu gardes la malédiction ? Écris A ou B.",
+ "concept": "un sourire maudit : si on le rend, il reste dix secondes à vivre, sauf si on fait sourire quelqu’un d’autre",
+ "titre": "Si ton ami te sourit comme ça, ne souris pas 😱 #horreur #shorts",
+ "description": "Rends-lui son sourire, et il te reste dix secondes. Tu souris à Tom, ou tu le sauves ? Écris A ou B.",
  "tags": [
   "horreur",
   "histoire",
@@ -26,6 +26,15 @@
   "tom": {
    "cheveux": "#E8C068",
    "couleur": "#36A85A"
+  },
+  "inconnu": {
+   "nom": "Inconnu",
+   "cheveux": "#4A3A5A",
+   "couleur": "#4A3E66",
+   "habit": "costume",
+   "chapeau": "chapeau",
+   "taille": 1.08,
+   "possede": true
   }
  },
  "choix": {
@@ -34,8 +43,8 @@
    "À TOM"
   ],
   "b": [
-   "GARDER",
-   "LE SOURIRE"
+   "SAUVER",
+   "TOM"
   ]
  },
  "plans": [
@@ -43,6 +52,13 @@
    "decor": "studio",
    "cadre": "gros",
    "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Si ton ami te sourit comme ça, ne lui souris surtout pas en retour !",
+     "visage": "crie"
+    }
+   ],
    "acteurs": [
     {
      "qui": "lea",
@@ -50,24 +66,124 @@
      "action": "fige"
     }
    ],
+   "peur": true
+  },
+  {
+   "decor": "metro",
+   "carton": "Hier",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Si Léa te sourit, il te reste dix secondes à vivre !",
+     "texte": "Hier, dans le métro, un inconnu a souri à Léa. Et elle lui a souri aussi !",
      "visage": "crie"
     }
    ],
-   "peur": true
+   "acteurs": [],
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "sur": "inconnu",
+     "acteurs": [
+      {
+       "qui": "inconnu",
+       "place": "centre",
+       "action": "fige"
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "avance",
+     "peur": true,
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "attend",
+       "visage": "content",
+       "devient": 0.62
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "noir",
+       "a": 0.48
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Depuis, une malédiction vit en elle. Si tu lui rends son sourire, il te reste dix secondes à vivre !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.42,
+     "cadre": "moyen",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "dos_puis_fige",
+       "a": 0.45
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.5
+      }
+     ]
+    },
+    {
+     "part": 0.58,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "fige"
+      }
+     ]
+    }
+   ]
   },
   {
    "decor": "studio",
    "cadre": "moyen",
    "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "max",
+     "texte": "Haha ! Léa, pourquoi tu souris comme ça ?",
+     "visage": "content"
+    }
+   ],
    "acteurs": [
     {
      "qui": "max",
      "place": "pres_gauche",
-     "action": "montre"
+     "action": "montre",
+     "visage": "content"
     },
     {
      "qui": "lea",
@@ -75,21 +191,43 @@
      "action": "fige"
     }
    ],
+   "sur": "max"
+  },
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fonce",
    "repliques": [
     {
-     "qui": "max",
-     "texte": "Arrête de sourire, Léa, c'est pas drôle !",
-     "visage": "doute"
+     "qui": "narrateur",
+     "texte": "Non, Max ! Il lui a souri en retour !",
+     "visage": "crie"
     }
    ],
-   "sur": "max"
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "centre",
+     "action": "attend",
+     "visage": "sourire",
+     "devient": 0.6
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ],
+   "mes_mains": true,
+   "peur": true
   },
   {
    "decor": "studio",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Dix secondes plus tard, Max s'arrache la mâchoire à deux mains !",
+     "texte": "Dix secondes plus tard, il s'arrache la mâchoire à deux mains !",
      "visage": "crie"
     }
    ],
@@ -164,7 +302,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Et là, Léa se tourne vers moi. Elle me sourit !",
+     "texte": "Puis Léa se tourne vers moi. Elle me sourit !",
      "visage": "peur"
     }
    ],
@@ -175,6 +313,37 @@
     }
    ],
    "peur": true
+  },
+  {
+   "decor": "studio",
+   "cadre": "visage",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Et là, ma bouche bouge toute seule. Je lui souris aussi !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.75
+    }
+   ]
   },
   {
    "decor": "couloir",
@@ -229,6 +398,10 @@
       }
      ]
     }
+   ],
+   "compte": [
+    10,
+    8
    ]
   },
   {
@@ -249,6 +422,10 @@
      "texte": "Hé ! Pourquoi tu cours comme ça ?",
      "visage": "content"
     }
+   ],
+   "compte": [
+    8,
+    7
    ]
   },
   {
@@ -271,7 +448,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "C'est Tom, mon meilleur pote ! Et Léa est juste derrière lui !",
+     "texte": "C'est Tom, mon meilleur pote !",
      "visage": "crie"
     }
    ],
@@ -283,7 +460,11 @@
    ],
    "sur": "tom",
    "peur": true,
-   "mes_mains": true
+   "mes_mains": true,
+   "compte": [
+    7,
+    6.5
+   ]
   },
   {
    "decor": "couloir",
@@ -299,11 +480,15 @@
    "repliques": [
     {
      "qui": "lea",
-     "texte": "Souris-lui, et il mourra à ta place !",
+     "texte": "Fais-le sourire, et il mourra à ta place !",
      "visage": "crie"
     }
    ],
-   "peur": true
+   "peur": true,
+   "compte": [
+    6.5,
+    6
+   ]
   },
   {
    "decor": "couloir",
@@ -319,11 +504,15 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Six ! Cinq ! Abonne-toi, vite, aide-moi !",
+     "texte": "Abonne-toi, vite, aide-moi !",
      "visage": "crie"
     }
    ],
-   "peur": true
+   "peur": true,
+   "compte": [
+    6,
+    4
+   ]
   },
   {
    "decor": "couloir",
@@ -344,14 +533,18 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "A, je souris à Tom. B, je garde la malédiction. Tu fais quoi ?",
+     "texte": "A, je souris à Tom. B, je meurs à sa place. Tu fais quoi ?",
      "visage": "peur"
     }
    ],
    "choix": true,
    "apres": 0.2,
    "peur": true,
-   "mes_mains": true
+   "mes_mains": true,
+   "compte": [
+    4,
+    2
+   ]
   }
  ]
 }

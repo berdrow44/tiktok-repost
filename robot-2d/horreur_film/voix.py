@@ -3,6 +3,7 @@ import difflib, json, os, re, subprocess, sys, unicodedata, urllib.request, nump
 from concurrent.futures import ThreadPoolExecutor
 ICI = os.path.dirname(os.path.abspath(__file__)); EP, W = sys.argv[1], os.path.abspath(sys.argv[2]); os.makedirs(W + '/voix', exist_ok=True); SR = 48000; F = 24
 D = json.load(open(f'{ICI}/episodes/{EP}.json', encoding='utf-8')); LG = D['langue']; _E = []
+for _k, _p in enumerate(D['plans']): _p['n'] = _k + 1                                           # numero du plan dans l'episode, meme quand il est coupe en morceaux
 for _p in D['plans']:                                                                           # "morceaux" : plusieurs cadres pendant la meme phrase
     m = _p.pop('morceaux', None)
     if not m: _E.append(_p); continue
@@ -26,7 +27,7 @@ for _p in D['plans']:
             g = genre(D['acteurs'][q]); k = _n.get(g, 0); _n[g] = k + 1
             if k >= len(PERSOS[g]): raise SystemExit(f'::error::trop de personnages qui parlent ({g}) : {len(PERSOS[g])} au maximum')
             AVOIX[q] = PERSOS[g][k]
-def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and i + 1 >= (1 if v is True else v)
+def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and D['plans'][i]['n'] >= (1 if v is True else v)
 def demon(x):
     """la meme phrase, avec une voix tres grave par-dessous"""
     y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'rubberband=pitch=0.56', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32); z = np.zeros(len(x)); z[:min(len(x), len(y))] = y[:len(x)]; return x * .75 + z * .8
@@ -89,5 +90,5 @@ for k in ('a', 'b'):                                                            
     if z: T['q_' + k] = round(z[-1]['a'] * F)
 json.dump(T, open(W + '/temps.json', 'w', encoding='utf-8'), ensure_ascii=False); (v * 32767 * .95).clip(-32767, 32767).astype(np.int16).tofile(W + '/voix.raw')
 print('DUREE %.1f s, %d images' % (NQ / F, NQ)); [print('A REVOIR (mal compris) :', *x) for x in DOUTE]
-mi, ma = (18, 33) if LG == 'fr' else (62, 90)
+mi, ma = (25, 56) if LG == 'fr' else (62, 90)
 if not mi <= NQ / F <= ma: print(f'::error::Duree {NQ / F:.1f} s hors limites ({mi} a {ma} s) : raccourcir ou allonger le texte'); sys.exit(1)

@@ -18,7 +18,7 @@ def borne(d, x): L = ETROIT.get(d, 99.); return max(-L, min(L, x))
 for _p in D['plans']:
     for _a in _p.get('acteurs', []):
         x, y = place(_a); _a['place'] = [borne(_p['decor'], x), y]
-def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and i + 1 >= (1 if v is True else v)
+def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and D['plans'][i].get('n', i + 1) >= (1 if v is True else v)
 LONG = dict(couloir=(-2.4, 10.), metro=(-2., 7.), hopital=(-2., 7.), rue=(-2., 14.), rue_feu=(-2., 10.), rue_jour=(-2., 14.), foret=(-2., 12.))      # jusqu'ou l'on peut courir
 def course(p, a, b):
     """en premiere personne : une cle par image, les pas secouent la tete. cours = on file tout droit ; retourne = on regarde derriere en courant"""

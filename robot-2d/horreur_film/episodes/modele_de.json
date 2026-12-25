@@ -1,8 +1,8 @@
 {
  "langue": "de",
  "test": true,
- "concept": "le sourire qui tue en dix secondes, sauf si on le passe à quelqu’un",
- "titre": "Wenn sie dich anlächelt, hast du noch 10 Sekunden 😱",
+ "concept": "un sourire maudit : si on le rend, il reste dix secondes à vivre, sauf si on fait sourire quelqu’un d’autre",
+ "titre": "Wenn dein Freund dich so anlächelt, lächle nicht zurück 😱",
  "description": "A oder B? Schreib es in die Kommentare!",
  "tags": [
   "horror",
@@ -25,6 +25,15 @@
   "tom": {
    "cheveux": "#E8C068",
    "couleur": "#36A85A"
+  },
+  "inconnu": {
+   "nom": "Inconnu",
+   "cheveux": "#4A3A5A",
+   "couleur": "#4A3E66",
+   "habit": "costume",
+   "chapeau": "chapeau",
+   "taille": 1.08,
+   "possede": true
   }
  },
  "choix": {
@@ -33,8 +42,8 @@
    "ANLÄCHELN"
   ],
   "b": [
-   "FLUCH",
-   "BEHALTEN"
+   "TOM",
+   "RETTEN"
   ]
  },
  "plans": [
@@ -42,18 +51,18 @@
    "decor": "studio",
    "cadre": "gros",
    "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wenn dein Freund dich so anlächelt, lächle auf keinen Fall zurück!",
+     "visage": "crie"
+    }
+   ],
    "acteurs": [
     {
      "qui": "lea",
      "place": "centre",
      "action": "fige"
-    }
-   ],
-   "repliques": [
-    {
-     "qui": "narrateur",
-     "texte": "Wenn Lea dich anlächelt, hast du noch zehn Sekunden zu leben!",
-     "visage": "crie"
     }
    ],
    "peur": true
@@ -66,46 +75,122 @@
     {
      "qui": "lea",
      "place": "centre",
-     "action": "fige"
+     "action": "parle",
+     "visage": "content",
+     "normal": true
     },
     {
      "qui": "max",
      "place": "fond_gauche",
      "action": "attend",
-     "visage": "doute"
+     "visage": "calme"
     }
    ],
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Lea ist meine Kollegin. Gestern war sie noch ganz normal!",
+     "texte": "Das ist Lea, meine Kollegin. Gestern war sie noch ganz normal!",
      "visage": "crie"
     }
    ],
    "sur": "lea"
   },
   {
-   "decor": "studio",
-   "cadre": "large",
-   "mouvement": "avance",
-   "acteurs": [
-    {
-     "qui": "lea",
-     "place": "centre",
-     "action": "fige"
-    },
-    {
-     "qui": "max",
-     "place": "fond_gauche",
-     "action": "attend",
-     "visage": "doute"
-    }
-   ],
+   "decor": "metro",
+   "carton": "Gestern",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Heute sitzt sie da und lächelt. Seit drei Stunden!",
-     "visage": "peur"
+     "texte": "Dann hat ein Fremder sie in der U-Bahn angelächelt. Und sie hat zurückgelächelt!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [],
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "sur": "inconnu",
+     "acteurs": [
+      {
+       "qui": "inconnu",
+       "place": "centre",
+       "action": "fige"
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "avance",
+     "peur": true,
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "attend",
+       "visage": "content",
+       "devient": 0.62
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "noir",
+       "a": 0.48
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.62
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Seitdem lebt ein Fluch in ihr. Wer zurücklächelt, hat noch zehn Sekunden zu leben!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.42,
+     "cadre": "moyen",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "dos_puis_fige",
+       "a": 0.45
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.5
+      }
+     ]
+    },
+    {
+     "part": 0.58,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "fige"
+      }
+     ]
     }
    ]
   },
@@ -113,11 +198,19 @@
    "decor": "studio",
    "cadre": "moyen",
    "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "max",
+     "texte": "Haha! Lea, warum grinst du so komisch?",
+     "visage": "content"
+    }
+   ],
    "acteurs": [
     {
      "qui": "max",
      "place": "pres_gauche",
-     "action": "montre"
+     "action": "montre",
+     "visage": "content"
     },
     {
      "qui": "lea",
@@ -125,40 +218,43 @@
      "action": "fige"
     }
    ],
-   "repliques": [
-    {
-     "qui": "max",
-     "texte": "Hör auf zu lächeln, Lea! Das ist nicht lustig!",
-     "visage": "doute"
-    }
-   ],
    "sur": "max"
   },
   {
    "decor": "studio",
    "cadre": "gros",
-   "mouvement": "fixe",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Nein, Max! Er hat zurückgelächelt!",
+     "visage": "crie"
+    }
+   ],
    "acteurs": [
     {
      "qui": "max",
      "place": "centre",
-     "action": "peur"
+     "action": "attend",
+     "visage": "sourire",
+     "devient": 0.6
     }
    ],
-   "repliques": [
+   "effets": [
     {
-     "qui": "narrateur",
-     "texte": "Sie sieht Max an. Und Max bekommt Angst!",
-     "visage": "crie"
+     "quoi": "secousse",
+     "a": 0.6
     }
-   ]
+   ],
+   "mes_mains": true,
+   "peur": true
   },
   {
    "decor": "studio",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Zehn Sekunden später reißt sich Max mit beiden Händen den Kiefer ab!",
+     "texte": "Zehn Sekunden später reißt er sich mit beiden Händen den Kiefer ab!",
      "visage": "crie"
     }
    ],
@@ -246,6 +342,37 @@
    "peur": true
   },
   {
+   "decor": "studio",
+   "cadre": "visage",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Mein Mund bewegt sich ganz von allein. Ich lächle zurück!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.75
+    }
+   ]
+  },
+  {
    "decor": "couloir",
    "repliques": [
     {
@@ -288,6 +415,10 @@
      "depuis": 3.5,
      "acteurs": []
     }
+   ],
+   "compte": [
+    10,
+    9
    ]
   },
   {
@@ -341,6 +472,10 @@
      ],
      "zoom": 1200
     }
+   ],
+   "compte": [
+    9,
+    8.5
    ]
   },
   {
@@ -394,6 +529,10 @@
       }
      ]
     }
+   ],
+   "compte": [
+    8.5,
+    8
    ]
   },
   {
@@ -414,6 +553,10 @@
      "texte": "Hey! Warum rennst du so?",
      "visage": "content"
     }
+   ],
+   "compte": [
+    8,
+    7.7
    ]
   },
   {
@@ -448,7 +591,11 @@
    ],
    "sur": "tom",
    "peur": true,
-   "mes_mains": true
+   "mes_mains": true,
+   "compte": [
+    7.7,
+    7.4
+   ]
   },
   {
    "decor": "couloir",
@@ -464,11 +611,15 @@
    "repliques": [
     {
      "qui": "lea",
-     "texte": "Lächle ihn an! Dann stirbt er an deiner Stelle!",
+     "texte": "Bring ihn zum Lächeln! Dann stirbt er an deiner Stelle!",
      "visage": "crie"
     }
    ],
-   "peur": true
+   "peur": true,
+   "compte": [
+    7.4,
+    7.1
+   ]
   },
   {
    "decor": "couloir",
@@ -484,64 +635,11 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Jetzt verstehe ich es! Das ist nicht mehr Lea!",
+     "texte": "Jetzt verstehe ich es! Der Fremde wollte den Fluch nur loswerden!",
      "visage": "crie"
     }
    ],
    "peur": true
-  },
-  {
-   "decor": "couloir",
-   "cadre": "gros",
-   "mouvement": "fixe",
-   "acteurs": [
-    {
-     "qui": "lea",
-     "place": "centre",
-     "action": "fige"
-    }
-   ],
-   "repliques": [
-    {
-     "qui": "narrateur",
-     "texte": "Etwas benutzt ihr Gesicht. Und es will immer weiter!",
-     "visage": "peur"
-    }
-   ],
-   "peur": true
-  },
-  {
-   "decor": "couloir",
-   "cadre": "yeux",
-   "mouvement": "avance",
-   "acteurs": [
-    {
-     "qui": "tom",
-     "place": "centre",
-     "action": "attend",
-     "visage": "doute"
-    },
-    {
-     "qui": "lea",
-     "place": "fond_gauche",
-     "action": "fige"
-    }
-   ],
-   "repliques": [
-    {
-     "qui": "narrateur",
-     "texte": "Sieben! Sechs! Mein Mund bewegt sich ganz von allein!",
-     "visage": "crie"
-    }
-   ],
-   "effets": [
-    {
-     "quoi": "noir",
-     "a": 0.5
-    }
-   ],
-   "peur": true,
-   "mes_mains": true
   },
   {
    "decor": "couloir",
@@ -560,6 +658,10 @@
      "texte": "Was hast du? Du machst mir Angst!",
      "visage": "peur"
     }
+   ],
+   "compte": [
+    5.7,
+    5.4
    ]
   },
   {
@@ -580,7 +682,11 @@
      "action": "peur"
     }
    ],
-   "peur": true
+   "peur": true,
+   "compte": [
+    5.4,
+    5
+   ]
   },
   {
    "decor": "couloir",
@@ -605,7 +711,11 @@
      "visage": "crie"
     }
    ],
-   "peur": true
+   "peur": true,
+   "compte": [
+    5,
+    3.7
+   ]
   },
   {
    "decor": "couloir",
@@ -625,7 +735,11 @@
      "visage": "crie"
     }
    ],
-   "peur": true
+   "peur": true,
+   "compte": [
+    3.7,
+    3
+   ]
   },
   {
    "decor": "couloir",
@@ -646,14 +760,18 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "A, ich lächle Tom an. B, ich behalte den Fluch. Was machst du?",
+     "texte": "A, ich lächle Tom an. B, ich sterbe für ihn. Was machst du?",
      "visage": "peur"
     }
    ],
    "choix": true,
    "apres": 0.2,
    "peur": true,
-   "mes_mains": true
+   "mes_mains": true,
+   "compte": [
+    3,
+    1.5
+   ]
   }
  ]
 }
