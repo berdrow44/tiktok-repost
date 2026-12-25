@@ -59,7 +59,9 @@ Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cad
 | `foule` | `{nombre, action, a, visage, distance}` |
 | `effets` | `{quoi, a}` : secousse, noir (la lumière saute), tache (violet sur l'écran), explosion (dehors), eclair, flash, cri, bulle (avec `qui`, mot censuré), son_porte, son_verre, son_craque, son_rire |
 | `repliques` | `{qui, texte, visage}` ; `qui` = narrateur ou un acteur présent (sa bouche bouge). En allemand, écris « A » et « B » seuls dans la phrase du choix |
-| `duree`, `avant`, `apres` | secondes, seulement si le plan doit durer plus que la voix (0,4 maximum) |
+| `duree`, `avant`, `apres` | secondes, seulement si le plan doit durer plus que la voix (0,4 maximum, 1 pour laisser la place à un hurlement) |
+
+LE SON (demande du créateur, 25 déc. 2026) : la musique flippante, les montées de tension, les coups, le cœur, le tic-tac et les hurlements se posent TOUT SEULS (`studio/tension.py`, sons dans `sons/`). Ils suivent les moments forts de l'épisode : `devient`, `dos_puis_fige`, `surgit`, `poursuit`, `arrache`, `compte`, `choix`, `carton`. Utilise-les, sinon la vidéo sera plate. Ne change ni les sons, ni les volumes, réglés avec le créateur. Le journal du travail « montage » doit afficher `MUSIQUE` suivi d'une liste, pas `MUSIQUE non`.
 
 DU MOUVEMENT (demande du créateur, 25 déc. 2026) : quand je cours, on COURT avec moi ; quand quelque chose d'horrible arrive, on le VOIT arriver.
 - `morceaux` : plusieurs cadres pendant UNE phrase du narrateur. Liste de morceaux `{part, cadre, mouvement, acteurs, effets…}` (`part` = proportion de la phrase, 0,6 s au moins chacun) ; ce qui n'y est pas est repris du plan. `a` compte dans le morceau.
@@ -79,7 +81,7 @@ Besoin d'autre chose (objet, créature, lieu) ? Sans toucher à `moteur/` ni `st
 1. `git pull`, écris l'épisode, vérifie-le avec `python3 -m json.tool`.
 2. Aperçu : `a_faire.json` = `{"episode": "<nom>", "mode": "apercu"}`, commit, `git push origin HEAD:main`. Le workflow « Horreur film (2.5D) » calcule deux images par plan. Quand il est fini : `git pull` et REGARDE `resultats/<nom>_planche.jpg` avec Read. Dans le journal du travail « voix », lis la durée et les lignes « A REVOIR (mal compris) » : reformule ces phrases plus simplement.
 3. Corrige tout plan où l'image ne montre pas la phrase, où un visage est coupé ou caché, où tout est trop petit. Refais un aperçu si tu as beaucoup changé (2 aperçus au maximum).
-4. Vidéo : même fichier avec `"mode": "video"`. Quand il est fini, `git pull`, puis lis `resultats/<nom>.json` (0 image noire hors coupure voulue, plus long blanc sous 0,6 s) et regarde `resultats/<nom>.jpg`.
+4. Vidéo : même fichier avec `"mode": "video"`. Quand il est fini, `git pull`, puis lis `resultats/<nom>.json` (0 image noire hors coupure voulue, plus long blanc sous 0,6 s, ou 1,3 s pendant un hurlement) et regarde `resultats/<nom>.jpg`.
 5. La FR d'abord (`"test": false` : publiée toute seule sur YouTube, l'id est dans `etat.json`). Ne la relance jamais une fois publiée. Ensuite la DE (`"test": true`), dans un autre commit, seulement quand le passage précédent est fini.
 6. Récupère la vidéo allemande avec la méthode envoi.py décrite à la fin de `robot-2d/roue/REGLES.md` (« ENVOI DE LA VIDÉO ALLEMANDE DANS LE CHAT ») ; le run_id est celui de `horreur_film.yml`. Envoie-la au créateur avec SendUserFile (moins de 30 Mo, sinon réduis-la avec ffmpeg en crf 27).
 
