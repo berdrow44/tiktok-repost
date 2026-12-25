@@ -28,7 +28,7 @@ for i, p in enumerate(PL):
         if ac == 'surgit': X(corta_(i), t, -6); X(baque(.8, 44, i), t, -2)
         if ac == 'tombe': X(baque(.6, 56, i), t + 10, -5)
         if ac == 'poursuit': [X(passo(j + 60, 120 + 10 * (j % 4)), a + j * 5, -13 + min(8, j * .5), (-.4, .4)[j % 2]) for j in range((b - a) // 5)]
-        if ac == 'arrache' and a <= P.ARR < b: t = P.ARR; [(X(fibra(.34, j + 5), t + u, -9 + j * 2), X(baque(.3, 60, j), t + u, -12 + j * 2)) for j, u in enumerate((-34, -25, -13))]; [X(fibra(.20, j), t - 12 + 2 * j, -13 + j) for j in range(6)]; X(corta_(3), t, -3); X(eclat(1.2, 5), t, -2); X(baque(.6, 48, 2), t, -4)
+        if ac == 'arrache' and a <= P.arr(x['qui'], a) < b: t = P.arr(x['qui'], a); [(X(fibra(.34, j + 5), t + u, -9 + j * 2), X(baque(.3, 60, j), t + u, -12 + j * 2)) for j, u in enumerate((-34, -25, -13))]; [X(fibra(.20, j), t - 12 + 2 * j, -13 + j) for j in range(6)]; X(corta_(3), t, -3); X(eclat(1.2, 5), t, -2); X(baque(.6, 48, 2), t, -4)
     for e in p.get('effets', []):
         t = P.quand(e, i); n = e['quoi']
         if n in ('secousse', 'cri'): X(baque(.8, 44, t), t, -3)
@@ -52,7 +52,11 @@ for q in range(NQ):
     if h and h != _tic: X(clique(.06, 1800, 7000, .006, q), q, -9); X(baque(.12, 70, q), q, -13)
     _tic = h or _tic
 V = np.fromfile(W + '/voix.raw', np.int16) / 32768.; V = np.pad(V, (0, max(0, N - len(V))))[:N]; niv = lambda x: np.sqrt(uniform_filter1d(x ** 2, 7200) + 1e-12); en = uniform_filter1d(np.clip(niv(V) / .03, 0, 1), 4800)
-fx = E[:N] * (1 - .55 * en)[:, None] * .60 + A[:N] * (1 - .35 * en)[:, None]; sf.write(W + '/brut.wav', np.clip(st(V) + fx, -3, 3) * .5, SR, subtype='FLOAT'); RAP = 20 * np.log10(np.sqrt((V ** 2).mean()) / (np.sqrt((fx ** 2).mean()) + 1e-9))
+import tension; TN, MOM = tension.pistes(P, N, en, V); fx = E[:N] * (1 - .55 * en)[:, None] * (.60 if TN is None else .38) + A[:N] * (1 - .35 * en)[:, None]; fx = fx if TN is None else fx + TN; print('MUSIQUE', 'non' if TN is None else MOM); sf.write(W + '/brut.wav', np.clip(st(V) + fx, -3, 3) * .5, SR, subtype='FLOAT'); w_ = en > .5; RAP = 20 * np.log10(np.sqrt((V[w_] ** 2).mean()) / (np.sqrt((fx[w_] ** 2).mean()) + 1e-9))
+AF = 'loudnorm=I=-14:TP=-1.5:LRA=7'
+if TN is not None: m_ = subprocess.run(['ffmpeg', '-hide_banner', '-i', W + '/brut.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr; AF = 'volume=%.2fdB,alimiter=limit=0.84:attack=3:release=60:level=false' % (-13.4 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m_)[-1]))      # gain fixe : les montees et les coups gardent leur relief
+if os.environ.get('SON_SEUL'):                                                                # seul le son change : on garde les images deja montees
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', W + '/short.mp4', '-i', W + '/brut.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', AF, '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', W + '/short_son.mp4'], check=True); print('VOIX AU-DESSUS DU RESTE (quand elle parle) %.1f dB' % RAP); sys.exit()
 # ---------------------------------------------------------------- sous-titres : 2 ou 3 mots, le mot dit est en couleur
 FT = skia.Typeface.MakeFromFile(ICI + '/moteur/fontes/ArchivoBlack-Regular.ttf'); G = []; Z = []
 for m in P.T['mots']:
@@ -93,7 +97,7 @@ def titre(q):
     return S_.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32)
 def LG_CRI(m): return P.T['repliques'][m['r']]['visage'] in ('crie', 'choque')
 QC = {q: c for c in P.CLIPES for q in range(P.CLIPES[c]['q'][0], P.CLIPES[c]['q'][1] + 1)}; assert len(QC) == NQ, (len(QC), NQ)
-pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FP), '-i', '-', '-i', W + '/brut.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7', '-ar', '48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', W + '/short.mp4'], stdin=subprocess.PIPE); noir = []; gele = []; av = None; PG = []
+pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FP), '-i', '-', '-i', W + '/brut.wav', '-af', AF, '-ar', '48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', W + '/short.mp4'], stdin=subprocess.PIPE); noir = []; gele = []; av = None; PG = []
 for q in range(NQ):
     im = cv2.imread(f'{W}/images/{QC[q]}/q{q:04d}.jpg'); assert im is not None, f'image {q} manquante'; pt = im[::16, ::16].astype(np.float32); pt.mean() < 6 and noir.append(q); av is not None and np.abs(pt - av).mean() < .02 and gele.append(q); av = pt; s = titre(q)
     if s is not None: z = s[1200:1600]; al = z[..., 3:] / 255; im[1200:1600] = np.clip(im[1200:1600] * (1 - al) + z[..., :3], 0, 255).astype(np.uint8)

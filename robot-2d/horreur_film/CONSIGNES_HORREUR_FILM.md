@@ -22,7 +22,7 @@ Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux
   - le choix A/B est un vrai dilemme né de l'histoire (sauver un ami ou soi-même), jamais « courir ou rester ».
 - LE CONTEXTE TOUT DE SUITE (demande du créateur, 25 déc. 2026 : « tu parles de malédiction, mais on ne sait pas ce qui se passe »). Juste après l'accroche, deux phrases courtes, chacune avec son image :
   - D'OÙ ÇA VIENT : ce qui est arrivé, à qui, quand (« Hier, dans le métro, un inconnu a souri à Léa. Et elle lui a souri aussi ! ») : un petit retour en arrière avec `carton` (« Hier »), où on VOIT la personne basculer (`devient`). C'est le seul lieu en plus autorisé ;
-  - COMMENT ÇA MARCHE et comment on s'en sort (« Si tu lui rends son sourire, il te reste dix secondes à vivre ! »).
+  - COMMENT ÇA MARCHE et comment on s'en sort (« Depuis, elle n'a plus de mâchoire. Et si tu lui souris, tu es le prochain ! »).
   - La fin découle de cette règle, et chaque mot nouveau (malédiction, monstre, jeu…) est expliqué avant d'être utilisé. Relis : quelqu'un qui arrive sans rien savoir doit pouvoir raconter la règle.
   - S'il y a un temps limité, affiche-le avec `compte`.
 - ON SAIT TOUJOURS QUI PARLE (demande du créateur, 25 déc. 2026) :
@@ -54,7 +54,7 @@ Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cad
 | `peur`, `mes_mains`, `pluie`, `alarme`, `choix` | true si besoin. `mes_mains` = c'est moi qui vois |
 | `acteurs` | liste de `{qui, place, action, a, visage}` ; `a` = moment dans le plan (0 à 1) ; `devient` = moment où il bascule (sourire possédé) ; `normal: true` = pas encore possédé dans ce plan (retour en arrière) |
 | place | gauche, centre, droite, tout_pres, pres_gauche, pres_droite, fond, fond_gauche, fond_droite, loin, loin_gauche, loin_droite, ou [x, y] en mètres |
-| action | parle, montre, peur, fige (sourire géant), attend, dos, dos_puis_fige, fonce (vers moi), poursuit (derrière moi), fuit, marche (avec `vers`), surgit, tombe, arrache (la mâchoire : un seul acteur par épisode) |
+| action | parle, montre, peur, fige (sourire géant), attend, dos, dos_puis_fige, fonce (vers moi), poursuit (derrière moi), fuit, marche (avec `vers`), surgit, tombe, arrache (la mâchoire, avec un hurlement ; plusieurs personnages possibles, chacun son tour) |
 | visage | neutre, calme, content, sourire, fier, malin, colere, crie, choque, peur, triste, fatigue, doute, concentre, emerveille, perdu, fige |
 | `foule` | `{nombre, action, a, visage, distance}` |
 | `effets` | `{quoi, a}` : secousse, noir (la lumière saute), tache (violet sur l'écran), explosion (dehors), eclair, flash, cri, bulle (avec `qui`, mot censuré), son_porte, son_verre, son_craque, son_rire |
@@ -65,6 +65,7 @@ DU MOUVEMENT (demande du créateur, 25 déc. 2026) : quand je cours, on COURT av
 - `morceaux` : plusieurs cadres pendant UNE phrase du narrateur. Liste de morceaux `{part, cadre, mouvement, acteurs, effets…}` (`part` = proportion de la phrase, 0,6 s au moins chacun) ; ce qui n'y est pas est repris du plan. `a` compte dans le morceau.
 - Course en première personne (couloir, métro, hôpital, rues, forêt), avec `mes_mains` : `cours` (on file tout droit, les pas secouent la vue ; `depuis` = départ en mètres), `tourne: true` (la tête part en arrière à la fin), `retourne` (on regarde derrière en courant), avec un acteur en action `poursuit` (il me rattrape). Puis un morceau `cours` avec `arrive: true` pour regarder de nouveau devant.
 - `sursaut` : je recule d'un coup. Cadre `visage` : très gros plan.
+- TOUS LES INFECTÉS Y PASSENT (demande du créateur, 25 déc. 2026) : chaque personnage touché par le mal subit la même transformation violente, à l'image, en hurlant. Le PREMIER dans les 10 premières secondes, juste après l'accroche. La mâchoire RESTE arrachée jusqu'à la fin de la vidéo, à chaque apparition (le moteur le fait tout seul) : n'écris donc plus « il sourit » pour ce personnage après. Mets `apres` 0.75 à 1 pour laisser la place au hurlement.
 - La mâchoire (`arrache`) dure 1,4 s avant de lâcher : mets l'action dans tous les morceaux de la phrase, et `a` seulement dans celui où elle lâche (cadre `visage`). Copie le modèle français.
 - Chaque épisode : au moins une course ou une poursuite en première personne, et un moment choc en trois morceaux. Jamais deux plans fixes de suite.
 

@@ -61,8 +61,20 @@ for i, p in enumerate(D['plans']):
         if e['quoi'] in ('secousse', 'explosion', 'cri', 'tache'): tr.append((quand(e, i), dict(secousse=.05, explosion=.10, cri=.035, tache=.06)[e['quoi']] * e.get('force', 1.), 8))
     CLIPES['C%d' % (i + 1)] = dict(q=(a, b - 1), mac=1. if p.get('mouvement') in ('cours', 'retourne') else 2.2 if p.get('mouvement') == 'sursaut' else 6., chao=None, ab=4. if p['decor'] in DEDANS else 5., fo=fo, cam=cam, treme=tr, tons=ton(p), monde=p['decor'])
 TONS = TON['nuit']; EMENDAS = [('A', 'Z', 99999, (1, 0), 'tronco')]
-ARR = min([quand(x, i) for i, p in enumerate(D['plans']) for x in p.get('acteurs', []) if x.get('action') == 'arrache' and 'a' in x] or [quand(dict(a=.4), i) for i, p in enumerate(D['plans']) for x in p.get('acteurs', []) if x.get('action') == 'arrache'] or [99999])
-def tire(q):
+ARRS = {}                                                                                      # qui -> [(debut, fin, image ou la machoire lache)] ; elle reste arrachee jusqu'a la fin
+for i, p in enumerate(D['plans']):
+    for x in p.get('acteurs', []):
+        if x.get('action') != 'arrache': continue
+        g = p.get('n', i + 1); L_ = ARRS.setdefault(x['qui'], []); a, b = T['plans'][i]
+        if not L_ or L_[-1]['g'] != g: L_.append(dict(g=g, a=a, b=b, t=None, sec=quand(dict(a=.6), i)))
+        L_[-1]['b'] = b
+        if 'a' in x: L_[-1]['t'] = quand(x, i)
+for q_, L_ in ARRS.items(): ARRS[q_] = [(z['a'], 10 ** 6, z['t'] or z['sec']) for z in L_]
+def arr(nom, q):
+    """l'image ou la machoire de ce personnage lache, vue de l'image q (99999 : elle est en place)"""
+    return next((t for a, b, t in reversed(ARRS.get(nom, [])) if a <= q < b), 99999)
+TOMBES = sorted((t, q_) for q_, L_ in ARRS.items() for _, _, t in L_); ARR = TOMBES[0][0] if TOMBES else 99999
+def tire(q, ARR):
     """de combien la machoire est tiree (0 a 1) : trois coups, de plus en plus forts, puis elle lache"""
     t = q - ARR
     if t < -34 or t >= 0: return 0.

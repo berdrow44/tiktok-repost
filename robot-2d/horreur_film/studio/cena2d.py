@@ -12,7 +12,7 @@ def distribue():
         k = D(base, cab=ch, cab2=fonce(ch), roupa=HABITS[h](nuances(a.get('couleur', '#F47A28'))), topo=-.25 if femme else -.27, chapeu=dict(casquette='capazul', chapeau='panama', quepe='quepe').get(a.get('chapeau')), bigode=None, arrache=int(any(x.get('qui') == n and x.get('action') == 'arrache' for p in PL for x in p.get('acteurs', []))), longs=int(a.get('coiffure') == 'longs'), taille=a.get('taille', 1.))
         if not femme: g = a.get('carrure', 1.); k.w = (.25 * g, .33 * g); k.h = .93
         if a.get('monstre'): k.monstre = 1; k.w = (.22, .30); k.h = 1.25; k.roupa = HABITS['pull'](('#3A2A50', '#1E1430', '#120A20', '#07040C')); k.cab = k.cab2 = '#0C0814'
-        EL['x_' + n] = k
+        k.nom = n; EL['x_' + n] = k
 distribue()
 _c1 = B.cabeca
 def cabeca(c, ch, p):
@@ -28,7 +28,7 @@ B.cabeca = cabeca
 VIS = dict(neutre='neutro', calme='calmo', content='feliz', sourire='sorri', fier='orgulho', malin='esperto', colere='furia', crie='grita', choque='susto', peur='medo', triste='triste', fatigue='cansado', doute='duvida', concentre='foco', emerveille='uau', perdu='confuso', fige=M.FIGE)
 def joue(i, a, k):
     """une action -> (trajet, gestes, visages, options)"""
-    q0, q1 = TPS['plans'][i]; n = q1 - q0; ac = a.get('action', 'parle'); pos = plano.possede(a['qui'], i) and not a.get('normal') and 'devient' not in a; parle = any(l['plan'] == i and l['qui'] == a['qui'] for l in TPS['repliques'])
+    q0, q1 = TPS['plans'][i]; n = q1 - q0; ac = a.get('action', 'parle'); pos = plano.possede(a['qui'], i) and not a.get('normal') and 'devient' not in a and ac != 'arrache'; parle = any(l['plan'] == i and l['qui'] == a['qui'] for l in TPS['repliques'])
     if ac == 'parle' and not parle: ac = 'attend'                       # celui qui se tait ne fait pas semblant de parler
     x, y = place(a); R = random.Random(i * 31 + k * 7); s = -1 if x > .05 else 1 if x < -.05 else (-1) ** k; t = q0 + int(n * a.get('a', .4)) if a.get('a', .4) <= 1 else q0 + int(a['a']); rep = dict(E=(-.44, .88), D=(.44, .88)); base = s * 14 if len(PL[i].get('acteurs', [])) > 1 else s * 5; visage = VIS[a.get('visage', 'fige' if ac in ('fige', 'fonce', 'dos_puis_fige') else 'neutre')]
     K = {q0 - 30: dict(rep, r=base, cab=0, inc=0, fr=0)}; W = [(q0 - 30, (x, y, 0)), (q1 + 30, (x, y, 0))]; C_ = [(0, visage)]; op = {}
@@ -54,9 +54,9 @@ def joue(i, a, k):
     if ac == 'surgit': W = [(q0 - 30, (x, y, -2.2)), (t, (x, y, -2.2)), (t + 5, (x, y, 0)), (q1 + 9, (x, y, 0))]; K[t + 2] = dict(E=(-.70, -.55), D=(.70, -.55), cab=(-1) ** k * 14, r=0, ramp=3)
     if ac == 'tombe': W = [(q0 - 30, (x, y, 0)), (t, (x, y, 0)), (t + 14, (x + .2, y, -2.0)), (q1 + 30, (x + .2, y, -2.0))]; K[t] = dict(cab=20, inc=14, E=(-.6, -.2), D=(.6, -.1), ramp=5)
     if ac == 'arrache':
-        t = plano.ARR; K = {q: v for q, v in K.items() if q < t - 44}; K[t - 44] = dict(E=(.30, .60, .18), D=(.30, .60, .18), cab=0, inc=0, r=0, ramp=8)
+        t = plano.arr(a['qui'], q0 + 1); K = {q: v for q, v in K.items() if q < t - 44}; K[t - 44] = dict(E=(.30, .60, .18), D=(.30, .60, .18), cab=0, inc=0, r=0, ramp=8)
         for u, y_, cb in ((-34, .14, 6), (-27, .17, -3), (-24, .08, -7), (-16, .13, 4), (-12, .07, -10)): K[t + u] = dict(E=(.30, .60, y_), D=(.30, .60, y_), cab=cb, fr=-3 if u in (-24, -12) else 3, ramp=4)
-        K[t] = dict(D=(.86, -.42), E=(-.80, .05), cab=-10, inc=-6, fr=-6, ramp=2); K[t + 12] = dict(cab=9, inc=5, D=(.80, -.30), ramp=9); C_ = [(0, visage), (t - 46, M.FIGE), (t, dict(o='anel', b='o', s=(-.06, -20), pu=.016))]; op.update(frente=morceau, extra=dict(zE=2, zD=2))
+        K[t] = dict(D=(.86, -.42), E=(-.80, .05), cab=-10, inc=-6, fr=-6, ramp=2); K[t + 12] = dict(cab=9, inc=5, D=(.80, -.30), ramp=9); C_ = [(0, visage), (t - 46, M.FIGE), (t, dict(o='anel', b='o', s=(-.06, -20), pu=.016))]; op.update(frente=lambda c, s, q, t=t: morceau(c, s, q, t), extra=dict(zE=2, zD=2))
     if ac == 'poursuit':                                                    # il court derriere moi et gagne du terrain
         cy = lambda q: float(np.interp(q, [k_[0] for k_ in plano.CLIPES['C%d' % (i + 1)]['cam']], [k_[1][1] for k_ in plano.CLIPES['C%d' % (i + 1)]['cam']])); d0, d1 = a.get('ecart', (4.2, 1.35)); W = [(q, (.16 * math.sin(q * .26), cy(q) + d0 + (d1 - d0) * max(0., min(1., (q - q0) / n)), 0)) for q in range(q0 - 6, q1 + 7, 2)]; K = {q0 - 30: dict(rep, r=0, cab=0, inc=0, fr=9)}; op['anda'] = True
         for j, q in enumerate(range(q0 - 4, q1 + 4, 5)): K[q] = dict(E=(.40, .62, -.15 + .40 * (j % 2)), D=(.40, .62, .25 - .40 * (j % 2)), inc=(-1) ** j * 4, fr=10, cab=(-1) ** j * 11, ramp=3)
@@ -65,6 +65,7 @@ def joue(i, a, k):
         cri = v in ('crie', 'choque', 'peur', 'colere'); C_ = [c for c in C_ if not qa - 1 <= c[0] <= qb] + [(qa - 1, 'grita' if cri else dict(c='fala', o='meio' if v == 'triste' else 'feliz' if v in ('content', 'sourire') else 'lido')), (qb + 1, VIS.get(v, 'neutro') if cri else C_[-1][1])]; K[qa] = dict(K.get(qa, {}), D=(.60, .0), E=(-.56, .2), cab=s * 8, ramp=4)
     if 'devient' in a: t = quand(dict(a=a['devient']), i); C_ = [(0, visage), (t, M.FIGE)]; K = {q: v for q, v in K.items() if q < t - 4}; K[t - 4] = dict(cab=-14, inc=-5, E=(-.60, .70), D=(.60, .70), r=0, ramp=4); K[t + 2] = dict(cab=15, inc=3, E=(-.44, .92), D=(.44, .92), ramp=3); K[t + 14] = dict(cab=-10, ramp=9)       # on le voit basculer
     if pos: C_ = [(0, M.FIGE)] + [c for l in TPS['repliques'] if l['plan'] == i and l['qui'] == a['qui'] for c in ((l['q'][0] - 1, dict(M.FIGE, parle=1)), (l['q'][1] + 1, M.FIGE))]      # possede : le sourire ne part jamais, meme quand il parle
+    if ac != 'arrache' and plano.arr(a['qui'], q0) <= q0: C_ = [(0, dict(o='anel', b='o', s=(-.06, -20), pu=.016))]                          # sa machoire est deja arrachee : elle le reste
     return W, K, sorted(C_, key=lambda c: c[0]), op
 @uma
 def _plan(i):

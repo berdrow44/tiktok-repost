@@ -1,9 +1,9 @@
 {
  "langue": "fr",
  "test": true,
- "concept": "un sourire maudit : si on le rend, il reste dix secondes à vivre, sauf si on fait sourire quelqu’un d’autre",
+ "concept": "un sourire maudit : si on le rend, dix secondes après on s’arrache la mâchoire, et on cherche le prochain qui va sourire",
  "titre": "Si ton ami te sourit comme ça, ne souris pas 😱 #horreur #shorts",
- "description": "Rends-lui son sourire, et il te reste dix secondes. Tu souris à Tom, ou tu le sauves ? Écris A ou B.",
+ "description": "Rends-lui son sourire, et dix secondes après, c'est ton tour. Tu souris à Tom, ou tu te sacrifies ? Écris A ou B.",
  "tags": [
   "horreur",
   "histoire",
@@ -21,7 +21,8 @@
   },
   "max": {
    "cheveux": "#2E2428",
-   "couleur": "#2A94D0"
+   "couleur": "#2A94D0",
+   "possede": 8
   },
   "tom": {
    "cheveux": "#E8C068",
@@ -74,7 +75,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Hier, dans le métro, un inconnu a souri à Léa. Et elle lui a souri aussi !",
+     "texte": "Hier, un inconnu sourit à Léa. Elle lui sourit aussi !",
      "visage": "crie"
     }
    ],
@@ -121,13 +122,80 @@
    ]
   },
   {
+   "decor": "metro",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dix secondes après, elle s'arrache la mâchoire en hurlant !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "arrache",
+     "visage": "fige"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7,
+       "visage": "fige"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ],
+   "apres": 1.0,
+   "carton": "Hier"
+  },
+  {
    "decor": "studio",
    "cadre": "moyen",
    "mouvement": "fonce",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Depuis, une malédiction vit en elle. Si tu lui rends son sourire, il te reste dix secondes à vivre !",
+     "texte": "Depuis, elle n'a plus de mâchoire. Et si tu lui souris, tu es le prochain !",
      "visage": "crie"
     }
    ],
@@ -174,7 +242,7 @@
    "repliques": [
     {
      "qui": "max",
-     "texte": "Haha ! Léa, pourquoi tu souris comme ça ?",
+     "texte": "Haha ! Léa, c'est quoi ce déguisement ?",
      "visage": "content"
     }
    ],
@@ -187,7 +255,10 @@
     },
     {
      "qui": "lea",
-     "place": "fond_droite",
+     "place": [
+      0.55,
+      6.0
+     ],
      "action": "fige"
     }
    ],
@@ -200,7 +271,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Non, Max ! Il lui a souri en retour !",
+     "texte": "Non, Max ! Il lui a souri !",
      "visage": "crie"
     }
    ],
@@ -241,7 +312,7 @@
    "peur": true,
    "morceaux": [
     {
-     "part": 0.34,
+     "part": 0.36,
      "cadre": "moyen",
      "mouvement": "fonce",
      "mes_mains": true
@@ -280,12 +351,13 @@
      ]
     },
     {
-     "part": 0.24,
+     "part": 0.22,
      "cadre": "gros",
      "mouvement": "sursaut",
      "mes_mains": true
     }
-   ]
+   ],
+   "apres": 0.75
   },
   {
    "decor": "studio",
@@ -302,7 +374,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Puis Léa se tourne vers moi. Elle me sourit !",
+     "texte": "Puis Léa se tourne vers moi. Elle me fixe !",
      "visage": "peur"
     }
    ],
@@ -321,7 +393,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Et là, ma bouche bouge toute seule. Je lui souris aussi !",
+     "texte": "Et là, ma bouche bouge toute seule. Je lui souris !",
      "visage": "crie"
     }
    ],
@@ -480,7 +552,7 @@
    "repliques": [
     {
      "qui": "lea",
-     "texte": "Fais-le sourire, et il mourra à ta place !",
+     "texte": "Fais-le sourire, et ce sera lui à ta place !",
      "visage": "crie"
     }
    ],
@@ -528,12 +600,17 @@
      "qui": "lea",
      "place": "fond_gauche",
      "action": "fige"
+    },
+    {
+     "qui": "max",
+     "place": "fond_droite",
+     "action": "fige"
     }
    ],
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "A, je souris à Tom. B, je meurs à sa place. Tu fais quoi ?",
+     "texte": "A, je souris à Tom. B, je me sacrifie pour lui. Tu fais quoi ?",
      "visage": "peur"
     }
    ],

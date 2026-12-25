@@ -1,7 +1,7 @@
 {
  "langue": "de",
  "test": true,
- "concept": "un sourire maudit : si on le rend, il reste dix secondes à vivre, sauf si on fait sourire quelqu’un d’autre",
+ "concept": "un sourire maudit : si on le rend, dix secondes après on s’arrache la mâchoire, et on cherche le prochain qui va sourire",
  "titre": "Wenn dein Freund dich so anlächelt, lächle nicht zurück 😱",
  "description": "A oder B? Schreib es in die Kommentare!",
  "tags": [
@@ -20,7 +20,8 @@
   },
   "max": {
    "cheveux": "#2E2428",
-   "couleur": "#2A94D0"
+   "couleur": "#2A94D0",
+   "possede": 9
   },
   "tom": {
    "cheveux": "#E8C068",
@@ -148,13 +149,80 @@
    ]
   },
   {
+   "decor": "metro",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Zehn Sekunden später reißt sie sich schreiend den Kiefer ab!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "arrache",
+     "visage": "fige"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7,
+       "visage": "fige"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ],
+   "apres": 1.0,
+   "carton": "Gestern"
+  },
+  {
    "decor": "studio",
    "cadre": "moyen",
    "mouvement": "fonce",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Seitdem lebt ein Fluch in ihr. Wer zurücklächelt, hat noch zehn Sekunden zu leben!",
+     "texte": "Seitdem hat sie keinen Kiefer mehr. Und wer sie anlächelt, ist der Nächste!",
      "visage": "crie"
     }
    ],
@@ -201,7 +269,7 @@
    "repliques": [
     {
      "qui": "max",
-     "texte": "Haha! Lea, warum grinst du so komisch?",
+     "texte": "Haha! Lea, was ist das denn für ein Kostüm?",
      "visage": "content"
     }
    ],
@@ -214,7 +282,10 @@
     },
     {
      "qui": "lea",
-     "place": "fond_droite",
+     "place": [
+      0.55,
+      6.0
+     ],
      "action": "fige"
     }
    ],
@@ -227,7 +298,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Nein, Max! Er hat zurückgelächelt!",
+     "texte": "Nein, Max! Er hat sie angelächelt!",
      "visage": "crie"
     }
    ],
@@ -268,7 +339,7 @@
    "peur": true,
    "morceaux": [
     {
-     "part": 0.34,
+     "part": 0.36,
      "cadre": "moyen",
      "mouvement": "fonce",
      "mes_mains": true
@@ -307,12 +378,13 @@
      ]
     },
     {
-     "part": 0.24,
+     "part": 0.22,
      "cadre": "gros",
      "mouvement": "sursaut",
      "mes_mains": true
     }
-   ]
+   ],
+   "apres": 0.75
   },
   {
    "decor": "studio",
@@ -329,7 +401,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Dann dreht sich Lea zu mir um. Sie lächelt mich an!",
+     "texte": "Dann dreht sich Lea zu mir um. Sie starrt mich an!",
      "visage": "peur"
     }
    ],
@@ -348,7 +420,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Mein Mund bewegt sich ganz von allein. Ich lächle zurück!",
+     "texte": "Mein Mund bewegt sich ganz von allein. Ich lächle sie an!",
      "visage": "crie"
     }
    ],
@@ -611,7 +683,7 @@
    "repliques": [
     {
      "qui": "lea",
-     "texte": "Bring ihn zum Lächeln! Dann stirbt er an deiner Stelle!",
+     "texte": "Bring ihn zum Lächeln! Dann trifft es ihn statt dich!",
      "visage": "crie"
     }
    ],
@@ -671,7 +743,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Wenn ich ihn rette, sterbe ich selbst!",
+     "texte": "Wenn ich ihn rette, bin ich selbst dran!",
      "visage": "crie"
     }
    ],
@@ -755,12 +827,17 @@
      "qui": "lea",
      "place": "fond_gauche",
      "action": "fige"
+    },
+    {
+     "qui": "max",
+     "place": "fond_droite",
+     "action": "fige"
     }
    ],
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "A, ich lächle Tom an. B, ich sterbe für ihn. Was machst du?",
+     "texte": "A, ich lächle Tom an. B, ich opfere mich für ihn. Was machst du?",
      "visage": "peur"
     }
    ],

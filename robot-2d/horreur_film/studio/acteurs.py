@@ -3,7 +3,7 @@ from ajuda import *
 from ator25 import Ator2 as Ator, parede
 from ator import mola, sprite, CTX, proj, pinta
 import bonecos as B, elenco, random
-from plano import ARR, tire
+from plano import arr, tire
 PATRON = []
 VIO, VIO2, NUIT = '#A63CF0', '#D48CFF', '#34104E'       # sang violet : base, reflet, contour
 JAUNE = ('#FFE07A', '#F8BE30', '#D8921C', '#8A560E')
@@ -43,10 +43,10 @@ def jets(c, t, n, f):
         x = x0 + v * math.cos(a) * u; y = .10 + v * math.sin(a) * u + 3.4 * u * u; vx, vy = v * math.cos(a), v * math.sin(a) + 6.8 * u; w = math.hypot(vx, vy) + 1e-6; l = min(.16, .035 * w); r *= 1 - .5 * u; c.drawLine(x, y, x - vx / w * l, y - vy / w * l, S(r * 2 + .026, NUIT)); c.drawLine(x, y, x - vx / w * l, y - vy / w * l, S(r * 2, VIO)); c.drawPath(el(x - r * .3, y - r * .3, r * .3, r * .3), F(VIO2))
 _cab = B.cabeca
 def cabeca(c, ch, p):
-    q = p.q or 0; PARLE[0] = next(((.9, .3, .7, .1, .8, .45)[(q - a) // 3 % 6] for a, b in PATRON if a <= q < b), 0.) if ch.patron else 0.; coupe = ch.arrache and q >= ARR; t = q - ARR
+    q = p.q or 0; PARLE[0] = next(((.9, .3, .7, .1, .8, .45)[(q - a) // 3 % 6] for a, b in PATRON if a <= q < b), 0.) if ch.patron else 0.; ARR = arr(ch.nom, q) if ch.arrache and ch.nom else 99999; coupe = q >= ARR and not p.costas; t = q - ARR
     if ch.casque:
         c.save(); c.rotate(p.ang or 0); h = cur([(-.50, -.18), (-.40, -.46), (0, -.56), (.40, -.46), (.50, -.18), (.57, .20), (.60, .44), (.44, .50), (.30, .40), (0, .34), (-.30, .40), (-.44, .50), (-.60, .44), (-.57, .20)], True); c.drawPath(h, F('#7A3A22', 1, gl((-.5, -.4), (.5, .5), ['#A8583A', '#7A3A22', '#3E1A14']))); c.drawPath(h, S(E)); [c.drawPath(cur([(s * .53, .16), (s * .545, .30), (s * .50, .43)]), S(.016, '#3E1A14')) for s in (-1, 1)]; c.restore()
-    e = tire(q) if ch.arrache else 0.
+    e = tire(q, ARR)
     if e > .01:                                                             # avant de lacher : ca s'etire, ca craque, ca coule
         d = .40 * e; c.save(); c.rotate(p.ang or 0); tr = .010 * math.sin(q * 2.9) * (1 + e); g = cur([(-.40, .02), (-.36, .22 + d * .7), (-.22, .36 + d), (.22, .36 + d), (.36, .22 + d * .7), (.40, .02)], True); c.drawPath(g, F('#4A1470', 1, gr((0, .15 + d * .5), .42, ['#1C0630', '#4A1470', '#7E2CC0'], [0, .6, 1]))); c.drawPath(g, S(.036, NUIT)); L = [(0, .10), (.02, .20 + d * .5), (.04 + tr, .26 + d * .95)]; c.drawPath(cur(L), S(.20, NUIT)); c.drawPath(cur(L), S(.15, '#E05A9A')); c.drawPath(cur(L), S(.018, '#A82E6C', .8))
         SANS[0] = 1; haut = [(-.9, -1.4), (-.9, .02)] + DENT + [(.9, .02), (.9, -1.4)]; bas_ = [(-.9, 1.6), (-.9, .02)] + DENT + [(.9, .02), (.9, 1.6)]
@@ -72,7 +72,7 @@ def cabeca(c, ch, p):
     else: _cab(c, ch, p)
     if ch.casque: c.save(); c.rotate(p.ang or 0); (None if coupe else [c.drawPath(el(s * .31 + (p.vira or 0), .165, .060, .034), F('#FF8AA0', .55)) for s in (-1, 1)]); casque(c, p); c.restore()
 B.cabeca = cabeca
-def morceau(c, s, q):
+def morceau(c, s, q, ARR):
     """la machoire, dans sa main droite"""
     if q < ARR: return
     x, y = s.J['D']; t = q - ARR; c.save(); c.translate(x + .02, y - .10); c.rotate(28 + 26 * math.exp(-t * .10) * math.sin(t * .7)); c.scale(.86, .86); g = pol([(a, b - .10) for a, b in DENT[1:-1]] + [(.40, .10), (.27, .25), (.10, .315), (-.10, .315), (-.27, .25), (-.40, .10)]); c.drawPath(g, F('#FBF7F5', 1, gl((-.4, 0), (.4, .3), ['#FFFFFF', '#F4ECF0', '#CDB8DC']))); c.drawPath(g, S(E))
