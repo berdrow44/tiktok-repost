@@ -1,0 +1,212 @@
+{
+ "creature": "scp303",
+ "dessins": "dessins/max_scp303.py",
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "volumes": {
+  "musique": 8.0,
+  "effets": 0.36
+ },
+ "titre": "SCP-303 m'a enfermé… et chaque nuit, il est plus près de ma porte 😱 #shorts",
+ "description": "SCP-303, le Portier (Fondation SCP, scp-wiki, CC BY-SA 3.0). Histoire et dessins originaux, 100 % en code. A ou B ? Réponds en commentaire !",
+ "visibilite": "public",
+ "corrections": {
+  "scp303": "SCP-303",
+  "scp-303.": "SCP-303",
+  "scp-303,": "SCP-303",
+  "SCP 303": "SCP-303"
+ },
+ "plans": [
+  {
+   "plan": 0,
+   "texte": "[shouting, scared] SCP-303 m'enferme ! Derrière ma porte, ça respire !",
+   "sons": [
+    [
+     "stinger",
+     0,
+     1.0
+    ],
+    [
+     "haletement",
+     0,
+     0.9,
+     3
+    ],
+    [
+     "porte_claque",
+     0.15,
+     0.8
+    ],
+    [
+     "respiration",
+     0.45,
+     1.0,
+     2.5
+    ],
+    [
+     "coeur",
+     0.7,
+     0.6,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting, scared] Première nuit, il est au bout du couloir !",
+   "sons": [
+    [
+     "impact",
+     0,
+     0.8
+    ],
+    [
+     "vent_sombre",
+     0.1,
+     0.8,
+     3
+    ],
+    [
+     "respiration",
+     0.3,
+     0.6,
+     2.5
+    ],
+    [
+     "coeur",
+     0.6,
+     0.6,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting, scared] Deuxième nuit, plus près. Impossible d'ouvrir !",
+   "sons": [
+    [
+     "impact",
+     0,
+     0.8
+    ],
+    [
+     "respiration",
+     0.1,
+     0.8,
+     2.5
+    ],
+    [
+     "grincement",
+     0.5,
+     0.8,
+     1.4
+    ],
+    [
+     "coeur",
+     0.7,
+     0.7,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 3,
+   "texte": "[shouting, scared] Troisième nuit, il est collé à ma vitre !",
+   "sons": [
+    [
+     "impact",
+     0,
+     0.9
+    ],
+    [
+     "griffes",
+     0.2,
+     0.8,
+     1.4
+    ],
+    [
+     "haletement",
+     0.35,
+     1.0,
+     2.5
+    ],
+    [
+     "coeur",
+     0.75,
+     0.8,
+     2
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[shouting, scared] Quatrième nuit, la vitre est blanche de buée. Il est parti !",
+   "sons": [
+    [
+     "impact",
+     0,
+     0.8
+    ],
+    [
+     "vent_sombre",
+     0.1,
+     0.9,
+     4
+    ],
+    [
+     "gouttes",
+     0.4,
+     0.7,
+     2
+    ],
+    [
+     "grincement",
+     0.82,
+     0.9,
+     1.6
+    ]
+   ]
+  }
+ ],
+ "fin": {
+  "plan": 5,
+  "texte": "[shouting, scared] Mais la buée est de MON côté ! Il est derrière moi !",
+  "sons": [
+   [
+    "grondement",
+    0,
+    1.0,
+    4
+   ],
+   [
+    "respiration",
+    0.3,
+    1.0,
+    2.5
+   ],
+   [
+    "riser",
+    0.45,
+    0.4,
+    1.6
+   ],
+   [
+    "stinger",
+    0.86,
+    1.1
+   ]
+  ]
+ },
+ "choix": {
+  "texte": "[shouting, scared] A : j'ouvre la porte. B : je ne bouge plus.",
+  "A": [
+   "OUVRIR",
+   "a"
+  ],
+  "B": [
+   "SE FIGER",
+   "b"
+  ]
+ },
+ "cta": "[shouting, scared] Abonne-toi ! J'ouvre… ou je bouge plus ?"
+}
