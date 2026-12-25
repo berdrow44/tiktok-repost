@@ -5,7 +5,7 @@ from sons import *
 import soundfile as sf, scipy.signal as ss, skia
 from concurrent.futures import ThreadPoolExecutor
 import plano; from plano import DEB, FINP, NQ, mots; d_ = lambda n: DEB[n] / 24; f_ = lambda n: FINP[n] / 24; N = int(NQ / 24 * SR); VS = W + 'sons_prives/'
-import coffre; coffre.ouvrir(ICI + '/sons/coffre.bin', VS)
+sys.path.append(ICI); import coffre; coffre.ouvrir(ICI + '/sons/coffre.bin', VS)
 Y=np.zeros((N+SR*8,2))
 def X(x,t,g):
     x=np.asarray(x,float); x=x if x.ndim==2 else np.stack([x,x],1); i=max(0,int(t*SR)); x=x[:len(Y)-i]; Y[i:i+len(x)]+=x*10**(g/20)
@@ -21,10 +21,10 @@ sf.write(W+'brut.wav',(F*(1-.5*e)[:,None]+M_+CR+v[:,None])*.42,SR,subtype='FLOAT
 os.makedirs(W+'fini',exist_ok=True); import fontes; from bonecos import F as FF,S as SS
 TX=[(t,x) for t,x in json.load(open(W+'textes.json',encoding='utf-8')) if t<NQ/24-.05]; IM={int(os.path.basename(p)[1:5]):p for p in glob.glob(W+'images/*/q*.jpg')}; print(len(IM),'images'); assert len(IM)==NQ
 def um(q):
-    im=skia.Image.open(IM[q]); s=skia.Surface(1080,1920); c=s.getCanvas(); c.drawImage(im,0,0); t=q/24; i=max(j for j,(a,_) in enumerate(TX) if a<=t+.001); a,x=TX[i]; k=min(1,.72+.28*min(1,(t-a)*24/3)) if q else 1; tit=i==0; ft=skia.Font(fontes.skia_letreiro(),150 if tit else 88); P=[(p.replace('*',''),p.startswith('*')) for p in re.split(r'(\*[^*]+\*)',x) if p]; P=[(p.upper(),b) for p,b in P] if tit else P; W=[ft.measureText(p) for p,_ in P]; L=sum(W); k*=min(1,960/L); c.translate(540,330 if tit else getattr(plano,'Y_TEXTE',lambda q:1430)(q)); c.scale(k,k)
+    im=skia.Image.open(IM[q]); s=skia.Surface(1080,1920); c=s.getCanvas(); c.drawImage(im,0,0); t=q/24; i=max(j for j,(a,_) in enumerate(TX) if a<=t+.001); a,x=TX[i]; k=min(1,.72+.28*min(1,(t-a)*24/3)) if q else 1; tit=i==0; ft=skia.Font(fontes.skia_letreiro(),150 if tit else 88); P=[(p.replace('*',''),p.startswith('*')) for p in re.split(r'(\*[^*]+\*)',x) if p]; P=[(p.upper(),b) for p,b in P] if tit else P; LG=[ft.measureText(p) for p,_ in P]; L=sum(LG); k*=min(1,960/L); c.translate(540,330 if tit else getattr(plano,'Y_TEXTE',lambda q:1430)(q)); c.scale(k,k)
     for passe in (0,1):
         u=-L/2
-        for (p,b),w in zip(P,W): bl=skia.TextBlob.MakeFromString(p,ft); c.drawTextBlob(bl,u,30,SS(26,'#0C0610') if passe==0 else FF('#FFD23E' if b else '#FFFFFF')); u+=w
+        for (p,b),w in zip(P,LG): bl=skia.TextBlob.MakeFromString(p,ft); c.drawTextBlob(bl,u,30,SS(26,'#0C0610') if passe==0 else FF('#FFD23E' if b else '#FFFFFF')); u+=w
     s.makeImageSnapshot().save(W+'fini/%04d.jpg'%q,skia.kJPEG,96)
 with ThreadPoolExecutor(6) as p: list(p.map(um,range(NQ)))
 subprocess.run(['ffmpeg','-y','-v','error','-framerate','24','-i',W+'fini/%04d.jpg','-i',W+'brut.wav','-af','loudnorm=I=-14:TP=-1.5,aresample=48000','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',W+'short.mp4'],check=True)
