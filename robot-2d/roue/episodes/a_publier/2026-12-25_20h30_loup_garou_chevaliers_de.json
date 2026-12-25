@@ -1,0 +1,531 @@
+{
+ "tueur": "loup_garou",
+ "sauveur": "chevaliers",
+ "gagnant": "tueur",
+ "sans_roues": true,
+ "dessins": "dessins/max_peau_loup_reveillon.py",
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "langue": "de",
+ "test": true,
+ "volumes": {
+  "musique": 6.0,
+  "effets": 0.36
+ },
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "titre": "Was, wenn du als Werwolf beim Weihnachtsessen des Königs auftauchst? 😱",
+ "description": "Fan-Parodie, originale Zeichnungen. #werwolf #weihnachten",
+ "scenes": [
+  {
+   "plan": 0,
+   "texte": "[shouting, angry] Was, wenn du als Werwolf beim Weihnachtsessen des Königs auftauchst?!",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.4,
+     1.2
+    ],
+    [
+     "grincement",
+     0.12,
+     1.4,
+     0.6
+    ],
+    [
+     "chair",
+     0.34,
+     1.6,
+     0.7
+    ],
+    [
+     "pop",
+     0.35,
+     2.6
+    ],
+    [
+     "impact",
+     0.35,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.5,
+     1.4
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting, angry] Das sind keine Hände! Das sind Pfoten! Und du hast riesigen Hunger!",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.6,
+     1.0
+    ],
+    [
+     "griffes",
+     0.14,
+     1.2,
+     0.5
+    ],
+    [
+     "griffes",
+     0.28,
+     1.3,
+     0.5
+    ],
+    [
+     "whoosh",
+     0.4,
+     1.0
+    ],
+    [
+     "impact",
+     0.6,
+     0.8
+    ],
+    [
+     "zombie",
+     0.76,
+     0.6,
+     0.9
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting, angry] Du riechst den Braten! Der größte Truthahn, den du je gesehen hast!",
+   "sons": [
+    [
+     "respiration",
+     0,
+     1.3,
+     1.2
+    ],
+    [
+     "riser",
+     0.05,
+     0.5,
+     1.0
+    ],
+    [
+     "clochettes",
+     0.42,
+     1.0,
+     1.4
+    ],
+    [
+     "grondement",
+     0.7,
+     1.4,
+     0.9
+    ]
+   ]
+  },
+  {
+   "plan": 3,
+   "texte": "[shouting, angry] Die Wachen schlagen das Tor zu! Du rammst es, und das Holz fliegt in tausend Stücke!",
+   "sons": [
+    [
+     "grincement",
+     0.05,
+     1.2,
+     0.7
+    ],
+    [
+     "porte_claque",
+     0.38,
+     1.5
+    ],
+    [
+     "coup_poing",
+     0.52,
+     1.4,
+     0.4
+    ],
+    [
+     "coup_poing",
+     0.61,
+     1.5,
+     0.4
+    ],
+    [
+     "boom",
+     0.69,
+     1.6
+    ],
+    [
+     "crash_metal",
+     0.7,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[shouting, angry] Die Ritter halten ihre Schilde hoch! Du reißt eins weg und wirfst es durch den Saal!",
+   "sons": [
+    [
+     "impact",
+     0.04,
+     1.0
+    ],
+    [
+     "grincement",
+     0.34,
+     1.6,
+     0.8
+    ],
+    [
+     "crash_metal",
+     0.56,
+     1.4,
+     0.8
+    ],
+    [
+     "whoosh",
+     0.58,
+     1.6
+    ],
+    [
+     "impact",
+     0.8,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 5,
+   "texte": "[shouting, angry] Jetzt schießen sie mit Pfeilen! Aber die bleiben nur in deinem Fell stecken!",
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     1.2,
+     0.3
+    ],
+    [
+     "impact",
+     0.18,
+     0.8,
+     0.2
+    ],
+    [
+     "whoosh",
+     0.3,
+     1.2,
+     0.3
+    ],
+    [
+     "impact",
+     0.45,
+     0.8,
+     0.2
+    ],
+    [
+     "impact",
+     0.65,
+     0.8,
+     0.2
+    ],
+    [
+     "grondement",
+     0.75,
+     1.4,
+     0.9
+    ]
+   ]
+  },
+  {
+   "plan": 6,
+   "texte": "[shouting, angry] Einer holt mit dem Schwert aus! Du packst zu, und sein Arm kommt einfach mit!",
+   "sons": [
+    [
+     "whoosh",
+     0.05,
+     1.2
+    ],
+    [
+     "griffes",
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.3,
+     1.4,
+     0.6
+    ],
+    [
+     "pop",
+     0.52,
+     3.0
+    ],
+    [
+     "impact",
+     0.52,
+     1.5
+    ],
+    [
+     "crash_metal",
+     0.6,
+     1.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "plan": 7,
+   "texte": "[shouting, angry] Der Nächste fällt auf die Knie! Er bettelt! Er ruft um Hilfe!",
+   "sons": [
+    [
+     "haletement",
+     0,
+     1.1,
+     2.5
+    ],
+    [
+     "coeur",
+     0,
+     1.2,
+     3.0
+    ],
+    [
+     "gouttes",
+     0.3,
+     0.8,
+     1.0
+    ],
+    [
+     "riser",
+     0.5,
+     0.6,
+     1.2
+    ],
+    [
+     "grondement",
+     0.7,
+     1.3,
+     0.9
+    ]
+   ]
+  },
+  {
+   "plan": 8,
+   "texte": "[shouting, angry] Aber du setzt dich einfach drauf! Jetzt ist er flach wie ein Lebkuchen!",
+   "sons": [
+    [
+     "whoosh",
+     0.04,
+     1.0
+    ],
+    [
+     "grincement",
+     0.24,
+     1.2,
+     1.0
+    ],
+    [
+     "impact",
+     0.48,
+     2.0
+    ],
+    [
+     "seisme",
+     0.48,
+     1.2,
+     0.9
+    ],
+    [
+     "pop",
+     0.5,
+     2.4
+    ]
+   ]
+  },
+  {
+   "plan": 9,
+   "texte": "[shouting, angry] Ein einziger Prankenhieb! Und drei Köpfe springen ab wie Korken!",
+   "sons": [
+    [
+     "whoosh",
+     0.22,
+     1.8
+    ],
+    [
+     "pop",
+     0.36,
+     3.0
+    ],
+    [
+     "pop",
+     0.4,
+     2.6
+    ],
+    [
+     "pop",
+     0.44,
+     2.6
+    ],
+    [
+     "impact",
+     0.36,
+     1.5
+    ],
+    [
+     "crash_metal",
+     0.72,
+     0.9,
+     0.7
+    ]
+   ]
+  },
+  {
+   "plan": 10,
+   "texte": "[shouting, angry] Der König springt auf den Tisch! Er drückt den Braten an sich und schreit!",
+   "sons": [
+    [
+     "whoosh",
+     0.02,
+     1.0
+    ],
+    [
+     "impact",
+     0.1,
+     1.0
+    ],
+    [
+     "clochettes",
+     0.2,
+     0.8,
+     1.0
+    ],
+    [
+     "grondement",
+     0.66,
+     1.6,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[shouting, angry] Der letzte Ritter klettert in den Kamin! Du ziehst, und nur sein Bein bleibt da!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     1.2,
+     1.0
+    ],
+    [
+     "grincement",
+     0.34,
+     1.4,
+     0.7
+    ],
+    [
+     "griffes",
+     0.3,
+     1.0,
+     0.4
+    ],
+    [
+     "pop",
+     0.58,
+     3.0
+    ],
+    [
+     "impact",
+     0.58,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.62,
+     1.3
+    ]
+   ]
+  },
+  {
+   "plan": 12,
+   "texte": "[shouting, angry] Endlich gehört der Truthahn dir! Du beißt mit aller Kraft hinein!",
+   "sons": [
+    [
+     "clochettes",
+     0,
+     1.0,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.2,
+     0.9
+    ],
+    [
+     "croque",
+     0.6,
+     1.8,
+     0.5
+    ],
+    [
+     "croque",
+     0.82,
+     1.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "plan": 13,
+   "texte": "[shouting, angry] Doch eine Wolke verdeckt den Mond! Deine Pfoten werden wieder zu Händen!",
+   "sons": [
+    [
+     "vent_sombre",
+     0,
+     2.0,
+     1.6
+    ],
+    [
+     "riser",
+     0.2,
+     0.6,
+     1.2
+    ],
+    [
+     "stinger",
+     0.55,
+     1.0
+    ],
+    [
+     "pop",
+     0.55,
+     2.0
+    ],
+    [
+     "impact",
+     0.74,
+     1.3
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "DER BRATEN",
+   "a"
+  ],
+  "B": [
+   "DER MOND",
+   "b"
+  ],
+  "texte": "[shouting, angry] A: Du rennst mit dem Braten weg! B: Du heulst den Mond zurück!"
+ },
+ "cta": "[shouting, angry] Abonnier den Kanal! A oder B?"
+}
