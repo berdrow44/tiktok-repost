@@ -457,7 +457,12 @@
     ],
     "texte": "[shouting, angry] A : tu avales leur canon ! B : tu casses le toit !"
    },
-   "duree": 23.2
+   "duree": 23.2,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }
