@@ -1,5 +1,5 @@
 {
- "episode": 17,
+ "episode": 18,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -379,8 +379,10 @@
    "duree": 24.7,
    "votes": {
     "A": 0,
-    "B": 0,
-    "commentaires": []
+    "B": 1,
+    "commentaires": [
+     "Prems b"
+    ]
    }
   },
   {
@@ -435,8 +437,10 @@
    "duree": 22.0,
    "votes": {
     "A": 0,
-    "B": 0,
-    "commentaires": []
+    "B": 1,
+    "commentaires": [
+     "Prems b"
+    ]
    }
   },
   {
@@ -459,10 +463,34 @@
    },
    "duree": 23.2,
    "votes": {
-    "A": 0,
+    "A": 2,
     "B": 0,
-    "commentaires": []
+    "commentaires": [
+     "Arrête de crier s'il te plaît 😊",
+     "Prems a",
+     "Arrt de crier stp"
+    ]
    }
+  },
+  {
+   "id": "Yz_MaRDiiPw",
+   "date": "2026-12-25T19:44",
+   "fichier": "2026-12-25_20h30_loup_garou_chevaliers.json",
+   "titre": "Et si un loup-garou s'invitait au réveillon du roi ? 😱 #shorts",
+   "tueur": "loup_garou",
+   "sauveur": "chevaliers",
+   "choix": {
+    "A": [
+     "LA DINDE",
+     "a"
+    ],
+    "B": [
+     "LA LUNE",
+     "b"
+    ],
+    "texte": "[shouting, angry] A : tu fuis. B : tu hurles !"
+   },
+   "duree": 20.5
   }
  ]
 }
