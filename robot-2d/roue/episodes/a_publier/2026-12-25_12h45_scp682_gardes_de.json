@@ -1,0 +1,627 @@
+{
+ "tueur": "scp682",
+ "sauveur": "gardes",
+ "gagnant": "tueur",
+ "sans_roues": true,
+ "dessins": "dessins/max_peau_scp682_grandit.py",
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "langue": "de",
+ "test": true,
+ "volumes": {
+  "musique": 6.0,
+  "effets": 0.36
+ },
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "titre": "Was, wenn du als SCP-682 im Säurebecken aufwachst? 😱",
+ "description": "SCP-682 (SCP Foundation, scp-wiki, CC BY-SA 3.0). Originale Zeichnungen.",
+ "scenes": [
+  {
+   "plan": 0,
+   "texte": "[shouting, angry] Was, wenn du als SCP-682 im Säurebecken aufwachst?!",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.6,
+     1.4
+    ],
+    [
+     "griffes",
+     0.34,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.26,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.46,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.46,
+     2.4
+    ],
+    [
+     "impact",
+     0.46,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.9,
+     1.3
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting, angry] Das sind keine Hände! Das sind Krallen! Und das ist nicht dein Gesicht!",
+   "sons": [
+    [
+     "whoosh",
+     0.14,
+     0.8
+    ],
+    [
+     "impact",
+     0.2,
+     1.3
+    ],
+    [
+     "griffes",
+     0.34,
+     1.3,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.57,
+     0.9
+    ],
+    [
+     "whoosh",
+     0.71,
+     1.4
+    ],
+    [
+     "grondement",
+     0.86,
+     2.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting, angry] Die Wärter kippen noch mehr Säure rein! Aber deine Haut wird zu einem Panzer!",
+   "sons": [
+    [
+     "gouttes",
+     0.03,
+     1.4,
+     1.6
+    ],
+    [
+     "gresillement",
+     0.1,
+     1.2,
+     1.5
+    ],
+    [
+     "riser",
+     0.35,
+     0.6,
+     0.8
+    ],
+    [
+     "impact",
+     0.74,
+     1.4
+    ],
+    [
+     "crash_metal",
+     0.74,
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "plan": 3,
+   "texte": "[shouting, angry] Du schlägst gegen die Scheibe! Das Becken platzt, und die Säure schießt durch den Saal!",
+   "sons": [
+    [
+     "impact",
+     0.11,
+     1.4
+    ],
+    [
+     "impact",
+     0.25,
+     1.5
+    ],
+    [
+     "impact",
+     0.39,
+     1.6
+    ],
+    [
+     "boom",
+     0.5,
+     1.6
+    ],
+    [
+     "vitres",
+     0.5,
+     1.2,
+     1.4
+    ],
+    [
+     "seisme",
+     0.52,
+     1.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[shouting, angry] Die Wärter eröffnen das Feuer! Aber jede Kugel prallt einfach an dir ab!",
+   "sons": [
+    [
+     "impact",
+     0.0,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.055,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.11,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.165,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.22,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.275,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.33,
+     0.55,
+     0.2
+    ],
+    [
+     "impact",
+     0.385,
+     0.55,
+     0.2
+    ],
+    [
+     "crash_metal",
+     0.52,
+     1.0,
+     0.4
+    ],
+    [
+     "crash_metal",
+     0.64,
+     1.1,
+     0.4
+    ],
+    [
+     "crash_metal",
+     0.8,
+     1.0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "plan": 5,
+   "texte": "[shouting, angry] Einer will dich festhalten! Du schnappst zu, und sein Arm bleibt in deinem Maul!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     1.2,
+     1.2
+    ],
+    [
+     "grincement",
+     0.3,
+     1.4,
+     0.6
+    ],
+    [
+     "griffes",
+     0.44000000000000006,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.36000000000000004,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.56,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.56,
+     2.4
+    ],
+    [
+     "impact",
+     0.56,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 6,
+   "texte": "[shouting, angry] Der Nächste fällt auf die Knie! Er bettelt! Er ruft um Hilfe!",
+   "sons": [
+    [
+     "haletement",
+     0,
+     1.1,
+     2.5
+    ],
+    [
+     "coeur",
+     0,
+     1.2,
+     3.0
+    ],
+    [
+     "riser",
+     0.5,
+     0.6,
+     1.2
+    ],
+    [
+     "impact",
+     0.7,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 7,
+   "texte": "[shouting, angry] Aber du hörst nicht auf! Du machst ihn platt wie einen Pfannkuchen!",
+   "sons": [
+    [
+     "whoosh",
+     0.03,
+     1.0
+    ],
+    [
+     "grincement",
+     0.2,
+     1.2,
+     1.2
+    ],
+    [
+     "impact",
+     0.56,
+     2.0
+    ],
+    [
+     "seisme",
+     0.56,
+     1.2,
+     0.9
+    ],
+    [
+     "porte_claque",
+     0.56,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 8,
+   "texte": "[shouting, angry] Jetzt kommen die Flammenwerfer! Du schluckst das Feuer und spuckst es sofort zurück!",
+   "sons": [
+    [
+     "clic",
+     0.08,
+     1.0
+    ],
+    [
+     "boom",
+     0.14,
+     1.0
+    ],
+    [
+     "vent_sombre",
+     0.15,
+     2.0,
+     1.5
+    ],
+    [
+     "grondement",
+     0.5,
+     2.0,
+     1.2
+    ],
+    [
+     "boom",
+     0.52,
+     1.4
+    ]
+   ]
+  },
+  {
+   "plan": 9,
+   "texte": "[shouting, angry] Ein einziger Schwanzhieb! Und drei Köpfe fliegen wie Bälle durch die Luft!",
+   "sons": [
+    [
+     "whoosh",
+     0.2,
+     1.8
+    ],
+    [
+     "pop",
+     0.31,
+     3.0
+    ],
+    [
+     "impact",
+     0.31,
+     1.5
+    ],
+    [
+     "pop",
+     0.35,
+     2.6
+    ],
+    [
+     "pop",
+     0.39,
+     2.6
+    ],
+    [
+     "crash_metal",
+     0.7,
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  {
+   "plan": 10,
+   "texte": "[shouting, angry] Sie frieren dich ein! Aber dir wächst ein dickes Fell, und das Eis zerspringt!",
+   "sons": [
+    [
+     "vent_sombre",
+     0,
+     2.4,
+     1.8
+    ],
+    [
+     "grincement",
+     0.3,
+     1.2,
+     0.8
+    ],
+    [
+     "riser",
+     0.5,
+     0.6,
+     0.7
+    ],
+    [
+     "vitres",
+     0.66,
+     1.2,
+     1.0
+    ],
+    [
+     "impact",
+     0.66,
+     1.4
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[shouting, angry] Einer schließt die Stahltür! Du packst ihn, und nur sein Bein kommt mit!",
+   "sons": [
+    [
+     "porte_claque",
+     0.14,
+     1.5
+    ],
+    [
+     "crash_metal",
+     0.15,
+     0.7,
+     0.8
+    ],
+    [
+     "griffes",
+     0.46,
+     1.0,
+     0.4
+    ],
+    [
+     "griffes",
+     0.48,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.39999999999999997,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.6,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.6,
+     2.4
+    ],
+    [
+     "impact",
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 12,
+   "texte": "[shouting, angry] Du rammst die Tür! Und sie fliegt in tausend Stücke!",
+   "sons": [
+    [
+     "impact",
+     0.12,
+     1.5
+    ],
+    [
+     "impact",
+     0.29,
+     1.6
+    ],
+    [
+     "boom",
+     0.5,
+     1.6
+    ],
+    [
+     "crash_metal",
+     0.5,
+     2.0,
+     1.4
+    ],
+    [
+     "seisme",
+     0.5,
+     1.2,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 13,
+   "texte": "[shouting, angry] Und du wächst immer weiter! Dein Kopf kracht schon gegen die Decke!",
+   "sons": [
+    [
+     "riser",
+     0,
+     0.7,
+     1.4
+    ],
+    [
+     "impact",
+     0.55,
+     1.0
+    ],
+    [
+     "impact",
+     0.64,
+     1.3
+    ],
+    [
+     "boom",
+     0.76,
+     1.6
+    ],
+    [
+     "crash_metal",
+     0.76,
+     1.4,
+     1.2
+    ],
+    [
+     "seisme",
+     0.76,
+     1.2,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 14,
+   "texte": "[shouting, angry] Unten zielt nur noch der Chef mit seiner letzten Kanone!",
+   "sons": [
+    [
+     "grincement",
+     0.05,
+     1.0,
+     0.9
+    ],
+    [
+     "coeur",
+     0.1,
+     1.3,
+     3.0
+    ],
+    [
+     "haletement",
+     0.45,
+     1.0,
+     2.0
+    ],
+    [
+     "grondement",
+     0.6,
+     1.6,
+     1.2
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "DIE KANONE",
+   "a"
+  ],
+  "B": [
+   "DIE DECKE",
+   "b"
+  ],
+  "texte": "[shouting, angry] A: Du verschluckst die Kanone! B: Du brichst durch die Decke!"
+ },
+ "cta": "[shouting, angry] Abonnier den Kanal! A oder B?"
+}
