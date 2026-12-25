@@ -490,7 +490,12 @@
     ],
     "texte": "[shouting, angry] A : tu fuis. B : tu hurles !"
    },
-   "duree": 20.5
+   "duree": 20.5,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }
