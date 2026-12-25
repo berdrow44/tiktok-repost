@@ -1,0 +1,29 @@
+name: Mise à jour Supplices
+
+# Le créateur dépose robot-2d/supplices_maj.zip : son contenu est rangé dans robot-2d/supplices/, puis le zip est retiré.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/supplices_maj.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  ranger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: robot-2d
+        run: |
+          [ -f supplices_maj.zip ] || exit 0
+          if unzip -Z1 supplices_maj.zip | grep -vq '^supplices/' || unzip -Z1 supplices_maj.zip | grep -q '\.\.'; then echo "zip refusé"; exit 1; fi
+          unzip -q -o supplices_maj.zip
+          git rm -q --cached supplices_maj.zip && rm supplices_maj.zip
+          git config user.name "robot-supplices"
+          git config user.email "robot-supplices@users.noreply.github.com"
+          git add -A supplices
+          git commit -q -m "Supplices : mise à jour du moteur 2.5D"
+          git pull -q --rebase && git push -q

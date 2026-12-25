@@ -1,0 +1,172 @@
+name: Supplices (2.5D, allemand)
+
+# Se lance quand robot-2d/supplices/a_faire.json est poussé : {"episode": "modele_sac", "mode": "apercu" ou "video"}
+# apercu : voix + deux images par plan -> resultats/<episode>_planche0.jpg, 1, 2, 3
+# video  : voix, images (18 machines), montage -> artifact « legende » (short.mp4) + resultats/<episode>.jpg/.json
+# Ne publie JAMAIS rien : c'est la tâche planifiée qui programme avec Buffer.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "robot-2d/supplices/a_faire.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supplices
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: robot-2d/supplices
+
+env:
+  PYTHONUTF8: "1"
+  QJPG: "94"
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      nom: ${{ steps.l.outputs.nom }}
+      mode: ${{ steps.l.outputs.mode }}
+      parts: ${{ steps.l.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: l
+        run: |
+          python - <<'FIN' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          d = json.load(open("a_faire.json")); n, m = d["episode"], d["mode"]
+          assert re.fullmatch(r"[A-Za-z0-9_-]+", n) and m in ("apercu", "video") and os.path.exists(f"episodes/{n}/script.json")
+          print(f"nom={n}\nmode={m}\nparts={json.dumps(list(range(18 if m == 'video' else 6)))}")
+          FIN
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q "numpy<2.4" soundfile faster-whisper
+      - env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          NOM: ${{ steps.l.outputs.nom }}
+        run: |
+          python voix.py "$NOM" "$RUNNER_TEMP/t"
+          rm -rf "$RUNNER_TEMP/t/voix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sup-voix
+          path: ${{ runner.temp }}/t
+          retention-days: 2
+
+  images:
+    needs: voix
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        part: ${{ fromJSON(needs.voix.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p311
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/supplices/besoins.txt
+      - name: Outils
+        env:
+          P311: ${{ steps.p311.outputs.python-path }}
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null) &
+          ("$P311" -m venv "$RUNNER_TEMP/b" && "$RUNNER_TEMP/b/bin/pip" install -q bpy==5.0.1) &
+          pip install -q -r besoins.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          wait
+          "$RUNNER_TEMP/b/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: sup-voix
+          path: ${{ runner.temp }}/t
+      - name: Calculer
+        env:
+          PART: ${{ matrix.part }}
+          NOM: ${{ needs.voix.outputs.nom }}
+          MODE: ${{ needs.voix.outputs.mode }}
+          OUVRIERS: "4"
+        run: |
+          export BPY="$RUNNER_TEMP/b/bin/python"
+          if [ "$MODE" = "apercu" ]; then N=6; else N=18; fi
+          python lot.py "$NOM" "$RUNNER_TEMP/t" "$PART" "$N" "$MODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sup-images-${{ matrix.part }}
+          path: ${{ runner.temp }}/t/images
+          retention-days: 1
+          compression-level: 0
+
+  montage:
+    needs: [voix, images]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/supplices/besoins.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          pip install -q -r besoins.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: sup-voix
+          path: ${{ runner.temp }}/t
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sup-images-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/t/images
+      - name: Planche ou montage
+        env:
+          NOM: ${{ needs.voix.outputs.nom }}
+          MODE: ${{ needs.voix.outputs.mode }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+        run: |
+          if [ "$MODE" = "apercu" ]; then python lot.py "$NOM" "$RUNNER_TEMP/t" planche; else python montage.py "$NOM" "$RUNNER_TEMP/t"; rm -rf "$RUNNER_TEMP/t/sons_prives"; fi
+      - if: needs.voix.outputs.mode == 'video'
+        uses: actions/upload-artifact@v4
+        with:
+          name: legende
+          path: ${{ runner.temp }}/t/short.mp4
+          retention-days: 14
+      - name: Ranger le contrôle
+        if: always()
+        env:
+          NOM: ${{ needs.voix.outputs.nom }}
+        run: |
+          mkdir -p resultats
+          cp "$RUNNER_TEMP/t/scores.json" "resultats/${NOM}_voix.json" || true
+          for p in "$RUNNER_TEMP"/t/planches/planche*.jpg; do [ -f "$p" ] && cp "$p" "resultats/${NOM}_$(basename "$p")"; done
+          [ -f "$RUNNER_TEMP/t/controle.json" ] && cp "$RUNNER_TEMP/t/controle.jpg" "resultats/$NOM.jpg" && cp "$RUNNER_TEMP/t/controle.json" "resultats/$NOM.json"
+          git config user.name "robot-supplices"
+          git config user.email "robot-supplices@users.noreply.github.com"
+          git add resultats
+          git diff --cached --quiet && exit 0
+          (git commit -q -m "Supplices : $NOM" && for k in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1)
