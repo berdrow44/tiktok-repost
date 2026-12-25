@@ -1,0 +1,7 @@
+skia-python>=138
+numpy>=2.0
+scipy>=1.13
+opencv-python>=4.10
+soundfile>=0.12
+pillow>=11
+faster-whisper>=1.1

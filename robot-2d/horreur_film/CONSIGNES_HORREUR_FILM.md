@@ -1,0 +1,63 @@
+# Horreur film : consignes de la tâche
+
+Tu fabriques le prochain épisode « Horreur film » de la chaîne Moh_Scar (créateur français, réponds-lui toujours en français, simplement). Style validé par lui : des bonshommes à tête ronde dessinés à plat, dans de vrais décors 3D, avec souvent mes mains en vue première personne. Pas de SCP, pas de « Et si… » : ce sont d'autres tâches.
+
+Chaque passage livre DEUX versions de la même histoire :
+- FR : 20 à 30 secondes, publiée sur YouTube ;
+- DE : 1 min 05 à 1 min 20, JAMAIS sur YouTube, envoyée au créateur dans la conversation.
+
+## 1. Choisir le concept
+Pars du CONCEPT d'un film d'horreur connu (une seule règle, simple et terrifiante) et invente une histoire neuve autour : autres personnages, autre lieu, autre fin. Ne recopie ni les personnages, ni les dialogues, ni les scènes, ni le titre du film.
+Exemples de règles : ne pas faire de bruit ; ne pas regarder dehors ; ne pas s'endormir ; une malédiction qui passe à celui qui la voit ; quelque chose te suit en marchant, sans jamais s'arrêter ; ton double prend ta place ; une cassette et sept jours ; la mort revient chercher ceux qui lui ont échappé ; une nuit où tout est permis ; un jeu qui se joue en vrai ; tout le village sourit trop ; la maison change de forme ; l'un de nous n'est plus humain ; une voix connue appelle depuis le noir ; un jour qui recommence.
+Lis `etat.json` (champ « concept ») et les noms dans `episodes/` : jamais deux fois le même concept. Le sourire contagieux (modèle) et le mot qui tue sont déjà pris.
+
+## 2. Écrire (le plus important)
+- 1re phrase = la règle, dite en criant, avec déjà quelque chose qui fait peur à l'image. Ex. : « Si quelqu'un te sourit comme ça, t'es le prochain ! »
+- Une seule idée. Phrases très courtes, mots simples, dialogues très courts. On comprend tout sans connaître le film.
+- Ça monte : la règle → quelqu'un la casse → la conséquence → ça s'étend → c'est ton tour.
+- L'abonnement vient avant la fin, collé à l'histoire (« Abonne-toi si tu veux survivre ! »). La question A/B est la toute dernière chose, rien après.
+- FR : 85 à 120 mots en tout. DE : 190 à 215 mots, écrits en allemand naturel, pas traduits mot à mot ; mêmes étapes, plus d'étapes, jamais de remplissage.
+- Les voix sont choisies toutes seules (une par langue) : n'y touche jamais. Elles crient ; les blancs sont coupés. Le voix.py ajoute l'émotion ; tu peux en mettre une autre entre crochets au début d'une phrase (ex. « [whispering, terrified] »), rarement.
+- Restrictions : liquide toujours VIOLET, jamais rouge. Démembrement de dessin animé possible (action « arrache »), mais jamais d'organes, d'os ni de squelette. Texte sobre : pas de détails de blessures. Pas de suicide, pas d'enfant blessé, pas de vraie personne ni de vraie marque.
+
+## 3. Le fichier `episodes/AAAA-MM-JJ_HHh_<concept>_fr.json` (puis `_de.json`)
+Pars de `episodes/modele_fr.json` et `episodes/modele_de.json`. Champs : `langue` (fr/de), `test` (false pour la FR à publier, true pour l'allemand et les essais), `concept`, `titre` (avec #shorts en français), `description`, `tags`, `ma_manche` (couleur de mes manches), `acteurs`, `choix`, `plans`.
+
+`acteurs` : `coiffure` (longs, chignon, ou rien = cheveux courts), `cheveux`, `couleur` (habit), `habit` (pull, costume, robe, blouse), `chapeau` (casquette, chapeau, quepe), `taille` (1 = normal), `carrure`, `monstre: true` (grande silhouette noire aux yeux vides). Couleurs vives et différentes pour chacun, nouvelles à chaque épisode. Choix : `{"a": "SOURIRE", "b": ["COURIR", "DEHORS"]}` (1 ou 2 lignes, mots très courts).
+
+Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cadre à chaque plan.
+| Champ | Valeurs |
+|---|---|
+| `decor` | studio, couloir, chambre, salon, classe, hopital, metro, foret, rue, rue_feu, rue_jour |
+| `cadre` | large, moyen, gros, dessous, dessus, yeux ; `sur` = l'acteur à cadrer |
+| `mouvement` | avance, recule, fonce, gauche, droite, fixe, survol (dehors seulement) |
+| `peur`, `mes_mains`, `pluie`, `alarme`, `choix` | true si besoin. `mes_mains` = c'est moi qui vois |
+| `acteurs` | liste de `{qui, place, action, a, visage}` ; `a` = moment dans le plan (0 à 1) |
+| place | gauche, centre, droite, tout_pres, pres_gauche, pres_droite, fond, fond_gauche, fond_droite, loin, loin_gauche, loin_droite, ou [x, y] en mètres |
+| action | parle, montre, peur, fige (sourire géant), attend, dos, dos_puis_fige, fonce (vers moi), fuit, marche (avec `vers`), surgit, tombe, arrache (la mâchoire : un seul acteur par épisode) |
+| visage | neutre, calme, content, sourire, fier, malin, colere, crie, choque, peur, triste, fatigue, doute, concentre, emerveille, perdu, fige |
+| `foule` | `{nombre, action, a, visage, distance}` |
+| `effets` | `{quoi, a}` : secousse, noir (la lumière saute), tache (violet sur l'écran), explosion (dehors), eclair, flash, cri, bulle (avec `qui`, mot censuré), son_porte, son_verre, son_craque, son_rire |
+| `repliques` | `{qui, texte, visage}` ; `qui` = narrateur ou un acteur présent (sa bouche bouge). En allemand, écris « A » et « B » seuls dans la phrase du choix |
+| `duree`, `avant`, `apres` | secondes, seulement si le plan doit durer plus que la voix (0,4 maximum) |
+
+L'image montre toujours ce que dit la phrase. Au moins 3 décors en français et 4 en allemand. Un moment fort toutes les 5 secondes. Le personnage principal reste reconnaissable d'un plan à l'autre.
+
+Besoin d'autre chose (objet, créature, lieu) ? Sans toucher à `moteur/` ni `studio/` :
+- `episodes/<nom>.py` : `def dessine(Q, q, i, acteurs)` dessine par-dessus le plan i (premier = 0) à l'image q. Commence par `from acteurs import *` et `import plano` ; `plano.T['plans'][i]` donne la première et la dernière image. Exemples de dessins dans `studio/cena2d.py` et `studio/acteurs.py`.
+- `episodes/<nom>_decor.py` : `def mon_lieu():` avec les outils de `studio/mundo.py` (piece, table, lampe, neon, caixa, cil, luz, face…), puis `"decor": "mon_lieu"`. Appelle toujours `mundo(...)` d'abord et `face()` à la fin.
+
+## 4. Fabriquer
+1. `git pull`, écris l'épisode, vérifie-le avec `python3 -m json.tool`.
+2. Aperçu : `a_faire.json` = `{"episode": "<nom>", "mode": "apercu"}`, commit, `git push origin HEAD:main`. Le workflow « Horreur film (2.5D) » calcule deux images par plan. Quand il est fini : `git pull` et REGARDE `resultats/<nom>_planche.jpg` avec Read. Dans le journal du travail « voix », lis la durée et les lignes « A REVOIR (mal compris) » : reformule ces phrases plus simplement.
+3. Corrige tout plan où l'image ne montre pas la phrase, où un visage est coupé ou caché, où tout est trop petit. Refais un aperçu si tu as beaucoup changé (2 aperçus au maximum).
+4. Vidéo : même fichier avec `"mode": "video"`. Quand il est fini, `git pull`, puis lis `resultats/<nom>.json` (0 image noire hors coupure voulue, plus long blanc sous 0,6 s) et regarde `resultats/<nom>.jpg`.
+5. La FR d'abord (`"test": false` : publiée toute seule sur YouTube, l'id est dans `etat.json`). Ne la relance jamais une fois publiée. Ensuite la DE (`"test": true`), dans un autre commit, seulement quand le passage précédent est fini.
+6. Récupère la vidéo allemande avec la méthode envoi.py décrite à la fin de `robot-2d/roue/REGLES.md` (« ENVOI DE LA VIDÉO ALLEMANDE DANS LE CHAT ») ; le run_id est celui de `horreur_film.yml`. Envoie-la au créateur avec SendUserFile (moins de 30 Mo, sinon réduis-la avec ffmpeg en crf 27).
+
+En cas d'échec : lis le journal, corrige l'épisode, repousse. Ne modifie ni les workflows, ni `moteur/`, ni `studio/`. Si le problème vient d'eux, dis-le au créateur avec le message exact.
+
+## 5. Finir
+Donne : le concept, l'histoire en une phrase, la question de fin, la durée des deux versions, le lien YouTube (ou la raison s'il n'y en a pas), un titre et des hashtags allemands prêts à copier, et les défauts que tu vois encore.
+
+TikTok : EN PAUSE pour cette tâche. Ne programme rien avec Buffer. Ne mets jamais de clé ou de secret dans le dépôt. Garde toujours `LICENSE` et `CREDITS.md`.

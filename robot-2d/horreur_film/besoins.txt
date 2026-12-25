@@ -1,0 +1,7 @@
+numpy>=2.0,<2.4
+scipy>=1.13
+skia-python>=138
+opencv-python-headless>=4.10
+numba>=0.61
+pillow>=11
+soundfile>=0.12

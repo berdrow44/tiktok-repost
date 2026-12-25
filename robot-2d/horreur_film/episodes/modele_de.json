@@ -1,0 +1,590 @@
+{
+ "langue": "de",
+ "test": true,
+ "concept": "le sourire contagieux",
+ "titre": "Wenn dich jemand SO anlächelt, lauf! 😱",
+ "description": "A oder B? Schreib es in die Kommentare!",
+ "tags": [
+  "horror",
+  "geschichte",
+  "animation"
+ ],
+ "ma_manche": "#1E9C8C",
+ "choix": {
+  "a": "LÄCHELN",
+  "b": "RENNEN"
+ },
+ "acteurs": {
+  "lea": {
+   "coiffure": "longs",
+   "cheveux": "#D8702E",
+   "couleur": "#F8BE30"
+  },
+  "max": {
+   "cheveux": "#2E2428",
+   "couleur": "#2A94D0"
+  },
+  "prof": {
+   "cheveux": "#C9C4CC",
+   "habit": "costume",
+   "couleur": "#D8303E"
+  },
+  "tom": {
+   "cheveux": "#7A4A26",
+   "couleur": "#36A85A"
+  },
+  "zoe": {
+   "coiffure": "chignon",
+   "cheveux": "#5A3424",
+   "couleur": "#F0609A"
+  },
+  "mia": {
+   "coiffure": "longs",
+   "cheveux": "#1E1A2C",
+   "couleur": "#8A5AE0"
+  }
+ },
+ "plans": [
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wenn dich jemand so anlächelt, bist du der Nächste!",
+     "visage": "crie"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "mouvement": "gauche",
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "parle",
+     "visage": "content"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Das ist Lea. Heute Morgen war sie noch ganz normal!",
+     "visage": "crie"
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "pres_gauche",
+     "action": "montre"
+    },
+    {
+     "qui": "lea",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "max",
+     "texte": "Lea? Warum lächelst du so?",
+     "visage": "doute"
+    }
+   ],
+   "sur": "max"
+  },
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Sie antwortet nicht. Sie blinzelt nicht einmal!",
+     "visage": "peur"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "arrache",
+     "a": 0.72
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ihr Lächeln wird breiter, immer breiter, und dann reißt ihr Kiefer ab!",
+     "visage": "crie"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "tache",
+     "a": 0.74
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.74
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "recule",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Max hat ihr direkt in die Augen gesehen!",
+     "visage": "crie"
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "dessous",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Jetzt lächelt auch Max!",
+     "visage": "crie"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.05
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.3
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "recule",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "fond",
+     "action": "fonce",
+     "a": 0.25
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ich renne los! Und Max rennt mir hinterher!",
+     "visage": "crie"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.4
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "loin",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Die Regel ist einfach: Wer das Lächeln sieht, bekommt es!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "classe",
+   "cadre": "large",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "prof",
+     "place": "centre",
+     "action": "dos"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ich reiße die Tür zum Klassenzimmer auf! Hilfe!",
+     "visage": "crie"
+    }
+   ],
+   "foule": {
+    "nombre": 9,
+    "action": "dos"
+   },
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.1
+    }
+   ]
+  },
+  {
+   "decor": "classe",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "prof",
+     "place": "centre",
+     "action": "dos_puis_fige",
+     "a": 0.3
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Der Lehrer dreht sich um, und die ganze Klasse auch!",
+     "visage": "crie"
+    }
+   ],
+   "foule": {
+    "nombre": 9,
+    "action": "dos_puis_fige",
+    "a": 0.5
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "metro",
+   "cadre": "large",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "fond",
+     "action": "attend",
+     "visage": "calme"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ich springe in die U-Bahn. Endlich in Sicherheit!",
+     "visage": "peur"
+    }
+   ],
+   "mes_mains": true
+  },
+  {
+   "decor": "metro",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "centre",
+     "action": "parle"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Alles gut? Du bist ja ganz blass!",
+     "visage": "doute"
+    }
+   ]
+  },
+  {
+   "decor": "metro",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Das Licht geht aus, und als es wieder angeht, lächelt der ganze Wagen!",
+     "visage": "crie"
+    }
+   ],
+   "foule": {
+    "nombre": 8,
+    "action": "fige"
+   },
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.15
+    },
+    {
+     "quoi": "noir",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "rue_feu",
+   "cadre": "large",
+   "mouvement": "survol",
+   "acteurs": [
+    {
+     "qui": "tom",
+     "place": "centre",
+     "action": "fonce",
+     "a": 0.45
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Draußen brennt die Stadt! Tausende lächeln und rennen los!",
+     "visage": "crie"
+    }
+   ],
+   "foule": {
+    "nombre": 16,
+    "action": "fonce",
+    "a": 0.5
+   },
+   "effets": [
+    {
+     "quoi": "explosion",
+     "a": 0.25
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "gauche",
+   "acteurs": [
+    {
+     "qui": "tom",
+     "place": "loin",
+     "action": "marche",
+     "vers": "fond"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ich halte mir die Augen zu, aber ich höre ihre Schritte!",
+     "visage": "peur"
+    }
+   ],
+   "pluie": true,
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "chambre",
+   "cadre": "large",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "mia",
+     "place": "fond",
+     "action": "dos"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Zu Hause! Tür zu! Meine Schwester sitzt im Dunkeln.",
+     "visage": "peur"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.3
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "chambre",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "mia",
+     "place": "centre",
+     "action": "dos_puis_fige",
+     "a": 0.7
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Mia? Bitte dreh dich nicht um!",
+     "visage": "crie"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "eclair",
+     "a": 0.68
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "chambre",
+   "cadre": "dessous",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "mia",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Zu spät! Und mein Gesicht tut plötzlich weh. Ich glaube, ich lächle!",
+     "visage": "crie"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "son_rire",
+     "a": 0.6
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "rue_feu",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Abonniere jetzt, wenn du überleben willst!",
+     "visage": "crie"
+    }
+   ],
+   "foule": {
+    "nombre": 8,
+    "action": "fige"
+   }
+  },
+  {
+   "decor": "rue_feu",
+   "cadre": "yeux",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "mia",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "A, du lächelst mit ihnen. B, du rennst. Was machst du?",
+     "visage": "peur"
+    }
+   ],
+   "foule": {
+    "nombre": 10,
+    "action": "fige"
+   },
+   "choix": true,
+   "apres": 0.2,
+   "peur": true,
+   "mes_mains": true
+  }
+ ]
+}

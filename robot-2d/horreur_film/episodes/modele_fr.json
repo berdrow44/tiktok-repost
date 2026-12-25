@@ -1,0 +1,263 @@
+{
+ "langue": "fr",
+ "test": true,
+ "titre": "S'il te sourit comme ça, t'es le prochain 😱 #horreur #shorts",
+ "description": "Tu souris ou tu cours ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#1E9C8C",
+ "acteurs": {
+  "lea": {
+   "coiffure": "longs",
+   "cheveux": "#D8702E",
+   "couleur": "#F8BE30"
+  },
+  "max": {
+   "cheveux": "#2E2428",
+   "couleur": "#2A94D0"
+  },
+  "prof": {
+   "cheveux": "#C9C4CC",
+   "habit": "costume",
+   "couleur": "#D8303E"
+  },
+  "tom": {
+   "cheveux": "#7A4A26",
+   "couleur": "#36A85A"
+  },
+  "zoe": {
+   "coiffure": "longs",
+   "cheveux": "#5A3424",
+   "couleur": "#F0609A"
+  }
+ },
+ "choix": {
+  "a": "SOURIRE",
+  "b": "COURIR"
+ },
+ "plans": [
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "peur": true,
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Si quelqu'un te sourit comme ça, t'es le prochain !",
+     "visage": "crie"
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "sur": "max",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "pres_gauche",
+     "action": "montre"
+    },
+    {
+     "qui": "lea",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "max",
+     "texte": "Léa ? Pourquoi tu souris ?",
+     "visage": "doute"
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "peur": true,
+   "mes_mains": true,
+   "acteurs": [
+    {
+     "qui": "lea",
+     "place": "centre",
+     "action": "arrache",
+     "a": 0.5
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "tache",
+     "a": 0.52
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.52
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Elle sourit... elle sourit trop ! Sa mâchoire vient de lâcher !",
+     "visage": "crie"
+    }
+   ]
+  },
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.05
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Et maintenant, c'est Max qui sourit !",
+     "visage": "peur"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "recule",
+   "peur": true,
+   "mes_mains": true,
+   "acteurs": [
+    {
+     "qui": "max",
+     "place": "fond",
+     "action": "fonce",
+     "a": 0.25
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.4
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Je cours ! Chaque personne qui le voit attrape le sourire !",
+     "visage": "crie"
+    }
+   ]
+  },
+  {
+   "decor": "classe",
+   "cadre": "large",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "prof",
+     "place": "centre",
+     "action": "dos_puis_fige",
+     "a": 0.45
+    }
+   ],
+   "foule": {
+    "nombre": 9,
+    "action": "dos_puis_fige",
+    "a": 0.5
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Monsieur, aidez-moi ! Oh non... toute la classe !",
+     "visage": "peur"
+    }
+   ]
+  },
+  {
+   "decor": "rue_feu",
+   "cadre": "large",
+   "mouvement": "survol",
+   "acteurs": [
+    {
+     "qui": "tom",
+     "place": "centre",
+     "action": "fonce",
+     "a": 0.45
+    }
+   ],
+   "foule": {
+    "nombre": 16,
+    "action": "fonce",
+    "a": 0.5
+   },
+   "effets": [
+    {
+     "quoi": "explosion",
+     "a": 0.25
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dehors, toute la ville sourit ! Abonne-toi si tu veux survivre !",
+     "visage": "crie"
+    }
+   ]
+  },
+  {
+   "decor": "rue_feu",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "peur": true,
+   "mes_mains": true,
+   "choix": true,
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "foule": {
+    "nombre": 8,
+    "action": "fige"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "A, tu souris avec eux. B, tu cours. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "apres": 0.2
+  }
+ ],
+ "concept": "le sourire contagieux"
+}
