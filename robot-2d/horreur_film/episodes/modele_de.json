@@ -345,6 +345,59 @@
   },
   {
    "decor": "couloir",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ich ziehe an jeder Tür. Alle sind verschlossen!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.3
+    },
+    {
+     "quoi": "son_porte",
+     "a": 0.7
+    }
+   ],
+   "morceaux": [
+    {
+     "part": 0.5,
+     "mouvement": "cours",
+     "depuis": 2.0,
+     "arrive": true,
+     "tourne": true
+    },
+    {
+     "part": 0.5,
+     "mouvement": "retourne",
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.4
+      }
+     ],
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "poursuit",
+       "ecart": [
+        7.0,
+        4.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
    "cadre": "moyen",
    "mouvement": "avance",
    "acteurs": [
@@ -508,6 +561,26 @@
      "visage": "peur"
     }
    ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wenn ich ihn rette, sterbe ich selbst!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "tom",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "peur": true
   },
   {
    "decor": "couloir",
