@@ -1,0 +1,202 @@
+{
+ "titre": "Der *Sack*",
+ "concept": "sac cousu avec un chien et un chat, Dresde 1548",
+ "sources": [
+  "https://de.wikipedia.org/wiki/Säcken"
+ ],
+ "phrases": [
+  {
+   "id": "01",
+   "emotion": "ernst, bedrohlich",
+   "texte": "Du wirst *lebendig*|in einen *Sack* genäht.|Mit einem *Hund*|und einer *Katze.*",
+   "pause": 0.1
+  },
+  {
+   "id": "02",
+   "emotion": "geheimnisvoll",
+   "texte": "*Dresden,*|*1548.*",
+   "pause": 0.1,
+   "dit": "Dresden, fünfzehnhundertachtundvierzig."
+  },
+  {
+   "id": "03",
+   "emotion": "ernst",
+   "texte": "Du hast|deine *Mutter* getötet.",
+   "pause": 0.1
+  },
+  {
+   "id": "04",
+   "emotion": "angespannt",
+   "texte": "Du *rennst.*|Zu *spät.*",
+   "pause": 0.12
+  },
+  {
+   "id": "05",
+   "emotion": "bedrohlich",
+   "texte": "Für dich|reicht der *Galgen* nicht.",
+   "pause": 0.08
+  },
+  {
+   "id": "06",
+   "emotion": "bedrohlich",
+   "texte": "Für dich|holen sie den *Sack.*",
+   "pause": 0.14
+  },
+  {
+   "id": "07",
+   "emotion": "ernst",
+   "texte": "Zuerst stopfen sie|*dich* hinein.",
+   "pause": 0.1
+  },
+  {
+   "id": "08",
+   "emotion": "angespannt",
+   "texte": "Dann den *Hund.*|Er *knurrt.*",
+   "pause": 0.12
+  },
+  {
+   "id": "09",
+   "emotion": "trocken, ernst",
+   "texte": "Dann die *Katze.*|Sie hasst euch *beide.*",
+   "pause": 0.14
+  },
+  {
+   "id": "10",
+   "emotion": "ernst",
+   "texte": "Eigentlich gehört|noch eine *Schlange* dazu.",
+   "pause": 0.1
+  },
+  {
+   "id": "11",
+   "emotion": "trocken, spöttisch",
+   "texte": "Keine da?|Dann *malt* man|eben eine auf *Papier.*",
+   "pause": 0.16
+  },
+  {
+   "id": "12",
+   "emotion": "bedrohlich",
+   "texte": "Jetzt wird *zugenäht.*|Stich für *Stich.*",
+   "pause": 0.1
+  },
+  {
+   "id": "13",
+   "emotion": "leise, ängstlich",
+   "texte": "Es wird *dunkel.*",
+   "pause": 0.16
+  },
+  {
+   "id": "14",
+   "emotion": "ernst",
+   "texte": "Dann streichen sie|*Pech* auf das Leder.",
+   "pause": 0.1
+  },
+  {
+   "id": "15",
+   "emotion": "bedrohlich",
+   "texte": "Kein *Wasser*|kommt hinein.|Aber auch|keine *Luft.*",
+   "pause": 0.12
+  },
+  {
+   "id": "15b",
+   "emotion": "angespannt",
+   "texte": "Deine Lunge|sucht nach *Luft.*|Sie findet *keine.*",
+   "pause": 0.14
+  },
+  {
+   "id": "16",
+   "emotion": "bedrohlich, leise",
+   "texte": "Denn du sollst|nicht *ertrinken.*|Du sollst *ersticken.*",
+   "pause": 0.14
+  },
+  {
+   "id": "17",
+   "emotion": "ernst",
+   "texte": "Folge mir.|Die nächste Strafe|ist noch *schlimmer.*",
+   "pause": 0.12
+  },
+  {
+   "id": "18",
+   "emotion": "angespannt",
+   "texte": "Der Hund *beißt.*|Die Katze *kratzt.*",
+   "pause": 0.1
+  },
+  {
+   "id": "19",
+   "emotion": "verzweifelt",
+   "texte": "Deine *Lunge* brennt.|Dein *Herz* rast.",
+   "pause": 0.12
+  },
+  {
+   "id": "20",
+   "emotion": "ernst",
+   "texte": "Sie tragen dich|auf die *Brücke.*",
+   "pause": 0.1
+  },
+  {
+   "id": "21",
+   "emotion": "geheimnisvoll",
+   "texte": "Unter dir:|die *Elbe.*",
+   "pause": 0.14
+  },
+  {
+   "id": "22",
+   "emotion": "bedrohlich",
+   "texte": "*Drei.*|*Zwei.*|*Eins.*",
+   "pause": 0.16
+  },
+  {
+   "id": "23",
+   "emotion": "schockiert",
+   "texte": "Du *fällst.*",
+   "pause": 0.35
+  },
+  {
+   "id": "24",
+   "emotion": "trocken, ernst",
+   "texte": "Doch der Sack|ist zu *klein.*",
+   "pause": 0.1
+  },
+  {
+   "id": "25",
+   "emotion": "schockiert",
+   "texte": "Beim Aufprall|*reißt* er auf.",
+   "pause": 0.14
+  },
+  {
+   "id": "26",
+   "emotion": "panisch",
+   "texte": "Überall *Wasser.*",
+   "pause": 0.14
+  },
+  {
+   "id": "27",
+   "emotion": "erleichtert",
+   "texte": "Der *Hund*|schwimmt ans *Ufer.*",
+   "pause": 0.12
+  },
+  {
+   "id": "28",
+   "emotion": "trocken",
+   "texte": "Die *Katze* auch.",
+   "pause": 0.25
+  },
+  {
+   "id": "29",
+   "emotion": "traurig, leise",
+   "texte": "Nur *du* nicht.|Du bist *gefesselt.*",
+   "pause": 0.45
+  },
+  {
+   "id": "29b",
+   "emotion": "traurig, leise",
+   "texte": "Das Wasser füllt|deine *Lunge.*|Dein *Herz*|wird *langsam.*",
+   "pause": 0.4
+  },
+  {
+   "id": "30",
+   "emotion": "geheimnisvoll",
+   "texte": "Wen hättest *du*|gerettet?|*Hund* oder *Katze?*|Schreib es|in die *Kommentare.*",
+   "pause": 0.45
+  }
+ ]
+}
