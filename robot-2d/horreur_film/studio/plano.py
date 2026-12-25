@@ -1,5 +1,5 @@
 # plano.py : lit l'episode (EP = dossier de travail) et en deduit les plans, la camera et les reperes de temps. Ne pas modifier par episode.
-import json, os
+import json, math, os
 EP = os.environ['EP']; D = json.load(open(EP + '/episode.json', encoding='utf-8')); T = json.load(open(EP + '/temps.json', encoding='utf-8'))
 FPS = 24; NQ = T['NQ']; BOCA = T['bouche'] + [0.] * 40; LANGUE = D['langue']
 SOL = (-.45, .55, -.70)
@@ -19,12 +19,23 @@ for _p in D['plans']:
     for _a in _p.get('acteurs', []):
         x, y = place(_a); _a['place'] = [borne(_p['decor'], x), y]
 def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and i + 1 >= (1 if v is True else v)
+LONG = dict(couloir=(-2.4, 10.), metro=(-2., 7.), hopital=(-2., 7.), rue=(-2., 14.), rue_feu=(-2., 10.), rue_jour=(-2., 14.), foret=(-2., 12.))      # jusqu'ou l'on peut courir
+def course(p, a, b):
+    """en premiere personne : une cle par image, les pas secouent la tete. cours = on file tout droit ; retourne = on regarde derriere en courant"""
+    lo, hi = LONG.get(p['decor'], (-1.5, 2.6)); n = b - a; m = p['mouvement']; K = []; y0 = p.get('depuis', lo if m == 'cours' else hi - 1.); v = p.get('vitesse', 5.2 if m == 'cours' else 3.0) / 24
+    for q in range(a - 2, b + 3):
+        t = q - a; u = max(0, min(n, t)); ph = math.pi * q / 6.; y = min(hi, y0 + v * u) if m == 'cours' else max(lo, y0 - v * u); x = .06 * math.sin(ph); z = 1.60 + .075 * abs(math.sin(ph)); lac = 0.
+        if p.get('tourne'): e = max(0., (t - (n - 5)) / 5.); lac += 62 * e * e                  # la tete part vers l'arriere a la fin du plan
+        if p.get('arrive', m == 'retourne'): e = max(0., 1 - t / 7.); lac -= 62 * e * e * e              # et finit son demi-tour au debut du suivant
+        w = math.radians(lac + 2.2 * math.sin(ph + .6)); K.append((q, (x, y, z), (x + 4 * math.sin(w), y + 4 * math.cos(w), z - .22 + .05 * math.sin(2 * ph)), 1130, 'lin', 2.4 * math.sin(ph)))
+    return K, [(a, 3.6 if m == 'cours' else 2.8), (b, 3.6 if m == 'cours' else 2.3)]
 def camera(p, a, b, i):
     """le cadre voulu -> deux cles de camera qui glissent doucement"""
+    if p.get('mouvement') in ('cours', 'retourne'): return course(p, a, b)
     c = p.get('cadre', 'moyen'); A = p.get('acteurs', []); voix = next((r['qui'] for r in p.get('repliques', []) if r.get('qui', 'narrateur') != 'narrateur'), None); sur = p.get('sur') or voix          # on cadre toujours celui qui parle
     cible = next((x for x in A if x['qui'] == sur), A[0] if A else None); X, Y = place(cible) if cible else (0., 4.); m = p.get('mouvement', 'avance'); s = (-1) ** i
     if c == 'moyen' and not sur and len(A) > 1: X = sum(place(x)[0] for x in A[:3]) / len(A[:3])
-    d, zc, za, f = dict(large=(4.6, 1.70, 1.22, 1330), moyen=(3.5, 1.55, 1.32, 1800), gros=(2.4, 1.55, 1.46, 1750), dessous=(2.9, .55, 1.50, 1350), dessus=(3.6, 2.9, 1.10, 1420), yeux=(3.0, 1.62, 1.28, 1420))[c]
+    d, zc, za, f = dict(large=(4.6, 1.70, 1.22, 1330), moyen=(3.5, 1.55, 1.32, 1800), gros=(2.4, 1.55, 1.46, 1750), dessous=(2.9, .55, 1.50, 1350), dessus=(3.6, 2.9, 1.10, 1420), yeux=(3.0, 1.62, 1.28, 1420), visage=(1.75, 1.50, 1.52, 1750))[c]
     dedans = p['decor'] in DEDANS; dx = .30 * s if c not in ('gros', 'yeux') else .14 * s; y0 = Y - d
     if dedans: zc = min(zc, 2.55); dx = max(-.5, min(.5, dx))
     C0, C1, f1 = [X + dx, y0, zc], [X + dx * .4, y0 + .40, zc], f * 1.07
@@ -37,6 +48,7 @@ def camera(p, a, b, i):
     if p['decor'] in ETROIT:
         for C in (C0, C1): C[0] = borne(p['decor'], C[0] * .75)
     g = p.get('penche', 2.2 if p.get('peur') else 1.) * s; cam = [(a, tuple(C0), (X, Y, za if m != 'survol' else za + .3), f, 'pico', -g * .4), (b, tuple(C1), (X, Y, za), f1, 'pico', g)]
+    if m == 'sursaut': k = cam[0]; r = (k[1][0], k[1][1] - .85, k[1][2] + .06); cam = [(a, k[1], k[2], f, 'pico', 0), (a + 3, k[1], k[2], f, 'pico', g), (a + 9, r, k[2], f, 'pico', -g * 1.6), (b, (r[0], r[1] - .12, r[2]), k[2], f, 'pico', g * .5)] if b - a > 12 else cam
     if p.get('camera'): n = len(p['camera']); cam = [(a + (b - a) * (k['a'] if 'a' in k else j / max(1, n - 1)), tuple(k['de']), tuple(k['vers']), k.get('zoom', 1200), 'pico', k.get('penche', 0)) for j, k in enumerate(p['camera'])]
     n = lambda C: max(1.2, Y - C[1])
     if p.get('camera'): h = lambda k: max(1.2, sum((u - v) ** 2 for u, v in zip(k[1], k[2])) ** .5); return cam, [(a, h(cam[0])), (b, h(cam[-1]))]
@@ -47,6 +59,13 @@ for i, p in enumerate(D['plans']):
     a, b = T['plans'][i]; cam, fo = camera(p, a, b - 1, i); tr = []
     for e in p.get('effets', []):
         if e['quoi'] in ('secousse', 'explosion', 'cri', 'tache'): tr.append((quand(e, i), dict(secousse=.05, explosion=.10, cri=.035, tache=.06)[e['quoi']] * e.get('force', 1.), 8))
-    CLIPES['C%d' % (i + 1)] = dict(q=(a, b - 1), mac=6., chao=None, ab=4. if p['decor'] in DEDANS else 5., fo=fo, cam=cam, treme=tr, tons=ton(p), monde=p['decor'])
+    CLIPES['C%d' % (i + 1)] = dict(q=(a, b - 1), mac=1. if p.get('mouvement') in ('cours', 'retourne') else 2.2 if p.get('mouvement') == 'sursaut' else 6., chao=None, ab=4. if p['decor'] in DEDANS else 5., fo=fo, cam=cam, treme=tr, tons=ton(p), monde=p['decor'])
 TONS = TON['nuit']; EMENDAS = [('A', 'Z', 99999, (1, 0), 'tronco')]
-ARR = min([quand(dict(a=x.get('a', .4)), i) for i, p in enumerate(D['plans']) for x in p.get('acteurs', []) if x.get('action') == 'arrache'] or [99999])      # la machoire
+ARR = min([quand(x, i) for i, p in enumerate(D['plans']) for x in p.get('acteurs', []) if x.get('action') == 'arrache' and 'a' in x] or [quand(dict(a=.4), i) for i, p in enumerate(D['plans']) for x in p.get('acteurs', []) if x.get('action') == 'arrache'] or [99999])
+def tire(q):
+    """de combien la machoire est tiree (0 a 1) : trois coups, de plus en plus forts, puis elle lache"""
+    t = q - ARR
+    if t < -34 or t >= 0: return 0.
+    for a, b, h, r in ((-34, -25, .22, .10), (-25, -13, .50, .28), (-13, 0, 1., 1.)):
+        if t < b: e = (t - a) / (b - a); bas = dict([(-34, 0.), (-25, .10), (-13, .28)])[a]; return bas + (h - bas) * min(1., e / .55) ** .6 if r == 1. or e < .55 else h + (r - h) * (e - .55) / .45
+    return 0.      # la machoire

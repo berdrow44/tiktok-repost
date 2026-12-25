@@ -2,7 +2,13 @@
 import difflib, json, os, re, subprocess, sys, unicodedata, urllib.request, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 ICI = os.path.dirname(os.path.abspath(__file__)); EP, W = sys.argv[1], os.path.abspath(sys.argv[2]); os.makedirs(W + '/voix', exist_ok=True); SR = 48000; F = 24
-D = json.load(open(f'{ICI}/episodes/{EP}.json', encoding='utf-8')); LG = D['langue']; json.dump(D, open(W + '/episode.json', 'w', encoding='utf-8'), ensure_ascii=False)
+D = json.load(open(f'{ICI}/episodes/{EP}.json', encoding='utf-8')); LG = D['langue']; _E = []
+for _p in D['plans']:                                                                           # "morceaux" : plusieurs cadres pendant la meme phrase
+    m = _p.pop('morceaux', None)
+    if not m: _E.append(_p); continue
+    s = sum(x.get('part', 1.) for x in m)
+    for j, x in enumerate(m): _E.append({**{k: v for k, v in _p.items() if j == 0 or k not in ('repliques', 'avant', 'apres', 'duree', 'choix')}, **x, 'part': x.get('part', 1.) / s, 'suite': j})
+D['plans'] = _E; json.dump(D, open(W + '/episode.json', 'w', encoding='utf-8'), ensure_ascii=False)
 for a, b in (('.py', 'extra.py'), ('_decor.py', 'extra_decor.py')):
     if os.path.exists(f'{ICI}/episodes/{EP}{a}'): open(f'{W}/{b}', 'w', encoding='utf-8').write(open(f'{ICI}/episodes/{EP}{a}', encoding='utf-8').read())
 VOIX = dict(fr='1be6987ed92549dba884ac01aec8c2b8', de='8aff879ba6b74cc0b484b61500d99cc7')[LG]      # LE NARRATEUR (moi). Regle du createur : ne jamais echanger les langues
@@ -53,6 +59,7 @@ def ecoute(x):
     y = np.interp(np.arange(0, len(x), 3), np.arange(len(x)), x).astype(np.float32); s, _ = MO.transcribe(np.pad(y, 3200), language=LG, word_timestamps=True, beam_size=1); return [(w.word.strip(), max(0, w.start - .2), max(0, w.end - .2)) for g in s for w in g.words]
 V = []; R = []; PLA = []; MOTS = []; t = .04; DOUTE = []
 for i, p in enumerate(D['plans']):
+    if p.get('suite'): PLA.append(None); continue
     q0 = t if i else 0.; suivi = p.get('repliques', []); t += p.get('avant', 0.)
     for r in suivi:
         if R and R[-1]['qui'] != r.get('qui', 'narrateur'): t += .14                             # on change de personne : une petite respiration
@@ -67,7 +74,13 @@ for i, p in enumerate(D['plans']):
         else: c = np.cumsum([0] + [len(m) + 1.5 for m in M]); c = c / c[-1] * d; Z = [(m, t + c[j], t + c[j + 1]) for j, m in enumerate(M)]
         MOTS += [dict(m=m, a=round(a, 3), b=round(e, 3), r=len(R)) for m, a, e in Z]; R.append(dict(qui=r.get('qui', 'narrateur'), plan=i, visage=r.get('visage', 'neutre'), q=[round(t * F), round((t + d) * F)], s=[t, t + d], texte=nu(r['texte']))); V.append((t, x)); print(i + 1, r.get('qui', 'narrateur'), round(t, 2), round(d, 2), 'prise', b[2], round(b[0], 2)); t += d + BLANC
     t = max(t + p.get('apres', 0.), q0 + p.get('duree', 0.)); PLA.append([q0, t])
-FIN = t + .25; PLA[-1][1] = FIN; NQ = int(round(FIN * F)); v = np.zeros(int(NQ / F * SR) + SR)
+FIN = t + .25; PLA[max(i for i, x in enumerate(PLA) if x)][1] = FIN
+for i, p in enumerate(D['plans']):
+    if 'part' not in p or p['suite']: continue
+    (a, b), j = PLA[i], i
+    while j + 1 < len(PLA) and PLA[j + 1] is None: j += 1
+    for k in range(i, j + 1): d = (b - a) * D['plans'][k]['part']; c = PLA[k - 1][1] if k > i else a; PLA[k] = [c, c + d]
+NQ = int(round(FIN * F)); v = np.zeros(int(NQ / F * SR) + SR)
 for a, x in V: i = int(a * SR); v[i:i + len(x)] += x
 v = v[:int(NQ / F * SR)]; e = np.array([np.sqrt((v[int(q / F * SR):int((q + 1) / F * SR)] ** 2).mean()) for q in range(NQ)]); e = np.clip(e / np.percentile(e[e > .01], 85), 0, 1); Q = [round(a * F) for a, _ in PLA] + [NQ]
 T = dict(NQ=NQ, plans=[[Q[i], Q[i + 1]] for i in range(len(PLA))], repliques=R, mots=MOTS, bouche=[round(float(x), 3) for x in e])

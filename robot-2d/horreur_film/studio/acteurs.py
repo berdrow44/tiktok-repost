@@ -3,7 +3,7 @@ from ajuda import *
 from ator25 import Ator2 as Ator, parede
 from ator import mola, sprite, CTX, proj, pinta
 import bonecos as B, elenco, random
-from plano import ARR
+from plano import ARR, tire
 PATRON = []
 VIO, VIO2, NUIT = '#A63CF0', '#D48CFF', '#34104E'       # sang violet : base, reflet, contour
 JAUNE = ('#FFE07A', '#F8BE30', '#D8921C', '#8A560E')
@@ -19,8 +19,9 @@ EL['eq3'] = D(EL['eq3'], patron=1)
 FIGE = dict(o='anel', b='enorme', s=(-.075, -14), pu=.013)          # le regard vide et le sourire beaucoup trop large
 # ---------------------------------------------------------------- bouche geante
 _boca = B.boca
-PARLE = [0.]
+PARLE = [0.]; SANS = [0]
 def boca(c, t, x, y, k=1., fala=0., lw=1.):
+    if SANS[0]: return
     if t != 'enorme': return _boca(c, t, x, y, k, fala, lw)
     fala = max(fala, PARLE[0]); T = '#2E2028'; w, a = .345, .035 + .15 * fala; c.save(); c.translate(x, y - .012); c.scale(k, k); p = skia.Path(); p.moveTo(-w, -.105); p.cubicTo(-w * .62, .02 - a * .2, w * .62, .02 - a * .2, w, -.105); p.cubicTo(w * .80, .115 + a, -w * .80, .115 + a, -w, -.105); p.close(); c.drawPath(p, F('#3A1024')); c.save(); c.clipPath(p, doAntiAlias=True)
     for s, dy in ((-1, 0), (1, a * 1.1)):               # deux rangees de dents
@@ -32,12 +33,33 @@ def casque(c, p):
     c.drawPath(cur([(-.495, .02), (-.50, -.24), (-.33, -.49), (0, -.585), (.33, -.49), (.50, -.24), (.495, .02)]), S(.105)); c.drawPath(cur([(-.495, .02), (-.50, -.24), (-.33, -.49), (0, -.585), (.33, -.49), (.50, -.24), (.495, .02)]), S(.060, '#3A3A52')); c.drawPath(cur([(-.40, -.40), (-.22, -.545), (0, -.590)]), S(.014, '#B8B8D8', .8))
     for s in (-1, 1): g = ret(s * .515 - .085, -.135, s * .515 + .085, .185, .075); c.drawPath(g, F('#FF4A5A', 1, gl((s * .515 - .08, -.1), (s * .515 + .08, .15), ['#FF8A8A', '#F03A4C', '#9A1A34']))); c.drawPath(g, S(.040)); c.drawPath(ret(s * .515 - .035, -.07, s * .515 + .035, .12, .03), S(.016, '#7A1028'))
 DENT = [(-.52, .02), (-.43, .10), (-.36, .075), (-.29, .135), (-.21, .105), (-.13, .150), (-.05, .115), (.03, .155), (.11, .110), (.19, .145), (.27, .095), (.35, .125), (.43, .070), (.52, .02)]   # ligne de dechirure
+def jets(c, t, n, f):
+    """le violet qui gicle en arc : gouttes etirees dans leur direction"""
+    if not 0 <= t < 34: return
+    R = random.Random(11 + n)
+    for i in range(n):
+        d = R.randint(0, 9); u = (t - d) / 24.; s = R.choice((-1, 1)); a = -math.pi / 2 + s * R.uniform(.65, 1.45); v = R.uniform(1.0, 3.0) * f; r = R.uniform(.018, .060); x0 = s * R.uniform(.12, .34)
+        if not 0 <= u < .95: continue
+        x = x0 + v * math.cos(a) * u; y = .10 + v * math.sin(a) * u + 3.4 * u * u; vx, vy = v * math.cos(a), v * math.sin(a) + 6.8 * u; w = math.hypot(vx, vy) + 1e-6; l = min(.16, .035 * w); r *= 1 - .5 * u; c.drawLine(x, y, x - vx / w * l, y - vy / w * l, S(r * 2 + .026, NUIT)); c.drawLine(x, y, x - vx / w * l, y - vy / w * l, S(r * 2, VIO)); c.drawPath(el(x - r * .3, y - r * .3, r * .3, r * .3), F(VIO2))
 _cab = B.cabeca
 def cabeca(c, ch, p):
     q = p.q or 0; PARLE[0] = next(((.9, .3, .7, .1, .8, .45)[(q - a) // 3 % 6] for a, b in PATRON if a <= q < b), 0.) if ch.patron else 0.; coupe = ch.arrache and q >= ARR; t = q - ARR
     if ch.casque:
         c.save(); c.rotate(p.ang or 0); h = cur([(-.50, -.18), (-.40, -.46), (0, -.56), (.40, -.46), (.50, -.18), (.57, .20), (.60, .44), (.44, .50), (.30, .40), (0, .34), (-.30, .40), (-.44, .50), (-.60, .44), (-.57, .20)], True); c.drawPath(h, F('#7A3A22', 1, gl((-.5, -.4), (.5, .5), ['#A8583A', '#7A3A22', '#3E1A14']))); c.drawPath(h, S(E)); [c.drawPath(cur([(s * .53, .16), (s * .545, .30), (s * .50, .43)]), S(.016, '#3E1A14')) for s in (-1, 1)]; c.restore()
-    if coupe:
+    e = tire(q) if ch.arrache else 0.
+    if e > .01:                                                             # avant de lacher : ca s'etire, ca craque, ca coule
+        d = .40 * e; c.save(); c.rotate(p.ang or 0); tr = .010 * math.sin(q * 2.9) * (1 + e); g = cur([(-.40, .02), (-.36, .22 + d * .7), (-.22, .36 + d), (.22, .36 + d), (.36, .22 + d * .7), (.40, .02)], True); c.drawPath(g, F('#4A1470', 1, gr((0, .15 + d * .5), .42, ['#1C0630', '#4A1470', '#7E2CC0'], [0, .6, 1]))); c.drawPath(g, S(.036, NUIT)); L = [(0, .10), (.02, .20 + d * .5), (.04 + tr, .26 + d * .95)]; c.drawPath(cur(L), S(.20, NUIT)); c.drawPath(cur(L), S(.15, '#E05A9A')); c.drawPath(cur(L), S(.018, '#A82E6C', .8))
+        SANS[0] = 1; haut = [(-.9, -1.4), (-.9, .02)] + DENT + [(.9, .02), (.9, -1.4)]; bas_ = [(-.9, 1.6), (-.9, .02)] + DENT + [(.9, .02), (.9, 1.6)]
+        c.save(); c.translate(tr, d); c.clipPath(pol(bas_), doAntiAlias=True); c.save(); c.rotate(-(p.ang or 0)); _cab(c, ch, p); c.restore(); c.restore()
+        c.save(); c.clipPath(pol(haut), doAntiAlias=True); c.rotate(-(p.ang or 0)); _cab(c, ch, p); c.restore(); SANS[0] = 0
+        for i, (x, y) in enumerate(DENT[1:-1]):                             # les fils qui relient encore les deux bords
+            if i % 2 and e > .9: continue
+            w = .050 * (1 - .62 * e); xm = x * (1 - .10 * e) + .02 * math.sin(q * .8 + i); c.drawPath(cur([(x, y - .01), (xm, y + d * .5), (x + tr, y + d + .01)]), S(w + .028, NUIT)); c.drawPath(cur([(x, y - .01), (xm, y + d * .5), (x + tr, y + d + .01)]), S(w, VIO))
+        for dy in (0, d): z = pol([(x + (tr if dy else 0), y + dy) for x, y in DENT[1:-1]], False); c.drawPath(z, S(.062, NUIT)); c.drawPath(z, S(.034, VIO))
+        for i in range(-3, 4): u = i * .082; k = ret(u - .036, .07, u + .036, .175, .014); c.drawPath(k, F('#FFFDF4')); c.drawPath(k, S(.016)); k = ret(u - .034 + tr, .045 + d, u + .034 + tr, .135 + d, .014); c.drawPath(k, F('#FFFDF4')); c.drawPath(k, S(.016))
+        for s in (-1, 1): c.drawPath(cur([(s * .44, .03), (s * .47, -.06), (s * .43, -.13 - .08 * e), (s * .46, -.20 - .10 * e)]), S(.026, NUIT)); c.drawPath(cur([(s * .44, .03), (s * .47, -.06), (s * .43, -.13 - .08 * e)]), S(.012, VIO)); c.drawLine(s * .40, .10, s * .40, .16 + .30 * e, S(.060, NUIT)); c.drawLine(s * .40, .08, s * .40, .16 + .30 * e, S(.034, VIO))
+        jets(c, q - ARR + 13, 9, .55); c.restore()
+    elif coupe:
         c.save(); c.rotate(p.ang or 0); g = cur([(-.36, .06), (-.27, .28), (-.12, .40), (.12, .40), (.27, .28), (.36, .06)], True); c.drawPath(g, F('#4A1470', 1, gr((0, .18), .34, ['#1C0630', '#5A1A88', '#7E2CC0'], [0, .55, 1]))); c.drawPath(g, S(.036, NUIT))
         b = .13 * math.sin(t * .42) * math.exp(-t * .02); L = [(0, .16), (.02 + b * .3, .34), (.05 + b * .8, .52), (.03 + b * 1.4, .68)]; c.drawPath(cur(L), S(.175, NUIT)); c.drawPath(cur(L), S(.125, '#E05A9A')); c.drawPath(cur(L), S(.018, '#A82E6C', .8))
         for i, x in enumerate((-.30, -.17, .16, .29)): l = (.10 + .05 * (i % 3)) * min(1, t / 9) + .05 * ((t * .05 + i * .3) % 1); c.drawLine(x, .24, x, .28 + l, S(.062, NUIT)); c.drawLine(x, .22, x, .28 + l, S(.034, VIO))
@@ -46,7 +68,7 @@ def cabeca(c, ch, p):
         for i in range(-3, 4): u = i * .082; g = ret(u - .036, .07, u + .036, .185 - .02 * abs(i) * .5, .014); c.drawPath(g, F('#FFFDF4')); c.drawPath(g, S(.016))
         d = pol(DENT[1:-1], False); c.drawPath(d, S(.072, NUIT)); c.drawPath(d, S(.040, VIO)); [c.drawPath(el(x, y, .016, .010), F(VIO2)) for x, y in DENT[2:-2:3]]
         for x, y, r in ((-.30, -.06, .040), (-.38, -.14, .022), (.26, .0, .034), (.36, -.08, .026), (.05, .03, .022), (-.12, -.20, .018)): c.drawPath(el(x, y, r, r * 1.1), F(VIO))
-        c.restore()
+        jets(c, t, 34, 1.); c.restore()
     else: _cab(c, ch, p)
     if ch.casque: c.save(); c.rotate(p.ang or 0); (None if coupe else [c.drawPath(el(s * .31 + (p.vira or 0), .165, .060, .034), F('#FF8AA0', .55)) for s in (-1, 1)]); casque(c, p); c.restore()
 B.cabeca = cabeca

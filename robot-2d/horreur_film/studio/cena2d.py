@@ -37,7 +37,7 @@ def joue(i, a, k):
         while q < q1: K[q] = dict(cab=R.uniform(4, 9) * (-1) ** j, inc=R.uniform(-3, 3), E=(-R.uniform(.44, .62), R.uniform(.05, .85)), D=(R.uniform(.44, .62), R.uniform(-.05, .85)), ramp=5); q += R.randint(11, 17); j += 1
     if ac == 'montre': K[t] = dict(D=(.72, -.05) if s > 0 else (.44, .85), E=(-.72, -.05) if s < 0 else (-.44, .85), cab=s * 9, fr=5, ramp=4); [K.pop(q) for q in [q for q in K if t < q < t + 26]]
     if ac == 'peur':
-        for q in range(q0, q1, 9): K[q] = dict(E=(-.36, -.20, .16), D=(.36, -.20, .16), cab=R.uniform(-9, 9), inc=R.uniform(-4, 4), fr=6, ramp=4)
+        for q in range(q0, q1, 9): K[q] = dict(E=(.36, .40, .16), D=(.36, .40, .16), cab=R.uniform(-9, 9), inc=R.uniform(-4, 4), fr=6, ramp=4)
         op['treme'] = 1.1; C_ = [(0, VIS[a.get('visage', 'peur')])]
     if ac in ('fige', 'attend'):
         for j, q in enumerate(range(q0 + 4, q1, 24)): K[q] = dict(cab=(-1) ** (j + k) * (12 if ac == 'fige' else 4), ramp=9)
@@ -48,13 +48,18 @@ def joue(i, a, k):
     if ac in ('fonce', 'fuit'):
         d = 1 if ac == 'fonce' else -1; y2 = plano.CLIPES['C%d' % (i + 1)]['cam'][-1][1][1] + 1.15 if d > 0 else y + 9; W = [(q0 - 30, (x, y, 0)), (t, (x, y, 0)), (q1 + 2, (x * (.35 if d > 0 else 1.6), y2, 0))]; K[q0 - 30]['r'] = 0
         if d < 0: K[t] = dict(r=180, ramp=4)
-        for j, q in enumerate(range(t + 1, q1, 5)): K[q] = dict(E=(-.62, -.55 + .4 * (j % 2), .3), D=(.62, -.15 - .4 * (j % 2), .3), inc=0, fr=9, cab=(-1) ** j * 8, ramp=3)
+        for j, q in enumerate(range(t + 1, q1, 5)): K[q] = dict(E=(.42, .62, -.05 + .30 * (j % 2)), D=(.42, .62, .25 - .30 * (j % 2)), inc=0, fr=9, cab=(-1) ** j * 8, ramp=3)
         op['anda'] = True
     if ac == 'marche': x2, y2 = place(dict(place=a.get('vers', 'centre'))); W = [(q0 - 30, (x, y, 0)), (q0, (x, y, 0)), (q1, (x2, y2, 0))]; op['anda'] = True; K[q0 - 30]['r'] = 90 if x2 > x + .2 else -90 if x2 < x - .2 else 0 if y2 < y else 180
     if ac == 'surgit': W = [(q0 - 30, (x, y, -2.2)), (t, (x, y, -2.2)), (t + 5, (x, y, 0)), (q1 + 9, (x, y, 0))]; K[t + 2] = dict(E=(-.70, -.55), D=(.70, -.55), cab=(-1) ** k * 14, r=0, ramp=3)
     if ac == 'tombe': W = [(q0 - 30, (x, y, 0)), (t, (x, y, 0)), (t + 14, (x + .2, y, -2.0)), (q1 + 30, (x + .2, y, -2.0))]; K[t] = dict(cab=20, inc=14, E=(-.6, -.2), D=(.6, -.1), ramp=5)
     if ac == 'arrache':
-        K = {q: v for q, v in K.items() if q < t - 14}; K[t - 14] = dict(E=(.37, .42, .17), D=(.37, .42, .17), cab=5, r=0, ramp=7); K[t] = dict(D=(.86, -.42), E=(-.80, .05), cab=-10, inc=-6, fr=-6, ramp=2); K[t + 12] = dict(cab=9, inc=5, D=(.80, -.30), ramp=9); C_ = [(0, visage), (t - 20, M.FIGE), (t, dict(o='anel', b='o', s=(-.06, -20), pu=.016))]; op.update(frente=morceau, extra=dict(zE=2, zD=2))
+        t = plano.ARR; K = {q: v for q, v in K.items() if q < t - 44}; K[t - 44] = dict(E=(.30, .60, .18), D=(.30, .60, .18), cab=0, inc=0, r=0, ramp=8)
+        for u, y_, cb in ((-34, .14, 6), (-27, .17, -3), (-24, .08, -7), (-16, .13, 4), (-12, .07, -10)): K[t + u] = dict(E=(.30, .60, y_), D=(.30, .60, y_), cab=cb, fr=-3 if u in (-24, -12) else 3, ramp=4)
+        K[t] = dict(D=(.86, -.42), E=(-.80, .05), cab=-10, inc=-6, fr=-6, ramp=2); K[t + 12] = dict(cab=9, inc=5, D=(.80, -.30), ramp=9); C_ = [(0, visage), (t - 46, M.FIGE), (t, dict(o='anel', b='o', s=(-.06, -20), pu=.016))]; op.update(frente=morceau, extra=dict(zE=2, zD=2))
+    if ac == 'poursuit':                                                    # il court derriere moi et gagne du terrain
+        cy = lambda q: float(np.interp(q, [k_[0] for k_ in plano.CLIPES['C%d' % (i + 1)]['cam']], [k_[1][1] for k_ in plano.CLIPES['C%d' % (i + 1)]['cam']])); d0, d1 = a.get('ecart', (4.2, 1.35)); W = [(q, (.16 * math.sin(q * .26), cy(q) + d0 + (d1 - d0) * max(0., min(1., (q - q0) / n)), 0)) for q in range(q0 - 6, q1 + 7, 2)]; K = {q0 - 30: dict(rep, r=0, cab=0, inc=0, fr=9)}; op['anda'] = True
+        for j, q in enumerate(range(q0 - 4, q1 + 4, 5)): K[q] = dict(E=(.40, .62, -.15 + .40 * (j % 2)), D=(.40, .62, .25 - .40 * (j % 2)), inc=(-1) ** j * 4, fr=10, cab=(-1) ** j * 11, ramp=3)
     for g in a.get('gestes', []): q = q0 + int(g['a'] * n); K[q] = {k_: (tuple(v) if isinstance(v, list) else v) for k_, v in g.items() if k_ != 'a'}
     for v, qa, qb in [(l['visage'], *l['q']) for l in TPS['repliques'] if l['plan'] == i and l['qui'] == a['qui']]:        # il parle : la bouche suit la voix
         cri = v in ('crie', 'choque', 'peur', 'colere'); C_ = [c for c in C_ if not qa - 1 <= c[0] <= qb] + [(qa - 1, 'grita' if cri else dict(c='fala', o='meio' if v == 'triste' else 'lido')), (qb + 1, VIS.get(v, 'neutro') if cri else C_[-1][1])]; K[qa] = dict(K.get(qa, {}), D=(.60, .0), E=(-.56, .2), cab=s * 8, ramp=4)
@@ -71,7 +76,19 @@ def _plan(i):
         for k, (x, y) in enumerate(z[:min(30, f.get('nombre', 12))]): e = dict(qui=G[k % len(G)], place=[plano.borne(P['decor'], x + R.uniform(-.25, .25)), y + pro + R.uniform(-.4, .4)], action=f.get('action', 'fige'), a=min(.98, f.get('a', .4) + R.uniform(0, .10)), visage=f.get('visage', 'fige' if f.get('action', 'fige') in ('fige', 'fonce', 'dos_puis_fige') else 'neutre')); W, K, C_, op = joue(i, e, k); op.setdefault('anda', False); L.append(Ator('x_' + e['qui'], W, K, C_, q0 - 2, q1 + 2, U=.60 * EL['x_' + e['qui']].taille * R.uniform(.94, 1.05), sem=k * 5 + 2, fala=(0, 0), sombra=.35, pisca=False, apaga=.12, **op))
     return L
 # ---------------------------------------------------------------- mes mains (premiere personne)
-def mains(Q, q, peur):
+def bras(Q, q, m):
+    """mes bras quand je cours : un devant, l'autre derriere"""
+    u = 1560.; ph = math.pi * q / 6.
+    def fn(c):
+        c.save(); c.scale(u, u)
+        for s in ((-1, 1) if m == 'cours' else (1,)):
+            e = math.sin(ph) * s; x = 540 + s * (300 - 110 * e); y = 1640 - 330 * e + 40 * math.cos(ph * 2)
+            if m == 'retourne': x, y = 850 + 40 * e, 1560 - 120 * e               # la main tendue vers elle, pour la tenir loin
+            ax, ay = 540 + s * 520, 2250.; B.membro(c, (ax / u, ay / u), (x / u, y / u), w=.066, mao=.064, joelho=(((x + ax) / 2 + s * 70) / u, ((y + ay) / 2 + 40) / u), ab=.35 if m == 'cours' else 1., manga=EPI.get('ma_manche', '#1E9C8C'))
+        c.restore()
+    B.LUZ[0] = (-.3, -.9); Q.pinta(fn)
+def mains(Q, q, peur, i):
+    if PL[i].get('mouvement') in ('cours', 'retourne'): return bras(Q, q, PL[i]['mouvement'])
     u = 1560.; tr = 9 if peur else 2.5; b = 40 * math.sin(q * .10)
     def fn(c):
         c.save(); c.scale(u, u)
@@ -114,7 +131,7 @@ def scene(Q, q, i):
         if n == 'bulle' and a <= q:
             s = next((z for z, v in zip(Z, P['acteurs']) if v['qui'] == e['qui']), Z[0]); w = s.W[int(np.clip(q - s.q0, 0, s.n - 1))]; bulle(Q, q, a, a + int(e.get('duree', 1.) * 24), P=(w[0], w[1], 2.05), t=58, sem=a % 50)
     if P['decor'] in plano.DEDANS and P.get('alarme'): r = .5 + .5 * math.sin(q * .42); Q.a *= np.array([1. + .10 * r, 1 - .42 * r, 1 - .30 * r], np.float32)
-    if P.get('mes_mains'): mains(Q, q, peur)
+    if P.get('mes_mains'): mains(Q, q, peur, i)
     for n, a, e in ef:
         if n == 'tache': lentille(Q, q, a, i * 7 + 1)
         elif n == 'noir' and 0 <= q - a < 9: k = (.10, .03, .03, .55, .12, .85, .30, 1., .7)[q - a]; Q.a *= k; Q.top[..., :3] *= k

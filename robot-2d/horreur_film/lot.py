@@ -6,6 +6,7 @@ PLANCHE = sys.argv[2] == 'planche'; TOUT = [(c, q) for c in plano.CLIPES for q i
 if PLANCHE:
     J = []
     for c in plano.CLIPES: a, b = plano.CLIPES[c]['q']; J += [(c, int(a + (b - a) * k)) for k in ((.22, .75) if len(plano.CLIPES) <= 9 else (.6,))]
+    if os.environ.get('CHOIX'): J = [x for x in TOUT if x[1] in {int(v) for v in os.environ['CHOIX'].split(',')}]             # images precises, pour verifier un geste
 else: i, n = int(sys.argv[2]), int(sys.argv[3]); J = TOUT[len(TOUT) * i // n:len(TOUT) * (i + 1) // n]
 ESC = .5 if PLANCHE else 1.; TAILLE = '35' if PLANCHE else '60'; bl = os.environ.get('BLENDER'); cmd = [bl, '-b', '--factory-startup', '-P', 'cena3_turbo.py', '--'] if bl else [os.environ.get('BPY', sys.executable), 'cena3_turbo.py', '--']; par = {}
 for c, q in J: par.setdefault(c, []).append(q)

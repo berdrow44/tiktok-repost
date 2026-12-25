@@ -41,18 +41,25 @@ Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cad
 | Champ | Valeurs |
 |---|---|
 | `decor` | studio, couloir, chambre, salon, classe, hopital, metro, foret, rue, rue_feu, rue_jour |
-| `cadre` | large, moyen, gros, dessous, dessus, yeux ; `sur` = l'acteur à cadrer |
-| `mouvement` | avance, recule, fonce, gauche, droite, fixe, survol (dehors seulement) |
+| `cadre` | large, moyen, gros, visage, dessous, dessus, yeux ; `sur` = l'acteur à cadrer |
+| `mouvement` | cours, retourne, sursaut, avance, recule, fonce, gauche, droite, fixe, survol (dehors seulement) |
 | `camera` | seulement si aucun cadre ne convient : liste de 2 clés `{"de": [x, y, z], "vers": [x, y, z], "zoom": 1200}` (ex. la porte rouge au fond du couloir : vers [0, 18.8, 1.3]) |
 | `peur`, `mes_mains`, `pluie`, `alarme`, `choix` | true si besoin. `mes_mains` = c'est moi qui vois |
 | `acteurs` | liste de `{qui, place, action, a, visage}` ; `a` = moment dans le plan (0 à 1) |
 | place | gauche, centre, droite, tout_pres, pres_gauche, pres_droite, fond, fond_gauche, fond_droite, loin, loin_gauche, loin_droite, ou [x, y] en mètres |
-| action | parle, montre, peur, fige (sourire géant), attend, dos, dos_puis_fige, fonce (vers moi), fuit, marche (avec `vers`), surgit, tombe, arrache (la mâchoire : un seul acteur par épisode) |
+| action | parle, montre, peur, fige (sourire géant), attend, dos, dos_puis_fige, fonce (vers moi), poursuit (derrière moi), fuit, marche (avec `vers`), surgit, tombe, arrache (la mâchoire : un seul acteur par épisode) |
 | visage | neutre, calme, content, sourire, fier, malin, colere, crie, choque, peur, triste, fatigue, doute, concentre, emerveille, perdu, fige |
 | `foule` | `{nombre, action, a, visage, distance}` |
 | `effets` | `{quoi, a}` : secousse, noir (la lumière saute), tache (violet sur l'écran), explosion (dehors), eclair, flash, cri, bulle (avec `qui`, mot censuré), son_porte, son_verre, son_craque, son_rire |
 | `repliques` | `{qui, texte, visage}` ; `qui` = narrateur ou un acteur présent (sa bouche bouge). En allemand, écris « A » et « B » seuls dans la phrase du choix |
 | `duree`, `avant`, `apres` | secondes, seulement si le plan doit durer plus que la voix (0,4 maximum) |
+
+DU MOUVEMENT (demande du créateur, 25 déc. 2026) : quand je cours, on COURT avec moi ; quand quelque chose d'horrible arrive, on le VOIT arriver.
+- `morceaux` : plusieurs cadres pendant UNE phrase du narrateur. Liste de morceaux `{part, cadre, mouvement, acteurs, effets…}` (`part` = proportion de la phrase, 0,6 s au moins chacun) ; ce qui n'y est pas est repris du plan. `a` compte dans le morceau.
+- Course en première personne (couloir, métro, hôpital, rues, forêt), avec `mes_mains` : `cours` (on file tout droit, les pas secouent la vue ; `depuis` = départ en mètres), `tourne: true` (la tête part en arrière à la fin), `retourne` (on regarde derrière en courant), avec un acteur en action `poursuit` (il me rattrape). Puis un morceau `cours` avec `arrive: true` pour regarder de nouveau devant.
+- `sursaut` : je recule d'un coup. Cadre `visage` : très gros plan.
+- La mâchoire (`arrache`) dure 1,4 s avant de lâcher : mets l'action dans tous les morceaux de la phrase, et `a` seulement dans celui où elle lâche (cadre `visage`). Copie le modèle français.
+- Chaque épisode : au moins une course ou une poursuite en première personne, et un moment choc en trois morceaux. Jamais deux plans fixes de suite.
 
 L'image montre toujours ce que dit la phrase. Peu de décors, mais un cadre différent à chaque plan. Un moment fort toutes les 5 secondes. Le personnage principal reste reconnaissable d'un plan à l'autre.
 

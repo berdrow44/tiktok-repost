@@ -86,35 +86,68 @@
   },
   {
    "decor": "studio",
-   "cadre": "moyen",
-   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dix secondes plus tard, Max s'arrache la mâchoire à deux mains !",
+     "visage": "crie"
+    }
+   ],
    "acteurs": [
     {
      "qui": "max",
      "place": "centre",
-     "action": "arrache",
-     "a": 0.7
-    }
-   ],
-   "repliques": [
-    {
-     "qui": "narrateur",
-     "texte": "Dix secondes plus tard, la mâchoire de Max lâche !",
-     "visage": "crie"
-    }
-   ],
-   "effets": [
-    {
-     "quoi": "tache",
-     "a": 0.72
-    },
-    {
-     "quoi": "secousse",
-     "a": 0.72
+     "action": "arrache"
     }
    ],
    "peur": true,
-   "mes_mains": true
+   "morceaux": [
+    {
+     "part": 0.34,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "mes_mains": true
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "max",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.24,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "mes_mains": true
+    }
+   ]
   },
   {
    "decor": "studio",
@@ -145,31 +178,58 @@
   },
   {
    "decor": "couloir",
-   "cadre": "large",
-   "mouvement": "recule",
-   "acteurs": [
-    {
-     "qui": "lea",
-     "place": "fond",
-     "action": "fonce",
-     "a": 0.3
-    }
-   ],
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Je fonce dans le couloir ! Elle me suit !",
+     "texte": "Je fonce dans le couloir ! Je me retourne, elle court derrière moi !",
      "visage": "crie"
     }
    ],
-   "effets": [
-    {
-     "quoi": "son_porte",
-     "a": 0.02
-    }
-   ],
+   "acteurs": [],
    "peur": true,
-   "mes_mains": true
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true,
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.02
+      }
+     ]
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "lea",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5,
+     "acteurs": [
+      {
+       "qui": "tom",
+       "place": [
+        0.25,
+        12.5
+       ],
+       "action": "attend",
+       "visage": "content"
+      }
+     ]
+    }
+   ]
   },
   {
    "decor": "couloir",

@@ -17,6 +17,7 @@ for i, p in enumerate(PL):
     if dc.startswith('rue') or dc == 'foret': fond(norm(vento(dd, i)), a, b, -27)
     if dc == 'rue_feu': fond(norm(crepita(dd, 60, i, 9., 900, 7000)), a, b, -22)
     if dc == 'metro': fond(norm(rolar(dd, i)), a, b, -22)
+    if p.get('mouvement') in ('cours', 'retourne'): [X(passo(j + 90, 160 + 14 * (j % 3)), a + 6 * j, -5, (-.35, .35)[j % 2]) for j in range((b - a) // 6 + 1)]; [X(norm(pf(branco(.24, j + a), 500, 2600) * np.sin(np.pi * T(.24) / .24) ** 2), a + 4 + 12 * j, -17) for j in range((b - a) // 12)]; X(zunido(.3, 400, 1800, a), b - 6 if p.get('tourne') else a, -9)
     if p.get('pluie'): fond(norm(pa(branco(dd, 31), 900)), a, b, -24)
     if p.get('alarme'): [X(norm(np.sin(2 * np.pi * 640 * T(.26)) * np.clip((.26 - T(.26)) / .05, 0, 1)), q, -27) for q in range(a, b, 15)]
     if p.get('peur') or p.get('mes_mains'): [X(baque(.25, 48, q), q, -10) for q in range(a + 2, b - 6, 13)]                   # le coeur
@@ -26,7 +27,8 @@ for i, p in enumerate(PL):
         if ac in ('fonce', 'fuit', 'marche'): [X(passo(j + 30, 135 + 10 * (j % 5)), t + j * (1.2 if x.get('foule') else 4), -13 + min(8, j * .2), (-.6, .6, 0)[j % 3]) for j in range(int((b - t) / (1.2 if x.get('foule') else 4)))]
         if ac == 'surgit': X(corta_(i), t, -6); X(baque(.8, 44, i), t, -2)
         if ac == 'tombe': X(baque(.6, 56, i), t + 10, -5)
-        if ac == 'arrache': [X(fibra(.22, j), t - 14 + 3 * j, -15 + j * 2) for j in range(5)]; X(corta_(3), t, -4); X(eclat(1.2, 5), t, -2); X(baque(.6, 48, 2), t, -4)
+        if ac == 'poursuit': [X(passo(j + 60, 120 + 10 * (j % 4)), a + j * 5, -13 + min(8, j * .5), (-.4, .4)[j % 2]) for j in range((b - a) // 5)]
+        if ac == 'arrache' and a <= P.ARR < b: t = P.ARR; [(X(fibra(.34, j + 5), t + u, -9 + j * 2), X(baque(.3, 60, j), t + u, -12 + j * 2)) for j, u in enumerate((-34, -25, -13))]; [X(fibra(.20, j), t - 12 + 2 * j, -13 + j) for j in range(6)]; X(corta_(3), t, -3); X(eclat(1.2, 5), t, -2); X(baque(.6, 48, 2), t, -4)
     for e in p.get('effets', []):
         t = P.quand(e, i); n = e['quoi']
         if n in ('secousse', 'cri'): X(baque(.8, 44, t), t, -3)
