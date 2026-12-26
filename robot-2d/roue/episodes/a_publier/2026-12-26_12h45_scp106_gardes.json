@@ -1,0 +1,305 @@
+{
+ "tueur": "scp106",
+ "sauveur": "gardes",
+ "gagnant": "tueur",
+ "sans_roues": true,
+ "dessins": "dessins/max_peau_scp106_lumiere.py",
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "volumes": {
+  "effets": 0.36
+ },
+ "titre": "Et si tu te réveillais en SCP-106 ? 😱 #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-106 : scp-wiki, licence CC BY-SA 3.0. A : tu montes en ville. B : tu restes dans le noir. Vote en commentaire ! #scp #scp106 #shorts",
+ "corrections": {
+  "SCP 106": "SCP-106",
+  "scp-106": "SCP-106"
+ },
+ "scenes": [
+  {
+   "plan": 0,
+   "texte": "[shouting, angry] Et si tu te réveillais en SCP-106 ?!",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.4,
+     1.2
+    ],
+    [
+     "griffes",
+     0.34,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.26,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.46,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.46,
+     2.4
+    ],
+    [
+     "impact",
+     0.46,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.9,
+     1.3
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting, angry] Ces mains noires, ce sont les tiennes !",
+   "sons": [
+    [
+     "whoosh",
+     0.125,
+     0.8
+    ],
+    [
+     "impact",
+     0.17,
+     1.3
+    ],
+    [
+     "griffes",
+     0.34,
+     1.2,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.8
+    ],
+    [
+     "grondement",
+     0.62,
+     1.6,
+     1.0
+    ],
+    [
+     "gouttes",
+     0.72,
+     1.0,
+     0.8
+    ],
+    [
+     "stinger",
+     0.88,
+     0.9
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting, angry] Les murs ? Tu passes au travers !",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.6,
+     1.4
+    ],
+    [
+     "gouttes",
+     0.15,
+     1.2,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.5,
+     1.5
+    ],
+    [
+     "impact",
+     0.6,
+     1.2
+    ],
+    [
+     "griffes",
+     0.75,
+     0.9,
+     0.4
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[shouting, angry] Un garde fuit : tu lui prends un bras !",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     1.2,
+     1.2
+    ],
+    [
+     "grincement",
+     0.3,
+     1.4,
+     0.6
+    ],
+    [
+     "griffes",
+     0.54,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.46,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.66,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.66,
+     2.4
+    ],
+    [
+     "impact",
+     0.66,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 8,
+   "texte": "[shouting, angry] Ils allument les projecteurs : ça te brûle !",
+   "sons": [
+    [
+     "clic",
+     0.14,
+     1.4
+    ],
+    [
+     "clic",
+     0.28,
+     1.4
+    ],
+    [
+     "clic",
+     0.42,
+     1.4
+    ],
+    [
+     "acouphene",
+     0.45,
+     0.8,
+     1.4
+    ],
+    [
+     "grondement",
+     0.6,
+     1.6,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 9,
+   "texte": "[shouting, angry] Alors tu plonges sous le sol, derrière eux !",
+   "sons": [
+    [
+     "gouttes",
+     0.05,
+     1.3,
+     1.0
+    ],
+    [
+     "whoosh",
+     0.3,
+     1.4
+    ],
+    [
+     "grondement",
+     0.44,
+     1.5,
+     0.8
+    ],
+    [
+     "impact",
+     0.6,
+     1.0
+    ],
+    [
+     "stinger",
+     0.72,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[shouting, angry] Un revers : trois têtes s'envolent !",
+   "sons": [
+    [
+     "whoosh",
+     0.24,
+     1.6
+    ],
+    [
+     "griffes",
+     0.22,
+     1.0,
+     0.4
+    ],
+    [
+     "chair",
+     0.34,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.34,
+     2.4
+    ],
+    [
+     "impact",
+     0.34,
+     1.5
+    ],
+    [
+     "pop",
+     0.38,
+     2.0
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "LA VILLE",
+   "a"
+  ],
+  "B": [
+   "LE NOIR",
+   "b"
+  ],
+  "texte": "[shouting, angry] A : tu montes en ville ! B : tu restes dans le noir !"
+ },
+ "cta": "[shouting, angry] Abonne-toi ! A ou B ?!"
+}
