@@ -5,6 +5,6 @@ D = json.load(open(f"{ICI}/episodes/{EP}.json", encoding="utf-8")); F = ICI + "/
 if D["langue"] != "fr" or D.get("test", True): print("Pas de publication (allemand ou test)"); sys.exit()
 if any(v["episode"] == EP for v in E["videos"]): print("Déjà publié"); sys.exit()
 import youtube
-os.environ["LANGUE"] = "fr"; vid = youtube.envoyer(VIDEO, D["titre"], D["description"], D.get("tags", ["horreur", "histoire", "animation", "shorts"]))
+os.environ["LANGUE"] = "fr"; vid = youtube.envoyer(VIDEO, D["titre"], D["description"], D.get("tags", ["horreur", "histoire", "animation", "shorts"]), statut=D.get("statut", "public"))   # "statut": "unlisted" dans l'episode = essai non repertorie
 E["videos"].append({"id": vid, "episode": EP, "titre": D["titre"], "concept": D.get("concept", ""), "choix": D.get("choix"), "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")})
 json.dump(E, open(F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
