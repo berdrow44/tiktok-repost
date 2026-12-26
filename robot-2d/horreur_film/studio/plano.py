@@ -8,18 +8,18 @@ TON = dict(
     feu=dict(csombra='#2A1030', esc='#5A2A58', luz='#FFB070', ar=('#8A3048', 25, 330, .80), florada=.40, vinheta=.45, sombra='nao', amb=(.94, .80, .86)),
     dedans=dict(csombra='#2A1440', esc='#4A2A78', luz='#FFC9A0', ar=None, florada=.34, vinheta=.42, sombra='nao', amb=(.95, .86, .94)),
     jour=dict(csombra='#3A1C48', esc='#6A3C78', luz='#FFD9A0', ar=('#E88A6A', 30, 420, .55), florada=.30, vinheta=.32, sombra='sol', amb=(1.03, .97, .97)))
-DEDANS = ('studio', 'couloir', 'chambre', 'salon', 'classe', 'metro', 'hopital')
+DEDANS = ('studio', 'couloir', 'chambre', 'salon', 'classe', 'metro', 'hopital', 'scp', 'scp_cellule', 'scp_labo')
 def ton(p):
     d = p['decor']; return TON['feu' if d == 'rue_feu' else 'jour' if d.endswith('_jour') else 'dedans' if d in DEDANS else p.get('ton', 'nuit')]
 PLACES = dict(gauche=(-.62, 4.), centre=(0., 4.), droite=(.62, 4.), tout_pres=(0., 2.5), pres_gauche=(-.45, 2.9), pres_droite=(.45, 2.9), fond=(0., 6.6), fond_gauche=(-1.1, 6.4), fond_droite=(1.1, 6.4), loin=(0., 10.), loin_gauche=(-1.6, 10.), loin_droite=(1.6, 10.))
 def place(a): v = a.get('place', 'centre'); return tuple(PLACES[v]) if isinstance(v, str) else (float(v[0]), float(v[1]))
-ETROIT = dict(couloir=.72, metro=.42, hopital=.70)                                            # demi-largeur ou l'on peut se tenir
+ETROIT = dict(couloir=.72, metro=.42, hopital=.70, scp=.80)                                            # demi-largeur ou l'on peut se tenir
 def borne(d, x): L = ETROIT.get(d, 99.); return max(-L, min(L, x))
 for _p in D['plans']:
     for _a in _p.get('acteurs', []):
         x, y = place(_a); _a['place'] = [borne(_p['decor'], x), y]
 def possede(q, i): v = D['acteurs'].get(q, {}).get('possede'); return v is not None and v is not False and D['plans'][i].get('n', i + 1) >= (1 if v is True else v)
-LONG = dict(couloir=(-2.4, 10.), metro=(-2., 7.), hopital=(-2., 7.), rue=(-2., 14.), rue_feu=(-2., 10.), rue_jour=(-2., 14.), foret=(-2., 12.))      # jusqu'ou l'on peut courir
+LONG = dict(couloir=(-2.4, 10.), scp=(-2.4, 9.), metro=(-2., 7.), hopital=(-2., 7.), rue=(-2., 14.), rue_feu=(-2., 10.), rue_jour=(-2., 14.), foret=(-2., 12.))      # jusqu'ou l'on peut courir
 def course(p, a, b):
     """en premiere personne : une cle par image, les pas secouent la tete. cours = on file tout droit ; retourne = on regarde derriere en courant"""
     lo, hi = LONG.get(p['decor'], (-1.5, 2.6)); n = b - a; m = p['mouvement']; K = []; y0 = p.get('depuis', lo if m == 'cours' else hi - 1.); v = p.get('vitesse', 5.2 if m == 'cours' else 3.0) / 24

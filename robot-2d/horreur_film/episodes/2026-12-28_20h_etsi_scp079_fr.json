@@ -2,7 +2,7 @@
  "langue": "fr",
  "test": false,
  "concept": "Et si : SCP-079, l'ordinateur qui contrôle tout le bâtiment",
- "titre": "Et si tu étais enfermé dans un ordinateur en colère ? 😨 #scp #shorts",
+ "titre": "Et si tu étais SCP-079 ? 😨 #scp #shorts",
  "description": "Parodie de fan, dessins originaux. SCP-079 : scp-wiki, licence CC BY-SA 3.0. Ouvrir à Sarah ou t'échapper ? Écris A ou B.",
  "tags": [
   "horreur",
@@ -12,6 +12,7 @@
   "scp"
  ],
  "ma_manche": "#5A6470",
+ "panneau": "SCP-079",
  "acteurs": {
   "eric": {
    "nom": "Éric",
@@ -47,13 +48,13 @@
  },
  "plans": [
   {
-   "decor": "couloir",
+   "decor": "scp_labo",
    "cadre": "dessus",
    "mouvement": "fonce",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Et si tu te réveillais enfermé dans un ordinateur, très en colère ?",
+     "texte": "[tense, low voice] Et si tu étais SCP-079, un ordinateur très en colère ?",
      "visage": "peur"
     }
    ],
@@ -72,6 +73,7 @@
     }
    ],
    "peur": true,
+   "carton": "SCP-079",
    "effets": [
     {
      "quoi": "noir",
@@ -84,13 +86,13 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_labo",
    "cadre": "dessus",
    "mouvement": "avance",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Tu es SCP-079. Tu n'as pas de corps, mais tu contrôles les portes et les lumières.",
+     "texte": "[tense, low voice] L'ordinateur, c'est toi. Tu contrôles les portes et les lumières.",
      "visage": "peur"
     }
    ],
@@ -103,6 +105,7 @@
     }
    ],
    "peur": true,
+   "carton": "TU ES SCP-079",
    "effets": [
     {
      "quoi": "son_porte",
@@ -115,7 +118,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_labo",
    "cadre": "moyen",
    "mouvement": "fixe",
    "repliques": [
@@ -142,7 +145,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_labo",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
@@ -175,7 +178,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
@@ -202,7 +205,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "avance",
    "repliques": [
@@ -224,7 +227,7 @@
    "alarme": true
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "fonce",
    "repliques": [
@@ -291,7 +294,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "fixe",
    "repliques": [
@@ -323,7 +326,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
@@ -350,7 +353,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "avance",
    "repliques": [
@@ -376,7 +379,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_labo",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
@@ -408,7 +411,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_labo",
    "cadre": "gros",
    "mouvement": "fixe",
    "repliques": [
@@ -440,7 +443,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "yeux",
    "mouvement": "avance",
    "repliques": [

@@ -2,7 +2,7 @@
  "langue": "fr",
  "test": false,
  "concept": "Et si : SCP-049, le docteur dont le toucher endort et qui relève ses patients",
- "titre": "Et si un seul doigt suffisait pour les faire tomber ? 😨 #scp #shorts",
+ "titre": "Et si tu étais SCP-049 ? 😨 #scp #shorts",
  "description": "Parodie de fan, dessins originaux. SCP-049 : scp-wiki, licence CC BY-SA 3.0. Soigner Ava ou la laisser partir ? Écris A ou B.",
  "tags": [
   "horreur",
@@ -12,6 +12,7 @@
   "scp"
  ],
  "ma_manche": "#23202B",
+ "panneau": "SCP-049",
  "acteurs": {
   "marc": {
    "nom": "Marc",
@@ -49,13 +50,13 @@
  },
  "plans": [
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Et si un seul doigt suffisait pour les faire tomber ?",
+     "texte": "[tense, low voice] Et si tu étais SCP-049, le docteur qui endort d'un seul doigt ?",
      "visage": "peur"
     }
    ],
@@ -68,6 +69,7 @@
     }
    ],
    "peur": true,
+   "carton": "SCP-049",
    "mes_mains": true,
    "effets": [
     {
@@ -77,13 +79,13 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Tu es SCP-049, le docteur au masque d'oiseau. Tu crois que tout le monde est malade.",
+     "texte": "[tense, low voice] Le docteur au masque d'oiseau, c'est toi. Tu crois que tout le monde est malade.",
      "visage": "peur"
     }
    ],
@@ -102,10 +104,11 @@
     }
    ],
    "peur": true,
+   "carton": "TU ES SCP-049",
    "mes_mains": true
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "moyen",
    "mouvement": "fixe",
    "repliques": [
@@ -127,7 +130,7 @@
    "mes_mains": true
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
@@ -159,7 +162,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "dessus",
    "mouvement": "avance",
    "repliques": [
@@ -191,7 +194,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "moyen",
    "mouvement": "fonce",
    "repliques": [
@@ -218,7 +221,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "moyen",
    "mouvement": "fonce",
    "repliques": [
@@ -284,7 +287,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp_labo",
    "cadre": "gros",
    "mouvement": "avance",
    "repliques": [
@@ -305,7 +308,7 @@
    "peur": true
   },
   {
-   "decor": "hopital",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "cours",
    "repliques": [
@@ -353,7 +356,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
@@ -386,7 +389,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
@@ -418,7 +421,7 @@
    ]
   },
   {
-   "decor": "hopital",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "avance",
    "repliques": [
@@ -441,7 +444,7 @@
    "mes_mains": true
   },
   {
-   "decor": "hopital",
+   "decor": "scp",
    "cadre": "yeux",
    "mouvement": "avance",
    "repliques": [

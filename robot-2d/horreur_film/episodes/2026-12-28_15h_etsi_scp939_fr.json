@@ -2,7 +2,7 @@
  "langue": "fr",
  "test": false,
  "concept": "Et si : SCP-939, le prédateur qui imite la voix de ses victimes",
- "titre": "Et si tu pouvais voler leur voix pour les attirer ? 😨 #scp #shorts",
+ "titre": "Et si tu étais SCP-939 ? 😨 #scp #shorts",
  "description": "Parodie de fan, dessins originaux. SCP-939 : scp-wiki, licence CC BY-SA 3.0. La voix de Léo ou le silence ? Écris A ou B.",
  "tags": [
   "horreur",
@@ -12,6 +12,7 @@
   "scp"
  ],
  "ma_manche": "#A8324A",
+ "panneau": "SCP-939",
  "acteurs": {
   "leo": {
    "nom": "Léo",
@@ -47,13 +48,13 @@
  },
  "plans": [
   {
-   "decor": "foret",
+   "decor": "scp_cellule",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Et si tu pouvais voler leur voix pour les attirer dans le noir ?",
+     "texte": "[tense, low voice] Et si tu étais SCP-939, le monstre qui vole la voix des gens ?",
      "visage": "peur"
     }
    ],
@@ -66,6 +67,7 @@
     }
    ],
    "peur": true,
+   "carton": "SCP-939",
    "mes_mains": true,
    "effets": [
     {
@@ -85,7 +87,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Tu es SCP-939. Tu n'as pas d'yeux, mais tu entends tout.",
+     "texte": "[tense, low voice] Le monstre, c'est toi. Tu t'es échappé. Tu n'as pas d'yeux, mais tu entends tout.",
      "visage": "peur"
     }
    ],
@@ -104,6 +106,7 @@
     }
    ],
    "peur": true,
+   "carton": "TU ES SCP-939",
    "mes_mains": true,
    "effets": [
     {

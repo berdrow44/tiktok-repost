@@ -12,12 +12,21 @@ def distribue():
         k = D(base, cab=ch, cab2=fonce(ch), roupa=HABITS[h](nuances(a.get('couleur', '#F47A28'))), topo=-.25 if femme else -.27, chapeu=dict(casquette='capazul', chapeau='panama', quepe='quepe').get(a.get('chapeau')), bigode=None, arrache=int(any(x.get('qui') == n and x.get('action') == 'arrache' for p in PL for x in p.get('acteurs', []))), longs=int(a.get('coiffure') == 'longs'), taille=a.get('taille', 1.))
         if not femme: g = a.get('carrure', 1.); k.w = (.25 * g, .33 * g); k.h = .93
         if a.get('monstre'): k.monstre = 1; k.w = (.22, .30); k.h = 1.25; k.roupa = HABITS['pull'](('#3A2A50', '#1E1430', '#120A20', '#07040C')); k.cab = k.cab2 = '#0C0814'
+        if a.get('statue'): k.statue = 1; k.w = (.29, .30); k.h = 1.12; k.roupa = HABITS['pull'](nuances(a.get('couleur', '#B9A98C')))
         k.nom = n; EL['x_' + n] = k
 distribue()
 _c1 = B.cabeca
 def cabeca(c, ch, p):
     if ch.longs:
         c.save(); c.rotate(p.ang or 0); h = cur([(-.50, -.18), (-.40, -.46), (0, -.56), (.40, -.46), (.50, -.18), (.57, .20), (.60, .44), (.44, .50), (.30, .40), (0, .34), (-.30, .40), (-.44, .50), (-.60, .44), (-.57, .20)], True); n = nuances(ch.cab); c.drawPath(h, F(ch.cab, 1, gl((-.5, -.4), (.5, .5), [n[1], n[1], n[3]]))); c.drawPath(h, S(E)); [c.drawPath(cur([(s * .53, .16), (s * .545, .30), (s * .50, .43)]), S(.016, n[3])) for s in (-1, 1)]; c.restore()
+    if ch.statue:                                                   # SCP-173 : grosse tete de beton fissuree, visage peint, pas de bouche
+        c.save(); c.rotate(p.ang or 0); h = cur([(-.40, -.40), (0, -.60), (.40, -.40), (.50, 0), (.38, .36), (0, .46), (-.38, .36), (-.50, 0)], True); c.drawPath(h, F('#C9B898', 1, gl((-.4, -.5), (.4, .45), ['#E6D8BC', '#C2B08E', '#84745A']))); c.drawPath(h, S(E))
+        for L in ([(-.10, -.58), (-.04, -.44), (-.12, -.34), (-.05, -.26)], [(.47, .06), (.36, .12), (.33, .22)], [(-.46, .12), (-.37, .20), (-.38, .30)]): c.drawPath(pol(L, False), S(.018, '#5A4A3A'))
+        if not p.costas:
+            v = p.vira or 0
+            for s in (-1, 1): c.drawPath(el(s * .19 + v, -.06, .165, .195), F('#3E8A5A')); c.drawPath(el(s * .19 + v, -.06, .125, .150), F('#120C14')); c.drawPath(el(s * .19 + v, -.06, .036, .042), F('#FFFFFF'))
+            c.drawPath(cur([(-.20 + v, .24), (-.08 + v, .19), (0 + v, .26), (.09 + v, .19), (.21 + v, .25), (.10 + v, .35), (-.09 + v, .35)], True), F('#7A4AA0')); [c.drawLine(s * .19 + v, .15, s * .21 + v, .27, S(.034, '#3E8A5A')) for s in (-1, 1)]
+        c.restore(); return
     if not ch.monstre: return _c1(c, ch, p)
     _c1(c, ch, p)
     if p.costas: return

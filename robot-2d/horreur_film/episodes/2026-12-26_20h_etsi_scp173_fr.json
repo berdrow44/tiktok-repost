@@ -1,8 +1,8 @@
 {
  "langue": "fr",
  "test": false,
- "concept": "Et si : SCP-173, tu ne bouges que quand on cligne des yeux",
- "titre": "Et si tu ne pouvais bouger que quand on cligne des yeux ? 😨 #scp #shorts",
+ "concept": "Et si : tu es SCP-173, la statue qui attaque quand on cligne des yeux",
+ "titre": "Et si tu étais SCP-173 ? 😨 #scp #shorts",
  "description": "Parodie de fan, dessins originaux. SCP-173 : scp-wiki, licence CC BY-SA 3.0. Hugo ou la sortie ? Écris A ou B.",
  "tags": [
   "horreur",
@@ -12,7 +12,15 @@
   "scp"
  ],
  "ma_manche": "#B9A98C",
+ "panneau": "SCP-173",
  "acteurs": {
+  "statue": {
+   "nom": "SCP-173",
+   "statue": true,
+   "couleur": "#B9A98C",
+   "cheveux": "#B9A98C",
+   "taille": 1.12
+  },
   "karl": {
    "nom": "Karl",
    "couleur": "#2A94D0",
@@ -47,45 +55,44 @@
  },
  "plans": [
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Et si tu ne pouvais bouger que quand on cligne des yeux ?",
+     "texte": "[tense, low voice] Et si tu étais SCP-173, la statue qui attaque dès qu'on cligne des yeux ?",
      "visage": "peur"
     }
    ],
    "acteurs": [
     {
-     "qui": "karl",
+     "qui": "statue",
      "place": "centre",
-     "visage": "choque",
-     "action": "peur"
+     "action": "attend"
     }
    ],
    "peur": true,
-   "mes_mains": true,
+   "carton": "SCP-173",
    "effets": [
     {
      "quoi": "noir",
-     "a": 0.45
+     "a": 0.55
     },
     {
      "quoi": "secousse",
-     "a": 0.6
+     "a": 0.65
     }
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Tu es SCP-173, une statue. Si on te regarde, tu es bloqué.",
+     "texte": "[tense, low voice] Regarde tes mains. Elles sont en béton : la statue, c'est toi !",
      "visage": "peur"
     }
    ],
@@ -104,16 +111,17 @@
     }
    ],
    "peur": true,
+   "carton": "TU ES SCP-173",
    "mes_mains": true
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "moyen",
    "mouvement": "fixe",
    "repliques": [
     {
      "qui": "nina",
-     "texte": "[worried] Surtout, ne cligne pas des yeux !",
+     "texte": "[worried] SCP-173 est réveillé ! Ne cligne surtout pas des yeux !",
      "visage": "peur"
     }
    ],
@@ -135,7 +143,54 @@
    "sur": "nina"
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tant qu'ils te regardent, tu es bloqué. S'ils clignent, tu attaques.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "statue",
+     "place": "centre",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "avance"
+    },
+    {
+     "part": 0.5,
+     "cadre": "moyen",
+     "mouvement": "avance",
+     "mes_mains": true,
+     "acteurs": [
+      {
+       "qui": "karl",
+       "place": "gauche",
+       "visage": "peur",
+       "action": "attend"
+      },
+      {
+       "qui": "nina",
+       "place": "droite",
+       "visage": "peur",
+       "action": "attend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "scp_cellule",
    "cadre": "visage",
    "mouvement": "avance",
    "repliques": [
@@ -163,7 +218,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
@@ -201,7 +256,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "gros",
    "mouvement": "avance",
    "repliques": [
@@ -222,13 +277,13 @@
    "peur": true
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "moyen",
    "mouvement": "fixe",
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense, low voice] Elle recule sans te quitter des yeux. Tu ne peux plus bouger.",
+     "texte": "[tense, low voice] Elle recule sans te quitter des yeux. Tu redeviens une statue.",
      "visage": "peur"
     }
    ],
@@ -241,10 +296,30 @@
     }
    ],
    "peur": true,
-   "mes_mains": true
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.55,
+     "cadre": "moyen",
+     "mouvement": "fixe"
+    },
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "avance",
+     "mes_mains": false,
+     "acteurs": [
+      {
+       "qui": "statue",
+       "place": "centre",
+       "action": "attend"
+      }
+     ]
+    }
+   ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp_cellule",
    "cadre": "dessous",
    "mouvement": "avance",
    "repliques": [
@@ -275,7 +350,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "cours",
    "repliques": [
@@ -332,7 +407,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "fonce",
    "repliques": [
@@ -369,7 +444,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "moyen",
    "mouvement": "avance",
    "repliques": [
@@ -397,7 +472,7 @@
    ]
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "gros",
    "mouvement": "fixe",
    "repliques": [
@@ -419,7 +494,7 @@
    "mes_mains": true
   },
   {
-   "decor": "couloir",
+   "decor": "scp",
    "cadre": "yeux",
    "mouvement": "avance",
    "repliques": [

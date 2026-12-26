@@ -75,6 +75,47 @@ def _rue(feu=False, jour=False):
     if feu:
         for x, y, z, t in ((-3.4, 15.5, .9, 1.5), (3.9, 21, .8, 1.9), (-1.2, 33, 1.2, 2.4), (5.6, 41, .4, 2.4), (-6, 50, .3, 3.0), (1.5, 66, .4, 3.6)): luz((x, y - .6, z + 1.2 + t * .3), 260 * t, '#FF7A28', .5, True)
     luz((.4, 1.0, 3.4), 190, '#FFC8A0' if feu or jour else '#FFD8C0', .8); luz((-2., 2., 3.), 70, '#8A7AFF', .8)
+def ecrit(s, p, t, m):
+    """un texte en relief, tourne vers la camera"""
+    import bpy
+    c = bpy.data.curves.new('txt', 'FONT'); c.body = s; c.size = t; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = .008; o = bpy.data.objects.new('txt', c); bpy.context.collection.objects.link(o); bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o = bpy.data.objects.new('ecrit', me); bpy.context.collection.objects.link(o); o.location = p; o.rotation_euler = (math.pi / 2, 0, 0); me.materials.clear(); me.materials.append(m)
+def scp():
+    """la Fondation SCP : couloir de confinement en beton, portes blindees, bandes de danger, panneau (champ `panneau` de l'episode, ex. SCP-173)"""
+    mundo('ceu4_noite', amb='#6A88B8', forca=.30, chao='#2A3440'); piece(2.0, -3.4, 16, 3.2, '#8A98A8', '#6A7888', plaf='#2A3440', tex='xadrez', plinthe=False); ja = mat('jaune', '#F2B81E', rug=.6); no = mat('noir', '#16141C', rug=.7); ac = mat('acier', '#8A94A6', rug=.35, met=.6); fo = mat('acierf', '#4A5468', rug=.4, met=.5); ro = mat('rouge', '#FF3040', emi=1.6)
+    for s in (-1, 1):
+        caixa('bande', (.03, 19.4, .20), (s * 1.985, 6.3, 1.02), ja, bis=0); [caixa('ray', (.036, .20, .20), (s * 1.984, y, 1.02), no, bis=0) for y in np.arange(-3., 15.9, .42)]; tubo('tuy', [(s * 1.72, -3.3, 2.98), (s * 1.72, 15.9, 2.98)], .09, ac); tubo('tuy2', [(s * 1.48, -3.3, 3.06), (s * 1.48, 15.9, 3.06)], .05, mat('cuivre', '#C8603A', rug=.4, met=.4))
+        for k, y in enumerate((1.9, 5.6, 9.3, 13.)):
+            y += .7 * (s > 0); caixa('cadre', (.16, 1.42, 2.36), (s * 1.95, y, 1.18), fo, bis=.03); caixa('porte', (.14, 1.16, 2.16), (s * 1.90, y, 1.10), ac, bis=.04); caixa('hublot', (.06, .52, .24), (s * 1.83, y, 1.68), mat('hub', '#FFB040' if k == 1 else '#7AE0FF', emi=1.6), bis=.02); caixa('verrou', (.10, .80, .10), (s * 1.82, y, 1.05), ja, bis=.02); caixa('voy', (.06, .10, .10), (s * 1.86, y, 2.50), ro, bis=.02)
+    caixa('gcadre', (3.0, .3, 2.75), (0, 15.86, 1.37), fo, bis=.05)
+    for s in (-1, 1): caixa('gporte', (1.20, .2, 2.45), (s * .62, 15.70, 1.22), ac, bis=.05); caixa('gbande', (1.20, .22, .34), (s * .62, 15.69, 1.25), ja, bis=0); [caixa('gray', (.14, .24, .34), (s * .62 + d, 15.685, 1.25), no, bis=0) for d in (-.42, -.14, .14, .42)]
+    n = plano.D.get('panneau', 'SCP')
+    for y, l, t in ((7.4, 1.75, .36), (-2.2, .01, .001)):
+        if l < .1: continue
+        caixa('pann', (l, .07, .50), (0, y, 2.66), mat('pannf', '#12161E', rug=.5), bis=.03); caixa('pannb', (l + .10, .05, .60), (0, y + .02, 2.66), ja, bis=.03); ecrit(n, (0, y - .045, 2.665), t, mat('txtb', '#FFFFFF', emi=2.6)); [tubo('ch', [(s * l * .4, y, 2.95), (s * l * .4, y, 3.2)], .012, no) for s in (-1, 1)]
+    for k, y in enumerate((.4, 4.4, 9.6, 13.2)): neon((0, y, 3.14), 1.1, 44, '#D8F0FF')
+    luz((0, 15., 2.6), 16, '#FF3444', .3, True); luz((0, 7., 2.2), 40, '#A8D8FF', .6); face()
+def scp_cellule():
+    """la cellule de confinement : beton, vitre d'observation, numero du SCP peint sur le mur, bandes de danger au sol"""
+    mundo('ceu4_noite', amb='#6A88B8', forca=.30, chao='#2A3440'); piece(3.0, -3.2, 7.4, 3.5, '#8A98A8', '#76828E', plaf='#2A3440', tex='xadrez', plinthe=False); ja = mat('jaune', '#F2B81E', rug=.6); no = mat('noir', '#16141C', rug=.7); ac = mat('acier', '#8A94A6', rug=.35, met=.6); fo = mat('acierf', '#4A5468', rug=.4, met=.5); jo = mat('joint', '#5A6672', rug=.9)
+    [caixa('jv', (.03, .02, 3.5), (x, 7.39, 1.75), jo, bis=0) for x in (-2., 2.)]; [caixa('jc', (.02, .03, 3.5), (s * 2.99, y, 1.75), jo, bis=0) for s in (-1, 1) for y in (0., 2.5, 5.)]
+    caixa('vcad', (3.5, .12, 1.16), (0, 7.34, 1.62), fo, bis=.05); caixa('vitre', (3.24, .06, .92), (0, 7.26, 1.62), mat('vit', '#2A6C8C', rug=.2, emi=.45), bis=.01); [caixa('mont', (.07, .10, .94), (x, 7.23, 1.62), fo, bis=.01) for x in (-.8, .8)]; luz((0, 6.7, 1.7), 46, '#6AD0FF', .6)
+    ecrit(plano.D.get('panneau', 'SCP'), (0, 7.36, 2.72), .62, mat('txtj', '#FFD23E', emi=1.6))
+    caixa('bas', (6., .05, .24), (0, 7.37, .72), ja, bis=0); [caixa('ray', (.22, .06, .24), (x, 7.365, .72), no, bis=0) for x in np.arange(-2.8, 2.9, .46)]
+    for s in (-1, 1):
+        caixa('sol', (.16, 6.2, .012), (s * 2.1, 3.2, .010), ja, bis=0); caixa('cadre', (.14, 1.5, 2.5), (s * 2.95, 4.6, 1.25), fo, bis=.03); caixa('porte', (.12, 1.24, 2.26), (s * 2.90, 4.6, 1.15), ac, bis=.04); caixa('voy', (.12, .16, .14), (s * 2.92, 4.6, 2.72), mat('rouge', '#FF3040', emi=5.), bis=.03); luz((s * 2.5, 4.6, 2.6), 22, '#FF3444', .2, True); caixa('cam', (.16, .30, .16), (s * 2.6, 7.0, 3.2), no, bis=.03)
+    caixa('sol2', (4.36, .16, .012), (0, 6.3, .010), ja, bis=0); [neon((x, y, 3.42), 1.3, 44, '#D8F0FF') for x in (-1.3, 1.3) for y in (1.4, 5.0)]; face()
+def scp_labo():
+    """la salle de controle : mur d'ecrans avec le numero du SCP, pupitres, armoires de serveurs qui clignotent"""
+    mundo('ceu4_noite', amb='#5A78C8', forca=.30, chao='#222A3A'); piece(3.0, -3.2, 7.6, 3.4, '#7A88A0', '#4A5A78', plaf='#222A3A', tex='xadrez'); fo = mat('acierf', '#4A5468', rug=.4, met=.5); no = mat('noir', '#16141C', rug=.6); ja = mat('jaune', '#F2B81E', rug=.6); C_ = ['#5AF0C0', '#5AB8FF', '#FFB040', '#FF5A6A']; r = np.random.default_rng(4)
+    caixa('mur', (5.4, .12, 2.1), (0, 7.5, 1.95), no, bis=.04); caixa('grand', (2.5, .05, 1.05), (0, 7.42, 2.32), mat('gecr', '#123A5A', emi=1.0), bis=.02); ecrit(plano.D.get('panneau', 'SCP'), (0, 7.38, 2.34), .50, mat('txtb', '#FFFFFF', emi=2.8)); luz((0, 6.7, 2.2), 55, '#6AC0FF', .7)
+    for k, (x, z) in enumerate([(s * u, v) for s in (-1, 1) for u in (1.62, 2.30) for v in (1.42, 1.98, 2.54)] + [(x, 1.42) for x in (-.84, 0, .84)]):
+        c = C_[k % 4]; w = .56 if abs(x) > 1 else .74; caixa('ecr', (w, .05, .44), (x, 7.42, z), mat('e' + c, c, emi=.55), bis=.02); [caixa('lig', (w * r.uniform(.3, .8), .02, .025), (x, 7.385, z - .12 + j * .09), mat('l' + c, c, emi=2.4), bis=0) for j in range(4)]
+    for s in (-1, 1):
+        caixa('pup', (1.5, .62, .86), (s * 1.75, 5.9, .43), fo, bis=.05); caixa('plan', (1.5, .50, .06), (s * 1.75, 5.72, .92), no, (.30, 0, 0), bis=.02); [caixa('bou', (.08, .06, .04), (s * 1.75 - .55 + j * .16, 5.66, .97), mat('b' + C_[j % 4], C_[j % 4], emi=2.6), (.30, 0, 0), bis=.01) for j in range(8)]
+        for y in (1.6, 2.8, 4.0): caixa('serv', (.55, 1.0, 2.3), (s * 2.70, y, 1.15), no, bis=.03); [caixa('led', (.03, .05, .04), (s * 2.41, y - .36 + .18 * j, .5 + .28 * k), mat('b' + C_[(j * 3 + k * 5) % 4], C_[(j * 3 + k * 5) % 4], emi=2.6), bis=0) for j in range(5) for k in range(6)]
+        caixa('ban', (.14, 6.4, .012), (s * 2.2, 3., .010), ja, bis=0)
+    [neon((x, y, 3.32), 1.2, 34, '#C8E4FF') for x in (-1.3, 1.3) for y in (1.4, 4.6)]; face()
 def rue(): _rue()
 def rue_feu(): _rue(True)
 def rue_jour(): _rue(False, True)

@@ -45,7 +45,8 @@ Pars de `episodes/modele_fr.json` et `episodes/modele_de.json`. Champs : `langue
 Chaque plan : 1,2 à 3,5 secondes, donc UNE phrase par plan, et on change de cadre à chaque plan.
 | Champ | Valeurs |
 |---|---|
-| `decor` | studio, couloir, chambre, salon, classe, hopital, metro, foret, rue, rue_feu, rue_jour |
+| `decor` | studio, couloir, chambre, salon, classe, hopital, metro, foret, rue, rue_feu, rue_jour. SCP (pour TOUT épisode sur un SCP) : scp (couloir blindé, on peut y courir), scp_cellule (cellule de confinement), scp_labo (salle de contrôle) |
+| `panneau` | champ de l'épisode, à côté de `ma_manche` : le numéro écrit dans les décors SCP, ex. `"SCP-096"` |
 | `cadre` | large, moyen, gros, visage, dessous, dessus, yeux ; `sur` = l'acteur à cadrer |
 | `mouvement` | cours, retourne, sursaut, avance, recule, fonce, gauche, droite, fixe, survol (dehors seulement) |
 | `camera` | seulement si aucun cadre ne convient : liste de 2 clés `{"de": [x, y, z], "vers": [x, y, z], "zoom": 1200}` (ex. la porte rouge au fond du couloir : vers [0, 18.8, 1.3]) |
@@ -91,3 +92,8 @@ En cas d'échec : lis le journal, corrige l'épisode, repousse. Ne modifie ni le
 Donne : le concept, l'histoire en une phrase, la question de fin, la durée des deux versions, le lien YouTube (ou la raison s'il n'y en a pas), un titre et des hashtags allemands prêts à copier, et les défauts que tu vois encore.
 
 TikTok : EN PAUSE pour cette tâche. Ne programme rien avec Buffer. Ne mets jamais de clé ou de secret dans le dépôt. Garde toujours `LICENSE` et `CREDITS.md`.
+
+## Épisodes SCP (demande du créateur, 26 déc. 2026)
+- Décor : toujours la Fondation (`scp`, `scp_cellule`, `scp_labo`) avec `panneau` = le numéro. Jamais le couloir d'hôtel ni l'hôpital.
+- QUI JE SUIS se comprend dès la première seconde : l'accroche dit le numéro (« Et si tu étais SCP-173, la statue qui… »), avec `carton` « SCP-173 ». Le plan 2 répète que c'est MOI (« La statue, c'est toi ! »), `carton` « TU ES SCP-173 ». Quand c'est possible, on VOIT le SCP à l'image (acteur `statue: true` pour SCP-173), et un personnage dit son numéro.
+- Le titre dit aussi le numéro : « Et si tu étais SCP-173 ? ».
