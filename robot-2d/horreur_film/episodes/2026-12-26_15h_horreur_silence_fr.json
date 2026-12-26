@@ -1,0 +1,721 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "ne jamais faire de bruit : une chose dans le noir entend tout, et celui qui fait un bruit s'arrache la mâchoire",
+ "titre": "Si ton voisin se fige comme ça, ne fais plus un bruit 😱 #horreur #shorts",
+ "description": "Une chose entend le moindre bruit. Hugo a éternué… Tu fais le bruit pour sauver Inès, ou tu la laisses faire ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "silence"
+ ],
+ "ma_manche": "#C8A13A",
+ "acteurs": {
+  "paul": {
+   "nom": "Paul",
+   "cheveux": "#3B2A20",
+   "couleur": "#E2662B",
+   "chapeau": "casquette",
+   "possede": true
+  },
+  "ines": {
+   "nom": "Inès",
+   "coiffure": "chignon",
+   "cheveux": "#1E1A1A",
+   "couleur": "#E84A8A"
+  },
+  "hugo": {
+   "nom": "Hugo",
+   "cheveux": "#C98A3E",
+   "couleur": "#2EC4B6",
+   "possede": 8
+  },
+  "chose": {
+   "nom": "La chose",
+   "monstre": true,
+   "taille": 1.15
+  }
+ },
+ "choix": {
+  "a": [
+   "JE FAIS",
+   "LE BRUIT"
+  ],
+  "b": [
+   "INÈS",
+   "LE FAIT"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si ton voisin se fige comme ça, ne fais surtout plus un bruit.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "carton": "Hier",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Hier soir, mon voisin Paul a fait tomber ses clés.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "moyen",
+     "mouvement": "avance",
+     "sur": "paul",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "attend",
+       "visage": "content",
+       "normal": true
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "son_verre",
+       "a": 0.7
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "peur": true,
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "peur",
+       "visage": "choque",
+       "devient": 0.6
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "noir",
+       "a": 0.45
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "carton": "Hier",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Dix secondes après, il s'arrache la mâchoire en hurlant !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "mes_mains": false
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "mes_mains": false
+    }
+   ],
+   "apres": 1.0
+  },
+  {
+   "decor": "rue",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] Une chose dans le noir entend tout. Un bruit, et c'est ton tour.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "large",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "chose",
+       "place": "fond",
+       "action": "surgit",
+       "a": 0.3
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "eclair",
+       "a": 0.3
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "fige"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "large",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[whispering, terrified] Donc ce soir, on se cache dans le salon, sans un bruit.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "gauche",
+     "action": "peur",
+     "visage": "peur"
+    },
+    {
+     "qui": "hugo",
+     "place": "droite",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[whispering, terrified] Avec Inès, ma grande sœur, et Hugo, mon grand frère.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "droite",
+     "acteurs": [
+      {
+       "qui": "ines",
+       "place": "centre",
+       "action": "attend",
+       "visage": "peur"
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "gauche",
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "attend",
+       "visage": "doute"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "hugo",
+     "texte": "[whispering, scared] Ça me gratte le nez… Je vais éternuer !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "[whispering, terrified] Non, Hugo ! Retiens-toi !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "visage",
+   "mouvement": "sursaut",
+   "repliques": [
+    {
+     "qui": "hugo",
+     "texte": "[scared] Atchoum !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "parle",
+     "visage": "crie",
+     "devient": 0.7
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.3,
+     "force": 1.3
+    },
+    {
+     "quoi": "noir",
+     "a": 0.65
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.7
+    }
+   ],
+   "apres": 0.4
+  },
+  {
+   "decor": "salon",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[terrified] Dix secondes après, Hugo s'arrache la mâchoire !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "mes_mains": true
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "mes_mains": true
+    }
+   ],
+   "apres": 1.0
+  },
+  {
+   "decor": "salon",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais il hurle sans arrêt. Ça attire la chose !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "recule",
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "fige"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "cri",
+       "a": 0.2
+      }
+     ]
+    },
+    {
+     "part": 0.55,
+     "cadre": "large",
+     "mouvement": "avance",
+     "mes_mains": true,
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "pres_gauche",
+       "action": "fige"
+      },
+      {
+       "qui": "chose",
+       "place": "fond_droite",
+       "action": "surgit",
+       "a": 0.35
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.3
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] On fonce dans le couloir ! Je me retourne : Hugo nous poursuit !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5,
+     "acteurs": [
+      {
+       "qui": "ines",
+       "place": [
+        0.25,
+        12.5
+       ],
+       "action": "attend",
+       "visage": "peur"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "[whispering, terrified] La porte grince. Si on l'ouvre, la chose nous entend !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Derrière, Hugo hurle. La chose arrive.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "chose",
+     "place": "loin",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "son_craque",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "[serious] Un de nous doit faire du bruit pour l'attirer. L'autre s'enfuit.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "parle",
+     "visage": "triste"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "visage",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[whispering, terrified] Abonne-toi, sans un bruit, si tu veux survivre.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, je fais le bruit pour sauver Inès. B, c'est elle qui le fait. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "hugo",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "chose",
+     "place": "fond_droite",
+     "action": "attend"
+    }
+   ],
+   "choix": true,
+   "apres": 0.2,
+   "peur": true,
+   "mes_mains": true
+  }
+ ]
+}
