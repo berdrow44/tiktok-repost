@@ -1,0 +1,657 @@
+{
+ "tueur": "scp106",
+ "sauveur": "gardes",
+ "gagnant": "tueur",
+ "sans_roues": true,
+ "dessins": "dessins/max_peau_scp106_lumiere.py",
+ "zero_blanc": true,
+ "sans_fondu": true,
+ "volumes": {
+  "effets": 0.36
+ },
+ "langue": "de",
+ "test": true,
+ "titre": "Was, wenn du im Körper von SCP-106 aufwachst? 😱",
+ "description": "SCP-106 (SCP Foundation, scp-wiki, CC BY-SA 3.0). Originale Zeichnungen. A oder B? #scp #scp106",
+ "scenes": [
+  {
+   "plan": 0,
+   "texte": "[shouting, angry] Was, wenn du im Körper von SCP-106 aufwachst?!",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.4,
+     1.2
+    ],
+    [
+     "griffes",
+     0.34,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.26,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.46,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.46,
+     2.4
+    ],
+    [
+     "impact",
+     0.46,
+     1.5
+    ],
+    [
+     "whoosh",
+     0.9,
+     1.3
+    ]
+   ]
+  },
+  {
+   "plan": 1,
+   "texte": "[shouting, angry] Diese klebrigen Hände sind deine! Und dieses Grinsen auch!",
+   "sons": [
+    [
+     "whoosh",
+     0.125,
+     0.8
+    ],
+    [
+     "impact",
+     0.17,
+     1.3
+    ],
+    [
+     "griffes",
+     0.34,
+     1.2,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.8
+    ],
+    [
+     "grondement",
+     0.62,
+     1.6,
+     1.0
+    ],
+    [
+     "gouttes",
+     0.72,
+     1.0,
+     0.8
+    ],
+    [
+     "stinger",
+     0.88,
+     0.9
+    ]
+   ]
+  },
+  {
+   "plan": 2,
+   "texte": "[shouting, angry] Deine Zelle ist aus Stahl! Aber du gehst durch die Wand wie durch Wasser!",
+   "sons": [
+    [
+     "grondement",
+     0,
+     1.6,
+     1.4
+    ],
+    [
+     "gouttes",
+     0.15,
+     1.2,
+     1.2
+    ],
+    [
+     "whoosh",
+     0.5,
+     1.5
+    ],
+    [
+     "impact",
+     0.6,
+     1.2
+    ],
+    [
+     "griffes",
+     0.75,
+     0.9,
+     0.4
+    ]
+   ]
+  },
+  {
+   "plan": 3,
+   "texte": "[shouting, angry] Die Wärter schießen! Aber die Kugeln versinken in dir wie in Schlamm!",
+   "sons": [
+    [
+     "impact",
+     0.02,
+     0.6,
+     0.2
+    ],
+    [
+     "impact",
+     0.09,
+     0.6,
+     0.2
+    ],
+    [
+     "impact",
+     0.16,
+     0.6,
+     0.2
+    ],
+    [
+     "impact",
+     0.3,
+     0.6,
+     0.2
+    ],
+    [
+     "gouttes",
+     0.52,
+     1.3,
+     1.4
+    ],
+    [
+     "pop",
+     0.75,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 4,
+   "texte": "[shouting, angry] Einer rennt weg! Deine Hand kommt aus der Wand und nimmt seinen Arm mit!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     1.2,
+     1.2
+    ],
+    [
+     "grincement",
+     0.3,
+     1.4,
+     0.6
+    ],
+    [
+     "griffes",
+     0.54,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.46,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.66,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.66,
+     2.4
+    ],
+    [
+     "impact",
+     0.66,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 5,
+   "texte": "[shouting, angry] Der Nächste fällt auf die Knie! Er bettelt um Gnade!",
+   "sons": [
+    [
+     "haletement",
+     0,
+     1.1,
+     3
+    ],
+    [
+     "coeur",
+     0,
+     1.2,
+     3.5
+    ],
+    [
+     "riser",
+     0.5,
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 6,
+   "texte": "[shouting, angry] Aber du hörst nicht auf! Du machst ihn platt wie einen Pfannkuchen!",
+   "sons": [
+    [
+     "whoosh",
+     0.03,
+     1.0
+    ],
+    [
+     "grincement",
+     0.2,
+     1.2,
+     1.2
+    ],
+    [
+     "impact",
+     0.56,
+     2.0
+    ],
+    [
+     "seisme",
+     0.56,
+     1.2,
+     0.9
+    ],
+    [
+     "porte_claque",
+     0.56,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 7,
+   "texte": "[shouting, angry] Sie schließen die Stahltür! Sie rostet unter deinen Fingern und fliegt in Stücke!",
+   "sons": [
+    [
+     "porte_claque",
+     0,
+     1.2
+    ],
+    [
+     "grincement",
+     0.1,
+     1.4,
+     0.9
+    ],
+    [
+     "crash_metal",
+     0.29,
+     1.1,
+     0.5
+    ],
+    [
+     "crash_metal",
+     0.5,
+     2.0,
+     1.4
+    ],
+    [
+     "seisme",
+     0.5,
+     1.2,
+     1.2
+    ],
+    [
+     "impact",
+     0.5,
+     1.6
+    ]
+   ]
+  },
+  {
+   "plan": 8,
+   "texte": "[shouting, angry] Jetzt gehen riesige Scheinwerfer an! Das Licht brennt! Du hasst Licht!",
+   "sons": [
+    [
+     "clic",
+     0.14,
+     1.4
+    ],
+    [
+     "clic",
+     0.28,
+     1.4
+    ],
+    [
+     "clic",
+     0.42,
+     1.4
+    ],
+    [
+     "acouphene",
+     0.45,
+     0.8,
+     1.4
+    ],
+    [
+     "grondement",
+     0.6,
+     1.6,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 9,
+   "texte": "[shouting, angry] Also versinkst du im Boden! Und tauchst hinter ihnen wieder auf!",
+   "sons": [
+    [
+     "gouttes",
+     0.05,
+     1.3,
+     1.0
+    ],
+    [
+     "whoosh",
+     0.3,
+     1.4
+    ],
+    [
+     "grondement",
+     0.44,
+     1.5,
+     0.8
+    ],
+    [
+     "impact",
+     0.6,
+     1.0
+    ],
+    [
+     "stinger",
+     0.72,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 10,
+   "texte": "[shouting, angry] Einen ziehst du nach unten! Aber nur sein Bein kommt mit!",
+   "sons": [
+    [
+     "grincement",
+     0.2,
+     1.4,
+     0.8
+    ],
+    [
+     "griffes",
+     0.3,
+     1.0,
+     0.4
+    ],
+    [
+     "griffes",
+     0.48,
+     1.0,
+     0.4
+    ],
+    [
+     "grincement",
+     0.4,
+     1.4,
+     0.5
+    ],
+    [
+     "chair",
+     0.6,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.6,
+     2.4
+    ],
+    [
+     "impact",
+     0.6,
+     1.5
+    ]
+   ]
+  },
+  {
+   "plan": 11,
+   "texte": "[shouting, angry] Ein einziger Schlag! Und drei Köpfe fliegen durch die Luft!",
+   "sons": [
+    [
+     "whoosh",
+     0.24,
+     1.6
+    ],
+    [
+     "griffes",
+     0.22,
+     1.0,
+     0.4
+    ],
+    [
+     "chair",
+     0.34,
+     2.4,
+     0.8
+    ],
+    [
+     "pop",
+     0.34,
+     2.4
+    ],
+    [
+     "impact",
+     0.34,
+     1.5
+    ],
+    [
+     "pop",
+     0.38,
+     2.0
+    ]
+   ]
+  },
+  {
+   "plan": 12,
+   "texte": "[shouting, angry] Du zertrümmerst jeden Scheinwerfer! Endlich ist es dunkel!",
+   "sons": [
+    [
+     "vitres",
+     0.18,
+     1.2,
+     0.8
+    ],
+    [
+     "impact",
+     0.18,
+     1.3
+    ],
+    [
+     "vitres",
+     0.4,
+     1.2,
+     0.8
+    ],
+    [
+     "impact",
+     0.4,
+     1.3
+    ],
+    [
+     "vitres",
+     0.62,
+     1.3,
+     0.9
+    ],
+    [
+     "boom",
+     0.62,
+     1.2
+    ]
+   ]
+  },
+  {
+   "plan": 13,
+   "texte": "[shouting, angry] Ihr Chef versteckt sich in einer Hütte! Er hält die Tür zu!",
+   "sons": [
+    [
+     "course_pas",
+     0,
+     1.0,
+     1.2
+    ],
+    [
+     "coeur",
+     0,
+     1.2,
+     1.6
+    ],
+    [
+     "impact",
+     0.3,
+     1.2
+    ],
+    [
+     "impact",
+     0.62,
+     1.3
+    ],
+    [
+     "impact",
+     0.92,
+     1.4
+    ]
+   ]
+  },
+  {
+   "plan": 14,
+   "texte": "[shouting, angry] Du rennst einfach durch! Und die Tür explodiert!",
+   "sons": [
+    [
+     "impact",
+     0.22,
+     1.8
+    ],
+    [
+     "porte_claque",
+     0.22,
+     1.6
+    ],
+    [
+     "seisme",
+     0.22,
+     1.2,
+     1.2
+    ],
+    [
+     "griffes",
+     0.4,
+     0.8,
+     0.8
+    ],
+    [
+     "whoosh",
+     0.55,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 15,
+   "texte": "[shouting, angry] Er hat das Licht befohlen! Du wirfst ihn so fest, dass er in der Wand klebt!",
+   "sons": [
+    [
+     "grincement",
+     0.1,
+     1.3,
+     0.8
+    ],
+    [
+     "whoosh",
+     0.42,
+     1.6
+    ],
+    [
+     "impact",
+     0.62,
+     2.0
+    ],
+    [
+     "boom",
+     0.62,
+     1.3
+    ],
+    [
+     "clochettes",
+     0.72,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "plan": 16,
+   "texte": "[shouting, angry] Aber über dir hörst du die Stadt! Musik! Lachen! Alle feiern noch Weihnachten!",
+   "sons": [
+    [
+     "clochettes",
+     0.05,
+     1.1,
+     2.5
+    ],
+    [
+     "grincement",
+     0.45,
+     1.3,
+     0.8
+    ],
+    [
+     "vent_sombre",
+     0.55,
+     1.0,
+     2
+    ],
+    [
+     "respiration",
+     0.6,
+     0.8,
+     1.5
+    ]
+   ]
+  }
+ ],
+ "choix": {
+  "A": [
+   "DIE STADT",
+   "a"
+  ],
+  "B": [
+   "DUNKELHEIT",
+   "b"
+  ],
+  "texte": "[shouting, angry] A: Du gehst hoch in die Stadt! B: Du bleibst im Dunkeln!"
+ },
+ "cta": "[shouting, angry] Abonnier den Kanal! A oder B?",
+ "choix_titre": "A ODER B ?",
+ "choix_ecran": "ANTWORTE IM KOMMENTAR"
+}
