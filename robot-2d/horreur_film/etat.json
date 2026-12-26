@@ -33,6 +33,23 @@
     ]
    },
    "date": "2026-12-26T16:14+00:00"
+  },
+  {
+   "id": "_ixRcbVy1_0",
+   "episode": "2026-12-26_essai2_scp173_fr",
+   "titre": "ESSAI 2 (non répertorié) SCP-173",
+   "concept": "Et si : tu es SCP-173, la statue qui attaque quand on cligne des yeux",
+   "choix": {
+    "a": [
+     "ATTRAPER",
+     "HUGO"
+    ],
+    "b": [
+     "LA",
+     "SORTIE"
+    ]
+   },
+   "date": "2026-12-26T16:58+00:00"
   }
  ]
 }
