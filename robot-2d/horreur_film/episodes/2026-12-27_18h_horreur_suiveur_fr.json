@@ -1,0 +1,420 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "quelque chose te suit en marchant, sans jamais s'arrêter, et passe à celui que tu touches",
+ "titre": "Si un inconnu marche vers toi sans s'arrêter, COURS 😨 #horreur #shorts",
+ "description": "Toucher Yanis ou garder la malédiction ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#C0503A",
+ "acteurs": {
+  "marcheur": {
+   "nom": "Inconnu",
+   "couleur": "#4A3E66",
+   "cheveux": "#4A3A5A",
+   "habit": "costume",
+   "chapeau": "chapeau",
+   "taille": 1.1,
+   "possede": true
+  },
+  "zoe": {
+   "nom": "Zoé",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "possede": 3
+  },
+  "yanis": {
+   "nom": "Yanis",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428"
+  }
+ },
+ "choix": {
+  "a": [
+   "TOUCHER",
+   "YANIS"
+  ],
+  "b": [
+   "GARDER",
+   "LA CHOSE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si un inconnu marche vers toi sans jamais s'arrêter, ne le laisse pas te toucher.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marcheur",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "rue_jour",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Ce matin, il suivait Zoé, ma copine. Il l'a touchée.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "centre",
+     "visage": "doute",
+     "action": "attend"
+    },
+    {
+     "qui": "marcheur",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "carton": "Ce matin",
+   "sur": "zoe"
+  },
+  {
+   "decor": "rue_jour",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Une seconde après, elle s'arrachait la mâchoire !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "zoe",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "rue_jour",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Juste avant, elle m'a pris la main. Maintenant, c'est moi qu'il suit.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "zoe",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Il ne court jamais. Il marche. Mais il ne dort pas.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marcheur",
+     "place": "centre",
+     "a": 0.4,
+     "action": "dos_puis_fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.45
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Je cours pendant une heure. Je me retourne : il est toujours là !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "pluie": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "marcheur",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5
+    }
+   ]
+  },
+  {
+   "decor": "metro",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "[worried] Hé, ça va ? Tu trembles !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "yanis",
+     "place": "centre",
+     "visage": "doute",
+     "action": "parle"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "metro",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est Yanis, mon meilleur pote. Il ne sait rien.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "yanis",
+     "place": "centre",
+     "visage": "content",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "metro",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Au bout du quai, je vois un chapeau. Il arrive.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "yanis",
+     "place": "pres_droite",
+     "visage": "doute",
+     "action": "attend"
+    },
+    {
+     "qui": "marcheur",
+     "place": "fond",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "sur": "yanis",
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "metro",
+   "cadre": "visage",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "marcheur",
+     "texte": "[whispering, terrified] Touche ton ami, et je le suivrai, lui.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marcheur",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "metro",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Yanis me tend la main. Abonne-toi si tu as peur pour lui.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "yanis",
+     "place": "centre",
+     "visage": "content",
+     "action": "montre"
+    }
+   ],
+   "peur": true,
+   "compte": [
+    10,
+    7
+   ],
+   "mes_mains": true
+  },
+  {
+   "decor": "metro",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, je touche Yanis. B, je garde la malédiction. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "yanis",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "marcheur",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "compte": [
+    7,
+    3
+   ],
+   "mes_mains": true
+  }
+ ]
+}

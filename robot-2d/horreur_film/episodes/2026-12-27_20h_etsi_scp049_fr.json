@@ -1,0 +1,468 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "Et si : SCP-049, le docteur dont le toucher endort et qui relève ses patients",
+ "titre": "Et si un seul doigt suffisait pour les faire tomber ? 😨 #scp #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-049 : scp-wiki, licence CC BY-SA 3.0. Soigner Ava ou la laisser partir ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#23202B",
+ "acteurs": {
+  "marc": {
+   "nom": "Marc",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe",
+   "possede": 6
+  },
+  "dan": {
+   "nom": "Dan",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "habit": "costume",
+   "chapeau": "quepe",
+   "possede": 11
+  },
+  "ava": {
+   "nom": "Ava",
+   "couleur": "#F8BE30",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "blouse"
+  }
+ },
+ "choix": {
+  "a": [
+   "SOIGNER",
+   "AVA"
+  ],
+  "b": [
+   "LA LAISSER",
+   "PARTIR"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et si un seul doigt suffisait pour les faire tomber ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu es SCP-049, le docteur au masque d'oiseau. Tu crois que tout le monde est malade.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "gauche",
+     "visage": "peur",
+     "action": "peur"
+    },
+    {
+     "qui": "dan",
+     "place": "droite",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "[worried] Reste où tu es, docteur !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "visage": "crie",
+     "action": "montre"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu poses un doigt sur son épaule. Il s'écroule.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "a": 0.5,
+     "action": "tombe"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "flash",
+     "a": 0.4
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "dessus",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Alors tu ouvres ta sacoche, et tu commences ton remède.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "dan",
+     "place": "fond",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "son_craque",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Marc se relève. Mais ce n'est plus Marc.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "a": 0.45,
+     "action": "dos_puis_fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Ton remède est trop fort, sa mâchoire se décroche !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "marc",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "dan",
+     "texte": "[worried] Marc, c'est moi, Dan ! Arrête !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "dan",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Dan s'enfuit. Tu marches derrière lui, bien calme, avec ton patient.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "alarme": true,
+   "morceaux": [
+    {
+     "part": 0.55,
+     "mouvement": "cours",
+     "acteurs": [
+      {
+       "qui": "dan",
+       "place": "fond",
+       "action": "fuit"
+      }
+     ]
+    },
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "acteurs": [
+      {
+       "qui": "dan",
+       "place": "centre",
+       "visage": "crie",
+       "action": "peur"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] La porte est bloquée. Tu lui touches la main.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "dan",
+     "place": "centre",
+     "a": 0.6,
+     "action": "tombe"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.1
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Maintenant, tu as deux patients.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "dan",
+     "place": "droite",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.3
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Au fond, il y a Ava. Abonne-toi si tu veux la sauver.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ava",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, tu soignes Ava. B, tu la laisses partir. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ava",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "alarme": true,
+   "mes_mains": true
+  }
+ ]
+}

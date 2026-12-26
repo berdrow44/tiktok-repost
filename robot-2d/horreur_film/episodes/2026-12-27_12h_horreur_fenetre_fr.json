@@ -1,0 +1,506 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "ne jamais regarder dehors la nuit : celui qui voit la chose s'arrache la mâchoire",
+ "titre": "Si on tape à ta fenêtre la nuit, ne regarde PAS 😨 #horreur #shorts",
+ "description": "On tape à la fenêtre. Tu ouvres à Sami ou pas ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#7A4FC0",
+ "acteurs": {
+  "voisin": {
+   "nom": "Voisin",
+   "couleur": "#4A3E66",
+   "cheveux": "#4A3A5A",
+   "possede": true
+  },
+  "lena": {
+   "nom": "Léna",
+   "couleur": "#F8BE30",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "possede": 8
+  },
+  "sami": {
+   "nom": "Sami",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068"
+  }
+ },
+ "choix": {
+  "a": [
+   "OUVRIR",
+   "À SAMI"
+  ],
+  "b": [
+   "LAISSER",
+   "FERMÉ"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "chambre",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si on tape à ta fenêtre cette nuit, ne regarde surtout pas dehors.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_verre",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.35
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Hier soir, mon voisin a entendu taper. Il est sorti voir.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "voisin",
+     "place": "centre",
+     "devient": 0.75,
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "carton": "Hier",
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Il a vu quelque chose, et il s'est arraché la mâchoire !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "voisin",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "voisin",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Depuis, il tape aux fenêtres. Si tu le regardes, tu deviens comme lui.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "voisin",
+     "place": "centre",
+     "a": 0.5,
+     "action": "dos_puis_fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "lena",
+     "texte": "[worried] Tu entends ? Quelqu'un tape au carreau !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lena",
+     "place": "centre",
+     "visage": "doute",
+     "action": "parle"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_verre",
+     "a": 0.2
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est Léna, ma sœur. Je lui dis de fermer les yeux.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lena",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais dehors, une voix l'appelle par son prénom.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lena",
+     "place": "centre",
+     "action": "dos"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_craque",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "visage",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Alors elle regarde.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lena",
+     "place": "centre",
+     "a": 0.45,
+     "action": "dos_puis_fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.35
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Je l'entends hurler derrière moi. C'est trop tard.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lena",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lena",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Je cours dans le couloir, elle est juste derrière !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.02
+    }
+   ],
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "lena",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Je m'enferme. Et là, on tape à la porte.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "sami",
+     "texte": "[worried] C'est moi, Sami ! Ouvre, elle arrive !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sami",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est mon meilleur ami. Abonne-toi si tu lui ouvrirais.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sami",
+     "place": "centre",
+     "visage": "triste",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, j'ouvre à Sami. B, je laisse fermé. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sami",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "lena",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2
+  }
+ ]
+}

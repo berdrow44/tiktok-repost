@@ -1,0 +1,501 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "une voix connue t'appelle depuis le noir : ne réponds jamais",
+ "titre": "Si on t'appelle depuis la cave, ne réponds PAS 😨 #horreur #shorts",
+ "description": "Descendre ou fermer la cave ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#36A85A",
+ "acteurs": {
+  "oncle": {
+   "nom": "Oncle Rémi",
+   "couleur": "#8A2F4F",
+   "cheveux": "#8A8A92",
+   "possede": 2
+  },
+  "lou": {
+   "nom": "Lou",
+   "couleur": "#F8BE30",
+   "cheveux": "#2E2428",
+   "coiffure": "longs",
+   "possede": 8
+  },
+  "papa": {
+   "nom": "Papa",
+   "couleur": "#2A94D0",
+   "cheveux": "#6A4A34"
+  }
+ },
+ "choix": {
+  "a": [
+   "DESCENDRE"
+  ],
+  "b": [
+   "FERMER",
+   "LA CAVE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si quelqu'un que tu aimes t'appelle depuis la cave, ne réponds surtout pas.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "son_craque",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Hier, mon oncle Rémi a entendu sa femme l'appeler en bas. Il a répondu.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "oncle",
+     "place": "centre",
+     "devient": 0.8,
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "carton": "Hier",
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Il est remonté sans pouvoir parler : plus de mâchoire !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "oncle",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "oncle",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Sa femme était au travail. En bas, la chose vole la voix de ceux qui répondent.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "oncle",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "[worried] Tu as entendu ? Papa m'appelle !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lou",
+     "place": "centre",
+     "visage": "content",
+     "action": "parle"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Lou, c'est ma grande sœur. Je lui fais non de la tête.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lou",
+     "place": "centre",
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Parce que papa est juste à côté de moi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "papa",
+     "place": "centre",
+     "visage": "peur",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Trop tard. Elle a répondu.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lou",
+     "place": "centre",
+     "a": 0.5,
+     "action": "dos_puis_fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.4
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Sa voix disparaît, et sa mâchoire avec.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lou",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "lou",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Je tire papa par le bras, et je cours vers la porte !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.02
+    }
+   ],
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "lou",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Je me retourne. Papa n'est plus là.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.45
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "papa",
+     "texte": "[worried] Aide-moi, je suis tombé dans la cave !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "papa",
+     "place": "fond",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est lui, ou c'est la chose ? Abonne-toi, et réponds à ma place.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "papa",
+     "place": "centre",
+     "visage": "triste",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, je descends le chercher. B, je ferme la cave. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "papa",
+     "place": "fond",
+     "action": "peur"
+    },
+    {
+     "qui": "lou",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "mes_mains": true
+  }
+ ]
+}

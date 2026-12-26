@@ -1,0 +1,451 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "si tu t'endors, la chose de tes rêves te prend",
+ "titre": "Si tu rêves d'une porte rouge, réveille-toi VITE 😨 #horreur #shorts",
+ "description": "Réveiller Nora ou te sauver ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#F47A28",
+ "acteurs": {
+  "theo": {
+   "nom": "Théo",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "possede": 2
+  },
+  "nora": {
+   "nom": "Nora",
+   "couleur": "#2A94D0",
+   "cheveux": "#D8702E",
+   "coiffure": "longs"
+  },
+  "homme": {
+   "nom": "Homme",
+   "couleur": "#4A3E66",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "chapeau",
+   "taille": 1.15,
+   "possede": true
+  }
+ },
+ "choix": {
+  "a": [
+   "RÉVEILLER",
+   "NORA"
+  ],
+  "b": [
+   "ME",
+   "RÉVEILLER"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si tu rêves d'un couloir avec une porte rouge, réveille-toi tout de suite.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    },
+    {
+     "quoi": "noir",
+     "a": 0.8
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Cette nuit, mon coloc Théo en a rêvé. Il a ouvert la porte.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "theo",
+     "place": "centre",
+     "devient": 0.75,
+     "visage": "fatigue",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "carton": "Cette nuit",
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Il s'est réveillé en s'arrachant la mâchoire !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "theo",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "theo",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Voilà la règle : ce qui t'arrive dans le rêve t'arrive en vrai.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "theo",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "nora",
+     "texte": "[worried] Il ne faut plus dormir. Bois ça !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "visage": "peur",
+     "action": "montre"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est Nora, ma copine. On tient deux jours sans dormir.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "visage": "fatigue",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "carton": "2 jours après",
+   "mes_mains": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "visage",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais ses yeux se ferment. Les miens aussi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "visage": "fatigue",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "noir",
+     "a": 0.85
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Quand je les rouvre, je suis dans le couloir. Un homme garde la porte rouge.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "homme",
+     "place": "fond",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.1
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "homme",
+     "texte": "[whispering, terrified] Tu dors. Tu es chez moi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "homme",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Je cours, mais le couloir ne finit jamais !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "homme",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "nora",
+     "texte": "[worried] Attends-moi ! Je n'arrive pas à me réveiller !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "visage": "crie",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "compte": [
+    10,
+    8
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Nora est là aussi. Je n'ai le temps de réveiller qu'une personne. Abonne-toi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "pres_droite",
+     "visage": "triste",
+     "action": "peur"
+    },
+    {
+     "qui": "homme",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "sur": "nora",
+   "compte": [
+    8,
+    5
+   ],
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, je réveille Nora. B, je me réveille, moi. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "homme",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "compte": [
+    5,
+    2
+   ],
+   "mes_mains": true
+  }
+ ]
+}

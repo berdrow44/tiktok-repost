@@ -1,0 +1,425 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "Et si : SCP-939, le prédateur qui imite la voix de ses victimes",
+ "titre": "Et si tu pouvais voler leur voix pour les attirer ? 😨 #scp #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-939 : scp-wiki, licence CC BY-SA 3.0. La voix de Léo ou le silence ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#A8324A",
+ "acteurs": {
+  "leo": {
+   "nom": "Léo",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe"
+  },
+  "maya": {
+   "nom": "Maya",
+   "couleur": "#F8BE30",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "costume"
+  },
+  "noe": {
+   "nom": "Noé",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "habit": "costume",
+   "chapeau": "quepe"
+  }
+ },
+ "choix": {
+  "a": [
+   "LA VOIX",
+   "DE LÉO"
+  ],
+  "b": [
+   "RESTER",
+   "MUET"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "foret",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et si tu pouvais voler leur voix pour les attirer dans le noir ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.4
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu es SCP-939. Tu n'as pas d'yeux, mais tu entends tout.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "gauche",
+     "visage": "doute",
+     "action": "attend"
+    },
+    {
+     "qui": "maya",
+     "place": "droite",
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_craque",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "[worried] J'ai entendu une branche. Il y a quelqu'un ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "visage": "peur",
+     "action": "parle"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_craque",
+     "a": 0.1
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Il a parlé. Tu sais où il est !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "a": 0.55,
+     "visage": "crie",
+     "action": "tombe"
+    }
+   ],
+   "peur": true,
+   "apres": 0.4,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.4
+    },
+    {
+     "quoi": "flash",
+     "a": 0.5
+    },
+    {
+     "quoi": "tache",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "dessous",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Maintenant, sa voix est à toi. Tu l'essaies.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "[worried] Léo, c'est toi ? Tu es où ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maya",
+     "place": "centre",
+     "visage": "doute",
+     "action": "parle"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "foret",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu réponds avec la voix de Léo : par ici, je suis blessé.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maya",
+     "place": "centre",
+     "visage": "peur",
+     "action": "marche"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "foret",
+   "cadre": "visage",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Elle approche. Puis elle voit que tu n'es pas Léo.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maya",
+     "place": "centre",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Elle court entre les arbres. Mais ses pas font trop de bruit.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.55,
+     "mouvement": "cours",
+     "acteurs": [
+      {
+       "qui": "maya",
+       "place": "fond",
+       "action": "fuit"
+      }
+     ]
+    },
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "acteurs": [
+      {
+       "qui": "maya",
+       "place": "centre",
+       "visage": "crie",
+       "action": "peur"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Une branche craque sous son pied. Tu bondis.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maya",
+     "place": "centre",
+     "a": 0.65,
+     "action": "tombe"
+    }
+   ],
+   "peur": true,
+   "apres": 0.3,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_craque",
+     "a": 0.2
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    },
+    {
+     "quoi": "tache",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "foret",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Il reste Noé. Il ne bouge plus, il ne respire plus.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "noe",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "foret",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Abonne-toi, mais sans faire de bruit.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "noe",
+     "place": "centre",
+     "visage": "concentre",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "foret",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, tu l'appelles avec la voix de Léo. B, tu restes muet. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "noe",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "mes_mains": true
+  }
+ ]
+}

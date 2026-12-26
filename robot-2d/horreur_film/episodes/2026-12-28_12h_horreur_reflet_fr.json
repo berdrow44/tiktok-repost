@@ -1,0 +1,469 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "ton reflet sort du miroir et prend ta place",
+ "titre": "Si ton reflet bouge après toi, casse le miroir 😨 #horreur #shorts",
+ "description": "Laquelle est la vraie Inès ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#2A94D0",
+ "acteurs": {
+  "tim": {
+   "nom": "Tim",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "possede": 2
+  },
+  "ines": {
+   "nom": "Inès",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs"
+  },
+  "double": {
+   "nom": "Inès",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs"
+  }
+ },
+ "choix": {
+  "a": [
+   "CELLE DE",
+   "GAUCHE"
+  ],
+  "b": [
+   "CELLE DE",
+   "DROITE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "chambre",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si ton reflet bouge une seconde après toi, casse vite le miroir.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "tim",
+     "place": "centre",
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_verre",
+     "a": 0.6
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.65
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Hier, mon frère Tim a vu son reflet lui sourire. Il a ri.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "tim",
+     "place": "centre",
+     "devient": 0.7,
+     "visage": "sourire",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "carton": "Hier",
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.65
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Le reflet est sorti, et le vrai Tim a perdu sa mâchoire !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "tim",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "tim",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Voilà la règle : ton double sort, et il prend ta place.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "tim",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "[worried] Pourquoi Tim ne parle plus ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "visage": "doute",
+     "action": "parle"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est Inès, ma meilleure amie. Derrière elle, il y a un grand miroir.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Je crie son nom. Le miroir explose.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_verre",
+     "a": 0.5
+    },
+    {
+     "quoi": "flash",
+     "a": 0.5
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.55
+    },
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Quand la lumière revient, il y a deux Inès.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "gauche",
+     "visage": "peur",
+     "action": "peur"
+    },
+    {
+     "qui": "double",
+     "place": "droite",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.2
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "[worried] C'est moi la vraie, je te jure !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "visage": "triste",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "double",
+     "texte": "[tense, low voice] Ne l'écoute pas. C'est elle, le reflet.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "double",
+     "place": "centre",
+     "visage": "calme",
+     "action": "montre"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et Tim arrive ! Je dois en emmener une avec moi, vite !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.02
+    }
+   ],
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "tim",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si je me trompe, je suis le prochain. Abonne-toi et aide-moi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "gauche",
+     "visage": "triste",
+     "action": "peur"
+    },
+    {
+     "qui": "double",
+     "place": "droite",
+     "visage": "calme",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "compte": [
+    10,
+    6
+   ],
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, je sauve celle de gauche. B, celle de droite. Tu choisis laquelle ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "gauche",
+     "visage": "triste",
+     "action": "peur"
+    },
+    {
+     "qui": "double",
+     "place": "droite",
+     "visage": "calme",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "compte": [
+    6,
+    2
+   ],
+   "mes_mains": true
+  }
+ ]
+}

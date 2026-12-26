@@ -1,0 +1,456 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "Et si : SCP-035, le masque qui contrôle celui qui le porte",
+ "titre": "Et si tu étais le masque le plus dangereux du monde ? 😨 #scp #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-035 : scp-wiki, licence CC BY-SA 3.0. La chercheuse ou le directeur ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#EDEAE0",
+ "acteurs": {
+  "paul": {
+   "nom": "Paul",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe",
+   "possede": 3
+  },
+  "rita": {
+   "nom": "Rita",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "blouse"
+  },
+  "boss": {
+   "nom": "Directeur",
+   "couleur": "#8A2F4F",
+   "cheveux": "#8A8A92",
+   "habit": "costume"
+  }
+ },
+ "choix": {
+  "a": [
+   "LA",
+   "CHERCHEUSE"
+  ],
+  "b": [
+   "LE",
+   "DIRECTEUR"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et si tu étais un masque, et que tu contrôlais celui qui te porte ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "visage": "perdu",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu es SCP-035. Tu souris, et tu murmures : mets-moi sur ton visage.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "visage": "emerveille",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "visage",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Paul, le garde, obéit. Son visage est à toi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "devient": 0.55,
+     "visage": "perdu",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Mais ton pouvoir l'abîme : sa mâchoire lâche !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "rita",
+     "texte": "[worried] Paul, enlève ce masque tout de suite !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rita",
+     "place": "pres_gauche",
+     "visage": "crie",
+     "action": "montre"
+    },
+    {
+     "qui": "paul",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "sur": "rita"
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] C'est Rita, la chercheuse. Elle sait comment t'enfermer.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rita",
+     "place": "centre",
+     "visage": "colere",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Alors tu fais avancer Paul, un pas après l'autre.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "marche"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Rita s'enfuit dans le couloir. Tu la suis avec les jambes de Paul.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "alarme": true,
+   "morceaux": [
+    {
+     "part": 0.55,
+     "mouvement": "cours",
+     "acteurs": [
+      {
+       "qui": "rita",
+       "place": "fond",
+       "action": "fuit"
+      }
+     ]
+    },
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "acteurs": [
+      {
+       "qui": "rita",
+       "place": "centre",
+       "visage": "crie",
+       "action": "peur"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais Paul s'écroule. Son corps est usé.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "a": 0.4,
+     "action": "tombe"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.45
+    },
+    {
+     "quoi": "tache",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "hopital",
+   "cadre": "dessous",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu roules par terre. Il te faut quelqu'un d'autre, vite.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rita",
+     "place": "gauche",
+     "visage": "choque",
+     "action": "peur"
+    },
+    {
+     "qui": "boss",
+     "place": "droite",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "boss",
+     "texte": "[worried] Ne le touchez pas ! Reculez !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "boss",
+     "place": "centre",
+     "visage": "peur",
+     "action": "montre"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "visage",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Abonne-toi, ou c'est toi que j'appelle.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rita",
+     "place": "centre",
+     "visage": "doute",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "hopital",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, tu prends la chercheuse. B, tu prends le directeur. Tu choisis qui ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rita",
+     "place": "gauche",
+     "action": "peur"
+    },
+    {
+     "qui": "boss",
+     "place": "droite",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "alarme": true
+  }
+ ]
+}

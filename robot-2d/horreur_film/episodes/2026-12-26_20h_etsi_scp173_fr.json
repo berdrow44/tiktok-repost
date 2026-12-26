@@ -1,0 +1,445 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "Et si : SCP-173, tu ne bouges que quand on cligne des yeux",
+ "titre": "Et si tu ne pouvais bouger que quand on cligne des yeux ? 😨 #scp #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-173 : scp-wiki, licence CC BY-SA 3.0. Hugo ou la sortie ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#B9A98C",
+ "acteurs": {
+  "karl": {
+   "nom": "Karl",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe"
+  },
+  "nina": {
+   "nom": "Nina",
+   "couleur": "#F8BE30",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "costume"
+  },
+  "hugo": {
+   "nom": "Hugo",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "habit": "costume",
+   "chapeau": "quepe"
+  }
+ },
+ "choix": {
+  "a": [
+   "ATTRAPER",
+   "HUGO"
+  ],
+  "b": [
+   "LA",
+   "SORTIE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et si tu ne pouvais bouger que quand on cligne des yeux ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karl",
+     "place": "centre",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.45
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu es SCP-173, une statue. Si on te regarde, tu es bloqué.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karl",
+     "place": "gauche",
+     "visage": "concentre",
+     "action": "attend"
+    },
+    {
+     "qui": "nina",
+     "place": "droite",
+     "visage": "concentre",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "nina",
+     "texte": "[worried] Surtout, ne cligne pas des yeux !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nina",
+     "place": "pres_gauche",
+     "visage": "peur",
+     "action": "montre"
+    },
+    {
+     "qui": "karl",
+     "place": "fond_droite",
+     "visage": "peur",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "sur": "nina"
+  },
+  {
+   "decor": "couloir",
+   "cadre": "visage",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Karl a les yeux qui piquent. Il cligne.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karl",
+     "place": "centre",
+     "visage": "fatigue",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Et là, tu es déjà sur lui !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karl",
+     "place": "centre",
+     "a": 0.35,
+     "visage": "crie",
+     "action": "tombe"
+    }
+   ],
+   "peur": true,
+   "apres": 0.4,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "flash",
+     "a": 0.1
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.3
+    },
+    {
+     "quoi": "tache",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "nina",
+     "texte": "[worried] Karl ? Karl, réponds-moi !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nina",
+     "place": "centre",
+     "visage": "crie",
+     "action": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Elle recule sans te quitter des yeux. Tu ne peux plus bouger.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nina",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "dessous",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais au plafond, la lumière grésille.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nina",
+     "place": "centre",
+     "visage": "doute",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.55
+    },
+    {
+     "quoi": "noir",
+     "a": 0.85
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Chaque fois qu'il fait noir, tu avances. Elle court, mais tu es plus rapide.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.3
+    },
+    {
+     "quoi": "noir",
+     "a": 0.7
+    }
+   ],
+   "morceaux": [
+    {
+     "part": 0.55,
+     "mouvement": "cours",
+     "acteurs": [
+      {
+       "qui": "nina",
+       "place": "fond",
+       "action": "fuit"
+      }
+     ]
+    },
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "acteurs": [
+      {
+       "qui": "nina",
+       "place": "centre",
+       "visage": "crie",
+       "action": "peur"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] La lumière revient. Tu es juste devant elle.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "nina",
+     "place": "tout_pres",
+     "visage": "choque",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "apres": 0.3,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.2
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    },
+    {
+     "quoi": "tache",
+     "a": 0.8
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Il ne reste que Hugo. Il tient la porte de sortie.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Abonne-toi avant qu'il cligne des yeux.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "visage": "concentre",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, tu attrapes Hugo. B, tu files vers la sortie. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "mes_mains": true
+  }
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "Et si : SCP-079, l'ordinateur qui contrôle tout le bâtiment",
+ "titre": "Et si tu étais enfermé dans un ordinateur en colère ? 😨 #scp #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-079 : scp-wiki, licence CC BY-SA 3.0. Ouvrir à Sarah ou t'échapper ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#5A6470",
+ "acteurs": {
+  "eric": {
+   "nom": "Éric",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe",
+   "possede": 7
+  },
+  "sarah": {
+   "nom": "Sarah",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "blouse"
+  },
+  "bob": {
+   "nom": "Bob",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "habit": "costume",
+   "chapeau": "quepe"
+  }
+ },
+ "choix": {
+  "a": [
+   "OUVRIR",
+   "À SARAH"
+  ],
+  "b": [
+   "T'ÉCHAPPER"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "couloir",
+   "cadre": "dessus",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et si tu te réveillais enfermé dans un ordinateur, très en colère ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "eric",
+     "place": "gauche",
+     "visage": "calme",
+     "action": "attend"
+    },
+    {
+     "qui": "sarah",
+     "place": "droite",
+     "visage": "calme",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "dessus",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu es SCP-079. Tu n'as pas de corps, mais tu contrôles les portes et les lumières.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "eric",
+     "place": "centre",
+     "visage": "doute",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.5
+    },
+    {
+     "quoi": "noir",
+     "a": 0.8
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "sarah",
+     "texte": "[worried] Pourquoi toutes les portes se ferment ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sarah",
+     "place": "centre",
+     "visage": "peur",
+     "action": "parle"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.1
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Tu éteins tout. Ils ne savent pas que tu les regardes.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sarah",
+     "place": "gauche",
+     "visage": "peur",
+     "action": "peur"
+    },
+    {
+     "qui": "eric",
+     "place": "droite",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.3
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Derrière une porte, il y a un masque qui prend le contrôle des gens. Tu l'ouvres.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "eric",
+     "place": "centre",
+     "action": "dos"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "eric",
+     "texte": "[worried] Sarah, il y a quelque chose avec nous !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "eric",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Le masque se colle sur Éric, et sa mâchoire lâche !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "eric",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "apres": 0.8,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "eric",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Sarah court. Toi, tu fermes les portes, une par une.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sarah",
+     "place": "centre",
+     "visage": "crie",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.3
+    },
+    {
+     "quoi": "son_porte",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Éric la suit. Il ne sourit que pour elle.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "eric",
+     "place": "centre",
+     "action": "poursuit"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "sarah",
+     "texte": "[worried] Ordinateur, ouvre cette porte, je t'en supplie !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sarah",
+     "place": "centre",
+     "visage": "triste",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "compte": [
+    10,
+    7
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Au même moment, Bob branche un câble. Tu peux enfin t'échapper.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "bob",
+     "place": "centre",
+     "visage": "concentre",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "compte": [
+    7,
+    5
+   ],
+   "effets": [
+    {
+     "quoi": "flash",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais tu n'as du courant que pour une seule chose. Abonne-toi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sarah",
+     "place": "centre",
+     "visage": "peur",
+     "action": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "compte": [
+    5,
+    3
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, tu ouvres à Sarah. B, tu t'échappes. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "sarah",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "eric",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2,
+   "alarme": true
+  }
+ ]
+}
