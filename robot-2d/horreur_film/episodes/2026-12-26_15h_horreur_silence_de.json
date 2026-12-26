@@ -1,0 +1,830 @@
+{
+ "langue": "de",
+ "test": true,
+ "concept": "ne jamais faire de bruit : une chose dans le noir entend tout, et celui qui fait un bruit s'arrache la mâchoire",
+ "titre": "Wenn dein Nachbar so erstarrt, mach kein Geräusch 😱",
+ "description": "Etwas im Dunkeln hört jedes Geräusch. Hugo hat geniest… A oder B? Schreib es in die Kommentare!",
+ "tags": [
+  "horror",
+  "geschichte",
+  "animation",
+  "stille"
+ ],
+ "ma_manche": "#C8A13A",
+ "acteurs": {
+  "paul": {
+   "nom": "Paul",
+   "cheveux": "#3B2A20",
+   "couleur": "#E2662B",
+   "chapeau": "casquette",
+   "possede": true
+  },
+  "ines": {
+   "nom": "Inès",
+   "coiffure": "chignon",
+   "cheveux": "#1E1A1A",
+   "couleur": "#E84A8A"
+  },
+  "hugo": {
+   "nom": "Hugo",
+   "cheveux": "#C98A3E",
+   "couleur": "#2EC4B6",
+   "possede": 10
+  },
+  "chose": {
+   "nom": "Das Ding",
+   "monstre": true,
+   "taille": 1.15
+  }
+ },
+ "choix": {
+  "a": [
+   "ICH",
+   "LÄRM"
+  ],
+  "b": [
+   "INÈS",
+   "LÄRM"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "studio",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wenn dein Nachbar so erstarrt, mach auf keinen Fall mehr ein Geräusch!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "carton": "Gestern",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Gestern Abend sind meinem Nachbarn Paul auf der Straße die Schlüssel runtergefallen.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "moyen",
+     "mouvement": "avance",
+     "sur": "paul",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "attend",
+       "visage": "content",
+       "normal": true
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "son_verre",
+       "a": 0.7
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "peur": true,
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "peur",
+       "visage": "choque",
+       "devient": 0.6
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "noir",
+       "a": 0.45
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "carton": "Gestern",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Zehn Sekunden später reißt er sich schreiend den Kiefer ab!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "mes_mains": false
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "mes_mains": false
+    }
+   ],
+   "apres": 1.0
+  },
+  {
+   "decor": "rue",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Im Dunkeln lebt etwas, das alles hört. Ein Geräusch, und du bist dran!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "large",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "chose",
+       "place": "fond",
+       "action": "surgit",
+       "a": 0.3
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "eclair",
+       "a": 0.3
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "paul",
+       "place": "centre",
+       "action": "fige"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "rue",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Seitdem hat Paul keinen Kiefer mehr. Und er schreit die ganze Nacht.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "paul",
+     "place": "centre",
+     "action": "dos_puis_fige",
+     "a": 0.4
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.45
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "large",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Darum verstecken wir uns heute Nacht im Wohnzimmer. Ganz leise.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "gauche",
+     "action": "peur",
+     "visage": "peur"
+    },
+    {
+     "qui": "hugo",
+     "place": "droite",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Mit Inès, meiner großen Schwester, und Hugo, meinem großen Bruder.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "droite",
+     "acteurs": [
+      {
+       "qui": "ines",
+       "place": "centre",
+       "action": "attend",
+       "visage": "peur"
+      }
+     ]
+    },
+    {
+     "part": 0.5,
+     "cadre": "gros",
+     "mouvement": "gauche",
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "attend",
+       "visage": "doute"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "dessus",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Kein Fernseher, kein Handy. Wir atmen kaum.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "gauche",
+     "action": "attend",
+     "visage": "peur"
+    },
+    {
+     "qui": "hugo",
+     "place": "droite",
+     "action": "attend",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "hugo",
+     "texte": "Meine Nase juckt… Ich muss niesen!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Nein, Hugo! Halt es zurück!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "salon",
+   "cadre": "visage",
+   "mouvement": "sursaut",
+   "repliques": [
+    {
+     "qui": "hugo",
+     "texte": "Hatschi!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "parle",
+     "visage": "crie",
+     "devient": 0.7
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.3,
+     "force": 1.3
+    },
+    {
+     "quoi": "noir",
+     "a": 0.65
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.7
+    }
+   ],
+   "apres": 0.4
+  },
+  {
+   "decor": "salon",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Zehn Sekunden später reißt sich Hugo den Kiefer ab!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "centre",
+     "action": "arrache"
+    }
+   ],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "mes_mains": true
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "arrache",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "mes_mains": true
+    }
+   ],
+   "apres": 1.0
+  },
+  {
+   "decor": "salon",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Aber er hört nicht auf zu schreien. Und das lockt das Ding an!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "morceaux": [
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "recule",
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "fige"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "cri",
+       "a": 0.2
+      }
+     ]
+    },
+    {
+     "part": 0.55,
+     "cadre": "large",
+     "mouvement": "avance",
+     "mes_mains": true,
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "pres_gauche",
+       "action": "fige"
+      },
+      {
+       "qui": "chose",
+       "place": "fond_droite",
+       "action": "surgit",
+       "a": 0.35
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.3
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wir rennen in den Flur! Ich drehe mich um: Hugo ist hinter uns her!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "hugo",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5,
+     "acteurs": [
+      {
+       "qui": "ines",
+       "place": [
+        0.25,
+        12.5
+       ],
+       "action": "attend",
+       "visage": "peur"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Die Tür quietscht. Wenn wir sie öffnen, hört es uns!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ich halte die Luft an. Mein Herz schlägt so laut!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Hinter uns schreit Hugo. Das Ding kommt näher.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "hugo",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "chose",
+     "place": "loin",
+     "action": "attend"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    },
+    {
+     "quoi": "son_craque",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fixe",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Einer von uns muss Lärm machen, um es wegzulocken. Der andere flieht.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "parle",
+     "visage": "triste"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wer Lärm macht, ist in zehn Sekunden dran. Wie Paul. Wie Hugo.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "pres_droite",
+     "action": "peur",
+     "visage": "peur"
+    },
+    {
+     "qui": "hugo",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "sur": "ines"
+  },
+  {
+   "decor": "couloir",
+   "cadre": "visage",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Abonniere jetzt, ganz leise, wenn du überleben willst!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "A, ich mache den Lärm und rette Inès. B, Inès macht ihn. Was machst du?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "ines",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "hugo",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "chose",
+     "place": "fond_droite",
+     "action": "attend"
+    }
+   ],
+   "choix": true,
+   "apres": 0.2,
+   "peur": true,
+   "mes_mains": true
+  }
+ ]
+}
