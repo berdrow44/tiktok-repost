@@ -518,7 +518,12 @@
     ],
     "texte": "[shouting, angry] A : tu montes en ville ! B : tu restes dans le noir !"
    },
-   "duree": 19.0
+   "duree": 19.0,
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "commentaires": []
+   }
   }
  ]
 }

@@ -653,5 +653,9 @@
  },
  "cta": "[shouting, angry] Abonnier den Kanal! A oder B?",
  "choix_titre": "A ODER B ?",
- "choix_ecran": "ANTWORTE IM KOMMENTAR"
+ "choix_ecran": "ANTWORTE IM KOMMENTAR",
+ "episode": 20,
+ "duree_min": 62,
+ "duree_max": 90,
+ "duree": 70.0
 }
