@@ -1,5 +1,5 @@
 {
- "episode": 18,
+ "episode": 19,
  "videos": [
   {
    "id": "4ek57iBP0Fg",
@@ -463,9 +463,10 @@
    },
    "duree": 23.2,
    "votes": {
-    "A": 2,
+    "A": 3,
     "B": 0,
     "commentaires": [
+     "On a combien de temps. Vous voyez, retour dans les rues. Je vais prendre le végan de plafond pour aller dans la rue, tu es tout le monde",
      "Arrête de crier s'il te plaît 😊",
      "Prems a",
      "Arrt de crier stp"
@@ -494,8 +495,30 @@
    "votes": {
     "A": 0,
     "B": 0,
-    "commentaires": []
+    "commentaires": [
+     "Pk tu crie"
+    ]
    }
+  },
+  {
+   "id": "h4EQw4DH8cM",
+   "date": "2026-12-26T11:41",
+   "fichier": "2026-12-26_12h45_scp106_gardes.json",
+   "titre": "Et si tu te réveillais en SCP-106 ? 😱 #shorts",
+   "tueur": "scp106",
+   "sauveur": "gardes",
+   "choix": {
+    "A": [
+     "LA VILLE",
+     "a"
+    ],
+    "B": [
+     "LE NOIR",
+     "b"
+    ],
+    "texte": "[shouting, angry] A : tu montes en ville ! B : tu restes dans le noir !"
+   },
+   "duree": 19.0
   }
  ]
 }
