@@ -9,6 +9,9 @@ on:
     branches: [main]
     paths:
       - "robot-2d/horreur_film/a_faire.json"
+  schedule:                      # la reserve (reserve.json) : fabriquee et publiee sans Claude. Rien a faire = arret en quelques secondes
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -36,33 +39,43 @@ jobs:
       publier: ${{ steps.l.outputs.publier }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - id: l
         run: |
           python - <<'FIN' >> "$GITHUB_OUTPUT"
-          import json, os, re
-          d = json.load(open("a_faire.json")); n, m = d["episode"], d["mode"]
+          import json, os, re, subprocess, sys
+          if os.environ["GITHUB_EVENT_NAME"] == "push": d = json.load(open("a_faire.json"))
+          else:
+              d = dict(episode=subprocess.run([sys.executable, "prochain.py"], capture_output=True, text=True, check=True).stdout.strip(), mode="video")
+              if not d["episode"]: print("nom=\nmode=rien\nparts=[0]\npublier=non"); sys.exit()
+          n, m = d["episode"], d["mode"]
           assert re.fullmatch(r"[A-Za-z0-9_-]+", n) and m in ("apercu", "video") and os.path.exists(f"episodes/{n}.json")
           e = json.load(open(f"episodes/{n}.json", encoding="utf-8")); assert e["langue"] in ("fr", "de")
           print(f"nom={n}\nmode={m}\nparts={json.dumps(list(range(18 if m == 'video' else 1)))}\npublier={'oui' if m == 'video' and e['langue'] == 'fr' and e.get('test', True) is False else 'non'}")
           FIN
-      - uses: actions/cache@v4
+      - if: steps.l.outputs.mode != 'rien'
+        uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: whisper-small
-      - run: |
+      - if: steps.l.outputs.mode != 'rien'
+        run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q "numpy<2.4" faster-whisper
-      - env:
+      - if: steps.l.outputs.mode != 'rien'
+        env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           NOM: ${{ steps.l.outputs.nom }}
         run: |
           python voix.py "$NOM" "$RUNNER_TEMP/t"
           rm -rf "$RUNNER_TEMP/t/voix"
-      - uses: actions/upload-artifact@v4
+      - if: steps.l.outputs.mode != 'rien'
+        uses: actions/upload-artifact@v4
         with:
           name: hf-voix
           path: ${{ runner.temp }}/t
@@ -70,6 +83,7 @@ jobs:
 
   images:
     needs: voix
+    if: needs.voix.outputs.mode != 'rien'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -78,6 +92,8 @@ jobs:
         part: ${{ fromJSON(needs.voix.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - id: p311
         uses: actions/setup-python@v5
         with:
