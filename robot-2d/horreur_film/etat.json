@@ -16,6 +16,23 @@
     ]
    },
    "date": "2026-12-26T15:06+00:00"
+  },
+  {
+   "id": "jNCp5jJYXoc",
+   "episode": "2026-12-26_essai_scp173_fr",
+   "titre": "ESSAI (non répertorié) SCP-173",
+   "concept": "Et si : SCP-173, tu ne bouges que quand on cligne des yeux",
+   "choix": {
+    "a": [
+     "ATTRAPER",
+     "HUGO"
+    ],
+    "b": [
+     "LA",
+     "SORTIE"
+    ]
+   },
+   "date": "2026-12-26T16:14+00:00"
   }
  ]
 }
