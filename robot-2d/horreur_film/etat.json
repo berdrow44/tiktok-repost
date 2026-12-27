@@ -118,6 +118,23 @@
     ]
    },
    "date": "2026-12-27T14:03+00:00"
+  },
+  {
+   "id": "BC1xONNjWyU",
+   "episode": "2026-12-27_18h_horreur_suiveur_fr",
+   "titre": "Si un inconnu marche vers toi sans s'arrêter, COURS 😨 #horreur #shorts",
+   "concept": "quelque chose te suit en marchant, sans jamais s'arrêter, et passe à celui que tu touches",
+   "choix": {
+    "a": [
+     "TOUCHER",
+     "YANIS"
+    ],
+    "b": [
+     "GARDER",
+     "LA CHOSE"
+    ]
+   },
+   "date": "2026-12-27T17:16+00:00"
   }
  ]
 }
