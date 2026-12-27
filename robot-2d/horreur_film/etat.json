@@ -135,6 +135,23 @@
     ]
    },
    "date": "2026-12-27T17:16+00:00"
+  },
+  {
+   "id": "w0yHkr3D4s4",
+   "episode": "2026-12-27_20h_etsi_scp049_fr",
+   "titre": "Et si tu étais SCP-049 ? 😨 #scp #shorts",
+   "concept": "Et si : SCP-049, le docteur dont le toucher endort et qui relève ses patients",
+   "choix": {
+    "a": [
+     "SOIGNER",
+     "AVA"
+    ],
+    "b": [
+     "LA LAISSER",
+     "PARTIR"
+    ]
+   },
+   "date": "2026-12-27T19:30+00:00"
   }
  ]
 }
