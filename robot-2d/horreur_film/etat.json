@@ -84,6 +84,23 @@
     ]
    },
    "date": "2026-12-26T19:30+00:00"
+  },
+  {
+   "id": "BjiHDqjtcvM",
+   "episode": "2026-12-27_12h_horreur_fenetre_fr",
+   "titre": "Si on tape à ta fenêtre la nuit, ne regarde PAS 😨 #horreur #shorts",
+   "concept": "ne jamais regarder dehors la nuit : celui qui voit la chose s'arrache la mâchoire",
+   "choix": {
+    "a": [
+     "OUVRIR",
+     "À SAMI"
+    ],
+    "b": [
+     "LAISSER",
+     "FERMÉ"
+    ]
+   },
+   "date": "2026-12-27T11:32+00:00"
   }
  ]
 }
