@@ -186,6 +186,22 @@
     ]
    },
    "date": "2026-12-28T13:59+00:00"
+  },
+  {
+   "id": "lRGI1tNM420",
+   "episode": "2026-12-28_18h_horreur_voix_fr",
+   "titre": "Si on t'appelle depuis la cave, ne réponds PAS 😨 #horreur #shorts",
+   "concept": "une voix connue t'appelle depuis le noir : ne réponds jamais",
+   "choix": {
+    "a": [
+     "DESCENDRE"
+    ],
+    "b": [
+     "FERMER",
+     "LA CAVE"
+    ]
+   },
+   "date": "2026-12-28T16:59+00:00"
   }
  ]
 }
