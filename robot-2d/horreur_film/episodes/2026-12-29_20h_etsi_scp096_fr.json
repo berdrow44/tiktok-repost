@@ -1,0 +1,631 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "Et si : SCP-096, la créature qui poursuit quiconque voit son visage",
+ "titre": "Et si tu étais SCP-096 ? 😨 #scp #shorts",
+ "description": "Parodie de fan, dessins originaux. SCP-096 : scp-wiki, licence CC BY-SA 3.0. Attraper Marc ou mettre le sac ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#E9E6E0",
+ "panneau": "SCP-096",
+ "acteurs": {
+  "marc": {
+   "nom": "Marc",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe"
+  },
+  "lina": {
+   "nom": "Lina",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "blouse"
+  },
+  "bruno": {
+   "nom": "Chef Bruno",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "habit": "costume",
+   "chapeau": "casquette",
+   "carrure": 1.15,
+   "taille": 1.06
+  }
+ },
+ "choix": {
+  "a": [
+   "ATTRAPER",
+   "MARC"
+  ],
+  "b": [
+   "METTRE",
+   "LE SAC"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "cache"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Et si tu étais SCP-096, la créature qu'on ne doit jamais regarder ?",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "carton": "SCP-096",
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.45
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.12,
+      2.15,
+      1.82
+     ],
+     "vers": [
+      0,
+      4,
+      1.88
+     ],
+     "zoom": 1500
+    },
+    {
+     "de": [
+      0,
+      2.4,
+      1.86
+     ],
+     "vers": [
+      0,
+      4,
+      1.9
+     ],
+     "zoom": 1600
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "cache"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] C'est toi. Tu pleures, le visage caché dans tes mains.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "carton": "TU ES SCP-096"
+  },
+  {
+   "decor": "scp",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "attend",
+     "visage": "doute"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Mais Marc, le garde, regarde ta photo, et tu hurles !",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "apres": 0.6,
+   "morceaux": [
+    {
+     "part": 0.42,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "photo": {
+      "x": 540,
+      "y": 1180,
+      "s": 1.15
+     },
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.8
+      }
+     ]
+    },
+    {
+     "part": 0.36,
+     "decor": "scp_cellule",
+     "camera": [
+      {
+       "de": [
+        0.12,
+        2.15,
+        1.82
+       ],
+       "vers": [
+        0,
+        4,
+        1.88
+       ],
+       "zoom": 1500
+      },
+      {
+       "de": [
+        0,
+        2.4,
+        1.86
+       ],
+       "vers": [
+        0,
+        4,
+        1.9
+       ],
+       "zoom": 1600
+      }
+     ],
+     "acteurs": [],
+     "moi": {
+      "pose": "crie"
+     },
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.02,
+       "force": 1.6
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.5,
+       "force": 1.6
+      },
+      {
+       "quoi": "flash",
+       "a": 0.02
+      },
+      {
+       "quoi": "tache",
+       "a": 0.45
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "acteurs": [
+      {
+       "qui": "marc",
+       "place": "centre",
+       "action": "peur",
+       "visage": "choque"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "noir",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "lina",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "[worried] Marc, tu as vu son visage ? Il ne va plus s'arrêter !",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "leve",
+    "puis": "crie",
+    "a": 0.55
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] Celui qui voit ton visage, tu dois l'attraper. Où qu'il soit.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.55,
+     "force": 1.4
+    },
+    {
+     "quoi": "noir",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "mouvement": "sursaut",
+   "cadre": "moyen",
+   "acteurs": [],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[menacing] La porte en acier ? Tu la traverses d'un seul coup.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "eclats": {
+    "a": 0.35
+   },
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.35,
+     "force": 1.8
+    },
+    {
+     "quoi": "flash",
+     "a": 0.35
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "bruno",
+     "place": "centre",
+     "action": "montre",
+     "visage": "colere"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "bruno",
+     "texte": "[shouting, scared] Stop ! Baissez les yeux, et fermez toutes les portes !",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "acteurs": [
+    {
+     "qui": "bruno",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Il essaie de te bloquer. Tu passes sans même ralentir.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "morceaux": [
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "recule"
+    },
+    {
+     "part": 0.55,
+     "mouvement": "cours",
+     "acteurs": [],
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.1
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "mouvement": "cours",
+   "vitesse": 2.6,
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "poursuit",
+     "ecart": [
+      4.4,
+      1.6
+     ],
+     "gestes": [
+      {
+       "a": -0.2,
+       "r": 180
+      }
+     ],
+     "visage": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Marc s'enfuit dans le couloir. Toi, tu cours bien plus vite.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "peur",
+     "visage": "triste"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "[scared, pleading] Pitié ! La photo est tombée d'un dossier, je n'ai pas fait exprès !",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "lina",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "sac": {
+    "x": 540,
+    "y": 1150,
+    "s": 290
+   },
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "[worried] Mets ce sac sur ta tête, et tu vas te calmer.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "sac"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] Mais avec ce sac, tu retournes en cellule pour toujours.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.6
+    },
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Abonne-toi avant de choisir !",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "lina",
+     "place": "fond_gauche",
+     "action": "attend",
+     "visage": "peur"
+    }
+   ],
+   "sur": "marc",
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] A, tu attrapes Marc. B, tu mets le sac. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2
+  }
+ ]
+}
