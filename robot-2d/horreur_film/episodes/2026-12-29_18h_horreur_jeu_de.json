@@ -1,0 +1,880 @@
+{
+ "langue": "de",
+ "test": true,
+ "concept": "un jeu maudit qui se joue en vrai : on lance un dé noir, celui qui fait six s'arrache la mâchoire, et personne ne sort avant la fin de la partie",
+ "titre": "Wenn dein Freund diesen Würfel zeigt, wirf ihn NIEMALS 😨",
+ "description": "A oder B? Schreib es in die Kommentare!",
+ "tags": [
+  "horror",
+  "geschichte",
+  "animation"
+ ],
+ "ma_manche": "#D23C6E",
+ "acteurs": {
+  "karim": {
+   "nom": "Karim",
+   "couleur": "#E0A020",
+   "cheveux": "#2E2428"
+  },
+  "jade": {
+   "nom": "Jade",
+   "couleur": "#3FB5E0",
+   "cheveux": "#7A3A22",
+   "coiffure": "chignon"
+  },
+  "maitre": {
+   "nom": "Das Spiel",
+   "monstre": true
+  }
+ },
+ "choix": {
+  "a": [
+   "ICH",
+   "WÜRFLE"
+  ],
+  "b": [
+   "JADE",
+   "WÜRFELT"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wenn dein Freund ein Spiel mit schwarzem Würfel rausholt, wirf ihn niemals!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content"
+    },
+    {
+     "qui": "maitre",
+     "place": [
+      0.72,
+      6.4
+     ],
+     "action": "fige"
+    }
+   ],
+   "sur": "karim",
+   "peur": true,
+   "jeu": {
+    "face": 6,
+    "y": 1180,
+    "s": 165
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    },
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "carton": "Gestern",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Gestern hat Karim, mein bester Freund, das Spiel gefunden.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content",
+     "normal": true
+    }
+   ],
+   "jeu": {
+    "face": 2,
+    "y": 1300,
+    "s": 125,
+    "boite": true,
+    "yb": 1720
+   }
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "gauche",
+   "carton": "Gestern",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Er hat gelacht und gewürfelt.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content",
+     "normal": true
+    }
+   ],
+   "jeu": {
+    "face": 6,
+    "y": 1230,
+    "s": 140,
+    "roule": 0.85
+   }
+  },
+  {
+   "decor": "salon",
+   "carton": "Gestern",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Eine Sechs! Und er reißt sich schreiend den Kiefer ab!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "arrache",
+     "visage": "choque"
+    }
+   ],
+   "peur": true,
+   "apres": 1.0,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "jeu": {
+      "face": 6,
+      "y": 1220,
+      "s": 170
+     }
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "karim",
+       "place": "centre",
+       "action": "arrache",
+       "visage": "choque",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Auf der Schachtel steht: Jede Sechs kostet einen Kiefer.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "maitre",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "jeu": {
+    "face": 6,
+    "y": 1010,
+    "s": 120,
+    "boite": true,
+    "yb": 1700
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Und niemand geht raus, bevor das Spiel vorbei ist!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.5
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "droite",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Da mache ich nicht mit! Ich werfe das Ding weg!",
+     "visage": "colere"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "parle",
+     "visage": "colere"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "jeu": {
+    "face": 3,
+    "x": 780,
+    "y": 1150,
+    "s": 100
+   }
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Jade, meine Nachbarin, wirft den Würfel gegen die Wand.",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "montre",
+     "visage": "colere"
+    }
+   ],
+   "sur": "jade",
+   "jeu": {
+    "face": 4,
+    "x": 830,
+    "y": 850,
+    "s": 90,
+    "roule": 0.95
+   },
+   "effets": [
+    {
+     "quoi": "son_craque",
+     "a": 0.7
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Aber er liegt sofort wieder in meiner Hand!",
+     "visage": "choque"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "mes_mains": true,
+   "peur": true,
+   "jeu": {
+    "face": 6,
+    "y": 1180,
+    "s": 170
+   },
+   "effets": [
+    {
+     "quoi": "flash",
+     "a": 0.15
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.15
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wir rennen in den Flur! Ich drehe mich um, Karim ist direkt hinter uns!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true,
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.02
+      }
+     ],
+     "acteurs": [
+      {
+       "qui": "jade",
+       "place": [
+        -0.3,
+        5.0
+       ],
+       "action": "fuit",
+       "a": 0,
+       "visage": "peur"
+      }
+     ]
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "karim",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5,
+     "acteurs": []
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Die rote Tür ist zu. Sie bewegt sich keinen Millimeter!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "camera": [
+    {
+     "de": [
+      0.2,
+      13.4,
+      1.6
+     ],
+     "vers": [
+      0,
+      18.8,
+      1.25
+     ],
+     "zoom": 1150
+    },
+    {
+     "de": [
+      0,
+      15.6,
+      1.55
+     ],
+     "vers": [
+      0,
+      18.8,
+      1.25
+     ],
+     "zoom": 1200
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.35
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.35
+    },
+    {
+     "quoi": "son_porte",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "maitre",
+     "texte": "Du bist dran. Würfle.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "parle",
+     "visage": "fige"
+    }
+   ],
+   "sur": "maitre",
+   "peur": true,
+   "mes_mains": true,
+   "jeu": {
+    "face": 1,
+    "y": 1200,
+    "s": 110
+   },
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.1
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wenn ich bis null warte, würfelt er für mich!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "compte": [
+    10,
+    8
+   ],
+   "jeu": {
+    "face": 2,
+    "y": 1190,
+    "s": 140
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Meine Hände zittern, und ich lasse den Würfel fallen.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "fond_droite",
+     "action": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "peur": true,
+   "compte": [
+    8,
+    7
+   ],
+   "jeu": {
+    "face": 3,
+    "y": 1220,
+    "s": 160,
+    "roule": 0.85
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "gauche",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Eine Drei! Ich habe meinen Kiefer noch!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "mes_mains": true,
+   "compte": [
+    7,
+    6
+   ],
+   "jeu": {
+    "face": 3,
+    "y": 1100,
+    "s": 190
+   },
+   "effets": [
+    {
+     "quoi": "flash",
+     "a": 0.1
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "droite",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Und warum geht die Tür nicht auf?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade"
+  },
+  {
+   "decor": "couloir",
+   "cadre": "dessous",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "maitre",
+     "texte": "Das Spiel endet erst bei der zweiten Sechs.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "parle",
+     "visage": "fige"
+    }
+   ],
+   "sur": "maitre",
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Jetzt verstehe ich es! Einer von uns muss seinen Kiefer verlieren!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "sur": "jade",
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Karim kommt näher. Er will, dass wir weiterspielen!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "fonce",
+     "a": 0.1
+    },
+    {
+     "qui": "jade",
+     "place": "fond_droite",
+     "action": "peur"
+    }
+   ],
+   "sur": "karim",
+   "peur": true,
+   "mes_mains": true,
+   "compte": [
+    6,
+    5
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "gauche",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Gib mir den Würfel! Ich werfe für dich!",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "montre",
+     "visage": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "compte": [
+    5,
+    4
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wirft sie die Sechs, komme ich frei. Aber sie verliert alles!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "pres_gauche",
+     "action": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "peur": true,
+   "compte": [
+    4,
+    3
+   ],
+   "jeu": {
+    "face": 6,
+    "x": 790,
+    "y": 1220,
+    "s": 100
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "visage",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Abonniere, bevor der Würfel fällt!",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "compte": [
+    3,
+    2
+   ],
+   "jeu": {
+    "face": 5,
+    "y": 1200,
+    "s": 130,
+    "roule": 0.9
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "A, ich würfle selbst. B, ich lasse Jade würfeln. Was machst du?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "maitre",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "choix": true,
+   "apres": 0.2,
+   "peur": true,
+   "mes_mains": true,
+   "compte": [
+    2,
+    1
+   ]
+  }
+ ]
+}
