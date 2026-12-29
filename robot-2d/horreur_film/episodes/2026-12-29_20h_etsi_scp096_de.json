@@ -1,0 +1,750 @@
+{
+ "langue": "de",
+ "test": true,
+ "concept": "Et si : SCP-096, la créature qui poursuit quiconque voit son visage",
+ "titre": "Was wäre, wenn du SCP-096 wärst? 😨",
+ "description": "Fan-Parodie, eigene Zeichnungen. SCP-096: scp-wiki, CC BY-SA 3.0. A oder B? Schreib es in die Kommentare!",
+ "tags": [
+  "horror",
+  "scp",
+  "animation"
+ ],
+ "ma_manche": "#FFFFFF",
+ "panneau": "SCP-096",
+ "acteurs": {
+  "marc": {
+   "nom": "Marc",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe"
+  },
+  "lina": {
+   "nom": "Lina",
+   "couleur": "#F47A28",
+   "cheveux": "#D8702E",
+   "coiffure": "longs",
+   "habit": "blouse"
+  },
+  "bruno": {
+   "nom": "Chef Bruno",
+   "couleur": "#36A85A",
+   "cheveux": "#E8C068",
+   "habit": "costume",
+   "chapeau": "casquette",
+   "carrure": 1.15,
+   "taille": 1.06
+  }
+ },
+ "choix": {
+  "a": [
+   "MARC",
+   "SCHNAPPEN"
+  ],
+  "b": [
+   "SACK",
+   "ANZIEHEN"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "cache"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Was wäre, wenn du SCP-096 wärst, das Wesen, das niemand ansehen darf?",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "carton": "SCP-096",
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.45
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ]
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.12,
+      2.15,
+      1.82
+     ],
+     "vers": [
+      0,
+      4,
+      1.88
+     ],
+     "zoom": 1500
+    },
+    {
+     "de": [
+      0,
+      2.4,
+      1.86
+     ],
+     "vers": [
+      0,
+      4,
+      1.9
+     ],
+     "zoom": 1600
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "cache"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Das bist du. Du sitzt allein in deiner Zelle und weinst in deine Hände.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "carton": "DU BIST SCP-096"
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "parle",
+     "visage": "calme"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "Nur eine alte Akte. Mal sehen, was da drin ist.",
+     "visage": "content"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "scp",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "attend",
+     "visage": "doute"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Doch Marc, ein Wärter, sieht sich ein Foto von dir an, und du schreist los!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "apres": 0.6,
+   "morceaux": [
+    {
+     "part": 0.42,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "photo": {
+      "x": 540,
+      "y": 1240,
+      "s": 0.95
+     },
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.8
+      }
+     ]
+    },
+    {
+     "part": 0.36,
+     "decor": "scp_cellule",
+     "camera": [
+      {
+       "de": [
+        0.12,
+        2.15,
+        1.82
+       ],
+       "vers": [
+        0,
+        4,
+        1.88
+       ],
+       "zoom": 1500
+      },
+      {
+       "de": [
+        0,
+        2.4,
+        1.86
+       ],
+       "vers": [
+        0,
+        4,
+        1.9
+       ],
+       "zoom": 1600
+      }
+     ],
+     "acteurs": [],
+     "moi": {
+      "pose": "crie"
+     },
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.02,
+       "force": 1.6
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.5,
+       "force": 1.6
+      },
+      {
+       "quoi": "flash",
+       "a": 0.02
+      },
+      {
+       "quoi": "tache",
+       "a": 0.45
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "acteurs": [
+      {
+       "qui": "marc",
+       "place": "centre",
+       "action": "peur",
+       "visage": "choque"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "noir",
+       "a": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "lina",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Marc, hast du etwa sein Gesicht gesehen? Jetzt hört es nie wieder auf!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "leve",
+    "puis": "crie",
+    "a": 0.55
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Wer dein Gesicht sieht, den musst du fangen. Egal, wo er sich versteckt.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.55,
+     "force": 1.4
+    },
+    {
+     "quoi": "noir",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "scp_labo",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "lina",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "In der Zentrale sieht Lina alles. Sie drückt den Alarm.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "scp_labo",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "lina",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Ich habe drei Türen geschlossen. Das muss einfach reichen!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "mouvement": "sursaut",
+   "cadre": "moyen",
+   "acteurs": [],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Deine Tür ist aus dickem Stahl? Du gehst mit einem einzigen Schlag hindurch.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "eclats": {
+    "a": 0.35
+   },
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.3
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.35,
+     "force": 1.8
+    },
+    {
+     "quoi": "flash",
+     "a": 0.35
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "acteurs": [],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Die erste Tür fliegt weg. Die zweite auch. Die dritte sowieso.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "alarme": true,
+   "eclats": {
+    "a": 0.12
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.12,
+     "force": 1.6
+    },
+    {
+     "quoi": "son_porte",
+     "a": 0.4
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.45,
+     "force": 1.6
+    },
+    {
+     "quoi": "son_porte",
+     "a": 0.75
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.78,
+     "force": 1.8
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "bruno",
+     "place": "centre",
+     "action": "montre",
+     "visage": "colere"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "bruno",
+     "texte": "Halt! Alle schauen sofort auf den Boden und schließen jede Tür!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "acteurs": [
+    {
+     "qui": "bruno",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Der Chef stellt sich dir in den Weg. Du läufst einfach an ihm vorbei.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "morceaux": [
+    {
+     "part": 0.45,
+     "cadre": "gros",
+     "mouvement": "recule"
+    },
+    {
+     "part": 0.55,
+     "mouvement": "cours",
+     "acteurs": [],
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.1
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "mouvement": "cours",
+   "vitesse": 2.6,
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "poursuit",
+     "ecart": [
+      4.4,
+      1.6
+     ],
+     "gestes": [
+      {
+       "a": -0.2,
+       "r": 180
+      }
+     ],
+     "visage": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Marc rennt durch den Gang. Aber du bist viel schneller als er.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "peur",
+     "visage": "triste"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "marc",
+     "texte": "Bitte nicht! Das Foto ist aus einer Akte gefallen, ich wollte das nicht!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "lina",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "sac": {
+    "x": 540,
+    "y": 1150,
+    "s": 290
+   },
+   "repliques": [
+    {
+     "qui": "lina",
+     "texte": "Hier, zieh dir diesen Sack über den Kopf, dann wirst du wieder ruhig.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "pose": "sac"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Aber mit dem Sack sperren sie dich für immer in deine Zelle.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.6
+    },
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Abonniere den Kanal, bevor du dich entscheidest!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "marc",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "lina",
+     "place": "fond_gauche",
+     "action": "attend",
+     "visage": "peur"
+    }
+   ],
+   "sur": "marc",
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "A, du schnappst dir Marc. B, du ziehst den Sack an. Was machst du?",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2
+  }
+ ]
+}
