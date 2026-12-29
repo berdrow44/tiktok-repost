@@ -59,7 +59,10 @@
     },
     {
      "qui": "maitre",
-     "place": "fond_droite",
+     "place": [
+      0.72,
+      6.4
+     ],
      "action": "fige"
     }
    ],
@@ -104,8 +107,8 @@
    ],
    "jeu": {
     "face": 6,
-    "y": 1220,
-    "s": 150,
+    "y": 1300,
+    "s": 125,
     "roule": 0.85
    }
   },
@@ -213,7 +216,7 @@
    },
    "effets": [
     {
-     "quoi": "noir",
+     "quoi": "secousse",
      "a": 0.55
     }
    ]
