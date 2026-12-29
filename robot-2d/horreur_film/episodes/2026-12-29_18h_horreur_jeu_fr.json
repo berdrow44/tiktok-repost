@@ -1,0 +1,593 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "un jeu maudit qui se joue en vrai : on lance un dé noir, celui qui fait six s'arrache la mâchoire, et personne ne sort avant la fin de la partie",
+ "titre": "Si ton pote sort un dé noir, ne le lance JAMAIS 😨 #horreur #shorts",
+ "description": "Tu lances le dé, ou tu laisses Jade jouer à ta place ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#D23C6E",
+ "acteurs": {
+  "karim": {
+   "nom": "Karim",
+   "couleur": "#E0A020",
+   "cheveux": "#2E2428"
+  },
+  "jade": {
+   "nom": "Jade",
+   "couleur": "#3FB5E0",
+   "cheveux": "#7A3A22",
+   "coiffure": "chignon"
+  },
+  "maitre": {
+   "nom": "Le jeu",
+   "monstre": true
+  }
+ },
+ "choix": {
+  "a": [
+   "JE",
+   "LANCE"
+  ],
+  "b": [
+   "JADE",
+   "LANCE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si ton pote sort un jeu avec un dé noir, ne le lance jamais.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content"
+    },
+    {
+     "qui": "maitre",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "karim",
+   "peur": true,
+   "jeu": {
+    "face": 6,
+    "y": 1180,
+    "s": 165
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    },
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "carton": "Hier",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] Hier, Karim, mon meilleur pote, l'a lancé.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content",
+     "normal": true
+    }
+   ],
+   "jeu": {
+    "face": 6,
+    "y": 1220,
+    "s": 150,
+    "roule": 0.85
+   }
+  },
+  {
+   "decor": "salon",
+   "carton": "Hier",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Il a fait six, et il s'est arraché la mâchoire !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "centre",
+     "action": "arrache",
+     "visage": "choque"
+    }
+   ],
+   "peur": true,
+   "apres": 1.0,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "jeu": {
+      "face": 6,
+      "y": 1220,
+      "s": 170
+     }
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "acteurs": [
+      {
+       "qui": "karim",
+       "place": "centre",
+       "action": "arrache",
+       "visage": "choque",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious, low voice] La règle est sur la boîte : chaque six prend une mâchoire.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "maitre",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "jeu": {
+    "face": 6,
+    "y": 1010,
+    "s": 120,
+    "boite": true,
+    "yb": 1700
+   },
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[worried] Et personne ne sort avant la fin de la partie.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.5
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "droite",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "[scared] Moi, je joue pas à ça ! On se casse !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "peur": true
+  },
+  {
+   "decor": "couloir",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense] Jade, ma voisine, me suit. On fonce dans le couloir, Karim derrière nous !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true,
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.02
+      }
+     ],
+     "acteurs": [
+      {
+       "qui": "jade",
+       "place": [
+        -0.3,
+        5.0
+       ],
+       "action": "fuit",
+       "a": 0,
+       "visage": "peur"
+      }
+     ]
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "karim",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5,
+     "acteurs": []
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[scared] La porte rouge est bloquée ! Le jeu nous garde.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "peur": true,
+   "mes_mains": true,
+   "camera": [
+    {
+     "de": [
+      0.2,
+      13.4,
+      1.6
+     ],
+     "vers": [
+      0,
+      18.8,
+      1.25
+     ],
+     "zoom": 1150
+    },
+    {
+     "de": [
+      0,
+      15.6,
+      1.55
+     ],
+     "vers": [
+      0,
+      18.8,
+      1.25
+     ],
+     "zoom": 1200
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.35
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.35
+    },
+    {
+     "quoi": "son_porte",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "maitre",
+     "texte": "[deep voice, slow, menacing] À toi de jouer.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "parle",
+     "visage": "fige"
+    }
+   ],
+   "sur": "maitre",
+   "peur": true,
+   "mes_mains": true,
+   "jeu": {
+    "face": 1,
+    "x": 540,
+    "y": 1200,
+    "s": 110
+   },
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.1
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "recule",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[worried] Si je ne lance pas à zéro, il choisit pour moi.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "mes_mains": true,
+   "compte": [
+    10,
+    8
+   ],
+   "jeu": {
+    "face": 3,
+    "x": 540,
+    "y": 1190,
+    "s": 150
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "gauche",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "[scared] Donne-moi le dé ! Je lance à ta place !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "montre",
+     "visage": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "compte": [
+    8,
+    6
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Mais si elle fait six, c'est elle qui y passe.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "pres_gauche",
+     "action": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "peur": true,
+   "compte": [
+    6,
+    5
+   ],
+   "jeu": {
+    "face": 6,
+    "x": 790,
+    "y": 1220,
+    "s": 100
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "visage",
+   "mouvement": "fonce",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] Abonne-toi avant que le dé tombe !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "maitre",
+     "place": "centre",
+     "action": "fige"
+    }
+   ],
+   "peur": true,
+   "compte": [
+    5,
+    4
+   ],
+   "jeu": {
+    "face": 5,
+    "y": 1200,
+    "s": 130,
+    "roule": 0.9
+   }
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense] A, je lance le dé. B, je laisse Jade lancer. Tu choisis quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "jade",
+     "place": "centre",
+     "action": "peur"
+    },
+    {
+     "qui": "karim",
+     "place": "fond_gauche",
+     "action": "fige"
+    },
+    {
+     "qui": "maitre",
+     "place": "fond_droite",
+     "action": "fige"
+    }
+   ],
+   "sur": "jade",
+   "choix": true,
+   "apres": 0.2,
+   "peur": true,
+   "mes_mains": true,
+   "compte": [
+    4,
+    2
+   ]
+  }
+ ]
+}
