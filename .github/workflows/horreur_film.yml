@@ -188,6 +188,12 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_VILLE }}
         run: python publier.py "$NOM" "$RUNNER_TEMP/t/short.mp4"
+      - name: TikTok allemand par Buffer (seulement si l'épisode a un champ « tiktok »)
+        if: github.event_name != 'push' && needs.voix.outputs.publier != 'oui'
+        env:
+          NOM: ${{ needs.voix.outputs.nom }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python publier_buffer.py poster "$NOM" "$RUNNER_TEMP/t/short.mp4"
       - name: Ranger le contrôle
         if: always()
         env:
