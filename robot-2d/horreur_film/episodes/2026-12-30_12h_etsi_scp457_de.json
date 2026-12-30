@@ -673,14 +673,14 @@
    "feux": [
     [
      0,
-     4.0,
-     0.9
+     3.9,
+     0.34
     ]
    ],
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "Du verschlingst einen Karton voller Papier und wirst wieder groß.",
+     "texte": "Dann verbrennst du eine Kiste Papier, und du wirst wieder groß.",
      "visage": "peur"
     }
    ]

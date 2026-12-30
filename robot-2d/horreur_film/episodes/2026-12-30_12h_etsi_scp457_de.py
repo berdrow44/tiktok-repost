@@ -89,7 +89,7 @@ def boite(c, sem):
     R = random.Random(sem)
     for j in range(4):
         x = R.uniform(-.08, .08); y = -j * .55; r = ret(x - .52, y - .52, x + .52, y, .05); c.drawPath(r, F(('#C89050', '#B87E40')[j % 2])); c.drawPath(r, S(.05, N))
-        e = ret(x - .28, y - .40, x + .28, y - .18, .03); c.drawPath(e, F('#FFF4DC')); c.drawPath(e, S(.025, N)); c.save(); c.translate(x, y - .25); c.scale(.002, .002); texte(c, 'ARCHIVES', 0, 0, 58, N); c.restore()
+        e = ret(x - .28, y - .40, x + .28, y - .18, .03); c.drawPath(e, F('#FFF4DC')); c.drawPath(e, S(.025, N)); c.save(); c.translate(x, y - .25); c.scale(.002, .002); texte(c, 'ARCHIV', 0, 0, 58, N); c.restore()
 
 def dessine(Q, q, i, acteurs):
     p = plano.D['plans'][i]; q0, q1 = plano.T['plans'][i]; n = max(1, q1 - q0)
