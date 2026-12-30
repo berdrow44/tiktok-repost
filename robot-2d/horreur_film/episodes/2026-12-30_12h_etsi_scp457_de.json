@@ -1,0 +1,889 @@
+{
+ "langue": "de",
+ "test": true,
+ "concept": "Et si : SCP-457, le monstre de feu qui grandit en brûlant",
+ "titre": "Was wäre, wenn du SCP-457 wärst? 😨",
+ "description": "Fan-Parodie, eigene Zeichnungen. SCP-457: scp-wiki, CC BY-SA 3.0. Archiv oder Kerze? A oder B?",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts",
+  "scp"
+ ],
+ "ma_manche": "#FF6A1E",
+ "panneau": "SCP-457",
+ "acteurs": {
+  "leo": {
+   "nom": "Leo",
+   "couleur": "#2A94D0",
+   "cheveux": "#2E2428",
+   "habit": "costume",
+   "chapeau": "quepe"
+  },
+  "nora": {
+   "nom": "Nora",
+   "couleur": "#36A85A",
+   "cheveux": "#5A3E2C",
+   "coiffure": "chignon",
+   "habit": "blouse"
+  }
+ },
+ "choix": {
+  "a": [
+   "DAS",
+   "ARCHIV"
+  ],
+  "b": [
+   "DIE",
+   "KERZE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.3
+     ],
+     "zoom": 1700
+    },
+    {
+     "de": [
+      0.1,
+      1.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.35
+     ],
+     "zoom": 1750
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "k": 0.75,
+    "k2": 1.1,
+    "a": 0.05,
+    "pose": "crie"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Was wäre, wenn du SCP-457 wärst, ein Monster aus Feuer?",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.15,
+     "force": 1.5
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.6
+    }
+   ],
+   "carton": "SCP-457"
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      1.4,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      0.65
+     ],
+     "zoom": 1600
+    },
+    {
+     "de": [
+      0.1,
+      2.0,
+      1.3
+     ],
+     "vers": [
+      0,
+      4,
+      0.62
+     ],
+     "zoom": 1800
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "k": 0.45,
+    "pose": "bas"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Das bist du! Ohne etwas zum Verbrennen bist du winzig.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "carton": "DU BIST SCP-457"
+  },
+  {
+   "decor": "scp_cellule",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "attend",
+     "visage": "doute"
+    }
+   ],
+   "dossier": {
+    "x": 540,
+    "y": 1230,
+    "s": 0.8
+   },
+   "mains": "calme",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Doch Leo, der Wärter, kommt mit einer dicken Akte rein.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.02
+    }
+   ]
+  },
+  {
+   "decor": "scp_cellule",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "attend",
+     "visage": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Du packst sie, sie geht in Flammen auf, und du wirst riesig!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "apres": 0.6,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "gros",
+     "mouvement": "fonce",
+     "dossier": {
+      "x": 540,
+      "y": 1430,
+      "s": 0.95,
+      "feu": 0.35
+     },
+     "mains": "leve",
+     "effets": [
+      {
+       "quoi": "flash",
+       "a": 0.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.4
+      }
+     ]
+    },
+    {
+     "part": 0.42,
+     "camera": [
+      {
+       "de": [
+        0.3,
+        0.5,
+        1.5
+       ],
+       "vers": [
+        0,
+        4,
+        1.3
+       ],
+       "zoom": 1700
+      },
+      {
+       "de": [
+        0.1,
+        1.0,
+        1.5
+       ],
+       "vers": [
+        0,
+        4,
+        1.35
+       ],
+       "zoom": 1750
+      }
+     ],
+     "acteurs": [],
+     "moi": {
+      "k": 0.5,
+      "k2": 1.3,
+      "a": 0.05,
+      "d": 0.6,
+      "pose": "calme",
+      "pose2": "crie"
+     },
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05,
+       "force": 1.5
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.4,
+       "force": 1.6
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.6
+      },
+      {
+       "quoi": "flash",
+       "a": 0.4
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut",
+     "acteurs": [
+      {
+       "qui": "leo",
+       "place": "centre",
+       "action": "peur",
+       "visage": "choque"
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.12,
+      2.0,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      1.15
+     ],
+     "zoom": 1500
+    },
+    {
+     "de": [
+      0,
+      2.3,
+      1.45
+     ],
+     "vers": [
+      0,
+      4,
+      1.2
+     ],
+     "zoom": 1600
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "k": 1.2,
+    "pose": "calme"
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Je mehr du verbrennst, desto größer wirst du. Und desto schlauer.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "recule",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "montre",
+     "visage": "peur"
+    }
+   ],
+   "mains": "calme",
+   "peur": true,
+   "alarme": true,
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "Alarm! Er wächst! Sofort die Stahltür zumachen!",
+     "visage": "peur"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.7
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [],
+   "fonte": true,
+   "mains": "leve",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Die Stahltür? Sie schmilzt einfach wie Schokolade.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.15
+    },
+    {
+     "quoi": "secousse",
+     "a": 0.3,
+     "force": 1.5
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "mains": "calme",
+   "peur": true,
+   "alarme": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dahinter wartet Nora, die Forscherin, und sie zittert vor Angst.",
+     "visage": "peur"
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "mains": "calme",
+   "repliques": [
+    {
+     "qui": "nora",
+     "texte": "Wenn er das Archiv erreicht, kann ihn niemand mehr löschen!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "large",
+   "mouvement": "avance",
+   "acteurs": [],
+   "archives": true,
+   "mains": "calme",
+   "peur": true,
+   "alarme": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Das Archiv? Tausende Akten aus Papier. Genau da willst du hin.",
+     "visage": "peur"
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "montre",
+     "visage": "colere"
+    }
+   ],
+   "extincteur": {
+    "x": 540,
+    "y": 1220,
+    "s": 0.85
+   },
+   "mains": "calme",
+   "peur": true,
+   "alarme": true,
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "Bleib stehen! Noch ein Schritt, und ich lösche dich!",
+     "visage": "colere"
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "montre",
+     "visage": "colere"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Leo leert seinen Feuerlöscher auf dich, und du schrumpfst!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true,
+   "morceaux": [
+    {
+     "part": 0.55,
+     "cadre": "moyen",
+     "mouvement": "fonce",
+     "extincteur": {
+      "x": 540,
+      "y": 1220,
+      "s": 0.85
+     },
+     "mousse": {
+      "a": 0.3,
+      "de": [
+       640,
+       1080
+      ],
+      "vers": [
+       540,
+       1800
+      ]
+     },
+     "mains": "leve",
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.4
+      }
+     ]
+    },
+    {
+     "part": 0.45,
+     "camera": [
+      {
+       "de": [
+        0.2,
+        1.2,
+        1.6
+       ],
+       "vers": [
+        0,
+        4,
+        0.8
+       ],
+       "zoom": 1550
+      },
+      {
+       "de": [
+        0.1,
+        1.6,
+        1.5
+       ],
+       "vers": [
+        0,
+        4,
+        0.7
+       ],
+       "zoom": 1700
+      }
+     ],
+     "acteurs": [],
+     "moi": {
+      "k": 1.1,
+      "k2": 0.55,
+      "a": 0.0,
+      "d": 0.7,
+      "pose": "bas"
+     },
+     "mousse": {
+      "de": [
+       540,
+       900
+      ],
+      "vers": [
+       540,
+       1500
+      ],
+      "jet": false,
+      "a": 0.55
+     }
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "repliques": [
+    {
+     "qui": "nora",
+     "texte": "Gut so! Mach weiter, er wird immer kleiner!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "cadre": "gros",
+   "mouvement": "avance",
+   "mains": "bas",
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "sursaut",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "peur",
+     "visage": "choque"
+    }
+   ],
+   "extincteur": {
+    "x": 540,
+    "y": 1280,
+    "s": 1.0,
+    "r": 60
+   },
+   "mains": "calme",
+   "peur": true,
+   "alarme": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Aber plötzlich ist der Löscher leer. Und du bist noch da.",
+     "visage": "peur"
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "acteurs": [],
+   "archives": [
+    [
+     0,
+     4.2
+    ]
+   ],
+   "mains": "leve",
+   "peur": true,
+   "alarme": true,
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5,
+     "force": 1.5
+    },
+    {
+     "quoi": "flash",
+     "a": 0.5
+    }
+   ],
+   "feux": [
+    [
+     0,
+     4.0,
+     0.9
+    ]
+   ],
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Du verschlingst einen Karton voller Papier und wirst wieder groß.",
+     "visage": "peur"
+    }
+   ]
+  },
+  {
+   "decor": "scp",
+   "mouvement": "cours",
+   "vitesse": 2.6,
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "poursuit",
+     "visage": "peur",
+     "ecart": [
+      4.4,
+      1.6
+     ],
+     "gestes": [
+      {
+       "a": -0.2,
+       "r": 180
+      }
+     ]
+    }
+   ],
+   "mains": "cours",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Leo rennt davon, und du jagst ihn durch den Gang.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "peur",
+     "visage": "triste"
+    }
+   ],
+   "archives": [
+    [
+     -0.9,
+     5.3
+    ],
+    [
+     0.9,
+     5.3
+    ]
+   ],
+   "mains": "calme",
+   "repliques": [
+    {
+     "qui": "leo",
+     "texte": "Bitte nicht! Hinter mir ist das Archiv, alles wird brennen!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "nora",
+     "place": "centre",
+     "action": "parle",
+     "visage": "peur"
+    }
+   ],
+   "bougie": {
+    "x": 540,
+    "y": 1240,
+    "s": 0.8
+   },
+   "mains": "calme",
+   "repliques": [
+    {
+     "qui": "nora",
+     "texte": "Geh zurück in deine Zelle, dann bekommst du für immer eine Kerze.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp_cellule",
+   "camera": [
+    {
+     "de": [
+      0.3,
+      1.4,
+      1.5
+     ],
+     "vers": [
+      0,
+      4,
+      0.65
+     ],
+     "zoom": 1600
+    },
+    {
+     "de": [
+      0.1,
+      2.0,
+      1.3
+     ],
+     "vers": [
+      0,
+      4,
+      0.62
+     ],
+     "zoom": 1800
+    }
+   ],
+   "acteurs": [],
+   "moi": {
+    "k": 0.5,
+    "x": -0.3,
+    "pose": "bas"
+   },
+   "bougie": {
+    "x": 790,
+    "y": 1330,
+    "s": 0.75
+   },
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Mit dieser Kerze würdest du weiterleben. Aber für immer winzig.",
+     "visage": "peur"
+    }
+   ],
+   "peur": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    }
+   ],
+   "archives": true,
+   "mains": "calme",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Abonniere, bevor du dich entscheidest!",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "alarme": true
+  },
+  {
+   "decor": "scp",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "acteurs": [
+    {
+     "qui": "leo",
+     "place": "centre",
+     "action": "peur",
+     "visage": "peur"
+    },
+    {
+     "qui": "nora",
+     "place": "fond_gauche",
+     "action": "attend",
+     "visage": "peur"
+    }
+   ],
+   "sur": "leo",
+   "archives": true,
+   "mains": "calme",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "A, du verbrennst das Archiv. B, du nimmst die Kerze. Was machst du?",
+     "visage": "peur"
+    }
+   ],
+   "peur": true,
+   "choix": true,
+   "apres": 0.2
+  }
+ ]
+}
