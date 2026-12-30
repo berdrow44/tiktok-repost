@@ -21,9 +21,17 @@ L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée un
 - **Vraie montée** : 4 scènes, chacune montre quelque chose de NOUVEAU et de pire. La 3e contient une réplique du témoin et une créature toute proche. La 4e est une confrontation : la créature parle avec une voix connue derrière une porte, au téléphone, dans le noir…
 - **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode.
 - Rouge sang pour le parasite et les cartes d'alerte. Les bugs, eux, sont simples et réalistes (un fichier abîmé dans ses propres couleurs), et se font tout seuls : n'en ajoute pas d'autres.
-- Phrases courtes et simples, vouvoiement pour l'alerte. Durée totale 65 à 85 secondes.
+- Phrases courtes et simples, vouvoiement pour l'alerte. Durée totale 52 à 65 secondes : au-delà, le créateur trouve ça ennuyeux.
 - La fin implique le spectateur, puis on revient à l'animal mignon : maintenant, il y a quelqu'un dedans.
 - C'est une fiction : garde la ligne « Fiction : … » dans la description. N'imite jamais une vraie alerte officielle, un vrai ministère, FR-Alert, un vrai lieu ou une vraie catastrophe.
+
+- **ADDICTIF et DYNAMIQUE (créateur, 30 déc. 2026, PRIORITAIRE)** :
+  - Dès l'alerte, une promesse qui oblige à rester : un compte à rebours (cinq signes, trois règles, quatre portes…) avec une menace au dernier. Il s'affiche à l'écran (`alerte`, `signes`).
+  - Pas plus de 8 secondes de cartes avant le premier signe.
+  - Chaque scène est la CONSÉQUENCE de la précédente (il lui parle, donc la créature apprend sa voix, donc elle l'appelle). Jamais une liste de conseils sans lien.
+  - Quelque chose de nouveau à l'image toutes les 2 secondes : mets 2 `zooms` secs (0.2 s) par plan, calés sur des mots.
+  - Vers la fin, un RETOURNEMENT qui change le sens de ce qu'on a vu et donne envie de revoir la vidéo (épisode 1 : c'est le Locataire qui parle dans l'alerte). Un retournement différent à chaque épisode.
+  - Phrases de 3 à 8 mots. Coupe tout ce qui n'ajoute pas de peur.
 
 ## 3. Le fichier `episodes/AAAA-MM-JJ_epNN_nom.json`
 Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `test`, `numero`, `resume` (une phrase), `animal`, `debut`, `parasite`, `scenes`, `piege`, `reveil`, `oeil`, `fin`, `images`.
@@ -31,6 +39,9 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
 **Un moment** = un nombre (secondes depuis le début du plan) ou un mot dit dans la scène (`"bouge"`, ou `"va#2"` pour la 2e fois). Le mot doit être écrit pareil dans le texte.
 
 - `debut` : `texte` (émotions entre crochets), `pas` (le mot où l'on dit que ça ne marche pas), `pieces` (3 mots, un par pièce, dans l'ordre), `mais`, `dedans`, `coupe` (sous-titre coupé, « Y A PER »). Le texte finit toujours par « y a personne ! ».
+- `alerte` : `texte` (la première phrase de l'alerte, 5 secondes au plus), `chiffre` (le mot où le compteur apparaît), `grand` (deux lignes affichées en géant, « 5 » et « SIGNES »).
+- `signes` : les moments du compteur, dans l'ordre : `[["s0", "premier"], ["s1", "deuxième"], …, ["wand", "cinquième"]]` (`s0` à `s3` = scènes, `gesicht` = piège, `wand` = réveil, `auge` = œil). Coup de zoom et choc sonore automatiques.
+- `oeil.creature` (facultatif) : une dernière phrase dite par la créature, pour le retournement.
 - `parasite` : `nom`, `texte` (explique la créature ET la règle nouvelle), `corps` : 4 silhouettes (`animal` = celui du début, `homme` = humain en pied, ou une image de corps) avec le `moment` où elles apparaissent (sauf la première). Chacune plus grande que la précédente.
 - `scenes` (4) : `heure` (« Nuit 1 »), `apres` (secondes de vide à la fin, 0 à 0.3), `voix` : liste de `{qui, texte}` avec `qui` = alerte, temoin (téléphone) ou creature ; `plans` : 1 ou 2 par scène.
 - `piege` : `creature` (une phrase rassurante), `bascule` (mot où le visage change), `texte` (consigne), `moment` (mot où il sourit), `visage` et `sourire` (deux images de la même personne, même cadrage).

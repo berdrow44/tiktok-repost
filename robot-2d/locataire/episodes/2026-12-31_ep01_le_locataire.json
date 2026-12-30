@@ -29,22 +29,22 @@
  },
  "parasite": {
   "nom": "Le Locataire",
-  "texte": "Nous l'appelons le Locataire. Il prend un corps. Puis un plus grand. Puis un plus grand.",
+  "texte": "Un oiseau. Un chat. Puis vous.",
   "corps": [
    {
     "image": "animal"
    },
    {
     "image": "corbeau",
-    "moment": "prend"
+    "moment": "oiseau"
    },
    {
     "image": "chat_assis",
-    "moment": "puis"
+    "moment": "chat"
    },
    {
     "image": "homme",
-    "moment": "puis#2"
+    "moment": "vous"
    }
   ]
  },
@@ -376,7 +376,7 @@
  },
  "images": {},
  "alerte": {
-  "texte": "Alerte. Un parasite cherche un corps. Il y a cinq signes. Au cinquième, c'est trop tard.",
+  "texte": "Un parasite cherche un corps. Il y a cinq signes. Au cinquième, c'est trop tard.",
   "chiffre": "cinq",
   "grand": [
    "5",
