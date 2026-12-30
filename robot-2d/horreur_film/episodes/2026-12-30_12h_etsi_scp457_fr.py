@@ -70,7 +70,7 @@ def extincteur(c, q, d):
 def mousse(c, q, t, o):
     """la mousse blanche : part de (x,y) et arrive sur moi"""
     x0, y0 = o.get('de', [540, 1150]); x1, y1 = o.get('vers', [540, 1750]); R = random.Random(12)
-    for i in range(90):
+    for i in range(70):
         d = R.uniform(0, 26); u = (t - d * .5) / 15.
         ex = R.uniform(-1, 1); ey = R.uniform(-1, 1)
         if u < 0: continue
@@ -89,12 +89,12 @@ def boite(c, sem):
     R = random.Random(sem)
     for j in range(4):
         x = R.uniform(-.08, .08); y = -j * .55; r = ret(x - .52, y - .52, x + .52, y, .05); c.drawPath(r, F(('#C89050', '#B87E40')[j % 2])); c.drawPath(r, S(.05, N))
-        e = ret(x - .28, y - .40, x + .28, y - .18, .03); c.drawPath(e, F('#FFF4DC')); c.drawPath(e, S(.025, N)); texte(c, 'ARCHIVES', x, y - .25, .11, N)
+        e = ret(x - .28, y - .40, x + .28, y - .18, .03); c.drawPath(e, F('#FFF4DC')); c.drawPath(e, S(.025, N)); c.save(); c.translate(x, y - .25); c.scale(.002, .002); texte(c, 'ARCHIVES', 0, 0, 58, N); c.restore()
 
 def dessine(Q, q, i, acteurs):
     p = plano.D['plans'][i]; q0, q1 = plano.T['plans'][i]; n = max(1, q1 - q0)
     if p.get('archives'):
-        for k, (x, y) in enumerate(p['archives'] if isinstance(p['archives'], list) else [(-.95, 6.2), (.95, 6.4), (-.75, 7.8), (.8, 8.0)]):
+        for k, (x, y) in enumerate(p['archives'] if isinstance(p['archives'], list) else [(-1.05, 6.0), (1.05, 6.2), (-1.0, 7.8), (1.0, 8.0)]):
             sprite(Q, q, (x, y, 0), .60, lambda c, k=k: boite(c, k), (-.8, .8, -2.4, .2), sombra=.4)
     for k, f in enumerate(p.get('feux', [])):
         x, y, t = f; sprite(Q, q, (x, y, 0), t, lambda c, k=k: flamme(c, q * 1.3, k + 5), (-1, 1, -2.6, .2), sombra=0, vol=False)
@@ -110,10 +110,18 @@ def dessine(Q, q, i, acteurs):
     if p.get('fonte'):
         o = p['fonte']; t = q - q0
         def fn(c):
-            R = random.Random(8)
-            for j in range(13):
-                x = R.uniform(120, 960); y = R.uniform(430, 800); l = min(560, max(0, t - R.uniform(0, 14)) * R.uniform(9, 17)); w = R.uniform(30, 70)
-                g = cur([(x, y), (x + 6 * math.sin(q * .2 + j), y + l * .5), (x, y + l)]); c.drawPath(g, S(w + 14, '#5A1808')); c.drawPath(g, S(w, '#FF6A1E')); c.drawPath(g, S(w * .4, '#FFC83A')); c.drawPath(el(x, y + l, w * .72, w * .82), F('#FF8A28'))
+            """une porte en acier qui fond : le haut s'affaisse et coule"""
+            R = random.Random(8); e = min(1., t / 50.)
+            c.drawPath(ret(215, 420, 865, 1290, 12), F('#3A3A46')); c.drawPath(ret(215, 420, 865, 1290, 12), S(16, N))
+            top = [(250 + i * 58, 470 + e * (170 + 190 * math.sin(i * .9 + .6) ** 2 + R.uniform(-40, 60)) + 8 * math.sin(q * .4 + i)) for i in range(11)]
+            g = cur([(250, 1270)] + top + [(830, 1270)], True, .5)
+            c.drawPath(g, F('#A8AEBC', 1, gl((250, 500), (830, 1250), ['#D0D6E2', '#A8AEBC', '#6A7080']))); c.drawPath(g, S(14, N))
+            c.drawPath(el(740, 1050, 40, 40), S(20, '#4A4E5A')); c.drawPath(el(740, 1050, 40, 40), S(8, '#D0D6E2'))
+            h = cur(top); c.drawPath(h, S(58, '#FF6A1E')); c.drawPath(h, S(24, '#FFD850'))
+            for j, (x, y) in enumerate(top[1:-1]):
+                l = max(0, t - R.uniform(0, 12)) * R.uniform(5, 12); w = R.uniform(22, 44); y1 = min(1270, y + l)
+                c.drawLine(x, y, x, y1, S(w + 12, '#5A1808')); c.drawLine(x, y, x, y1, S(w, '#FF6A1E')); c.drawPath(el(x, y1, w * .7, w * .8), F('#FF8A28'))
+            c.drawPath(el(540, 1290, 120 + 260 * e, 20 + 30 * e), F('#FF6A1E')); c.drawPath(el(540, 1290, 80 + 180 * e, 10 + 16 * e), F('#FFC83A'))
         Q.pinta(fn); Q.brilho(540, 800, 700, '#FF7A28', .45)
     if p.get('dossier'):
         d = p['dossier']; Q.pinta(lambda c: dossier(c, q, d, (q - q0) / n >= d.get('feu', 9)))
