@@ -1,0 +1,735 @@
+{
+ "langue": "fr",
+ "test": false,
+ "concept": "une vidéo maudite : celui qui la regarde s'arrache la mâchoire une minute après, sauf s'il la montre à quelqu'un d'autre",
+ "titre": "Si ton pote te montre cette vidéo, ne la regarde PAS 😱 #horreur #shorts",
+ "description": "Tu montres la vidéo à Manon, ou tu gardes la malédiction ? Écris A ou B.",
+ "tags": [
+  "horreur",
+  "histoire",
+  "animation",
+  "shorts"
+ ],
+ "ma_manche": "#3E6FD8",
+ "acteurs": {
+  "rayan": {
+   "nom": "Rayan",
+   "couleur": "#E2553B",
+   "cheveux": "#2E2428",
+   "possede": true
+  },
+  "lucas": {
+   "nom": "Lucas",
+   "couleur": "#46B86A",
+   "cheveux": "#D9A84E",
+   "chapeau": "casquette"
+  },
+  "manon": {
+   "nom": "Manon",
+   "couleur": "#F0B428",
+   "cheveux": "#8A3A2A",
+   "coiffure": "longs"
+  },
+  "femme": {
+   "nom": "La femme de la vidéo",
+   "monstre": true
+  }
+ },
+ "choix": {
+  "a": [
+   "JE",
+   "MONTRE"
+  ],
+  "b": [
+   "JE",
+   "GARDE"
+  ]
+ },
+ "plans": [
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "sur": "rayan",
+   "peur": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense, low voice] Si ton pote te tend son téléphone, ne regarde surtout pas sa vidéo !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": "centre",
+     "action": "fige"
+    },
+    {
+     "qui": "femme",
+     "place": [
+      0.8,
+      6.4
+     ],
+     "action": "fige"
+    }
+   ],
+   "tel": {
+    "y": 1270,
+    "s": 150
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.55
+    },
+    {
+     "quoi": "noir",
+     "a": 0.75
+    }
+   ]
+  },
+  {
+   "decor": "chambre",
+   "carton": "Hier",
+   "cadre": "gros",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious] Hier, Rayan, mon meilleur ami, a regardé une vidéo.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content",
+     "normal": true
+    }
+   ],
+   "tel": {
+    "y": 1310,
+    "s": 130
+   }
+  },
+  {
+   "decor": "chambre",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Une minute après, il s'est arraché la mâchoire !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": "centre",
+     "action": "arrache",
+     "visage": "choque"
+    }
+   ],
+   "peur": true,
+   "apres": 1.0,
+   "carton": "Hier",
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "mes_mains": false,
+     "acteurs": [
+      {
+       "qui": "rayan",
+       "place": "centre",
+       "action": "arrache",
+       "visage": "choque",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious, low voice] La règle : tu la vois, il te reste une minute.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": "centre",
+     "action": "attend"
+    }
+   ],
+   "tel": {
+    "y": 1270,
+    "s": 140
+   },
+   "compte": [
+    60,
+    57
+   ],
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "peur": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[worried] Pour te sauver, il faut la montrer à quelqu'un d'autre.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": "centre",
+     "action": "attend"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "large",
+   "mouvement": "recule",
+   "peur": true,
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense] Ce soir, Rayan entre chez moi, son téléphone à la main.",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": [
+      0,
+      7.0
+     ],
+     "action": "marche",
+     "vers": [
+      0,
+      3.6
+     ]
+    },
+    {
+     "qui": "lucas",
+     "place": [
+      -0.9,
+      4.4
+     ],
+     "action": "attend",
+     "visage": "doute"
+    }
+   ],
+   "effets": [
+    {
+     "quoi": "son_porte",
+     "a": 0.05
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "droite",
+   "sur": "lucas",
+   "repliques": [
+    {
+     "qui": "lucas",
+     "texte": "[curious] Rayan ? C'est quoi, ta vidéo ? Fais voir !",
+     "visage": "content"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lucas",
+     "place": "centre",
+     "action": "montre",
+     "visage": "content"
+    },
+    {
+     "qui": "rayan",
+     "place": [
+      1.0,
+      5.6
+     ],
+     "action": "attend"
+    }
+   ],
+   "tel": {
+    "x": 790,
+    "y": 1330,
+    "s": 100
+   }
+  },
+  {
+   "decor": "salon",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "peur": true,
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[scared] Et il me colle l'écran devant les yeux !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "rayan",
+     "place": "centre",
+     "action": "attend"
+    }
+   ],
+   "tel": {
+    "y": 960,
+    "s": 330
+   },
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.35
+    },
+    {
+     "quoi": "flash",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "salon",
+   "cadre": "moyen",
+   "mouvement": "fonce",
+   "sur": "femme",
+   "peur": true,
+   "repliques": [
+    {
+     "qui": "femme",
+     "texte": "[whispering, slow, menacing] Une minute.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "femme",
+     "place": "centre",
+     "action": "surgit",
+     "a": 0.02,
+     "visage": "fige"
+    }
+   ],
+   "compte": [
+    60,
+    59
+   ],
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.2
+    },
+    {
+     "quoi": "noir",
+     "a": 0.55
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "peur": true,
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense] Avec Lucas, mon coloc, on fonce dehors. Rayan nous court après !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "compte": [
+    30,
+    25
+   ],
+   "morceaux": [
+    {
+     "part": 0.38,
+     "mouvement": "cours",
+     "tourne": true,
+     "effets": [
+      {
+       "quoi": "son_porte",
+       "a": 0.02
+      }
+     ],
+     "acteurs": [
+      {
+       "qui": "lucas",
+       "place": [
+        -0.3,
+        5.0
+       ],
+       "action": "fuit",
+       "a": 0,
+       "visage": "peur"
+      }
+     ]
+    },
+    {
+     "part": 0.4,
+     "mouvement": "retourne",
+     "tourne": true,
+     "acteurs": [
+      {
+       "qui": "rayan",
+       "place": "centre",
+       "action": "poursuit"
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "mouvement": "cours",
+     "arrive": true,
+     "depuis": 3.5,
+     "acteurs": []
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "sur": "lucas",
+   "peur": true,
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "lucas",
+     "texte": "[whispering, terrified] Moi, j'ai regardé avant toi. C'est fini !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lucas",
+     "place": "centre",
+     "action": "peur"
+    }
+   ],
+   "compte": [
+    20,
+    18
+   ],
+   "effets": [
+    {
+     "quoi": "noir",
+     "a": 0.4
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[screaming, terrified] Il s'arrache la mâchoire devant moi !",
+     "visage": "crie"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "lucas",
+     "place": "centre",
+     "action": "arrache",
+     "visage": "choque"
+    }
+   ],
+   "peur": true,
+   "apres": 1.0,
+   "mes_mains": true,
+   "morceaux": [
+    {
+     "part": 0.36,
+     "cadre": "moyen",
+     "mouvement": "fonce"
+    },
+    {
+     "part": 0.42,
+     "cadre": "visage",
+     "mouvement": "avance",
+     "mes_mains": false,
+     "acteurs": [
+      {
+       "qui": "lucas",
+       "place": "centre",
+       "action": "arrache",
+       "visage": "choque",
+       "a": 0.7
+      }
+     ],
+     "effets": [
+      {
+       "quoi": "secousse",
+       "a": 0.05
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.36,
+       "force": 1.4
+      },
+      {
+       "quoi": "secousse",
+       "a": 0.7,
+       "force": 1.5
+      },
+      {
+       "quoi": "tache",
+       "a": 0.72
+      }
+     ]
+    },
+    {
+     "part": 0.22,
+     "cadre": "gros",
+     "mouvement": "sursaut"
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "gros",
+   "mouvement": "fonce",
+   "peur": true,
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[scared] Je prends le téléphone. Il me reste dix secondes !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [],
+   "tel": {
+    "y": 1050,
+    "s": 270
+   },
+   "compte": [
+    12,
+    10
+   ],
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.3
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "moyen",
+   "mouvement": "avance",
+   "sur": "manon",
+   "repliques": [
+    {
+     "qui": "manon",
+     "texte": "[cheerful, curious] Oh ! C'est quoi, cette vidéo ? Montre !",
+     "visage": "content"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "manon",
+     "place": "centre",
+     "action": "parle",
+     "visage": "content"
+    }
+   ],
+   "compte": [
+    10,
+    8
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "large",
+   "mouvement": "gauche",
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[worried] C'est Manon, ma voisine. Si elle regarde, je suis sauvé.",
+     "visage": "neutre"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "manon",
+     "place": [
+      0.35,
+      4.0
+     ],
+     "action": "attend",
+     "visage": "content"
+    },
+    {
+     "qui": "lucas",
+     "place": [
+      -0.6,
+      6.4
+     ],
+     "action": "attend"
+    },
+    {
+     "qui": "rayan",
+     "place": [
+      0.6,
+      7.6
+     ],
+     "action": "attend"
+    }
+   ],
+   "tel": {
+    "x": 270,
+    "y": 1360,
+    "s": 100
+   },
+   "compte": [
+    8,
+    6
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "visage",
+   "mouvement": "avance",
+   "peur": true,
+   "mes_mains": true,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[tense] Abonne-toi, aide-moi à choisir !",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "manon",
+     "place": "centre",
+     "action": "peur",
+     "visage": "doute"
+    }
+   ],
+   "compte": [
+    5,
+    4
+   ],
+   "effets": [
+    {
+     "quoi": "secousse",
+     "a": 0.5
+    }
+   ]
+  },
+  {
+   "decor": "couloir",
+   "cadre": "yeux",
+   "mouvement": "avance",
+   "peur": true,
+   "mes_mains": true,
+   "choix": true,
+   "apres": 0.3,
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "[serious, low voice] A, je montre la vidéo à Manon. B, je garde la malédiction. Tu fais quoi ?",
+     "visage": "peur"
+    }
+   ],
+   "acteurs": [
+    {
+     "qui": "manon",
+     "place": "centre",
+     "action": "attend",
+     "visage": "content"
+    },
+    {
+     "qui": "rayan",
+     "place": [
+      -0.62,
+      6.4
+     ],
+     "action": "attend"
+    },
+    {
+     "qui": "lucas",
+     "place": [
+      0.62,
+      6.4
+     ],
+     "action": "attend"
+    }
+   ],
+   "compte": [
+    4,
+    2
+   ]
+  }
+ ]
+}
