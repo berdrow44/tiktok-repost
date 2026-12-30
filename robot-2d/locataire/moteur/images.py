@@ -7,7 +7,7 @@ ST=" Completely empty place, no animal, no person. Bad amateur smartphone photo 
 G=" Plain flat medium grey background, soft even light, sharp, photorealistic, whole subject inside the frame, no text, no blood, no wound."
 IM=E.get('images',{});BI=json.load(open(RAC+'/bibliotheque/images.json',encoding='utf-8'));ex_=lambda n:next((p for b in(O,RAC+'/bibliotheque') for e in('jpg','webp') if os.path.exists(p:=f'{b}/{n}.{e}')),None)
 def gen(n):
-    v=IM[n];b={"model":"agnes-image-2.5-flash","prompt":v['prompt'].strip()+(ST if v['type']=='decor' else G),"size":"2K","ratio":"9:16","extra_body":{"response_format":"url"}}
+    v=IM[n];b={"model":"agnes-image-2.5-flash","prompt":v['prompt'].strip()+(ST if v['type']=='decor' else G+(' Thick fur or feathers fully covering the belly.' if v.get('animal') else '')),"size":"2K","ratio":"9:16","extra_body":{"response_format":"url"}}
     if v.get('depuis'):
         a=cv2.imread(f"{TMP}/{v['depuis']}.png") if os.path.exists(f"{TMP}/{v['depuis']}.png") else cv2.imread(ex_(v['depuis']),-1)
         if a.shape[2]==4:al=a[...,3:]/255;a=(a[...,:3]*al+128*(1-al)).astype(np.uint8)
