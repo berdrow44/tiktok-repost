@@ -188,7 +188,7 @@ def mignon(t,fin_=False):
     c.restore();B=SUBH['t' if fin_ else 'h']+[(99,'')]
     for (a_,x),(b_,_) in zip(B,B[1:]):
         if a_<=u<b_:
-            if not fin_ and a_>=p-.25:x=E['debut'].get('coupe',x)
+            if not fin_ and a_==B[-2][0]:x=E['debut'].get('coupe',x)
             texte(c,x,W/2,1420,98,'ffffff',.8+.2*ressort(u-a_,4,14))
     im=s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[...,:3].astype(np.float32);return np.clip(im+_c['gr'],0,255).astype(np.uint8)
 def une(i):
