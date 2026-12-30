@@ -21,8 +21,7 @@
   "lucas": {
    "nom": "Lucas",
    "couleur": "#46B86A",
-   "cheveux": "#D9A84E",
-   "chapeau": "casquette"
+   "cheveux": "#D9A84E"
   },
   "manon": {
    "nom": "Manon",
@@ -205,10 +204,6 @@
     "y": 1270,
     "s": 140
    },
-   "compte": [
-    60,
-    57
-   ],
    "effets": [
     {
      "quoi": "secousse",
@@ -271,8 +266,8 @@
     {
      "qui": "lucas",
      "place": [
-      -0.9,
-      4.4
+      -0.55,
+      5.0
      ],
      "action": "attend",
      "visage": "doute"
@@ -387,7 +382,7 @@
     },
     {
      "quoi": "noir",
-     "a": 0.55
+     "a": 0.82
     }
    ]
   },

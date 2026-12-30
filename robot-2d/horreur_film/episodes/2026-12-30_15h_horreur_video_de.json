@@ -21,8 +21,7 @@
   "lucas": {
    "nom": "Lucas",
    "couleur": "#46B86A",
-   "cheveux": "#D9A84E",
-   "chapeau": "casquette"
+   "cheveux": "#D9A84E"
   },
   "manon": {
    "nom": "Manon",
@@ -97,7 +96,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[serious] Gestern hat Rayan, mein bester Freund, ein seltsames Video angeschaut.",
+     "texte": "[serious] Gestern hat mein bester Freund Rayan ein Video angeschaut.",
      "visage": "neutre"
     }
    ],
@@ -190,7 +189,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[serious, low voice] Die Regel ist einfach: Wer es sieht, hat noch eine Minute.",
+     "texte": "[serious, low voice] Die Regel: Wer es sieht, hat noch eine Minute.",
      "visage": "neutre"
     }
    ],
@@ -205,10 +204,6 @@
     "y": 1270,
     "s": 140
    },
-   "compte": [
-    60,
-    57
-   ],
    "effets": [
     {
      "quoi": "secousse",
@@ -271,8 +266,8 @@
     {
      "qui": "lucas",
      "place": [
-      -0.9,
-      4.4
+      -0.55,
+      5.0
      ],
      "action": "attend",
      "visage": "doute"
@@ -328,7 +323,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[scared] Dann drückt er mir den Bildschirm direkt vors Gesicht!",
+     "texte": "[scared] Dann drückt er mir den Bildschirm vors Gesicht!",
      "visage": "peur"
     }
    ],
@@ -418,7 +413,7 @@
     },
     {
      "quoi": "noir",
-     "a": 0.55
+     "a": 0.82
     }
    ]
   },
@@ -657,7 +652,7 @@
    "repliques": [
     {
      "qui": "narrateur",
-     "texte": "[tense] Jetzt kommen beide auf mich zu, ohne Kiefer und ohne ein Wort.",
+     "texte": "[tense] Jetzt kommen beide auf mich zu, ohne Kiefer.",
      "visage": "peur"
     }
    ],
