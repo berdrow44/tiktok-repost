@@ -1,0 +1,125 @@
+{
+ "balcon": {
+  "type": "decor",
+  "quoi": "balcon d'appartement la nuit, rambarde à y=905"
+ },
+ "couloir": {
+  "type": "decor",
+  "quoi": "couloir d'appartement, sol à y=1330 au centre"
+ },
+ "chambre": {
+  "type": "decor",
+  "quoi": "chambre vue du lit, bord du lit à y=1455"
+ },
+ "porte_salle_de_bain": {
+  "type": "decor",
+  "quoi": "porte fermée, lumière dessous ; cadre de la porte [290,290,760,1560], pieds [430,1560]"
+ },
+ "corbeau": {
+  "type": "corps",
+  "quoi": "corneille immobile, de profil",
+  "yeux": [
+   [
+    303,
+    367,
+    19
+   ]
+  ],
+  "ventre": [
+   430,
+   690
+  ]
+ },
+ "corbeau_vide": {
+  "type": "corps",
+  "quoi": "la même, peau vide au sol"
+ },
+ "chat_assis": {
+  "type": "corps",
+  "quoi": "chat assis de face",
+  "yeux": [
+   [
+    372,
+    475,
+    29
+   ],
+   [
+    505,
+    475,
+    29
+   ]
+  ],
+  "etire": [
+   610,
+   900
+  ],
+  "ventre": [
+   440,
+   1000
+  ]
+ },
+ "chat_debout": {
+  "type": "corps",
+  "quoi": "chat debout sur deux pattes",
+  "yeux": [
+   [
+    392,
+    303,
+    24
+   ],
+   [
+    492,
+    322,
+    24
+   ]
+  ],
+  "etire": [
+   455,
+   760
+  ],
+  "ventre": [
+   450,
+   800
+  ]
+ },
+ "homme": {
+  "type": "corps",
+  "quoi": "visage neutre (personne inventée)",
+  "yeux": [
+   [
+    362,
+    548,
+    19
+   ],
+   [
+    562,
+    548,
+    19
+   ]
+  ],
+  "bouche": [
+   458,
+   785
+  ]
+ },
+ "homme_sourire": {
+  "type": "corps",
+  "quoi": "le même, sourire forcé",
+  "yeux": [
+   [
+    355,
+    550,
+    19
+   ],
+   [
+    562,
+    550,
+    19
+   ]
+  ],
+  "bouche": [
+   458,
+   785
+  ]
+ }
+}

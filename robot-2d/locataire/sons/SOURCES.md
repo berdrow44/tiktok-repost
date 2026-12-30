@@ -1,0 +1,1 @@
+Extraits courts de bruitages annoncés gratuits par leur chaîne YouTube : cloche (The Sound Source, CC BY), bug_a et bug_b (Free Audio Zone), nappe (echoto), os (Sound Effects), choc (Free Sounds Global), montee (Free SFX), cassette et clic (Sound Effect Reaction). Tous les autres sons sont fabriqués par `moteur/sons.py`.

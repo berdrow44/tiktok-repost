@@ -1,0 +1,377 @@
+{
+ "titre": "Ne regarde pas ses yeux : il vit DANS les corps 🩸 #horreur #shorts",
+ "description": "Alerte de la Société de protection contre les créatures interdites. Épisode 1 : Le Locataire.\n\nFiction : la société, l'alerte et la créature sont inventées. Images fabriquées par ordinateur.\n\nAbonne-toi pour savoir quel sera son prochain corps.\n\n#horreur #foundfootage #creature",
+ "tags": [
+  "horreur",
+  "found footage",
+  "analog horror",
+  "créature",
+  "parasite",
+  "le locataire",
+  "histoire qui fait peur",
+  "alerte"
+ ],
+ "test": true,
+ "numero": 1,
+ "resume": "Un parasite passe d'un escargot à une corneille, puis au chat, puis à l'homme.",
+ "animal": "escargot",
+ "debut": {
+  "texte": "[choqué, sous le choc] Est-ce que tu sais pourquoi, si tu construis un animal, il bouge pas ? [enthousiaste] Un corps tout mou, une coquille, deux yeux ! [choqué] Mais dedans, y a personne !",
+  "pas": "bouge",
+  "pieces": [
+   "corps",
+   "coquille",
+   "yeux"
+  ],
+  "mais": "mais",
+  "dedans": "dedans",
+  "coupe": "Y A PER"
+ },
+ "parasite": {
+  "nom": "Le Locataire",
+  "texte": "Un parasite circule. Nous l'appelons le Locataire. Il vit dans un corps. Quand ce corps est abîmé, il en prend un plus grand.",
+  "corps": [
+   {
+    "image": "animal"
+   },
+   {
+    "image": "corbeau",
+    "moment": "vit"
+   },
+   {
+    "image": "chat_assis",
+    "moment": "quand"
+   },
+   {
+    "image": "homme",
+    "moment": "prend"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "heure": "Nuit 1",
+   "apres": 0.3,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Première consigne. Si un oiseau reste immobile sur votre balcon, n'ouvrez pas la fenêtre. Ce qui bouge sous ses plumes n'est pas à lui."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "balcon",
+     "lum": 1.25,
+     "corps": {
+      "image": "corbeau",
+      "x": 610,
+      "y": 905,
+      "taille": 0.3,
+      "teinte": [
+       1,
+       0.99,
+       0.94
+      ],
+      "lum": 1.75,
+      "contraste": 0.92,
+      "ombre": 0,
+      "grouille": "bouge",
+      "yeux": "bouge"
+     },
+     "camera": [
+      600,
+      790,
+      1.25
+     ],
+     "zooms": [
+      [
+       1.6,
+       600,
+       790,
+       1.85,
+       0.4
+      ],
+      [
+       "bouge",
+       570,
+       730,
+       2.8,
+       0.35
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "Matin",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "S'il est vide le lendemain, ne le touchez pas. Deuxième consigne. Regardez votre chat. S'il ne cligne plus des yeux, ne dormez pas chez vous."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "balcon",
+     "lum": 0.95,
+     "corps": {
+      "image": "corbeau_vide",
+      "x": 640,
+      "y": 1700,
+      "taille": 0.62,
+      "teinte": [
+       1,
+       0.98,
+       0.9
+      ],
+      "lum": 1.35,
+      "contraste": 0.95,
+      "couleur": 0.4,
+      "large_ombre": 240
+     },
+     "camera": [
+      640,
+      1600,
+      1.25
+     ],
+     "zooms": [
+      [
+       0.9,
+       640,
+       1600,
+       2.0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "debut": "deuxième",
+     "decor": "couloir",
+     "lum": 1.15,
+     "corps": {
+      "image": "chat_assis",
+      "x": 530,
+      "y": 1330,
+      "taille": 0.34,
+      "approche": 0.02,
+      "teinte": [
+       1,
+       0.98,
+       0.86
+      ],
+      "lum": 0.62,
+      "couleur": 0.6,
+      "large_ombre": 120,
+      "yeux": "cligne",
+      "etire": true,
+      "force": 1.55
+     },
+     "camera": [
+      530,
+      1130,
+      1.25
+     ],
+     "zooms": [
+      [
+       0.55,
+       530,
+       1130,
+       1.7,
+       0.35
+      ],
+      [
+       "cligne",
+       530,
+       1130,
+       2.45,
+       0.3
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "Nuit 2",
+   "apres": 0,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "S'il se tient debout au pied de votre lit, ne lui parlez surtout pas."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Félix ? Qu'est-ce que tu fais là ?"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Il respire au même rythme que vous. Il apprend."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "chambre",
+     "lum": 1.7,
+     "corps": {
+      "image": "chat_debout",
+      "x": 650,
+      "y": 1600,
+      "taille": 0.5,
+      "teinte": [
+       0.82,
+       0.92,
+       1
+      ],
+      "lum": 0.44,
+      "couleur": 0.45,
+      "cache_sous": 1455,
+      "respire": true,
+      "yeux": "surtout"
+     },
+     "camera": [
+      650,
+      1130,
+      1.08
+     ],
+     "zooms": [
+      [
+       2.2,
+       650,
+       1010,
+       1.43,
+       0.4
+      ]
+     ]
+    },
+    {
+     "debut": "respire",
+     "noir": true,
+     "decor": "chambre",
+     "lum": 1.7,
+     "corps": {
+      "image": "chat_debout",
+      "x": 650,
+      "y": 1660,
+      "taille": 0.6,
+      "teinte": [
+       0.82,
+       0.92,
+       1
+      ],
+      "lum": 0.56,
+      "couleur": 0.45,
+      "cache_sous": 1455,
+      "respire": true,
+      "yeux": 0,
+      "penche": 0.9,
+      "etire": true,
+      "force": 1.35
+     },
+     "camera": [
+      650,
+      1010,
+      1.43
+     ],
+     "zooms": [
+      [
+       1.1,
+       650,
+       1010,
+       1.98,
+       0.4
+      ]
+     ],
+     "tremble": 0.25
+    }
+   ]
+  },
+  {
+   "heure": "Nuit 3",
+   "apres": 0.12,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Dernière consigne. Enfermez-le. Il va gratter. Il va frapper. Puis il va parler. Avec votre voix."
+    },
+    {
+     "qui": "creature",
+     "texte": "Ouvre. C'est moi."
+    },
+    {
+     "qui": "temoin",
+     "texte": "C'est pas moi, ça."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Quoi qu'il dise, n'ouvrez pas."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "porte_salle_de_bain",
+     "lum": 1.35,
+     "porte": {
+      "cadre": [
+       290,
+       290,
+       760,
+       1560
+      ],
+      "pieds": [
+       430,
+       1560
+      ],
+      "gratte": "gratter",
+      "frappe": [
+       "frapper",
+       "quoi"
+      ]
+     },
+     "camera": [
+      525,
+      1010,
+      1.08
+     ],
+     "zooms": [
+      [
+       "ouvre",
+       525,
+       1140,
+       1.43,
+       0.3
+      ],
+      [
+       "quoi",
+       525,
+       1140,
+       1.78,
+       1.0
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "piege": {
+  "creature": "Tout va bien. Je vais bien.",
+  "bascule": "je",
+  "texte": "Si un proche vous envoie une vidéo où il sourit comme ça, ne répondez pas.",
+  "moment": "sourit",
+  "visage": "homme",
+  "sourire": "homme_sourire"
+ },
+ "reveil": {
+  "texte": "Ce ne sont plus les témoins qui filment. C'est lui. Il veut être vu.",
+  "moment": "c'est"
+ },
+ "oeil": {
+  "texte": "Vous regardez ce message depuis plus d'une minute. Fermez les yeux. Il vous a déjà vu."
+ },
+ "fin": {
+  "texte": "[enthousiaste] Et voilà ! Maintenant, il y a quelqu'un dedans !",
+  "moment": "quelqu'un"
+ },
+ "images": {}
+}

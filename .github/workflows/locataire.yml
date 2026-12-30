@@ -1,0 +1,218 @@
+name: Le Locataire
+
+# Se lance quand robot-2d/locataire/a_faire.json est poussé : {"episode": "2027-01-01_ep02_nom", "mode": "images", "apercu" ou "video"}
+# images : fabrique et détoure les images de l'épisode -> resultats/<episode>_img_*.jpg (quadrillées)
+# apercu : voix + planche -> resultats/<episode>_planche.jpg
+# video  : tout, puis YouTube seulement si "test" est false dans l'épisode
+on:
+  push:
+    branches: [main]
+    paths: ["robot-2d/locataire/a_faire.json"]
+permissions:
+  contents: write
+concurrency:
+  group: locataire
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: robot-2d/locataire
+env:
+  PYTHONUTF8: "1"
+  OUVRIERS: "4"
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      episode: ${{ steps.l.outputs.episode }}
+      mode: ${{ steps.l.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          python3 - <<'FIN' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          d = json.load(open("a_faire.json", encoding="utf-8")); n, m = d["episode"], d["mode"]
+          assert re.fullmatch(r"[A-Za-z0-9_-]+", n) and m in ("images", "apercu", "video") and os.path.exists(f"episodes/{n}.json")
+          print(f"episode={n}\nmode={m}")
+          FIN
+  images:
+    needs: lire
+    if: needs.lire.outputs.mode == 'images'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODE: ${{ needs.lire.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/locataire/besoins.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: isnet-1
+      - run: pip install -q -r besoins.txt "rembg[cpu]"
+      - env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: mkdir -p resultats && TRAVAIL="$RUNNER_TEMP/t" python moteur/images.py
+      - run: |
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add episodes resultats
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Locataire : images de $EPISODE"
+          for k in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+
+  voix:
+    needs: lire
+    if: needs.lire.outputs.mode != 'images'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODE: ${{ needs.lire.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/locataire/besoins.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          pip install -q -r besoins.txt faster-whisper
+      - env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+        run: |
+          export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL" resultats episodes/$EPISODE
+          python moteur/voix.py
+          python moteur/ep.py | tee "resultats/${EPISODE}_minutage.txt"
+          python -c "import json,sys; print('A REVOIR :', json.load(open(sys.argv[1], encoding='utf-8')).get('_revoir'))" "episodes/$EPISODE/voix/mots.json" | tee -a "resultats/${EPISODE}_minutage.txt"
+          python moteur/sons.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loc-son
+          path: ${{ runner.temp }}/t/sons.wav
+          retention-days: 2
+      - run: |
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add episodes resultats
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Locataire : voix de $EPISODE"
+          for k in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+
+  apercu:
+    needs: [lire, voix]
+    if: needs.lire.outputs.mode == 'apercu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EPISODE: ${{ needs.lire.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/locataire/besoins.txt
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          pip install -q -r besoins.txt
+          export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL"
+          python moteur/film.py apercu && cp "$TRAVAIL/planche.jpg" "resultats/${EPISODE}_planche.jpg"
+      - run: |
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add resultats
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Locataire : aperçu de $EPISODE"
+          for k in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+
+  dessin:
+    needs: [lire, voix]
+    if: needs.lire.outputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    env:
+      EPISODE: ${{ needs.lire.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/locataire/besoins.txt
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          pip install -q -r besoins.txt
+          export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL"
+          python moteur/film.py lot ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loc-img-${{ matrix.part }}
+          path: ${{ runner.temp }}/t/img
+          retention-days: 1
+          compression-level: 0
+  montage:
+    needs: [lire, dessin]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODE: ${{ needs.lire.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: robot-2d/locataire/besoins.txt
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          pip install -q -r besoins.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: loc-img-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/t/img
+      - uses: actions/download-artifact@v4
+        with:
+          name: loc-son
+          path: ${{ runner.temp }}/t
+      - run: |
+          export TRAVAIL="$RUNNER_TEMP/t"; python moteur/film.py montage
+          cp "$TRAVAIL/controle.jpg" "resultats/$EPISODE.jpg"; cp "$TRAVAIL/controle.json" "resultats/$EPISODE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legende
+          path: ${{ runner.temp }}/t/short.mp4
+          retention-days: 14
+      - name: YouTube (sauf essai)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_VILLE }}
+        run: TRAVAIL="$RUNNER_TEMP/t" python moteur/publier.py "$RUNNER_TEMP/t/short.mp4"
+      - if: always()
+        run: |
+          git config user.name "robot-horreur"
+          git config user.email "robot-horreur@users.noreply.github.com"
+          git add resultats etat.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Locataire : contrôle de $EPISODE"
+          for k in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
