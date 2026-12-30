@@ -1,0 +1,504 @@
+{
+ "titre": "5 signes qu'il est DÉJÀ chez toi (le 5e, c'est toi) 🩸 #horreur #shorts",
+ "description": "Alerte de la Société de protection contre les créatures interdites. Épisode 1 : Le Locataire.\n\nFiction : la société, l'alerte et la créature sont inventées. Images fabriquées par ordinateur.\n\nAbonne-toi pour savoir quel sera son prochain corps.\n\n#horreur #foundfootage #creature",
+ "tags": [
+  "horreur",
+  "found footage",
+  "analog horror",
+  "créature",
+  "parasite",
+  "le locataire",
+  "histoire qui fait peur",
+  "alerte"
+ ],
+ "test": true,
+ "numero": 1,
+ "resume": "Cinq signes que le Locataire est chez vous. Il apprend la voix de sa victime, et c'est lui qui parle dans l'alerte depuis le premier signe.",
+ "animal": "escargot",
+ "debut": {
+  "texte": "[choqué, sous le choc] Est-ce que tu sais que si tu veux construire un animal, dedans, y a personne ?",
+  "pas": "dedans",
+  "pieces": [
+   "est",
+   "construire",
+   "animal"
+  ],
+  "mais": "dedans",
+  "dedans": "dedans",
+  "coupe": "Y A PER"
+ },
+ "parasite": {
+  "nom": "Le Locataire",
+  "texte": "D'abord, un oiseau. Ensuite, votre chat. Et après, vous.",
+  "corps": [
+   {
+    "image": "animal"
+   },
+   {
+    "image": "corbeau",
+    "moment": "oiseau"
+   },
+   {
+    "image": "chat_assis",
+    "moment": "chat"
+   },
+   {
+    "image": "homme",
+    "moment": "vous"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "heure": "Nuit 1",
+   "apres": 0,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Premier signe. Un oiseau vous fixe, sans bouger. Ce qui remue sous ses plumes n'est pas à lui."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "balcon",
+     "lum": 1.25,
+     "corps": {
+      "image": "corbeau",
+      "x": 610,
+      "y": 905,
+      "taille": 0.3,
+      "teinte": [
+       1,
+       0.99,
+       0.94
+      ],
+      "lum": 1.75,
+      "contraste": 0.92,
+      "ombre": 0,
+      "grouille": "remue",
+      "yeux": "remue"
+     },
+     "camera": [
+      600,
+      790,
+      1.25
+     ],
+     "zooms": [
+      [
+       "fixe",
+       600,
+       790,
+       1.95,
+       0.18
+      ],
+      [
+       "remue",
+       570,
+       730,
+       2.9,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "Matin",
+   "apres": 0.25,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Deuxième signe. L'oiseau est vide. Il a trouvé mieux. Troisième signe. Votre chat ne cligne plus."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "balcon",
+     "lum": 0.95,
+     "corps": {
+      "image": "corbeau_vide",
+      "x": 640,
+      "y": 1700,
+      "taille": 0.62,
+      "teinte": [
+       1,
+       0.98,
+       0.9
+      ],
+      "lum": 1.35,
+      "contraste": 0.95,
+      "couleur": 0.4,
+      "large_ombre": 240
+     },
+     "camera": [
+      640,
+      1600,
+      1.25
+     ],
+     "zooms": [
+      [
+       "vide",
+       640,
+       1600,
+       2.0,
+       0.18
+      ]
+     ]
+    },
+    {
+     "debut": "troisième",
+     "decor": "couloir",
+     "lum": 1.15,
+     "corps": {
+      "image": "chat_assis",
+      "x": 530,
+      "y": 1330,
+      "taille": 0.34,
+      "approche": 0.02,
+      "teinte": [
+       1,
+       0.98,
+       0.86
+      ],
+      "lum": 0.62,
+      "couleur": 0.6,
+      "large_ombre": 120,
+      "yeux": "cligne",
+      "etire": true,
+      "force": 1.55
+     },
+     "camera": [
+      530,
+      1130,
+      1.25
+     ],
+     "zooms": [
+      [
+       "chat",
+       530,
+       1130,
+       1.75,
+       0.18
+      ],
+      [
+       "cligne",
+       530,
+       1130,
+       2.45,
+       0.18
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "Nuit 2",
+   "apres": 0.25,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Cette nuit, il sera debout devant votre lit, sur deux pattes. Ne lui parlez surtout pas."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Félix ? Qu'est-ce que tu fais là ?"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Trop tard. Il vous a entendu. Il a appris votre voix."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "chambre",
+     "lum": 1.7,
+     "corps": {
+      "image": "chat_debout",
+      "x": 650,
+      "y": 1600,
+      "taille": 0.5,
+      "teinte": [
+       0.82,
+       0.92,
+       1
+      ],
+      "lum": 0.44,
+      "couleur": 0.45,
+      "cache_sous": 1455,
+      "respire": true,
+      "yeux": "parlez"
+     },
+     "camera": [
+      650,
+      1130,
+      1.08
+     ],
+     "zooms": [
+      [
+       "debout",
+       650,
+       1010,
+       1.43,
+       0.2
+      ]
+     ]
+    },
+    {
+     "debut": "trop",
+     "noir": true,
+     "decor": "chambre",
+     "lum": 1.7,
+     "corps": {
+      "image": "chat_debout",
+      "x": 650,
+      "y": 1660,
+      "taille": 0.6,
+      "teinte": [
+       0.82,
+       0.92,
+       1
+      ],
+      "lum": 0.56,
+      "couleur": 0.45,
+      "cache_sous": 1455,
+      "respire": true,
+      "yeux": 0,
+      "penche": 0.3,
+      "etire": true,
+      "force": 1.35
+     },
+     "camera": [
+      650,
+      1010,
+      1.43
+     ],
+     "zooms": [
+      [
+       "appris",
+       650,
+       1010,
+       1.98,
+       0.2
+      ]
+     ],
+     "tremble": 0.25
+    }
+   ]
+  },
+  {
+   "heure": "Nuit 3",
+   "apres": 0,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Quatrième signe. Votre téléphone sonne. C'est votre propre numéro."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Allô ? Qui est là ?"
+    },
+    {
+     "qui": "creature",
+     "texte": "Allô ? Qui est là ?"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Ne raccrochez pas. Il veut savoir si vous êtes seul. Il est déjà chez vous."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "telephone",
+     "lum": 1.9,
+     "telephone": {
+      "sonne": "sonne",
+      "decroche": "allô",
+      "texte": [
+       "APPEL ENTRANT",
+       "VOUS"
+      ],
+      "coins": [
+       [
+        301,
+        629
+       ],
+       [
+        678,
+        601
+       ],
+       [
+        758,
+        1482
+       ],
+       [
+        383,
+        1532
+       ]
+      ]
+     },
+     "camera": [
+      530,
+      1090,
+      1.1
+     ],
+     "zooms": [
+      [
+       "sonne",
+       515,
+       1080,
+       1.4,
+       0.18
+      ],
+      [
+       "propre",
+       505,
+       1050,
+       1.75,
+       0.18
+      ],
+      [
+       "allô#2",
+       505,
+       1050,
+       1.95,
+       0.18
+      ],
+      [
+       "déjà",
+       505,
+       1030,
+       2.4,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
+    }
+   ]
+  },
+  {
+   "heure": "Nuit 3",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Il attend derrière la porte. Il gratte, tout doucement."
+    },
+    {
+     "qui": "creature",
+     "texte": "Ouvre. C'est moi."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Mais… c'est ma voix, ça !"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Tout va bien. Ouvrez-lui."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "porte_salle_de_bain",
+     "lum": 1.35,
+     "porte": {
+      "cadre": [
+       290,
+       290,
+       760,
+       1560
+      ],
+      "pieds": [
+       430,
+       1560
+      ],
+      "gratte": "attend",
+      "frappe": [
+       "porte",
+       "voix"
+      ]
+     },
+     "camera": [
+      525,
+      1010,
+      1.08
+     ],
+     "zooms": [
+      [
+       "ouvre",
+       525,
+       1140,
+       1.43,
+       0.2
+      ],
+      [
+       "tout",
+       525,
+       1140,
+       1.95,
+       0.25
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "piege": {
+  "creature": "Tout va bien. J'ai ouvert.",
+  "bascule": "ouvert",
+  "texte": "Regardez bien son sourire. Il n'est pas encore habitué à ce visage. Approchez-vous.",
+  "moment": "sourire",
+  "visage": "homme",
+  "sourire": "homme_sourire"
+ },
+ "reveil": {
+  "texte": "Cinquième signe. Vous le regardez encore.",
+  "moment": "regardez"
+ },
+ "oeil": {
+  "texte": "Nous avons coupé cette alerte au premier signe.",
+  "creature": "Depuis… c'est moi qui parle."
+ },
+ "fin": {
+  "texte": "[enthousiaste] Et voilà ! Maintenant, il y a quelqu'un dedans !",
+  "moment": "quelqu'un"
+ },
+ "images": {
+  "telephone": {
+   "type": "decor",
+   "prompt": "Vertical photo of a single generic black smartphone standing upright on a wooden bedside table, leaning against a dark lamp base, seen exactly from the front, perfectly straight and upright, its big blank dark-grey screen facing the camera in the centre of the picture and taking half of the width. Dark bedroom at night behind it, unmade bed barely visible."
+  }
+ },
+ "alerte": {
+  "texte": "Un parasite cherche un corps. Il est peut-être déjà chez vous. Il y a cinq signes. Au cinquième, c'est trop tard.",
+  "chiffre": "cinq",
+  "grand": [
+   "5",
+   "SIGNES"
+  ]
+ },
+ "signes": [
+  [
+   "s0",
+   "premier"
+  ],
+  [
+   "s1",
+   "deuxième"
+  ],
+  [
+   "s1",
+   "troisième"
+  ],
+  [
+   "s3",
+   "quatrième"
+  ],
+  [
+   "wand",
+   "cinquième"
+  ]
+ ],
+ "tiktok": "5 signes qu'il est DÉJÀ chez toi… le 5e, c'est toi 🩸 #horreur #foundfootage #creature #histoirequifaitpeur #pourtoi"
+}

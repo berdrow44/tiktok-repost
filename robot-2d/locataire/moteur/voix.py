@@ -5,13 +5,13 @@ import numpy as np;from scipy.io import wavfile;from scipy.signal import resampl
 RAC=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));NOM=os.environ['EPISODE'];W_=os.environ['TRAVAIL'];DV=f'{RAC}/episodes/{NOM}/voix';PV=W_+'/prises';os.makedirs(DV,exist_ok=True);os.makedirs(PV,exist_ok=True)
 mots=json.load(open(DV+'/mots.json',encoding='utf-8')) if os.path.exists(DV+'/mots.json') else {};TX=mots.get('_textes',{})
 E=json.load(open(f'{RAC}/episodes/{NOM}.json',encoding='utf-8'));cle=os.environ['FISH_API_KEY']
-VOIX=dict(conteur='1be6987ed92549dba884ac01aec8c2b8',alerte='2214a147e7f241b38a099658bb718329',temoin='57687241858c4281951aefdc1e0f3645',creature='57687241858c4281951aefdc1e0f3645');DEF=dict(conteur='[enthousiaste] ',alerte='[grave] ',temoin='[inquiet] ',creature='[calme, voix basse] ')
+VOIX=dict(conteur='77d793491fe74652927f5e278cb1decd',alerte='77d793491fe74652927f5e278cb1decd',temoin='57687241858c4281951aefdc1e0f3645',creature='57687241858c4281951aefdc1e0f3645');DEF=dict(conteur='[enthousiaste] ',alerte='[whispering] ',temoin='[inquiet] ',creature='[calme, voix basse] ')
 src=open(os.path.dirname(os.path.abspath(__file__))+'/ep.py',encoding='utf-8').read();G=dict(os=os,json=json,re=re,E=E,unicodedata=unicodedata)
 for f in('nu=','def norme','def lignes'):exec(re.search(r'^'+re.escape(f)+r'.*?(?=^\S)',src,re.S|re.M).group(0),G)
 LI=G['lignes']();nu,norme=G['nu'],G['norme'];net=lambda s:[norme(x) for x in re.split(r"[\s'’-]+",nu(s)) if norme(x)]
 def prise(a):
     n,q,x,k=a;p=f'{PV}/{n}_{k}';x=x if x.strip().startswith('[') else DEF[q]+x
-    b=json.dumps({"text":x,"reference_id":VOIX[q],"format":"mp3","mp3_bitrate":192,"latency":"normal","temperature":.8,"top_p":.8,"prosody":{"speed":1.0}}).encode()
+    b=json.dumps({"text":x,"reference_id":VOIX[q],"format":"mp3","mp3_bitrate":192,"latency":"normal","temperature":.7 if q in("conteur","alerte") else .8,"top_p":.7 if q in("conteur","alerte") else .8,"prosody":{"speed":1.0}}).encode()
     for e in range(6):
         try:u=urllib.request.urlopen(urllib.request.Request('https://api.fish.audio/v1/tts',data=b,headers={'Authorization':'Bearer '+cle,'Content-Type':'application/json','model':'s2.1-pro-free'}),timeout=60).read();break
         except Exception as ex:print(n,k,getattr(ex,'code',type(ex).__name__),flush=True);time.sleep(3+4*e)

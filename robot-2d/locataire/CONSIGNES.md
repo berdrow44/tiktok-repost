@@ -15,17 +15,18 @@ Autres corps possibles : chien, renard, chouette, cheval, biche, poisson d'aquar
 L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée une autre personne INVENTÉE (jamais une vraie personne, jamais un enfant).
 
 ## 2. Règles du créateur
-- **Le début est une QUESTION**, posée par une voix d'enfance sous le choc, puis on CONSTRUIT un animal mignon pièce par pièce, et dedans il n'y a personne. La phrase est coupée au milieu de « personne ». Change la question et l'animal à chaque épisode, garde le mécanisme.
+- **Le début est TOUJOURS cette question (créateur, 30 déc. 2026)** : « Est-ce que tu sais que si tu veux construire un animal, dedans, y a personne ? » Garde « Est-ce que tu sais que si tu veux construire… », change l'animal (et le mot si besoin : un poisson, un chien…). On CONSTRUIT l'animal mignon pièce par pièce, et dedans il n'y a personne. La phrase est coupée au milieu de « personne ».
+- **Voix** : le conteur ET l'alerte sont la voix clonée du créateur (chuchotée pour l'alerte). Le témoin et la créature gardent l'autre voix. C'est réglé dans le moteur, n'y touche pas. Dans l'alerte, ne mets aucun ton entre crochets.
 - **L'alerte donne des consignes au spectateur** (« Si votre chien… », « N'ouvrez pas… »). Elle ne commente JAMAIS une vidéo, ne raconte jamais ce qu'un témoin a filmé.
 - **Aucune attaque, aucun mort, pas de sang ni de plaie.** Juste avant le pire, l'enregistrement plante (fait tout seul).
 - **Vraie montée** : 4 ou 5 scènes, chacune montre quelque chose de NOUVEAU et de pire. La 3e contient une réplique du témoin et une créature toute proche. La 4e est une confrontation : la créature parle avec une voix connue derrière une porte, au téléphone, dans le noir…
 - **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode.
 - Rouge sang pour le parasite et les cartes d'alerte. Les bugs, eux, sont simples et réalistes (un fichier abîmé dans ses propres couleurs), et se font tout seuls : n'en ajoute pas d'autres.
-- Phrases courtes et simples, vouvoiement pour l'alerte. Durée totale 61 à 70 secondes : jamais moins d'une minute (sinon rien n'est publié), et au-delà c'est ennuyeux.
+- Phrases courtes et simples, vouvoiement pour l'alerte. Écris 220 à 240 mots au total (la voix parle vite). Durée totale 61 à 70 secondes : jamais moins d'une minute (sinon rien n'est publié), et au-delà c'est ennuyeux.
 - La fin implique le spectateur, puis on revient à l'animal mignon : maintenant, il y a quelqu'un dedans.
 - C'est une fiction : garde la ligne « Fiction : … » dans la description. N'imite jamais une vraie alerte officielle, un vrai ministère, FR-Alert, un vrai lieu ou une vraie catastrophe.
 
-- **LE BUG ARRIVE À 3 SECONDES (créateur, PRIORITAIRE)** : `debut.texte` fait 13 mots environ, dits d'une traite, et la construction se fait pendant la question. `pieces` = trois mots de la question (le premier est le tout premier mot), `mais` = `pas` = le mot « bouge ». Au-dessus de 3,7 s, le robot refuse.
+- **LE BUG ARRIVE À 3 SECONDES (créateur, PRIORITAIRE)** : `debut.texte` fait 17 mots environ, dits d'une traite avec le ton `[choqué, sous le choc]`, et la construction se fait pendant la question. `pieces` = ["est", "construire", "animal"] (ou le nom de l'animal choisi), `mais` = `pas` = `dedans` = le mot « dedans », `coupe` = « Y A PER » (le modèle est `episodes/2027-01-01_essai_voix_clone.json`). Au-dessus de 3,7 s, le robot refuse.
 - **ADDICTIF et DYNAMIQUE (créateur, 30 déc. 2026, PRIORITAIRE)** :
   - Dès l'alerte, une promesse qui oblige à rester : un compte à rebours (cinq signes, trois règles, quatre portes…) avec une menace au dernier. Il s'affiche à l'écran (`alerte`, `signes`).
   - Pas plus de 8 secondes de cartes avant le premier signe.
