@@ -199,7 +199,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Cette nuit, il sera debout devant votre lit, sur deux pattes. Ne lui parlez surtout pas."
+     "texte": "Cette nuit, il sera debout devant votre lit. Ne lui parlez pas."
     },
     {
      "qui": "temoin",
@@ -305,7 +305,7 @@
     },
     {
      "qui": "alerte",
-     "texte": "Ne raccrochez pas. Il veut savoir si vous êtes seul. Il est déjà chez vous."
+     "texte": "Ne raccrochez pas. Il est déjà chez vous."
     }
    ],
    "plans": [
@@ -383,7 +383,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Il attend derrière la porte. Il gratte, tout doucement."
+     "texte": "Il attend derrière la porte."
     },
     {
      "qui": "creature",
@@ -447,7 +447,7 @@
  "piege": {
   "creature": "Tout va bien. J'ai ouvert.",
   "bascule": "ouvert",
-  "texte": "Regardez bien son sourire. Il n'est pas encore habitué à ce visage. Approchez-vous.",
+  "texte": "Regardez bien son sourire. Approchez-vous.",
   "moment": "sourire",
   "visage": "homme",
   "sourire": "homme_sourire"
@@ -471,7 +471,7 @@
   }
  },
  "alerte": {
-  "texte": "Un parasite cherche un corps. Il est peut-être déjà chez vous. Il y a cinq signes. Au cinquième, c'est trop tard.",
+  "texte": "Un parasite cherche un corps. Il y a cinq signes. Au cinquième, c'est trop tard.",
   "chiffre": "cinq",
   "grand": [
    "5",
