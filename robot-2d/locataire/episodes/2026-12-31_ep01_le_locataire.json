@@ -11,7 +11,7 @@
   "histoire qui fait peur",
   "alerte"
  ],
- "test": true,
+ "test": false,
  "numero": 1,
  "resume": "Cinq signes que le Locataire est chez vous. Il apprend la voix de sa victime, et c'est lui qui parle dans l'alerte depuis le premier signe.",
  "animal": "escargot",
@@ -500,5 +500,6 @@
    "cinquième"
   ]
  ],
- "tiktok": "5 signes qu'il est DÉJÀ chez toi… le 5e, c'est toi 🩸 #horreur #foundfootage #creature #histoirequifaitpeur #pourtoi"
+ "tiktok": "5 signes qu'il est DÉJÀ chez toi… le 5e, c'est toi 🩸 #horreur #foundfootage #creature #histoirequifaitpeur #pourtoi",
+ "tiktok_en_plus": true
 }

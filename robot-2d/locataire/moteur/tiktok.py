@@ -28,7 +28,7 @@ deb=quand.replace(hour=0,minute=0).astimezone(dt.timezone.utc).strftime('%Y-%m-%
 P=[e['node'] for e in gql('query($i: PostsInput!){ posts(input:$i, first:50){ edges { node { id status dueAt } } } }',{'i':{'organizationId':org,'filter':{'channelIds':[c['id']],'status':['scheduled','sending','sent'],'dueAt':{'start':deb}}}})['posts']['edges']]
 if any(p['dueAt'] and heure(p['dueAt']).date()==quand.date() for p in P):
     print('Déjà un TikTok ce jour-là')
-    if not essai:sys.exit("Rien n'est programmé sur TikTok : il y a déjà une vidéo ce jour-là")
+    if not essai and not D.get('tiktok_en_plus'):sys.exit("Rien n'est programmé sur TikTok : il y a déjà une vidéo ce jour-là")
 L=TR+'/tiktok.mp4';deb_=f'{min(10.,85*8/duree):.2f}M'      # Buffer : 100 Mo au maximum
 subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',V,'-c:v','libx264','-preset','medium','-b:v',deb_,'-maxrate','14M','-bufsize','14M','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',L],check=True)
 t=os.path.getsize(L);assert t<=100_000_000,f'vidéo de {t/1e6:.0f} Mo, trop lourde'
