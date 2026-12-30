@@ -286,6 +286,23 @@
     ]
    },
    "date": "2026-12-30T12:56+00:00"
+  },
+  {
+   "id": "yBnD_fIAI9A",
+   "episode": "2026-12-30_15h_horreur_video_fr",
+   "titre": "Si ton pote te montre cette vidéo, ne la regarde PAS 😱 #horreur #shorts",
+   "concept": "une vidéo maudite : celui qui la regarde s'arrache la mâchoire une minute après, sauf s'il la montre à quelqu'un d'autre",
+   "choix": {
+    "a": [
+     "JE",
+     "MONTRE"
+    ],
+    "b": [
+     "JE",
+     "GARDE"
+    ]
+   },
+   "date": "2026-12-30T14:41+00:00"
   }
  ]
 }
