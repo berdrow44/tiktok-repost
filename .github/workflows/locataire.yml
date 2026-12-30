@@ -40,7 +40,7 @@ jobs:
     needs: lire
     if: needs.lire.outputs.mode == 'images'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     env:
       EPISODE: ${{ needs.lire.outputs.episode }}
     steps:
@@ -70,7 +70,7 @@ jobs:
     needs: lire
     if: needs.lire.outputs.mode != 'images'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     env:
       EPISODE: ${{ needs.lire.outputs.episode }}
     steps:
@@ -85,7 +85,7 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
           pip install -q -r besoins.txt faster-whisper
       - env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
@@ -125,7 +125,7 @@ jobs:
           cache: pip
           cache-dependency-path: robot-2d/locataire/besoins.txt
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
           pip install -q -r besoins.txt
           export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL"
           python moteur/film.py apercu && cp "$TRAVAIL/planche.jpg" "resultats/${EPISODE}_planche.jpg"
@@ -157,7 +157,7 @@ jobs:
           cache: pip
           cache-dependency-path: robot-2d/locataire/besoins.txt
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
           pip install -q -r besoins.txt
           export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL"
           python moteur/film.py lot ${{ matrix.part }} 10
@@ -170,7 +170,7 @@ jobs:
   montage:
     needs: [lire, dessin]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     env:
       EPISODE: ${{ needs.lire.outputs.episode }}
     steps:
@@ -183,7 +183,7 @@ jobs:
           cache: pip
           cache-dependency-path: robot-2d/locataire/besoins.txt
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libegl1 > /dev/null
+          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
           pip install -q -r besoins.txt
       - uses: actions/download-artifact@v4
         with:
