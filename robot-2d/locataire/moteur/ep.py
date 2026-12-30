@@ -8,10 +8,10 @@ nu=lambda s:re.sub(r'\[[^]]*\]','',s).strip()
 def norme(s):s=''.join(c for c in unicodedata.normalize('NFD',s.lower().replace('œ','oe')) if unicodedata.category(c)!='Mn');return re.sub(r'[^a-z0-9]','',s)
 def lignes():
     """toutes les voix : nom -> (qui, texte)"""
-    r={'h':('conteur',E['debut']['texte']),'a1':('alerte',"Message de la société de protection contre les créatures interdites. Ceci n'est pas un exercice."),'a2':('alerte',E['parasite']['texte'])}
+    r={'h':('conteur',E['debut']['texte']),'a1':('alerte',E['alerte']['texte'] if 'alerte' in E else "Message de la société de protection contre les créatures interdites. Ceci n'est pas un exercice."),'a2':('alerte',E['parasite']['texte'])}
     for i,s in enumerate(E['scenes']):
         for k,v in enumerate(s['voix']):r[f's{i}_{k}']=(v['qui'],v['texte'])
-    r['p2']=('creature',E['piege']['creature']);r['s6']=('alerte',E['piege']['texte']);r['e1']=('alerte',E['reveil']['texte']);r['e2']=('alerte',E['oeil']['texte']);r['t']=('conteur',E['fin']['texte']);return r
+    r['p2']=('creature',E['piege']['creature']);r['s6']=('alerte',E['piege']['texte']);r['e1']=('alerte',E['reveil']['texte']);r['e2']=('alerte',E['oeil']['texte']);r.update({'e3':('creature',E['oeil']['creature'])} if E['oeil'].get('creature') else {});r['t']=('conteur',E['fin']['texte']);return r
 LI=lignes();decoupe=lambda s:[m for m in re.split(r"[\s]+|(?<=['’])",re.sub(r'\s+([?!:;])','\x01\\1',nu(s))) if norme(m)]
 def aligne(texte,ents):
     """instant de chaque mot écrit, d'après les mots entendus"""
@@ -74,8 +74,8 @@ def titres(n,large=24,lignes_=2):
         r.append((TM[n][i],s));i+=len(l)
     if LI[n][0] in('temoin','creature'):r[0]=(r[0][0],'« '+r[0][1]);r[-1]=(r[-1][0],r[-1][1]+' »')
     r[0]=(0.,r[0][1]);return r
-CF=int((d('h')-.30)*30);C0=CF/30;NB=42;A0=(CF+NB)/30;GAP=.11;NS=len(E['scenes'])
-VS=[('karte',.06,['a1'],0),('schema',0,['a2'],0)]+[(f's{i}',0,[f's{i}_{k}' for k in range(len(s['voix']))],s.get('apres',.12)) for i,s in enumerate(E['scenes'])]+[('bug',1.4,[],0),('gesicht',.05,['p2','s6'],.1),('wand',0,['e1'],0),('auge',0,['e2'],.3)]
+CF=int((d('h')-.30)*30);C0=CF/30;NB=42;A0=(CF+NB)/30;GAP=.08;NS=len(E['scenes'])
+VS=[('karte',.06,['a1'],0),('schema',0,['a2'],0)]+[(f's{i}',0,[f's{i}_{k}' for k in range(len(s['voix']))],s.get('apres',.12)) for i,s in enumerate(E['scenes'])]+[('bug',1.4,[],0),('gesicht',.05,['p2','s6'],.1),('wand',0,['e1'],0),('auge',0,['e2']+['e3']*('e3' in LI),.3)]
 T={};SUB=[];CUT=[];NOM=[];VO={};t=A0
 for n,av,vs,ap in VS:
     T[n]=t;CUT.append(t);NOM.append(n);VO[n]=vs;t+=av
@@ -92,6 +92,7 @@ def m(n,ref,base=0.):
     if isinstance(ref,(int,float)):return base+ref
     v,x=cherche(ref,VO[n]);return T[v]+x-T[n]
 def mh(ref,v='h'):return cherche(ref,[v])[1]
+SIG=[T[n]+m(n,q) for n,q in E.get('signes',[])]      # instants des signes comptés à l'écran
 PL={}
 for i,s in enumerate(E['scenes']):
     n=f's{i}';PL[n]=[]

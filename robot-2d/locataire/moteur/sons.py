@@ -65,6 +65,11 @@ for n in PL:
         for q in a.get('coups',[]):p(loin(toc(110),.4),mm(q),.7)
 q=T['bug'];n=int(.07*SR);x=(o+v)[int(q*SR)-n:int(q*SR)].copy();x/=abs(x).max()+1e-9;ge=int(T['gesicht']*SR)
 VOIX=[k for k in LI if k not in('h','t')]
+for t in SIG:p(y('choc',0,1.4,.002,.5),t,.42);p(pop(95,38,.5),t,.5)
+t=T['s0']
+while SIG and t<T['auge']:                      # le cœur accélère jusqu'à la fin
+    if not T['bug']-.1<t<T['gesicht']:b_=pop(75,42,.2);p(b_,t,.3);p(b_,t+.17,.18)
+    t+=1.05-.5*(t-T['s0'])/(T['auge']-T['s0'])
 def tel(x,a_,b_):x=sosfilt(BP(a_,b_),x);return x/abs(x).max()
 EF=dict(temoin=lambda x:loin(tel(x,250,3400),.15),creature=lambda x:loin(tel(x,120,2300),.22),alerte=lambda x:x)
 def pose_voix(n_):

@@ -1,5 +1,5 @@
 {
- "titre": "Ne regarde pas ses yeux : il vit DANS les corps 🩸 #horreur #shorts",
+ "titre": "5 signes qu'il est DÉJÀ chez toi (le 5e, c'est toi) 🩸 #horreur #shorts",
  "description": "Alerte de la Société de protection contre les créatures interdites. Épisode 1 : Le Locataire.\n\nFiction : la société, l'alerte et la créature sont inventées. Images fabriquées par ordinateur.\n\nAbonne-toi pour savoir quel sera son prochain corps.\n\n#horreur #foundfootage #creature",
  "tags": [
   "horreur",
@@ -13,7 +13,7 @@
  ],
  "test": true,
  "numero": 1,
- "resume": "Un parasite passe d'un escargot à une corneille, puis au chat, puis à l'homme.",
+ "resume": "Cinq signes que le Locataire est chez vous. Il apprend la voix de sa victime, et c'est lui qui parle dans l'alerte depuis le premier signe.",
  "animal": "escargot",
  "debut": {
   "texte": "[choqué, sous le choc] Est-ce que tu sais pourquoi, si tu construis un animal, il bouge pas ? [enthousiaste] Un corps tout mou, une coquille, deux yeux ! [choqué] Mais dedans, y a personne !",
@@ -29,33 +29,33 @@
  },
  "parasite": {
   "nom": "Le Locataire",
-  "texte": "Un parasite circule. Nous l'appelons le Locataire. Il vit dans un corps. Quand ce corps est abîmé, il en prend un plus grand.",
+  "texte": "Nous l'appelons le Locataire. Il prend un corps. Puis un plus grand. Puis un plus grand.",
   "corps": [
    {
     "image": "animal"
    },
    {
     "image": "corbeau",
-    "moment": "vit"
+    "moment": "prend"
    },
    {
     "image": "chat_assis",
-    "moment": "quand"
+    "moment": "puis"
    },
    {
     "image": "homme",
-    "moment": "prend"
+    "moment": "puis#2"
    }
   ]
  },
  "scenes": [
   {
    "heure": "Nuit 1",
-   "apres": 0.3,
+   "apres": 0,
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Première consigne. Si un oiseau reste immobile sur votre balcon, n'ouvrez pas la fenêtre. Ce qui bouge sous ses plumes n'est pas à lui."
+     "texte": "Premier signe. Un oiseau vous fixe, sans bouger. Ce qui remue sous ses plumes n'est pas à lui."
     }
    ],
    "plans": [
@@ -75,8 +75,8 @@
       "lum": 1.75,
       "contraste": 0.92,
       "ombre": 0,
-      "grouille": "bouge",
-      "yeux": "bouge"
+      "grouille": "remue",
+      "yeux": "remue"
      },
      "camera": [
       600,
@@ -85,18 +85,18 @@
      ],
      "zooms": [
       [
-       1.6,
+       "fixe",
        600,
        790,
-       1.85,
-       0.4
+       1.95,
+       0.18
       ],
       [
-       "bouge",
+       "remue",
        570,
        730,
-       2.8,
-       0.35
+       2.9,
+       0.2
       ]
      ],
      "tremble": 0.15
@@ -105,11 +105,11 @@
   },
   {
    "heure": "Matin",
-   "apres": 0.1,
+   "apres": 0.25,
    "voix": [
     {
      "qui": "alerte",
-     "texte": "S'il est vide le lendemain, ne le touchez pas. Deuxième consigne. Regardez votre chat. S'il ne cligne plus des yeux, ne dormez pas chez vous."
+     "texte": "Deuxième signe. L'oiseau est vide. Il a trouvé mieux. Troisième signe. Votre chat ne cligne plus."
     }
    ],
    "plans": [
@@ -138,16 +138,16 @@
      ],
      "zooms": [
       [
-       0.9,
+       "vide",
        640,
        1600,
        2.0,
-       0.5
+       0.18
       ]
      ]
     },
     {
-     "debut": "deuxième",
+     "debut": "troisième",
      "decor": "couloir",
      "lum": 1.15,
      "corps": {
@@ -175,18 +175,18 @@
      ],
      "zooms": [
       [
-       0.55,
+       "chat",
        530,
        1130,
-       1.7,
-       0.35
+       1.75,
+       0.18
       ],
       [
        "cligne",
        530,
        1130,
        2.45,
-       0.3
+       0.18
       ]
      ],
      "tremble": 0.15
@@ -195,11 +195,11 @@
   },
   {
    "heure": "Nuit 2",
-   "apres": 0,
+   "apres": 0.25,
    "voix": [
     {
      "qui": "alerte",
-     "texte": "S'il se tient debout au pied de votre lit, ne lui parlez surtout pas."
+     "texte": "Cette nuit, il sera debout devant votre lit. Ne lui parlez pas."
     },
     {
      "qui": "temoin",
@@ -207,7 +207,7 @@
     },
     {
      "qui": "alerte",
-     "texte": "Il respire au même rythme que vous. Il apprend."
+     "texte": "Trop tard. Il a appris votre voix."
     }
    ],
    "plans": [
@@ -228,7 +228,7 @@
       "couleur": 0.45,
       "cache_sous": 1455,
       "respire": true,
-      "yeux": "surtout"
+      "yeux": "parlez"
      },
      "camera": [
       650,
@@ -237,16 +237,16 @@
      ],
      "zooms": [
       [
-       2.2,
+       "debout",
        650,
        1010,
        1.43,
-       0.4
+       0.2
       ]
      ]
     },
     {
-     "debut": "respire",
+     "debut": "trop",
      "noir": true,
      "decor": "chambre",
      "lum": 1.7,
@@ -265,7 +265,7 @@
       "cache_sous": 1455,
       "respire": true,
       "yeux": 0,
-      "penche": 0.9,
+      "penche": 0.3,
       "etire": true,
       "force": 1.35
      },
@@ -276,11 +276,11 @@
      ],
      "zooms": [
       [
-       1.1,
+       "appris",
        650,
        1010,
        1.98,
-       0.4
+       0.2
       ]
      ],
      "tremble": 0.25
@@ -289,11 +289,11 @@
   },
   {
    "heure": "Nuit 3",
-   "apres": 0.12,
+   "apres": 0.1,
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Dernière consigne. Enfermez-le. Il va gratter. Il va frapper. Puis il va parler. Avec votre voix."
+     "texte": "Quatrième signe. Il vous appelle."
     },
     {
      "qui": "creature",
@@ -301,11 +301,11 @@
     },
     {
      "qui": "temoin",
-     "texte": "C'est pas moi, ça."
+     "texte": "Mais… c'est ma voix, ça !"
     },
     {
      "qui": "alerte",
-     "texte": "Quoi qu'il dise, n'ouvrez pas."
+     "texte": "Tout va bien. Ouvrez-lui."
     }
    ],
    "plans": [
@@ -323,10 +323,10 @@
        430,
        1560
       ],
-      "gratte": "gratter",
+      "gratte": "quatrième",
       "frappe": [
-       "frapper",
-       "quoi"
+       "appelle",
+       "voix"
       ]
      },
      "camera": [
@@ -340,14 +340,14 @@
        525,
        1140,
        1.43,
-       0.3
+       0.2
       ],
       [
-       "quoi",
+       "tout",
        525,
        1140,
-       1.78,
-       1.0
+       1.95,
+       0.25
       ]
      ]
     }
@@ -355,23 +355,54 @@
   }
  ],
  "piege": {
-  "creature": "Tout va bien. Je vais bien.",
-  "bascule": "je",
-  "texte": "Si un proche vous envoie une vidéo où il sourit comme ça, ne répondez pas.",
-  "moment": "sourit",
+  "creature": "Tout va bien. J'ai ouvert.",
+  "bascule": "ouvert",
+  "texte": "Regardez bien son sourire.",
+  "moment": "sourire",
   "visage": "homme",
   "sourire": "homme_sourire"
  },
  "reveil": {
-  "texte": "Ce ne sont plus les témoins qui filment. C'est lui. Il veut être vu.",
-  "moment": "c'est"
+  "texte": "Cinquième signe. Vous le regardez encore.",
+  "moment": "regardez"
  },
  "oeil": {
-  "texte": "Vous regardez ce message depuis plus d'une minute. Fermez les yeux. Il vous a déjà vu."
+  "texte": "Nous avons coupé cette alerte au premier signe.",
+  "creature": "Depuis… c'est moi qui parle."
  },
  "fin": {
   "texte": "[enthousiaste] Et voilà ! Maintenant, il y a quelqu'un dedans !",
   "moment": "quelqu'un"
  },
- "images": {}
+ "images": {},
+ "alerte": {
+  "texte": "Alerte. Un parasite cherche un corps. Il y a cinq signes. Au cinquième, c'est trop tard.",
+  "chiffre": "cinq",
+  "grand": [
+   "5",
+   "SIGNES"
+  ]
+ },
+ "signes": [
+  [
+   "s0",
+   "premier"
+  ],
+  [
+   "s1",
+   "deuxième"
+  ],
+  [
+   "s1",
+   "troisième"
+  ],
+  [
+   "s3",
+   "quatrième"
+  ],
+  [
+   "wand",
+   "cinquième"
+  ]
+ ]
 }

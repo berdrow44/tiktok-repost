@@ -101,14 +101,26 @@ def bandeau(n,h_):
     if ('h',n) in _c:return _c['h',n]
     def g(c):c.clear(0);mono(c,f'VIDÉO TÉLÉPHONE {n}  {h_}',70,230,42,'dfe6df',False);sceau(c,975,214,52)
     _c['h',n]=calque(g);return _c['h',n]
+def signes(c,t):
+    """les cinq signes : cinq pupilles qui se remplissent de rouge"""
+    if not Z.SIG or t<DSIG:return
+    for i,q in enumerate(Z.SIG):
+        x=W/2+(i-(len(Z.SIG)-1)/2)*92;k=1+1.1*math.exp(-7*(t-q)) if t>=q else 1.;c.save();c.translate(x,1312);c.scale(k,k);a=skia.Path();a.moveTo(0,-34);a.quadTo(24,0,0,34);a.quadTo(-24,0,0,-34)
+        c.drawPath(a,P('000000',14));c.drawPath(a,P('e02828' if t>=q else '3a3436'));c.drawPath(a,P('ffffff',4));c.restore()
+def elan(t):return 1+sum(.13*math.exp(-6*(t-q)) for q in Z.SIG if t>=q)      # petit coup de zoom à chaque signe
+AL=E.get('alerte',{});DSIG=T['karte']+m('karte',AL['chiffre']) if 'chiffre' in AL else A0
 def sous(c,t):
+    signes(c,t)
     for a,b,x in SUB:
         if a<=t<b:
             n=int((t-a)*38)+1
             for i,q in enumerate(x.split('|')):mono(c,q[:max(0,n)],W/2,1420+i*78,60);n-=len(q)
 def fond_carte(c,titre):c.clear(C('16050a'));c.drawRect(skia.Rect(70,250,W-70,1230),P('c9d2e6',7));c.drawRect(skia.Rect(70,250,W-70,410),P('a81420'));mono(c,titre,W/2,356,94,'ffffff')
 def carte(c,u):
-    fond_carte(c,"MESSAGE D'URGENCE");sceau(c,W/2,680,225)
+    fond_carte(c,"MESSAGE D'URGENCE")
+    if AL.get('grand') and u>=DSIG-T['karte']:
+        z=u-(DSIG-T['karte']);c.save();c.translate(W/2,820);k=1+.6*math.exp(-9*z)+.03*z;c.scale(k,k);mono(c,AL['grand'][0],0,60,430,'e02828');mono(c,AL['grand'][1],0,240,130,'ffffff');c.restore();return
+    sceau(c,W/2,680,225)
     for i,x in enumerate(('SOCIÉTÉ DE PROTECTION','CONTRE LES CRÉATURES','INTERDITES')):mono(c,x,W/2,985+i*68,60)
     if u>1.6 and int((9+u%1)*4)%2==0:c.drawRect(skia.Rect(150,1155,W-150,1215),P('a81420'));mono(c,'ALERTE NIVEAU 5',W/2,1203,50,'ffffff')
 def silh(n,h_):
@@ -136,7 +148,7 @@ def horreur(t,i):
     if n=='schema':return vhs(schema(t),i,3.6 if u<.10 else .8)
     if n=='bug':return np.zeros((H,W,3),np.uint8)
     f,(cx,cy),z,p=dict(gesicht=gesicht,wand=wand,auge=auge)[n](u) if n in('gesicht','wand','auge') else scene(n,u)
-    f=telephone(cadre(f,cx,cy,z),u+k*9.3,i,0,k+1,p,False).astype(np.float32)
+    f=telephone(cadre(f,cx,cy,z*elan(t)),u+k*9.3,i,0,k+1,p,False).astype(np.float32)
     def ex(c):
         c.clear(0);sous(c,t)
         if n=='auge':mono(c,'VOUS REGARDEZ DEPUIS %02d:%02d'%divmod(int(t),60),W/2,230,52,'ff5a4a')
