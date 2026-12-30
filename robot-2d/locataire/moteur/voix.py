@@ -27,6 +27,8 @@ def serre(p,o):
     for a,b in seg:
         z=x[max(0,a*h-int(.10*r)):min(len(x),(b+1)*h+int(.045*r))].copy();z[:f]*=np.linspace(0,1,f);z[-f:]*=np.linspace(1,0,f);y=z if y is None else np.concatenate([y[:-f],y[-f:]+z[:f],z[f:]])
     wavfile.write(o,r,y.astype(np.int16))
+VD=RAC+'/bibliotheque/voix_debut/h';q=json.load(open(VD+'.json',encoding='utf-8')) if os.path.exists(VD+'.json') else {}
+if q.get('texte')==LI['h'][1] and TX.get('h')!=LI['h'][1]:import shutil;shutil.copy(VD+'.wav',DV+'/h.wav');mots['h']=q['mots'];TX['h']=q['texte']      # le début signature garde la voix validée
 t0=time.time();PR={};LT=LI;LI={n:x for n,x in LT.items() if TX.get(n)!=x[1] or not os.path.exists(f'{DV}/{n}.wav')};print('phrases à dire :',list(LI))
 if not LI:sys.exit()
 with ThreadPoolExecutor(5) as ex:

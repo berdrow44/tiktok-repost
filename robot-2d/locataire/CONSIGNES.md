@@ -1,6 +1,6 @@
 # Le Locataire : fabriquer un épisode (consignes validées par le créateur, 30 déc. 2026)
 
-Modèle à égaler : `episodes/2026-12-31_ep01_le_locataire.json` (jugé bon par le créateur). Lis-le EN ENTIER avant d'écrire. Tu écris un fichier d'épisode, un animal mignon et des demandes d'images ; le robot fait le reste. Ne modifie jamais `moteur/`, `sons/`, `bibliotheque/` ni les workflows.
+Modèle à égaler : `episodes/2027-01-01_essai_voix_clone.json` (l'épisode 1 avec le bon début et la bonne voix ; c'est un essai, ne le publie jamais). Lis-le EN ENTIER avant d'écrire. Tu écris un fichier d'épisode et des demandes d'images ; le robot fait le reste. Ne modifie jamais `moteur/`, `sons/`, `bibliotheque/` ni les workflows.
 
 ## 1. L'univers
 La « société de la protection contre les créatures interdites » diffuse une alerte. Le Locataire est un parasite :
@@ -10,12 +10,13 @@ La « société de la protection contre les créatures interdites » diffuse une
 4. il veut être VU.
 Signe : des bandes rouge sang qui pulsent dans l'œil.
 
-La série avance : chaque épisode apprend UNE règle nouvelle et montre des corps et des lieux nouveaux (lis `etat.json` et les anciens fichiers d'`episodes/`). Jamais deux fois la même suite de corps, le même animal du début, ni les mêmes phrases d'accroche. Quelqu'un qui n'a rien vu doit tout comprendre.
+La série avance : chaque épisode apprend UNE règle nouvelle et montre des corps et des lieux nouveaux (lis `etat.json` et les anciens fichiers d'`episodes/`). Jamais deux fois la même suite de corps ni la même histoire (seul le début reste identique). Quelqu'un qui n'a rien vu doit tout comprendre.
 Autres corps possibles : chien, renard, chouette, cheval, biche, poisson d'aquarium, perroquet qui parle, lapin, vache, rat, hérisson… Autres lieux : ferme, parking, cage d'escalier, école vide, forêt, voiture, cave, piscine, ascenseur, hôpital vide.
 L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée une autre personne INVENTÉE (jamais une vraie personne, jamais un enfant).
 
 ## 2. Règles du créateur
-- **Le début est TOUJOURS cette question (créateur, 30 déc. 2026)** : « Est-ce que tu sais que si tu veux construire un animal, dedans, y a personne ? » Garde « Est-ce que tu sais que si tu veux construire… », change l'animal (et le mot si besoin : un poisson, un chien…). On CONSTRUIT l'animal mignon pièce par pièce, et dedans il n'y a personne. La phrase est coupée au milieu de « personne ».
+- **Le début est TOUJOURS le même (créateur, 30 déc. 2026, c'est la signature de la série)** : l'oiseau en os et en muscles (`"animal": "oiseau_os"`) saute de la falaise et tombe. Phrase : « Est-ce que tu sais que si tu veux construire un animal qui vole, il tombe ? Il a pas d'ailes ! », coupée avant « ailes ». Recopie `debut` et `animal` tels quels depuis `episodes/2027-01-01_essai_voix_clone.json`. La voix du début est reprise toute seule. Ne dessine PAS de nouvel animal. L'escargot est abandonné. C'est l'HISTOIRE (corps, lieux, règle, retournement) qui change à chaque épisode.
+- **La fin** : l'oiseau a des ailes, il vole, et son œil devient celui du parasite sur le mot `fin.moment`. Phrase : « Et voilà ! Maintenant il vole, et il y a quelqu'un dedans ! » (tu peux la varier un peu, garde « quelqu'un »).
 - **Voix** : le conteur ET l'alerte sont la voix clonée du créateur (chuchotée pour l'alerte). Le témoin et la créature gardent l'autre voix. C'est réglé dans le moteur, n'y touche pas. Dans l'alerte, ne mets aucun ton entre crochets.
 - **L'alerte donne des consignes au spectateur** (« Si votre chien… », « N'ouvrez pas… »). Elle ne commente JAMAIS une vidéo, ne raconte jamais ce qu'un témoin a filmé.
 - **Aucune attaque, aucun mort, pas de sang ni de plaie.** Juste avant le pire, l'enregistrement plante (fait tout seul).
@@ -23,10 +24,10 @@ L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée un
 - **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode.
 - Rouge sang pour le parasite et les cartes d'alerte. Les bugs, eux, sont simples et réalistes (un fichier abîmé dans ses propres couleurs), et se font tout seuls : n'en ajoute pas d'autres.
 - Phrases courtes et simples, vouvoiement pour l'alerte. Écris 220 à 240 mots au total (la voix parle vite). Durée totale 61 à 70 secondes : jamais moins d'une minute (sinon rien n'est publié), et au-delà c'est ennuyeux.
-- La fin implique le spectateur, puis on revient à l'animal mignon : maintenant, il y a quelqu'un dedans.
+- La fin implique le spectateur, puis on revient à l'oiseau du début : maintenant, il y a quelqu'un dedans.
 - C'est une fiction : garde la ligne « Fiction : … » dans la description. N'imite jamais une vraie alerte officielle, un vrai ministère, FR-Alert, un vrai lieu ou une vraie catastrophe.
 
-- **LE BUG ARRIVE À 3 SECONDES (créateur, PRIORITAIRE)** : `debut.texte` fait 17 mots environ, dits d'une traite avec le ton `[choqué, sous le choc]`, et la construction se fait pendant la question. `pieces` = ["est", "construire", "animal"] (ou le nom de l'animal choisi), `mais` = `pas` = `dedans` = le mot « dedans », `coupe` = « Y A PER » (le modèle est `episodes/2027-01-01_essai_voix_clone.json`). Au-dessus de 3,7 s, le robot refuse.
+- **LE BUG ARRIVE À 3 SECONDES (créateur, PRIORITAIRE)** : le `debut` du modèle est déjà réglé pour ça (bug vers 3,6 s), garde-le tel quel. Au-dessus de 3,7 s, le robot refuse.
 - **ADDICTIF et DYNAMIQUE (créateur, 30 déc. 2026, PRIORITAIRE)** :
   - Dès l'alerte, une promesse qui oblige à rester : un compte à rebours (cinq signes, trois règles, quatre portes…) avec une menace au dernier. Il s'affiche à l'écran (`alerte`, `signes`).
   - Pas plus de 8 secondes de cartes avant le premier signe.
@@ -40,7 +41,7 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
 
 **Un moment** = un nombre (secondes depuis le début du plan) ou un mot dit dans la scène (`"bouge"`, ou `"va#2"` pour la 2e fois). Le mot doit être écrit pareil dans le texte.
 
-- `debut` : `texte` (émotions entre crochets), `pas` (le mot où l'on dit que ça ne marche pas), `pieces` (3 mots, un par pièce, dans l'ordre), `mais`, `dedans`, `coupe` (sous-titre coupé, « Y A PER »). Le texte finit toujours par « y a personne ! ».
+- `debut` : recopié du modèle (`vole`, `tombe` = les mots où il saute et où il tombe ; `coupe_avant` = secondes enlevées à la fin de la phrase).
 - `tiktok` : le texte du TikTok, en français (une phrase d'accroche et 4 ou 5 hashtags, sans #shorts).
 - `alerte` : `texte` (la première phrase de l'alerte, 5 secondes au plus), `chiffre` (le mot où le compteur apparaît), `grand` (deux lignes affichées en géant, « 5 » et « SIGNES »).
 - `signes` : les moments du compteur, dans l'ordre : `[["s0", "premier"], ["s1", "deuxième"], …, ["wand", "cinquième"]]` (`s0` à `s3` = scènes, `gesicht` = piège, `wand` = réveil, `auge` = œil). Coup de zoom et choc sonore automatiques.
@@ -57,7 +58,7 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
 
 **Images** : la bibliothèque est dans `bibliotheque/images.json`. Pour en créer : `"images": {"chien": {"type": "corps", "prompt": "…"}, "chien_debout": {"type": "corps", "depuis": "chien", "prompt": "Edit: the same dog…"}, "parking": {"type": "decor", "prompt": "…"}}`. Prompts en anglais. `depuis` = garder le même animal ou la même personne. Un décor est toujours VIDE (ni animal, ni personne) avec une place libre au centre, visible malgré la nuit. Un corps est entier, SANS décor ; pour un animal ajoute `"animal": true` (ventre couvert de poils ou de plumes) et refais toute image où l'on voit autre chose. 4 à 8 images nouvelles par épisode. Après fabrication, ajoute à chaque corps : `yeux` [[x, y, rayon], …], `etire` [haut, bas] (cou et torse, jamais la tête ni les pattes), `ventre` [x, y], et pour un visage `bouche` [x, y].
 
-**L'animal mignon** : `animaux/<nom>.py`, sur le modèle exact de `animaux/escargot.py` (3 pièces, couleurs vives, gros contour `TRAIT`, `oeil_rond` pour les yeux). `FENETRE` doit tomber sur le ventre ou le dos. `e['ver']` : la partie que le parasite fait gonfler avec `bandes(...)`, au centre du dernier zoom (`TETE`).
+**L'animal du début** : toujours `oiseau_os`, déjà dessiné. N'écris aucun nouveau fichier dans `animaux/`.
 
 ## 4. Étapes
 1. `git pull`. Écris l'épisode avec `"test": true` et l'animal. Vérifie : `python3 -m json.tool` et `python3 -m py_compile`.

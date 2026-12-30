@@ -14,18 +14,18 @@
  "test": true,
  "numero": 1,
  "resume": "Cinq signes que le Locataire est chez vous. Il apprend la voix de sa victime, et c'est lui qui parle dans l'alerte depuis le premier signe.",
- "animal": "escargot",
+ "animal": "oiseau_os",
  "debut": {
-  "texte": "[choqué, sous le choc] Est-ce que tu sais que si tu veux construire un animal, dedans, y a personne ?",
-  "pas": "dedans",
+  "texte": "[choqué, sous le choc] Est-ce que tu sais que si tu veux construire un animal qui vole, il tombe ? Il a pas d'ailes !",
+  "vole": "vole",
+  "tombe": "tombe",
   "pieces": [
-   "est",
-   "construire",
-   "animal"
+   "vole"
   ],
-  "mais": "dedans",
-  "dedans": "dedans",
-  "coupe": "Y A PER"
+  "mais": "tombe",
+  "dedans": "pas",
+  "coupe": "IL A PAS D’",
+  "coupe_avant": 0.38
  },
  "parasite": {
   "nom": "Le Locataire",
@@ -461,7 +461,7 @@
   "creature": "Depuis… c'est moi qui parle."
  },
  "fin": {
-  "texte": "[enthousiaste] Et voilà ! Maintenant, il y a quelqu'un dedans !",
+  "texte": "[enthousiaste] Et voilà ! Maintenant il vole, et il y a quelqu'un dedans !",
   "moment": "quelqu'un"
  },
  "images": {

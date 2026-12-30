@@ -144,7 +144,7 @@ def silh(n,h_):
             a=np.zeros((700,250),np.float32);cv2.circle(a,(125,62),58,255,-1);cv2.rectangle(a,(105,110),(145,150),255,-1);cv2.ellipse(a,(125,270),(92,140),0,0,360,255,-1);cv2.rectangle(a,(62,330),(188,430),255,-1)
             for x in(88,162):cv2.line(a,(x,420),(x,690),255,52)
             for x in(38,212):cv2.line(a,(x,220),(x,430),255,34)
-        elif n=='animal':a=calque(lambda c:(c.clear(0),c.translate(540,1200),bestiole(c,0,ombre=False)))[...,3]
+        elif n=='animal':a=calque(lambda c:(c.clear(0),c.translate(540,1200),AN.silhouette(c) if hasattr(AN,'silhouette') else bestiole(c,0,ombre=False)))[...,3]
         else:a=L(n)[...,3]
         y=np.where((a>128).any(1))[0];x=np.where((a>128).any(0))[0];_c['s',n]=a[y[0]:y[-1]+1,x[0]:x[-1]+1]
     a=_c['s',n];l_=int(a.shape[1]*h_/a.shape[0]);k=min(1,270/l_);return cv2.resize(a,(int(l_*k),int(h_*k)),interpolation=cv2.INTER_AREA)
@@ -191,7 +191,19 @@ def bestiole(c,t,app=(9,9,9,9,9),mou=0.,regard=0.,ver_=0.,rond=0.,loge=0.,ombre=
     c.drawCircle(0,0,122,P(TRAIT,9));c.restore()
 DEB=E['debut'];FN=E['fin']
 SUBH={'h':Z.titres('h',18,1),'t':Z.titres('t',18,1)}
+def sous_titre(c,u,fin_):
+    B=SUBH['t' if fin_ else 'h']+[(99,'')]
+    for (a_,x),(b_,_) in zip(B,B[1:]):
+        if a_<=u<b_:
+            if not fin_ and a_==B[-2][0]:x=E['debut'].get('coupe',x)
+            texte(c,x,W/2,1420,98,'ffffff',.8+.2*ressort(u-a_,4,14))
+def scene_propre(t,fin_):
+    """animal qui a sa propre mise en scène (oiseau_os)"""
+    if 'gr' not in _c:_c['gr']=grain()
+    u=t-TK if fin_ else t;f=AN.fin(u,mh(FN['moment'],'t'),d('t')+.05,_c['gr']) if fin_ else AN.debut(u,mh(DEB['vole']),mh(DEB['tombe']),Z.C0,_c['gr'])
+    q=calque(lambda c:(c.clear(0),sous_titre(c,u,fin_)));a=q[...,3:].astype(np.float32)/255;return np.clip(f*(1-a)+q[...,:3],0,255).astype(np.uint8)
 def mignon(t,fin_=False):
+    if hasattr(AN,'debut'):return scene_propre(t,fin_)
     if 'gr' not in _c:_c['gr']=grain()
     s=skia.Surface(W,H);c=s.getCanvas();u=t-TK if fin_ else t;X=-1000;fx,fy,_=AN.FENETRE;tx,ty=AN.TETE
     if fin_:
