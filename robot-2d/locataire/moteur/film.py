@@ -4,23 +4,34 @@ import time,subprocess,json,re
 from outils import *
 import ep as Z;from ep import T,TK,A0,G2,CF,NB,FIN,F,fin,W_,CUT,NOM
 I=W_+'/img';os.makedirs(I,exist_ok=True);ib=int(np.ceil(T['bug']*30));ig=int(np.ceil(T['gesicht']*30));g2,tk,NF=F(G2),F(TK),F(FIN)
-TOUT=[*range(CF),*range(F(A0),ib),*range(ig,g2),*range(tk,NF)]
+TOUT=[*range(CF+27),*range(F(A0),ib),*range(ig,g2),*range(tk,NF)]
 def une(i):
     p=f'{I}/{i:05d}.jpg'
     if not os.path.exists(p):import scenes;cv2.imwrite(p,scenes.une(i)[...,::-1],[1,96])
     return i
-V=lambda i:cv2.imread(f'{I}/{i:05d}.jpg')[...,::-1];gr=lambda x:cv2.resize(x,(1080,1920),interpolation=cv2.INTER_NEAREST);K=lambda x:cv2.resize(x,(1080,1920),interpolation=cv2.INTER_LINEAR)
-def rond(x,k,ass=.62):o=(x.astype(np.float32)*ass).astype(np.uint8);cv2.ellipse(o,(540,960),(76,76),0,0,360,(92,92,92),11,cv2.LINE_AA);cv2.ellipse(o,(540,960),(76,76),k*13,0,95,(245,245,245),11,cv2.LINE_AA);return o
-def bas(x,n=90,q=12):return K(cv2.imdecode(cv2.imencode('.jpg',cv2.resize(x,(n,n*16//9),interpolation=cv2.INTER_AREA),[1,q])[1],1))
-def sang(g,ref):r_=cv2.resize(ref,(g.shape[1],g.shape[0]),interpolation=cv2.INTER_AREA).astype(np.float32);f=g.astype(np.float32);m=np.clip((np.abs(f-r_).max(2)-26)/30,0,1)[...,None];y=f.mean(2);R=np.stack([y*1.15+38,y*.16,y*.15],2);return gr(np.clip(f*(1-m)+R*m,0,255).astype(np.uint8))
-def bug(av,ap,nom):
-    g=fabrique(av+ap,16,2800,f'{W_}/{nom}.avi');src=av+ap;G=lambda j:sang(g[min(j,len(g)-1)],src[min(j,len(src)-1)]);z=av[-1]
-    c=[z]*5+[rond(z,k,1-.38*min(1,k/4)) for k in range(12)]+[bas(x) for x in av[-12:-7]]+[bas(av[-7],60)]*3+[G(j) for j in(17,18,19,19,19,20,21,22,22,23)];return c,G
+V=lambda i:cv2.imread(f'{I}/{i:05d}.jpg')[...,::-1];gr=lambda x:cv2.resize(x,(1080,1920),interpolation=cv2.INTER_NEAREST)
+# Le bug validé par le créateur (vidéo du 29 déc., « simple, réaliste ») : un vrai fichier abîmé, dans les couleurs de l'image, puis noir. Pas de rond de chargement, pas de flou, pas de rouge.
+K1=[14,15,16,17,17,17,17,18,19,20,21,22,22,22,22,22,23,25,27,42,42,43,29,30,31,31,31,31,46,47,47,47,47,33,48,48,48,48]
+K2=[16,17,18,19,19,19,20,21,22,22,22,24,25,26,26,26,28,29,30,30,31,32,33,34,35,36,37]
+def pousse(x,k):
+    """la caméra continue d'avancer : c'est le mouvement qui casse bien l'image"""
+    z=1+.007*k;return cv2.warpAffine(x,np.float32([[z,0,540*(1-z)-7*k],[0,z,960*(1-z)+4*k]]),(1080,1920),borderMode=cv2.BORDER_REFLECT)
+def casse(src,ordre,n,nom,debut,force,noir,bouge=0):
+    if bouge:src=[pousse(x,k-debut) if debut<k<debut+bouge else x for k,x in enumerate(src)]
+    ref=[cv2.resize(x,(540,960),interpolation=cv2.INTER_AREA).astype(np.int16) for x in src];best=None
+    for f in(force,force-250,force+300,force-500,force+600,force-700,force+900,force-900):
+        try:g=fabrique(src,debut,f,f'{W_}/{nom}.avi')
+        except subprocess.TimeoutExpired:continue
+        if len(g)<len(src)-4:continue
+        z=[(g[k].astype(np.int16),ref[min(k,len(ref)-1)]) for k in range(debut+2,min(len(g),debut+(bouge or 8)),4)]
+        vert=np.mean([((a[...,1]-np.maximum(a[...,0],a[...,2])>70)&(r[...,1]-np.maximum(r[...,0],r[...,2])<45)).mean() for a,r in z]);abime=np.mean([(np.abs(a-r).max(2)>40).mean() for a,r in z]);no=8*vert+abs(abime-.22)
+        if best is None or no<best[0]:best=(no,g,f,vert,abime)
+    assert best,'bug impossible à fabriquer';_,g,f,v,a=best;print(nom,'force',f,'vert %.3f abîmé %.2f'%(v,a),flush=True)
+    l=[gr(g[min(j,len(g)-1)]) for j in ordre][:n-noir];return (l+[l[-1]]*99)[:n-noir]+[np.zeros((1920,1080,3),np.uint8)]*noir
+va=lambda f,a,b:[*range(f-a,f),*range(f-2,f-2-b,-1)]      # l'image continue pendant la panne, sans saut en arrière
 def bugs():
-    N0=np.zeros((1920,1080,3),np.uint8);y0,y2=V(F(fin('gesicht')-.3)),V(F(fin('auge')-.3))
-    c,G=bug([V(i) for i in range(CF-24,CF)],[y0]*7+[y2]*7,'g1');a=c+[G(j) for j in(26,27,27,28)]+[bas(y0,70)]*4+[G(j) for j in(33,34,34,35,36)]+[bas(y2,60)]*3;a+=[rond(N0,k) for k in range(NB-len(a)-3)]+[N0]*3
-    nb=ig-ib;vis=[V(i) for i in range(ig+2,ig+16)];c,G=bug([V(i) for i in range(ib-24,ib)],vis,'g2');b=c+[G(j) for j in(26,28,29,29,30,31)]+[rond(N0,k) for k in range(9)];r_=max(0,nb-len(b));b+=[bas(vis[0],44+7*k,14+4*k) for k in range(r_)];b=b[:nb]
-    c,G=bug([V(i) for i in range(g2-24,g2)],[V(i) for i in range(tk,tk+14)],'g3');e=c[:3]+c[5:14]+c[17:20]+[G(j) for j in(18,19,19,21,22,23,26,27,29,31,33,35)];e=e[:tk-g2];assert len(a)==NB and len(e)==tk-g2;return a,b,e
+    y0,y2=V(F(fin('gesicht')-.3)),V(F(fin('auge')-.3));vi=V(ig+6)
+    return casse([V(i) for i in range(CF-14,CF+27)]+[y0]*4+[y2]*4,K1,NB,'g1',14,3000,4,27),casse([V(i) for i in va(ib,14,27)]+[vi]*8,K1,ig-ib,'g2',14,3000,4,27),casse([V(i) for i in va(g2,16,8)]+[V(i) for i in range(tk,tk+14)],K2,tk-g2,'g3',16,2500,0)
 def planche(ims,n,sortie,larg=216):
     P_=[]
     for i,x in ims:q=cv2.resize(x,(larg,larg*16//9),interpolation=cv2.INTER_AREA).copy();cv2.putText(q,'%.1fs'%(i/30),(5,18),0,.5,(255,255,0),1,cv2.LINE_AA);P_.append(q)

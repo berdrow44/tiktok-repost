@@ -39,14 +39,12 @@ c=int(C0*SR);deb=np.tanh(o+v);o[c:]=0;v[c:]=0;q=c
 for lg,k in((.052,6),(.11,2)):
     n=int(lg*SR)
     for _ in range(k):o[q:q+n]+=deb[c-n:c];q+=n
-o[int((C0+.40)*SR):]=0                                    # le son se bloque, puis plus rien : ça charge
-n=int(.17*SR);k_=c-int(.4*SR);p(deb[k_:k_+n],C0+.57,.9);[p(deb[k_+n-int(.04*SR):k_+n],C0+.74+.04*q_,.8) for q_ in range(3)]
-p(puce(.55,4),C0+.86,.42);p(y('bug_a',fo=.005),C0+1.18,.6);p(puce(.3,3),C0+1.45,.38);o[int((C0+1.80)*SR):]=0
+p(y('bug_c',fo=.01),C0+.2,.55);p(y('bug_a',fo=.005),C0+.55,.5);p(y('bug_d',fo=.005),C0+.77,.5);o[int((C0+1.18)*SR):]=0      # vrais sons de fichier abîmé, puis plus rien
 p(y('cassette',fo=.3),A0,.5);p(radio(1.2),A0+.05,.14);p(loin(y('cloche',fo=.5,g=1.35),.35),A0+.1,.45)
 n_=np.zeros(N);k=A0
 while k<G2:p(y('nappe',0,16,2,2),k,.32,n_);k+=13.5
 o+=n_*(np.arange(N)<G2*SR)
-for q in[T['schema']+.05]+[T['schema']+m('schema',x['moment']) for x in E['parasite']['corps'][1:]]:p(puce(.22,5),q,.26);p(y('os',0,.45),q+.03,.35)
+for q in[T['schema']+.05]+[T['schema']+m('schema',x['moment']) for x in E['parasite']['corps'][1:]]:p(y('bug_d',0,.22,.003,.03),q,.32);p(y('os',0,.45),q+.03,.35)
 R=T['s0'];w=sosfilt(BP(90,900),r.normal(0,1,int((G2-R)*SR)));w*=(.6+.4*np.sin(np.arange(len(w))/SR*1.7))/abs(w).max();p(w,R,.10)
 for t in CUT[2:]:p(y('clic',fo=.05),t,.35);p(bruit(.13,60,700),t+1.1,.24)
 t=R
@@ -54,7 +52,7 @@ while t<T['bug']:p(bruit(.42,500,2600),t,.05+.09*max(0,min(1,(t-R)/25)));t+=.72 
 for n in PL:
     for j,a in enumerate(PL[n]):
         t0=T[n]+a['_a'];b=a.get('corps')or{};mm=lambda q:T[n]+m(n,q,a['_a']);fi=T[n]+PL[n][j+1]['_a'] if j+1<len(PL[n]) else fin(n)
-        if j:p(y('clic',fo=.05),t0,.35);p(puce(.2,j+9),t0-.02,.26)
+        if j:p(y('clic',fo=.05),t0,.35);p(y('bug_d',0,.2,.003,.03),t0-.02,.32)
         if b and (j or b.get('surprise')):p(y('choc',fo=.6),t0,.4);p(y('os'),t0-.05,.35)
         if b.get('grouille') is not None:q=mm(b['grouille']);p(humide(max(.5,fi-q),1),q,.42);p(y('choc',0,1.5,.002,.4),q+.1,.4)
         if b.get('yeux') is not None and mm(b['yeux'])>t0+.3:q=mm(b['yeux']);p(humide(.8,2),q,.28);p(y('montee',2.2,3.1,.05,.1),q,.16)
@@ -72,17 +70,16 @@ EF=dict(temoin=lambda x:loin(tel(x,250,3400),.15),creature=lambda x:loin(tel(x,1
 def pose_voix(n_):
     x=lit(f'{DV}/{n_}.wav');x=sosfilt(butter(2,90,'high',fs=SR,output='sos'),x);x=(lambda q:tel(q,200,3600)*(1+.25*np.sin(np.arange(len(q))/SR*2*np.pi*31)))(x) if n_=='p2' else EF[LI[n_][0]](x);p(x*.185/np.sqrt((x**2).mean()),T[n_],1,v)
 AV=[k for k in VOIX if T[k]<q];[pose_voix(k) for k in AV]
-bl=(o+v)[int((q-.45)*SR):int((q-.28)*SR)].copy();o[int((q+.02)*SR):ge]=0;v[int((q+.02)*SR):ge]=0
+o[int((q+.02)*SR):ge]=0;v[int((q+.02)*SR):ge]=0
 for k in range(5):p(x,q+k*.07,.55)
-p(bl,q+.57,.8);[p(bl[-int(.04*SR):],q+.74+.04*k,.7) for k in range(3)]
-p(puce(.55,6),q+.84,.42);p(y('bug_a',0,.5,fo=.005),q+1.08,.6);p(radio(.7),q+1.42,.22);p(puce(.28,8),q+1.85,.32);[pose_voix(k) for k in VOIX if k not in AV]
-q=T['gesicht']+m('gesicht',E['piege']['bascule'])-.05;p(puce(.22,2),q,.34);p(y('choc',0,2,.002,.6),q,.4);q=T['gesicht']+m('gesicht',E['piege'].get('moment','sourit'));p(humide(1.3,4),q,.42);p(y('os',0,1.1,.01,.1,1.3),q+.1,.35)
-for k in range(4):p(puce(.14,k+20),T['wand']+m('wand',E['reveil']['moment'])+.16*k,.24)
+p(y('bug_c',fo=.01)[:int(1.*SR)],q+.2,.55);p(y('bug_a',fo=.005),q+.55,.5);o[int((q+1.18)*SR):ge]=0;[pose_voix(k) for k in VOIX if k not in AV]
+q=T['gesicht']+m('gesicht',E['piege']['bascule'])-.05;p(y('bug_d',0,.22,.003,.03),q,.32);p(y('choc',0,2,.002,.6),q,.4);q=T['gesicht']+m('gesicht',E['piege'].get('moment','sourit'));p(humide(1.3,4),q,.42);p(y('os',0,1.1,.01,.1,1.3),q+.1,.35)
+for k in range(4):p(y('bug_d',0,.14,.003,.03),T['wand']+m('wand',E['reveil']['moment'])+.16*k,.32)
 q=T['auge'];p(y('montee',0,3.14,1.2,.01),q,.22);p(humide(fin('auge')-q,5),q,.13)
 for k in range(int((fin('auge')-q)/.7)):b_=pop(75,42,.2);p(b_,q+k*.7,.42);p(b_,q+k*.7+.2,.26)
-o[int(G2*SR):]=0;p(y('bug_b',fo=.01),G2,.6);p(puce(.35,11),G2+.45,.32);o[int(TK*SR):]=0
+o[int(G2*SR):]=0;p(y('bug_b',fo=.01),G2,.6);p(y('bug_d',0,.4,fo=.005),G2+.45,.45);o[int(TK*SR):]=0
 for k in range(7):p(pop(420+60*(k%3),900+90*(k%3)),TK+mh(E['fin']['moment'],'t')+k*.25,.14)
-q=TK+d('t')+.12;p(y('choc',0,1.2,.002,.3),q,.3);p(puce(.4,12),FIN-.45,.36)
+q=TK+d('t')+.12;p(y('choc',0,1.2,.002,.3),q,.3);p(y('bug_d',0,.4,fo=.005),FIN-.45,.45)
 x=lit(DV+'/t.wav');p(x*.14/np.sqrt((x**2).mean()),TK,1,v)
 e=uniform_filter1d(abs(v),5000);o[c:]*=(1-.72*np.clip(e/.07,0,1))[c:];z=np.tanh(o+v);z[:c]=deb[:c];z[int((FIN-.05)*SR):]=0
 wavfile.write(W_+'/sons.wav',SR,(np.clip(z,-1,1)*31000).astype(np.int16))

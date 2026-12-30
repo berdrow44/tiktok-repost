@@ -201,7 +201,7 @@ def tire(a,y0,y1,k):
 def calque(g):s=skia.Surface(W,H);g(s.getCanvas());return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32)
 def vhs(f,i,k):
     o=vhs0(f,i,k);y=o.astype(np.float32).mean(2)
-    if k>2:return np.clip(np.stack([y*1.45,y*.16,y*.14],2),0,255).astype(np.uint8)
+    if k>2:return np.clip(np.stack([y*1.02,y,y*.97],2),0,255).astype(np.uint8)
     q=cv2.cvtColor(o,cv2.COLOR_RGB2YCrCb);q[...,1:]=cv2.blur(q[...,1:],(17,17));return cv2.cvtColor(q,cv2.COLOR_YCrCb2RGB)
 def bandes(c,p,y0,y1,t,k=1.,n=5.5,x0=-900,x1=900):
     """remplit un tracé avec les bandes du ver, qui défilent"""

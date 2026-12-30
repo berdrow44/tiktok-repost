@@ -20,7 +20,7 @@ L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée un
 - **Aucune attaque, aucun mort, pas de sang ni de plaie.** Juste avant le pire, l'enregistrement plante (fait tout seul).
 - **Vraie montée** : 4 scènes, chacune montre quelque chose de NOUVEAU et de pire. La 3e contient une réplique du témoin et une créature toute proche. La 4e est une confrontation : la créature parle avec une voix connue derrière une porte, au téléphone, dans le noir…
 - **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode.
-- Rouge sang seulement, jamais multicolore.
+- Rouge sang pour le parasite et les cartes d'alerte. Les bugs, eux, sont simples et réalistes (un fichier abîmé dans ses propres couleurs), et se font tout seuls : n'en ajoute pas d'autres.
 - Phrases courtes et simples, vouvoiement pour l'alerte. Durée totale 65 à 85 secondes.
 - La fin implique le spectateur, puis on revient à l'animal mignon : maintenant, il y a quelqu'un dedans.
 - C'est une fiction : garde la ligne « Fiction : … » dans la description. N'imite jamais une vraie alerte officielle, un vrai ministère, FR-Alert, un vrai lieu ou une vraie catastrophe.
