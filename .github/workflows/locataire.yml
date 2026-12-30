@@ -85,8 +85,7 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small
       - run: |
-          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
-          pip install -q -r besoins.txt faster-whisper
+          bash moteur/installe.sh faster-whisper
       - env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
         run: |
@@ -125,8 +124,7 @@ jobs:
           cache: pip
           cache-dependency-path: robot-2d/locataire/besoins.txt
       - run: |
-          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
-          pip install -q -r besoins.txt
+          bash moteur/installe.sh
           export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL"
           python moteur/film.py apercu && cp "$TRAVAIL/planche.jpg" "resultats/${EPISODE}_planche.jpg"
       - run: |
@@ -144,7 +142,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: [0, 1, 2, 3]
     env:
       EPISODE: ${{ needs.lire.outputs.episode }}
     steps:
@@ -157,10 +155,9 @@ jobs:
           cache: pip
           cache-dependency-path: robot-2d/locataire/besoins.txt
       - run: |
-          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
-          pip install -q -r besoins.txt
+          bash moteur/installe.sh
           export TRAVAIL="$RUNNER_TEMP/t"; mkdir -p "$TRAVAIL"
-          python moteur/film.py lot ${{ matrix.part }} 10
+          python moteur/film.py lot ${{ matrix.part }} 4
       - uses: actions/upload-artifact@v4
         with:
           name: loc-img-${{ matrix.part }}
@@ -183,8 +180,7 @@ jobs:
           cache: pip
           cache-dependency-path: robot-2d/locataire/besoins.txt
       - run: |
-          for k in 1 2 3 4; do sudo DEBIAN_FRONTEND=noninteractive timeout -k 5 100 bash -c "apt-get -o Acquire::http::Timeout=15 update -qq; apt-get -o Acquire::http::Timeout=15 install -y -qq --no-install-recommends ffmpeg libgl1 libegl1 > /dev/null" && break; sleep 5; done; ffmpeg -version | head -1
-          pip install -q -r besoins.txt
+          bash moteur/installe.sh
       - uses: actions/download-artifact@v4
         with:
           pattern: loc-img-*
