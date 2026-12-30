@@ -40,6 +40,7 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
 **Un moment** = un nombre (secondes depuis le début du plan) ou un mot dit dans la scène (`"bouge"`, ou `"va#2"` pour la 2e fois). Le mot doit être écrit pareil dans le texte.
 
 - `debut` : `texte` (émotions entre crochets), `pas` (le mot où l'on dit que ça ne marche pas), `pieces` (3 mots, un par pièce, dans l'ordre), `mais`, `dedans`, `coupe` (sous-titre coupé, « Y A PER »). Le texte finit toujours par « y a personne ! ».
+- `tiktok` : le texte du TikTok, en français (une phrase d'accroche et 4 ou 5 hashtags, sans #shorts).
 - `alerte` : `texte` (la première phrase de l'alerte, 5 secondes au plus), `chiffre` (le mot où le compteur apparaît), `grand` (deux lignes affichées en géant, « 5 » et « SIGNES »).
 - `signes` : les moments du compteur, dans l'ordre : `[["s0", "premier"], ["s1", "deuxième"], …, ["wand", "cinquième"]]` (`s0` à `s3` = scènes, `gesicht` = piège, `wand` = réveil, `auge` = œil). Coup de zoom et choc sonore automatiques.
 - `oeil.creature` (facultatif) : une dernière phrase dite par la créature, pour le retournement.
@@ -62,5 +63,6 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
 2. **Images** : `a_faire.json` = `{"episode": "<nom>", "mode": "images"}`, commit, `git push origin HEAD:main`. Quand le workflow « Le Locataire » est fini : `git pull`, REGARDE avec Read chaque `resultats/<nom>_img_*.jpg` (quadrillées tous les 100 pixels) et recopie les positions. Une image ratée (membre en trop, corps coupé, décor non vide) : change son prompt et ajoute `"refaire": true`, relance, puis retire `refaire`.
 3. **Aperçu** : mode `apercu`. Lis `resultats/<nom>_minutage.txt` (durée, sous-titres, « A REVOIR » = phrase mal comprise à reformuler) et REGARDE `resultats/<nom>_planche.jpg`. Corrige tout corps qui flotte, trop petit, trop sombre, coupé, ou dont les bandes rouges ne sont pas pile sur les yeux. 4 aperçus au maximum.
 4. **Vidéo** : mode `video`. `"test": false` seulement si la planche est au niveau de l'épisode 1. Publiée toute seule sur YouTube, l'id arrive dans `etat.json`. Ne relance jamais un épisode publié.
+   Juste après YouTube, le robot programme lui-même la même vidéo sur TikTok (compte dunkelakte5, devenu français), le jour même à 18 h 30 : lis `resultats/<nom>_tiktok.txt`. Si seul TikTok a raté, tu peux relancer le mode `video` une fois : YouTube ne sera pas publié deux fois. N'utilise jamais Buffer autrement.
 5. Lis `resultats/<nom>.json` et regarde `resultats/<nom>.jpg`.
 En cas d'échec, lis le journal du workflow et corrige l'épisode. Si le problème vient du moteur, ne publie pas et donne le message exact au créateur.

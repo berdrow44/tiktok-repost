@@ -204,6 +204,10 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_VILLE }}
         run: TRAVAIL="$RUNNER_TEMP/t" python moteur/publier.py "$RUNNER_TEMP/t/short.mp4"
+      - name: TikTok par Buffer (en essai, vérifie sans programmer)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: TRAVAIL="$RUNNER_TEMP/t" python moteur/tiktok.py "$RUNNER_TEMP/t/short.mp4" | tee "resultats/${EPISODE}_tiktok.txt"; exit ${PIPESTATUS[0]}
       - if: always()
         run: |
           git config user.name "robot-horreur"
