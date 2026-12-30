@@ -94,6 +94,7 @@ def m(n,ref,base=0.):
 def mh(ref,v='h'):return cherche(ref,[v])[1]
 SIG=[T[n]+m(n,q) for n,q in E.get('signes',[])]      # instants des signes comptés à l'écran
 PL={}
+if 'alerte' in E and C0>3.7 and not os.environ.get('LIBRE'):raise SystemExit(f'DEBUT TROP LONG : le bug arrive à {C0:.1f} s, il doit arriver à 3 s. Raccourcis debut.texte (13 mots environ).')
 for i,s in enumerate(E['scenes']):
     n=f's{i}';PL[n]=[]
     for k,p in enumerate(s['plans']):

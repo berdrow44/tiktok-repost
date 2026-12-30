@@ -16,20 +16,20 @@
  "resume": "Cinq signes que le Locataire est chez vous. Il apprend la voix de sa victime, et c'est lui qui parle dans l'alerte depuis le premier signe.",
  "animal": "escargot",
  "debut": {
-  "texte": "[choqué, sous le choc] Est-ce que tu sais pourquoi, si tu construis un animal, il bouge pas ? [enthousiaste] Un corps tout mou, une coquille, deux yeux ! [choqué] Mais dedans, y a personne !",
+  "texte": "[choqué, sous le choc] Pourquoi, si tu construis un animal, il bouge pas ? [choqué] Dedans, y a personne !",
   "pas": "bouge",
   "pieces": [
-   "corps",
-   "coquille",
-   "yeux"
+   "pourquoi",
+   "construis",
+   "animal"
   ],
-  "mais": "mais",
+  "mais": "bouge",
   "dedans": "dedans",
   "coupe": "Y A PER"
  },
  "parasite": {
   "nom": "Le Locataire",
-  "texte": "Un oiseau. Un chat. Puis vous.",
+  "texte": "D'abord, un oiseau. Ensuite, votre chat. Et après, vous.",
   "corps": [
    {
     "image": "animal"
@@ -207,7 +207,7 @@
     },
     {
      "qui": "alerte",
-     "texte": "Trop tard. Il a appris votre voix."
+     "texte": "Trop tard. Il vous a entendu. Il a appris votre voix."
     }
    ],
    "plans": [
@@ -289,11 +289,101 @@
   },
   {
    "heure": "Nuit 3",
+   "apres": 0,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Quatrième signe. Votre téléphone sonne. C'est votre propre numéro."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Allô ? Qui est là ?"
+    },
+    {
+     "qui": "creature",
+     "texte": "Allô ? Qui est là ?"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Ne raccrochez pas. Il est déjà chez vous."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "telephone",
+     "lum": 1.9,
+     "telephone": {
+      "sonne": "sonne",
+      "decroche": "allô",
+      "texte": [
+       "APPEL ENTRANT",
+       "VOUS"
+      ],
+      "coins": [
+       [
+        301,
+        629
+       ],
+       [
+        678,
+        601
+       ],
+       [
+        758,
+        1482
+       ],
+       [
+        383,
+        1532
+       ]
+      ]
+     },
+     "camera": [
+      530,
+      1090,
+      1.1
+     ],
+     "zooms": [
+      [
+       "sonne",
+       515,
+       1080,
+       1.4,
+       0.18
+      ],
+      [
+       "propre",
+       505,
+       1050,
+       1.75,
+       0.18
+      ],
+      [
+       "allô#2",
+       505,
+       1050,
+       1.95,
+       0.18
+      ],
+      [
+       "déjà",
+       505,
+       1030,
+       2.4,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
+    }
+   ]
+  },
+  {
+   "heure": "Nuit 3",
    "apres": 0.1,
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Quatrième signe. Il vous appelle."
+     "texte": "Il attend derrière la porte."
     },
     {
      "qui": "creature",
@@ -323,9 +413,9 @@
        430,
        1560
       ],
-      "gratte": "quatrième",
+      "gratte": "attend",
       "frappe": [
-       "appelle",
+       "porte",
        "voix"
       ]
      },
@@ -357,7 +447,7 @@
  "piege": {
   "creature": "Tout va bien. J'ai ouvert.",
   "bascule": "ouvert",
-  "texte": "Regardez bien son sourire.",
+  "texte": "Regardez bien son sourire. Approchez-vous.",
   "moment": "sourire",
   "visage": "homme",
   "sourire": "homme_sourire"
@@ -374,7 +464,12 @@
   "texte": "[enthousiaste] Et voilà ! Maintenant, il y a quelqu'un dedans !",
   "moment": "quelqu'un"
  },
- "images": {},
+ "images": {
+  "telephone": {
+   "type": "decor",
+   "prompt": "Vertical photo of a single generic black smartphone standing upright on a wooden bedside table, leaning against a dark lamp base, seen exactly from the front, perfectly straight and upright, its big blank dark-grey screen facing the camera in the centre of the picture and taking half of the width. Dark bedroom at night behind it, unmade bed barely visible."
+  }
+ },
  "alerte": {
   "texte": "Un parasite cherche un corps. Il y a cinq signes. Au cinquième, c'est trop tard.",
   "chiffre": "cinq",

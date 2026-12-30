@@ -18,13 +18,14 @@ L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée un
 - **Le début est une QUESTION**, posée par une voix d'enfance sous le choc, puis on CONSTRUIT un animal mignon pièce par pièce, et dedans il n'y a personne. La phrase est coupée au milieu de « personne ». Change la question et l'animal à chaque épisode, garde le mécanisme.
 - **L'alerte donne des consignes au spectateur** (« Si votre chien… », « N'ouvrez pas… »). Elle ne commente JAMAIS une vidéo, ne raconte jamais ce qu'un témoin a filmé.
 - **Aucune attaque, aucun mort, pas de sang ni de plaie.** Juste avant le pire, l'enregistrement plante (fait tout seul).
-- **Vraie montée** : 4 scènes, chacune montre quelque chose de NOUVEAU et de pire. La 3e contient une réplique du témoin et une créature toute proche. La 4e est une confrontation : la créature parle avec une voix connue derrière une porte, au téléphone, dans le noir…
+- **Vraie montée** : 4 ou 5 scènes, chacune montre quelque chose de NOUVEAU et de pire. La 3e contient une réplique du témoin et une créature toute proche. La 4e est une confrontation : la créature parle avec une voix connue derrière une porte, au téléphone, dans le noir…
 - **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode.
 - Rouge sang pour le parasite et les cartes d'alerte. Les bugs, eux, sont simples et réalistes (un fichier abîmé dans ses propres couleurs), et se font tout seuls : n'en ajoute pas d'autres.
-- Phrases courtes et simples, vouvoiement pour l'alerte. Durée totale 52 à 65 secondes : au-delà, le créateur trouve ça ennuyeux.
+- Phrases courtes et simples, vouvoiement pour l'alerte. Durée totale 61 à 70 secondes : jamais moins d'une minute (sinon rien n'est publié), et au-delà c'est ennuyeux.
 - La fin implique le spectateur, puis on revient à l'animal mignon : maintenant, il y a quelqu'un dedans.
 - C'est une fiction : garde la ligne « Fiction : … » dans la description. N'imite jamais une vraie alerte officielle, un vrai ministère, FR-Alert, un vrai lieu ou une vraie catastrophe.
 
+- **LE BUG ARRIVE À 3 SECONDES (créateur, PRIORITAIRE)** : `debut.texte` fait 13 mots environ, dits d'une traite, et la construction se fait pendant la question. `pieces` = trois mots de la question (le premier est le tout premier mot), `mais` = `pas` = le mot « bouge ». Au-dessus de 3,7 s, le robot refuse.
 - **ADDICTIF et DYNAMIQUE (créateur, 30 déc. 2026, PRIORITAIRE)** :
   - Dès l'alerte, une promesse qui oblige à rester : un compte à rebours (cinq signes, trois règles, quatre portes…) avec une menace au dernier. Il s'affiche à l'écran (`alerte`, `signes`).
   - Pas plus de 8 secondes de cartes avant le premier signe.
@@ -43,12 +44,13 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
 - `signes` : les moments du compteur, dans l'ordre : `[["s0", "premier"], ["s1", "deuxième"], …, ["wand", "cinquième"]]` (`s0` à `s3` = scènes, `gesicht` = piège, `wand` = réveil, `auge` = œil). Coup de zoom et choc sonore automatiques.
 - `oeil.creature` (facultatif) : une dernière phrase dite par la créature, pour le retournement.
 - `parasite` : `nom`, `texte` (explique la créature ET la règle nouvelle), `corps` : 4 silhouettes (`animal` = celui du début, `homme` = humain en pied, ou une image de corps) avec le `moment` où elles apparaissent (sauf la première). Chacune plus grande que la précédente.
-- `scenes` (4) : `heure` (« Nuit 1 »), `apres` (secondes de vide à la fin, 0 à 0.3), `voix` : liste de `{qui, texte}` avec `qui` = alerte, temoin (téléphone) ou creature ; `plans` : 1 ou 2 par scène.
+- `scenes` (4 ou 5) : `heure` (« Nuit 1 »), `apres` (secondes de vide à la fin, 0 à 0.3), `voix` : liste de `{qui, texte}` avec `qui` = alerte, temoin (téléphone) ou creature ; `plans` : 1 ou 2 par scène.
 - `piege` : `creature` (une phrase rassurante), `bascule` (mot où le visage change), `texte` (consigne), `moment` (mot où il sourit), `visage` et `sourire` (deux images de la même personne, même cadrage).
 - `reveil` : `texte` et `moment` (mot où les 4 écrans deviennent ses yeux). `oeil` : `texte`. `fin` : `texte`, `moment`.
 
 **Un plan** : `debut` (mot, sauf pour le premier), `decor` (image), `lum` (0.9 à 1.8), `camera` [x, y, zoom] sur une image de 1080 x 1920, `zooms` : liste de [moment, x, y, zoom, durée], `tremble` (0.1 à 0.4), `noir` (vrai = coupure noire avant), `corps`, `porte`, `coups` (moments où l'on entend taper).
 - `corps` : `image`, `x`, `y` (le BAS du corps, posé au sol), `taille` (0.3 = petit, 0.6 = proche ; l'image fait 900 x 1600), `lum` (0.4 sombre à 1.7), `teinte` [r, v, b], `couleur` (0 gris à 1), `contraste`, `ombre` (0 = pas d'ombre), `large_ombre`, `cache_sous` (hauteur y du meuble devant lui), et les effets : `yeux` (moment où les bandes rouges apparaissent), `grouille` (ça bouge sous la peau), `etire` (vrai) + `force` (1.2 à 1.6), `respire` (vrai), `penche` (moment), `approche` (0.02 à 0.1 par seconde), `surprise` (vrai = coup de son).
+- `telephone` : un téléphone qui sonne puis décroche : `coins` (les 4 coins de l'écran dans l'image, haut gauche, haut droit, bas droit, bas gauche), `sonne` (mot), `decroche` (mot), `texte` (deux lignes, « APPEL ENTRANT » et le nom). Décor : un téléphone écran éteint.
 - `porte` : `cadre` [x0, y0, x1, y1], `pieds` [x, y] (ombre des pieds dans la lumière), `gratte` (mot), `frappe` (liste de mots).
 
 **Images** : la bibliothèque est dans `bibliotheque/images.json`. Pour en créer : `"images": {"chien": {"type": "corps", "prompt": "…"}, "chien_debout": {"type": "corps", "depuis": "chien", "prompt": "Edit: the same dog…"}, "parking": {"type": "decor", "prompt": "…"}}`. Prompts en anglais. `depuis` = garder le même animal ou la même personne. Un décor est toujours VIDE (ni animal, ni personne) avec une place libre au centre, visible malgré la nuit. Un corps est entier, SANS décor ; pour un animal ajoute `"animal": true` (ventre couvert de poils ou de plumes) et refais toute image où l'on voit autre chose. 4 à 8 images nouvelles par épisode. Après fabrication, ajoute à chaque corps : `yeux` [[x, y, rayon], …], `etire` [haut, bas] (cou et torse, jamais la tête ni les pattes), `ventre` [x, y], et pour un visage `bouche` [x, y].

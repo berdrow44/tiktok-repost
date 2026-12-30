@@ -62,6 +62,20 @@ def plan(n,k,u):
             px,py=po['pieds'];Yy,Xx=np.mgrid[py-25:py+25,0:W].astype(np.float32);pa=px+70*math.sin(u*1.7)
             for z in(pa,pa+105):f[py-25:py+25]*=(1-.93*np.exp(-((Xx-z)/24)**4))[...,None]
         tr+=.5*j
+    te_=p.get('telephone')
+    if te_:                                              # écran du téléphone : sonne (vibre), puis en ligne
+        s0,s1=q(te_['sonne']),q(te_['decroche']);so=s0<=u<s1;x0,y0,l_,h_=0,0,460,1000;vi=so and (u-s0)%.9<.5;_k=('tel',0 if u<s0 else 1 if so else 2,int(max(0,u-s1)))
+        if _k not in _c:
+            def ec(c):
+                c.clear(0);c.drawRoundRect(skia.Rect.MakeXYWH(x0,y0,l_,h_),46,46,P('0a0d12' if _k[1]==0 else '24304a'));c.drawRoundRect(skia.Rect.MakeXYWH(l_*.24,-20,l_*.53,62),20,20,P('050505'))
+                if _k[1]==0:return
+                mx=x0+l_/2;mono(c,te_['texte'][0] if _k[1]==1 else 'EN LIGNE 00:%02d'%_k[2],mx,y0+h_*.13,l_*.092,'c9d2e6')
+                c.drawCircle(mx,y0+h_*.29,l_*.17,P('3a4458'));c.drawCircle(mx,y0+h_*.265,l_*.06,P('8b96ad'));c.drawOval(skia.Rect.MakeXYWH(mx-l_*.10,y0+h_*.315,l_*.20,h_*.045),P('8b96ad'));mono(c,te_['texte'][1],mx,y0+h_*.49,l_*.23,'ffffff')
+                if _k[1]==1:c.drawCircle(mx-l_*.23,y0+h_*.66,l_*.11,P('c62a2a'));c.drawCircle(mx+l_*.23,y0+h_*.66,l_*.11,P('2fa84f'))
+                else:c.drawCircle(mx,y0+h_*.66,l_*.11,P('c62a2a'))
+            _c[_k]=cv2.warpPerspective(calque(ec),cv2.getPerspectiveTransform(np.float32([[0,0],[l_,0],[l_,h_],[0,h_]]),np.float32(te_['coins'])),(W,H),flags=cv2.INTER_AREA)
+        o=_c[_k];al=o[...,3:]/255;f=f*(1-al)+o[...,:3]*.95
+        if vi:f=cv2.warpAffine(f.astype(np.float32),np.float32([[1,0,5*math.sin(u*150)],[0,1,2*math.cos(u*170)]]),(W,H),borderMode=cv2.BORDER_REPLICATE);tr+=.15
     if p.get('noir') and v<.08 and k:f=f*.05
     cx,cy,z=p.get('camera',[540,960,1.15])
     for c_ in p.get('zooms',[]):g=q(c_[0]);h_=li(u,g,g+c_[4] if len(c_)>4 else g+.35);cx+=(c_[1]-cx)*h_;cy+=(c_[2]-cy)*h_;z+=(c_[3]-z)*h_

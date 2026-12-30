@@ -46,7 +46,7 @@ while k<G2:p(y('nappe',0,16,2,2),k,.32,n_);k+=13.5
 o+=n_*(np.arange(N)<G2*SR)
 for q in[T['schema']+.05]+[T['schema']+m('schema',x['moment']) for x in E['parasite']['corps'][1:]]:p(y('bug_d',0,.22,.003,.03),q,.32);p(y('os',0,.45),q+.03,.35)
 R=T['s0'];w=sosfilt(BP(90,900),r.normal(0,1,int((G2-R)*SR)));w*=(.6+.4*np.sin(np.arange(len(w))/SR*1.7))/abs(w).max();p(w,R,.10)
-for t in CUT[2:]:p(y('clic',fo=.05),t,.35);p(bruit(.13,60,700),t+1.1,.24)
+for t in CUT[2:]:p(y('clic',fo=.05),t,.35);p(bruit(.13,60,700),t+1.1,.09)
 t=R
 while t<T['bug']:p(bruit(.42,500,2600),t,.05+.09*max(0,min(1,(t-R)/25)));t+=.72 if t<T[f's{NS-1}'] else .5          # le témoin respire
 for n in PL:
@@ -62,6 +62,11 @@ for n in PL:
         po=a.get('porte')or{}
         if po.get('gratte') is not None:p(griffe(.85),mm(po['gratte'])+.1,.4)
         for i in range(3*len(po.get('frappe',[]))):q=mm(po['frappe'][i//3])+.12+.27*(i%3);p(loin(toc(165 if i<3 else 95),.3),q,.7 if i<3 else .9)
+        te_=a.get('telephone')
+        if te_:
+            q=mm(te_['sonne']);z=mm(te_['decroche'])
+            while q<z-.1:n=int(min(.5,z-q)*SR);w=np.arange(n)/SR;p((np.sign(np.sin(2*np.pi*155*w))*.5+.5*np.sin(2*np.pi*310*w))*np.minimum(1,np.minimum(w/.02,(n/SR-w)/.03)),q,.10);q+=.9
+            p(y('clic',fo=.05),z-.05,.5)
         for q in a.get('coups',[]):p(loin(toc(110),.4),mm(q),.7)
 q=T['bug'];n=int(.07*SR);x=(o+v)[int(q*SR)-n:int(q*SR)].copy();x/=abs(x).max()+1e-9;ge=int(T['gesicht']*SR)
 VOIX=[k for k in LI if k not in('h','t')]
