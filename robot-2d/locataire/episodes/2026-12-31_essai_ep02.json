@@ -1,0 +1,495 @@
+{
+ "titre": "La lumière s'éteint. Il monte d'un étage 🩸 #horreur #shorts",
+ "description": "Alerte de la Société de protection contre les créatures interdites. Épisode 2 : La Minuterie.\n\nFiction : la société, l'alerte et la créature sont inventées. Images fabriquées par ordinateur.\n\nAbonne-toi pour savoir quel sera son prochain corps.\n\n#horreur #foundfootage #creature",
+ "tags": [
+  "horreur",
+  "found footage",
+  "analog horror",
+  "créature",
+  "parasite",
+  "le locataire",
+  "histoire qui fait peur",
+  "alerte"
+ ],
+ "tiktok": "La lumière de l'escalier s'éteint… et il monte d'un étage 🩸 #horreur #foundfootage #creature #histoirequifaitpeur #pourtoi",
+ "test": true,
+ "numero": 2,
+ "resume": "Le Locataire monte de la cave jusqu'à chez vous, un étage à chaque coupure de la minuterie. En réalité c'est quand on rallume et qu'on le regarde qu'il monte.",
+ "animal": "oiseau_os",
+ "debut": {
+  "texte": "[choqué, sous le choc] Est-ce que tu sais que si tu veux construire un animal qui vole, il tombe ? Il a pas d'ailes !",
+  "vole": "vole",
+  "tombe": "tombe",
+  "pieces": [
+   "vole"
+  ],
+  "mais": "tombe",
+  "dedans": "pas",
+  "coupe": "IL A PAS D’",
+  "coupe_avant": 0.38
+ },
+ "alerte": {
+  "texte": "Il est dans votre cave. Il reste quatre étages.",
+  "chiffre": "quatre",
+  "grand": [
+   "4",
+   "ÉTAGES"
+  ]
+ },
+ "signes": [
+  [
+   "s1",
+   "premier"
+  ],
+  [
+   "s2",
+   "deuxième"
+  ],
+  [
+   "s3",
+   "troisième"
+  ],
+  [
+   "s4",
+   "quatrième"
+  ]
+ ],
+ "parasite": {
+  "nom": "Le Locataire",
+  "texte": "Un rat. Puis un chien. Puis votre voisine.",
+  "corps": [
+   {
+    "image": "animal"
+   },
+   {
+    "image": "rat",
+    "moment": "rat"
+   },
+   {
+    "image": "chien",
+    "moment": "chien"
+   },
+   {
+    "image": "voisine",
+    "moment": "voisine"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "heure": "La cave",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Si la minuterie de l'escalier s'éteint, rallumez. Surveillez-le. Dans la cave, un rat vous fixe. Son ventre bouge."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "cave",
+     "lum": 1.3,
+     "corps": {
+      "image": "rat",
+      "x": 540,
+      "y": 1400,
+      "taille": 0.3,
+      "lum": 0.9,
+      "grouille": "ventre",
+      "yeux": "fixe",
+      "etire": true,
+      "force": 1.4
+     },
+     "camera": [
+      540,
+      1200,
+      1.2
+     ],
+     "zooms": [
+      [
+       "rat",
+       540,
+       1250,
+       1.8,
+       0.2
+      ],
+      [
+       "ventre",
+       540,
+       1250,
+       2.4,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "1er étage",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Noir. Rallumez. Premier étage. Le rat est vide. Il a pris le chien du voisin."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "escalier",
+     "lum": 0.12,
+     "camera": [
+      540,
+      1000,
+      1.1
+     ],
+     "tremble": 0.3
+    },
+    {
+     "debut": "rallumez",
+     "decor": "escalier",
+     "lum": 1.3,
+     "corps": {
+      "image": "chien",
+      "x": 540,
+      "y": 1420,
+      "taille": 0.45,
+      "lum": 0.8,
+      "yeux": "chien",
+      "etire": true,
+      "force": 1.4,
+      "surprise": true
+     },
+     "camera": [
+      540,
+      1150,
+      1.15
+     ],
+     "zooms": [
+      [
+       "vide",
+       540,
+       1150,
+       1.6,
+       0.2
+      ],
+      [
+       "chien",
+       540,
+       1050,
+       2.1,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "2e étage",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Noir. Rallumez. Deuxième étage. Votre voisine, pieds nus."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Madame Roux ? Vous avez froid ?"
+    },
+    {
+     "qui": "creature",
+     "texte": "Rallume. Encore. S'il te plaît."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Ne répondez pas. Montez."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "escalier",
+     "lum": 0.12,
+     "camera": [
+      540,
+      1000,
+      1.3
+     ],
+     "tremble": 0.3
+    },
+    {
+     "debut": "rallumez",
+     "decor": "escalier",
+     "lum": 1.0,
+     "corps": {
+      "image": "voisine",
+      "x": 620,
+      "y": 1480,
+      "taille": 0.55,
+      "lum": 0.8,
+      "yeux": "encore",
+      "approche": 0.008,
+      "surprise": true
+     },
+     "camera": [
+      600,
+      950,
+      1.2
+     ],
+     "zooms": [
+      [
+       "voisine",
+       620,
+       900,
+       1.6,
+       0.2
+      ],
+      [
+       "encore",
+       620,
+       820,
+       2.3,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
+    }
+   ]
+  },
+  {
+   "heure": "3e étage",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Noir. Rallumez. Troisième étage. Elle n'a pas bougé les jambes. Son cou, si."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Mais comment elle monte si vite ?"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Rentrez chez vous. Fermez à clé. Éteignez tout."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "palier",
+     "lum": 0.12,
+     "camera": [
+      540,
+      1000,
+      1.1
+     ],
+     "tremble": 0.3
+    },
+    {
+     "debut": "rallumez",
+     "decor": "palier",
+     "lum": 1.2,
+     "corps": {
+      "image": "voisine",
+      "x": 560,
+      "y": 1500,
+      "taille": 0.62,
+      "lum": 0.75,
+      "yeux": 0,
+      "penche": "cou",
+      "etire": true,
+      "force": 1.55,
+      "surprise": true
+     },
+     "camera": [
+      560,
+      900,
+      1.2
+     ],
+     "zooms": [
+      [
+       "jambes",
+       560,
+       1200,
+       1.7,
+       0.2
+      ],
+      [
+       "cou",
+       560,
+       700,
+       2.0,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
+    }
+   ]
+  },
+  {
+   "heure": "4e : chez vous",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Quatrième étage. Le vôtre. Vous êtes dans le noir. Elle aussi. Juste devant vous."
+    },
+    {
+     "qui": "creature",
+     "texte": "Allume. Je veux que tu me voies."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Non ! Je n'allume pas !"
+    },
+    {
+     "qui": "creature",
+     "texte": "Tu ne veux pas savoir où je suis ?"
+    },
+    {
+     "qui": "temoin",
+     "texte": "Juste une seconde…"
+    },
+    {
+     "qui": "alerte",
+     "texte": "N'allumez pas !"
+    }
+   ],
+   "plans": [
+    {
+     "decor": "palier",
+     "lum": 0.22,
+     "corps": {
+      "image": "voisine",
+      "x": 540,
+      "y": 1750,
+      "taille": 0.85,
+      "lum": 0.16,
+      "ombre": 0,
+      "yeux": "noir",
+      "respire": true
+     },
+     "camera": [
+      540,
+      800,
+      1.15
+     ],
+     "zooms": [
+      [
+       "devant",
+       540,
+       650,
+       1.6,
+       0.2
+      ],
+      [
+       "voies",
+       540,
+       600,
+       2.1,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
+    },
+    {
+     "debut": "juste#2",
+     "noir": true,
+     "decor": "palier",
+     "lum": 1.5,
+     "corps": {
+      "image": "voisine",
+      "x": 540,
+      "y": 2050,
+      "taille": 1.15,
+      "lum": 1.0,
+      "ombre": 0,
+      "yeux": 0,
+      "etire": true,
+      "force": 1.3,
+      "surprise": true
+     },
+     "camera": [
+      540,
+      800,
+      1.3
+     ],
+     "zooms": [
+      [
+       "seconde",
+       540,
+       700,
+       1.8,
+       0.2
+      ],
+      [
+       "n'allumez",
+       540,
+       650,
+       2.3,
+       0.2
+      ]
+     ],
+     "tremble": 0.3
+    }
+   ]
+  }
+ ],
+ "piege": {
+  "creature": "N'ayez pas peur. C'est la voisine.",
+  "bascule": "voisine",
+  "texte": "Surveillez son sourire. Ne la quittez pas des yeux.",
+  "moment": "sourire",
+  "visage": "voisine_visage",
+  "sourire": "voisine_sourire"
+ },
+ "reveil": {
+  "texte": "Toutes vos caméras la regardent. Et vous aussi.",
+  "moment": "aussi"
+ },
+ "oeil": {
+  "texte": "Nous avions tort. Le noir ne le fait pas monter. Il monte quand vous rallumez. Quand on le voit.",
+  "creature": "Merci… d'avoir regardé."
+ },
+ "fin": {
+  "texte": "[enthousiaste] Et voilà ! Maintenant il vole, et il y a quelqu'un dedans !",
+  "moment": "quelqu'un"
+ },
+ "images": {
+  "cave": {
+   "type": "decor",
+   "prompt": "Vertical photo of an old apartment building basement corridor at night, bare concrete floor, rough walls with wooden storage cellar doors on both sides, pipes on the ceiling, one weak bare light bulb, the floor in the centre is clear and visible."
+  },
+  "escalier": {
+   "type": "decor",
+   "prompt": "Vertical photo of an old French apartment building stairwell at night seen from a landing, stone steps going up, iron railing, yellowish walls, one round timer light switch with a tiny orange glow on the wall, wide clear floor of the landing in the foreground."
+  },
+  "palier": {
+   "type": "decor",
+   "prompt": "Vertical photo of a narrow apartment building top floor landing at night, one apartment door standing half open onto total darkness, a round light switch on the wall beside it, worn tiled floor clear in the centre."
+  },
+  "rat": {
+   "type": "corps",
+   "animal": true,
+   "prompt": "A large brown sewer rat standing upright on its hind legs, seen from the front, looking at the camera, front paws hanging, whole body and feet visible."
+  },
+  "chien": {
+   "type": "corps",
+   "animal": true,
+   "prompt": "A medium sized short-haired tan dog sitting and facing the camera straight on, long neck, both ears up, looking directly at the camera, mouth closed, whole body and paws visible."
+  },
+  "voisine_visage": {
+   "type": "corps",
+   "prompt": "Head and shoulders portrait of an invented elderly woman about 70 years old, loose thin grey hair, pale wrinkled skin, pale nightgown collar, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture."
+  },
+  "voisine_sourire": {
+   "type": "corps",
+   "depuis": "voisine_visage",
+   "prompt": "Edit: the same elderly woman, exact same framing and same head position, now with a very wide unnatural forced smile showing her teeth, eyes wide open."
+  },
+  "voisine": {
+   "type": "corps",
+   "depuis": "voisine_visage",
+   "prompt": "Edit: the same elderly woman, now seen full length from head to bare feet, standing straight facing the camera, long pale nightgown, arms hanging along her body, blank face, small margin above the head and below the feet."
+  }
+ }
+}
