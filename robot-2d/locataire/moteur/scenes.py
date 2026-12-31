@@ -41,7 +41,7 @@ def plan(n,k,u):
             for x,y,r in i.get('yeux',[]):a=oeil(a,x,y,r,u+x*.01,fo,.42)
             tr+=.2*fo
         if b.get('etire'):
-            e=coup(u,n);y0,y1=i['etire'];a=tire(a,y0,y1,b.get('force',1.4)*e)
+            e=coup(u,n);y0,y1=i['etire'];a=tire_cou(a,i['cou'],(y1-y0)*b.get('force',1.4)*e) if i.get('cou') else tire(a,y0,y1,b.get('force',1.4)*e)
         if b.get('respire'):a=cv2.resize(a,(a.shape[1],int(a.shape[0]*(1+.012*math.sin(u*3.6)))))
         if b.get('penche') is not None:g=q(b['penche']);z=li(u,g,g+1.7);a=penche(a,a.shape[0]*.8,-70*z*math.sin(1+u*.7),1.6);tr+=.2*z
         s=b.get('taille',.35)+b.get('approche',.0)*v;x,y=b['x'],b['y'];te=b.get('teinte',(1.,.97,.88));g=b.get('lum',.62);bas_=b.get('cache_sous')

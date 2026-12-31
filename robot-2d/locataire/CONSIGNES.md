@@ -21,7 +21,7 @@ L'homme de l'épisode 1 (`homme`, `homme_sourire`) peut revenir ; sinon crée un
 - **L'alerte donne des consignes au spectateur** (« Si votre chien… », « N'ouvrez pas… »). Elle ne commente JAMAIS une vidéo, ne raconte jamais ce qu'un témoin a filmé.
 - **Aucune attaque, aucun mort, pas de sang ni de plaie.** Juste avant le pire, l'enregistrement plante (fait tout seul).
 - **Vraie montée** : 4 ou 5 scènes, chacune montre quelque chose de NOUVEAU et de pire. La 3e contient une réplique du témoin et une créature toute proche. La 4e est une confrontation : la créature parle avec une voix connue derrière une porte, au téléphone, dans le noir…
-- **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode.
+- **La créature s'étire d'un coup sec 0,5 s avant de changer de plan** (`"etire": true`) : au moins deux scènes par épisode. Pour une PERSONNE HABILLÉE, ajoute toujours dans `images` le champ `"cou": [bas du menton, base du cou, bord gauche, bord droit]` (en pixels, lus sur l'image quadrillée ; exemple : `[350, 402, 397, 514]`), en plus de `etire` : la tête monte, seul le cou s'allonge, les vêtements ne bougent pas.
 - Rouge sang pour le parasite et les cartes d'alerte. Les bugs, eux, sont simples et réalistes (un fichier abîmé dans ses propres couleurs), et se font tout seuls : n'en ajoute pas d'autres.
 - Phrases courtes et simples, vouvoiement pour l'alerte. Écris 194 à 214 mots au total. Durée totale 61 à 70 secondes : jamais moins d'une minute (sinon rien n'est publié), et au-delà c'est ennuyeux.
 - La fin implique le spectateur, puis on revient à l'oiseau du début : maintenant, il y a quelqu'un dedans.
@@ -68,3 +68,4 @@ Champs comme dans le modèle : `titre` (avec #shorts), `description`, `tags`, `t
    Juste après YouTube, le robot programme lui-même la même vidéo sur TikTok (compte dunkelakte5, devenu français), le jour même à 18 h 30 : lis `resultats/<nom>_tiktok.txt`. Si seul TikTok a raté, tu peux relancer le mode `video` une fois : YouTube ne sera pas publié deux fois. N'utilise jamais Buffer autrement.
 5. Lis `resultats/<nom>.json` et regarde `resultats/<nom>.jpg`.
 En cas d'échec, lis le journal du workflow et corrige l'épisode. Si le problème vient du moteur, ne publie pas et donne le message exact au créateur.
+- La voix d'alerte n'annonce jamais une chose qu'on ne voit pas à l'image (« Le rat est vide » alors qu'on ne voit que le chien : corrigé en « Il a quitté le rat »).

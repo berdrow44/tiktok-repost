@@ -131,7 +131,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Noir. Rallumez. Premier étage. Le rat est vide. Il a pris le chien."
+     "texte": "Noir. Rallumez. Premier étage. Il a quitté le rat. Il a pris le chien."
     }
    ],
    "plans": [
@@ -167,7 +167,7 @@
      ],
      "zooms": [
       [
-       "vide",
+       "quitté",
        570,
        1180,
        1.6,
@@ -581,6 +581,12 @@
    "ventre": [
     455,
     750
+   ],
+   "cou": [
+    350,
+    402,
+    397,
+    514
    ]
   }
  }

@@ -216,3 +216,15 @@ def oeil_rond(c,x,y,r,e,peau='e9ba82'):
     c.drawCircle(x+6*k*(1-g),y+(2+9*u)*k,13*k,P('000000'));c.drawCircle(x+(10-6*g)*k,y+(-4+9*u)*k,4*k,P('ffffff'))
     if u>.2:
         c.save();c.clipRect(skia.Rect(x-r*1.5,y-r*1.5,x+r*1.5,y+(-32+34*u)*k));c.drawCircle(x,y,r,P(peau));c.drawCircle(x,y,r,P(TRAIT,7*k));c.restore();c.drawLine(x-27*k,y+(-32+34*u)*k,x+27*k,y+(-32+34*u)*k,P(TRAIT,6*k))
+def tire_cou(a,cou,d):
+    """personne habillée : la tête monte de d pixels et seul le cou s'allonge ; les vêtements ne bougent pas. cou = [bas du menton, base du cou, bord gauche, bord droit]"""
+    d=int(d)
+    if d<=0:return a
+    y0,y1,x0,x1=[int(v) for v in cou];h,w=a.shape[:2];o=np.zeros((h+d,w,a.shape[2]),a.dtype);o[d+y0:]=a[y0:]
+    hd=36;n=y1-y0+d+hd;my=np.repeat(np.linspace(y0+3,y1,n,dtype=np.float32)[:,None],w,1);v=np.linspace(0,1,n,dtype=np.float32)[:,None]
+    X=np.arange(w,dtype=np.float32)[None];c=(x0+x1)/2;l=(x1-x0)/2*(1-.13*np.sin(np.pi*v));mx=(c+(X-c)/(l/((x1-x0)/2))).astype(np.float32)
+    g=cv2.remap(a,np.clip(mx,x0+4,x1-4),my,cv2.INTER_LINEAR).astype(np.float32);bord=np.clip((l-np.abs(X-c))/5,0,1);rel=np.clip(np.abs(X-c)/l,0,1);g[...,:3]*=((1-.42*rel**4)*(1-.35*np.exp(-v*9)))[...,None]
+    m=(bord*np.clip((1-v)*n/26,0,1))[...,None];g[...,3]=255 if a.dtype==np.uint8 or a.max()>2 else 1
+    z=o[y0-hd:y0-hd+n].astype(np.float32);al=z[...,3:]/g[...,3:].max();na=m+al*(1-m);z[...,:3]=np.where(na>0,(g[...,:3]*m+z[...,:3]*al*(1-m))/np.maximum(na,1e-4),0);z[...,3:]=na*g[...,3:].max();o[y0-hd:y0-hd+n]=z.astype(a.dtype)
+    t=a[:y0+8].astype(np.float32);k=np.clip((y0+5-32*np.clip(np.abs(X-c)/((x1-x0)/2),0,1.6)**2.6-np.arange(y0+8,dtype=np.float32)[:,None])/7,0,1);b=o[:y0+8].astype(np.float32);M=g[...,3].max();ta=t[...,3:]/M*k[...,None];ba=b[...,3:]/M;na=ta+ba*(1-ta);b[...,:3]=np.where(na>0,(t[...,:3]*ta+b[...,:3]*ba*(1-ta))/np.maximum(na,1e-4),0);b[...,3:]=na*M;o[:y0+8]=b.astype(a.dtype)
+    return o
