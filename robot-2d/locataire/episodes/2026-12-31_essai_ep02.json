@@ -82,7 +82,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Si la minuterie de l'escalier s'éteint, rallumez. Surveillez-le. Dans la cave, un rat vous fixe. Son ventre bouge."
+     "texte": "Si la lumière de l'escalier s'éteint, rallumez. Surveillez-le. Un rat vous fixe. Son ventre bouge."
     }
    ],
    "plans": [
@@ -131,7 +131,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Noir. Rallumez. Premier étage. Le rat est vide. Il a pris le chien du voisin."
+     "texte": "Noir. Rallumez. Premier étage. Le rat est vide. Il a pris le chien."
     }
    ],
    "plans": [
@@ -270,7 +270,7 @@
     },
     {
      "qui": "alerte",
-     "texte": "Rentrez chez vous. Fermez à clé. Éteignez tout."
+     "texte": "Enfermez-vous. Et n'allumez plus rien."
     }
    ],
    "plans": [
@@ -297,7 +297,7 @@
       "yeux": 0,
       "penche": "cou",
       "etire": true,
-      "force": 1.55,
+      "force": 2.2,
       "surprise": true
      },
      "camera": [
@@ -331,7 +331,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Quatrième étage. Le vôtre. Vous êtes dans le noir. Elle aussi. Juste devant vous."
+     "texte": "Quatrième étage. Le vôtre. Elle est déjà là."
     },
     {
      "qui": "creature",
@@ -363,9 +363,9 @@
       "x": 540,
       "y": 1750,
       "taille": 0.85,
-      "lum": 0.16,
+      "lum": 0.32,
       "ombre": 0,
-      "yeux": "noir",
+      "yeux": "là",
       "respire": true
      },
      "camera": [
@@ -375,7 +375,7 @@
      ],
      "zooms": [
       [
-       "devant",
+       "là",
        540,
        640,
        1.6,
@@ -392,40 +392,40 @@
      "tremble": 0.2
     },
     {
-     "debut": "juste#2",
+     "debut": "juste",
      "noir": true,
      "decor": "palier",
      "lum": 1.8,
      "corps": {
       "image": "voisine",
       "x": 540,
-      "y": 2050,
-      "taille": 1.15,
+      "y": 1950,
+      "taille": 1.0,
       "lum": 1.0,
       "ombre": 0,
       "yeux": 0,
       "etire": true,
-      "force": 1.3,
+      "force": 1.6,
       "surprise": true
      },
      "camera": [
       540,
-      800,
-      1.3
+      720,
+      1.25
      ],
      "zooms": [
       [
        "seconde",
        540,
-       600,
-       1.8,
+       650,
+       1.65,
        0.2
       ],
       [
        "n'allumez",
        540,
-       540,
-       2.3,
+       620,
+       2.0,
        0.2
       ]
      ],
@@ -475,12 +475,12 @@
     [
      369,
      452,
-     19
+     26
     ],
     [
      529,
      453,
-     19
+     26
     ]
    ],
    "etire": [
@@ -500,12 +500,12 @@
     [
      409,
      493,
-     15
+     21
     ],
     [
      513,
      493,
-     15
+     21
     ]
    ],
    "etire": [
@@ -566,17 +566,17 @@
     [
      423,
      236,
-     11
+     15
     ],
     [
      487,
      236,
-     11
+     15
     ]
    ],
    "etire": [
-    345,
-    740
+    338,
+    435
    ],
    "ventre": [
     455,
