@@ -1,0 +1,331 @@
+{
+ "titre": "Ferme tes 4 portières… il en cherche une 5e 🩸 #horreur #shorts",
+ "description": "Alerte de la Société de protection contre les créatures interdites. Épisode 3 : La Cinquième Porte.\n\nFiction : la société, l'alerte et la créature sont inventées. Images fabriquées par ordinateur.\n\nAbonne-toi pour savoir quel sera son prochain corps.\n\n#horreur #foundfootage #creature",
+ "tags": [
+  "horreur",
+  "found footage",
+  "analog horror",
+  "créature",
+  "parasite",
+  "le locataire",
+  "histoire qui fait peur",
+  "alerte"
+ ],
+ "tiktok": "Vos 4 portières sont fermées… vraiment toutes ? 🩸 #horreur #foundfootage #creature #histoirequifaitpeur #pourtoi",
+ "test": true,
+ "numero": 3,
+ "resume": "De nuit sur la route, le Locataire essaie de monter dans votre voiture, portière après portière. Il est entré dès le début par le coffre resté ouvert.",
+ "animal": "oiseau_os",
+ "debut": {
+  "texte": "[choqué, sous le choc] Est-ce que tu sais que si tu veux construire un animal qui vole, il tombe ? Il a pas d'ailes !",
+  "vole": "vole",
+  "tombe": "tombe",
+  "pieces": [
+   "vole"
+  ],
+  "mais": "tombe",
+  "dedans": "pas",
+  "coupe": "IL A PAS D’",
+  "coupe_avant": 0.38
+ },
+ "alerte": {
+  "texte": "Il veut monter dans votre voiture. Fermez les quatre portières.",
+  "chiffre": "quatre",
+  "grand": [
+   "4",
+   "PORTIÈRES"
+  ]
+ },
+ "signes": [
+  [
+   "s1",
+   "première"
+  ],
+  [
+   "s2",
+   "deuxième"
+  ],
+  [
+   "s3",
+   "troisième"
+  ],
+  [
+   "s4",
+   "quatrième"
+  ]
+ ],
+ "parasite": {
+  "nom": "Le Locataire",
+  "texte": "Un lapin. Une biche. Une femme. Il ne sait pas ouvrir les portes. Il attend qu'on en oublie une.",
+  "corps": [
+   {
+    "image": "animal"
+   },
+   {
+    "image": "lapin",
+    "moment": "lapin"
+   },
+   {
+    "image": "biche",
+    "moment": "biche"
+   },
+   {
+    "image": "femme",
+    "moment": "femme"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "heure": "22h58",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Un lapin reste dans vos phares. Sa peau bouge. Ne descendez pas."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Il a froid. J'ai une couverture."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Vous ouvrez le coffre. Remontez vite !"
+    }
+   ],
+   "plans": [
+    {
+     "decor": "route",
+     "lum": 1.4,
+     "corps": {
+      "image": "lapin",
+      "x": 540,
+      "y": 1450,
+      "taille": 0.36
+     },
+     "camera": [
+      540,
+      1200,
+      1.2
+     ]
+    },
+    {
+     "debut": "ouvrez",
+     "decor": "coffre",
+     "lum": 1.5,
+     "camera": [
+      540,
+      1000,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "heure": "23h04",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Première portière. Verrouillez. Le lapin a disparu. Une biche vous fixe. Elle approche."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "route",
+     "lum": 1.2,
+     "corps": {
+      "image": "biche",
+      "x": 540,
+      "y": 1550,
+      "taille": 0.55
+     },
+     "camera": [
+      540,
+      1100,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "heure": "23h11",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Deuxième portière. Verrouillez. Sur le parking, une femme attend."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Madame ? Vous êtes en panne ?"
+    },
+    {
+     "qui": "creature",
+     "texte": "Ouvrez. J'ai si froid."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Ne baissez pas la vitre."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "aire",
+     "lum": 1.4,
+     "corps": {
+      "image": "femme",
+      "x": 540,
+      "y": 1600,
+      "taille": 0.55
+     },
+     "camera": [
+      540,
+      1100,
+      1.15
+     ]
+    }
+   ]
+  },
+  {
+   "heure": "23h19",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Troisième portière. Verrouillez. Elle est à votre fenêtre. Elle tire la poignée."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Son cou ! Il monte !"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Regardez ailleurs."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "vitre",
+     "lum": 1.4,
+     "corps": {
+      "image": "femme",
+      "x": 540,
+      "y": 1900,
+      "taille": 0.85
+     },
+     "camera": [
+      540,
+      900,
+      1.15
+     ]
+    }
+   ]
+  },
+  {
+   "heure": "23h26",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Quatrième portière. Elle ne bouge plus."
+    },
+    {
+     "qui": "creature",
+     "texte": "Mon cœur ? C'est maman. Ouvre-moi."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Maman dort chez elle."
+    },
+    {
+     "qui": "creature",
+     "texte": "Tu es vraiment certain ?"
+    },
+    {
+     "qui": "alerte",
+     "texte": "N'ouvrez pas !"
+    }
+   ],
+   "plans": [
+    {
+     "decor": "vitre",
+     "lum": 1.0,
+     "corps": {
+      "image": "femme",
+      "x": 540,
+      "y": 2000,
+      "taille": 1.0
+     },
+     "camera": [
+      540,
+      800,
+      1.2
+     ]
+    }
+   ]
+  }
+ ],
+ "piege": {
+  "creature": "D'accord. Je vais faire le tour.",
+  "bascule": "tour",
+  "texte": "Regardez son sourire. Pourquoi sourit-elle ?",
+  "moment": "sourire",
+  "visage": "femme_visage",
+  "sourire": "femme_sourire"
+ },
+ "reveil": {
+  "texte": "Quatre portières fermées. Mais votre voiture en a cinq.",
+  "moment": "cinq"
+ },
+ "oeil": {
+  "texte": "Le coffre. Vous ne l'avez jamais refermé.",
+  "creature": "Roulez. Je suis bien, derrière."
+ },
+ "fin": {
+  "texte": "[enthousiaste] Et voilà ! Maintenant il vole, et il y a quelqu'un dedans !",
+  "moment": "quelqu'un"
+ },
+ "images": {
+  "route": {
+   "type": "decor",
+   "prompt": "Vertical photo of an empty narrow country road through a dark forest at night, lit by car headlights from the viewer's position, wet asphalt clearly visible and clear in the centre foreground, tall trees on both sides. No car, no animal, no person, no text."
+  },
+  "coffre": {
+   "type": "decor",
+   "prompt": "Vertical photo of the back of a generic dark hatchback car parked on a roadside at night, its rear trunk door raised wide open showing the empty lit trunk and the back of the rear seats, small interior light on, dark forest behind. No logo, no licence plate text, no person, no animal."
+  },
+  "aire": {
+   "type": "decor",
+   "prompt": "Vertical photo of an empty highway rest area parking lot at night, one street lamp casting a pool of light on the asphalt in the centre, dark trees behind, wet ground clearly visible in the foreground. No car, no person, no animal, no text."
+  },
+  "vitre": {
+   "type": "decor",
+   "prompt": "Vertical photo taken from inside a parked car at night, looking straight at the closed side window, the large window filling most of the upper picture with the dark night and a faint distant lamp outside, a few rain drops on the glass, the inner car door panel with its handle and lock at the bottom. No person, no animal, no text."
+  },
+  "lapin": {
+   "type": "corps",
+   "animal": true,
+   "prompt": "A grey brown wild rabbit standing upright on its hind legs, seen from the front, looking straight at the camera, long ears up, front paws hanging, whole body and feet visible."
+  },
+  "biche": {
+   "type": "corps",
+   "animal": true,
+   "prompt": "A young female roe deer standing on its four legs facing the camera straight on, long neck, both ears up, looking directly at the camera, mouth closed, whole body and hooves visible."
+  },
+  "femme_visage": {
+   "type": "corps",
+   "prompt": "Head and shoulders portrait of an invented woman about 35 years old, long wet dark brown hair, pale skin, mustard yellow raincoat with open collar showing her neck, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture."
+  },
+  "femme_sourire": {
+   "type": "corps",
+   "depuis": "femme_visage",
+   "prompt": "Edit: the same woman, exact same framing and same head position, now with a very wide unnatural forced smile showing her teeth, eyes wide open."
+  },
+  "femme": {
+   "type": "corps",
+   "depuis": "femme_visage",
+   "prompt": "Edit: the same woman, now seen full length from head to shoes, standing straight facing the camera, mustard yellow raincoat with open collar showing her long neck, dark trousers and shoes, arms hanging along her body, blank face, small margin above the head and below the feet."
+  }
+ }
+}
