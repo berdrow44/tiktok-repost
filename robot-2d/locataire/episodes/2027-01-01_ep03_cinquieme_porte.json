@@ -96,28 +96,67 @@
    "plans": [
     {
      "decor": "route",
-     "lum": 1.4,
+     "lum": 1.35,
      "corps": {
       "image": "lapin",
-      "x": 540,
-      "y": 1450,
-      "taille": 0.36
+      "x": 505,
+      "y": 1470,
+      "taille": 0.4,
+      "lum": 0.85,
+      "yeux": "peau",
+      "grouille": "peau",
+      "etire": true,
+      "force": 1.4
      },
      "camera": [
-      540,
+      510,
       1200,
-      1.2
-     ]
+      1.25
+     ],
+     "zooms": [
+      [
+       "phares",
+       505,
+       1200,
+       1.8,
+       0.2
+      ],
+      [
+       "peau",
+       505,
+       1100,
+       2.4,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
     },
     {
      "debut": "ouvrez",
      "decor": "coffre",
-     "lum": 1.5,
+     "lum": 1.7,
      "camera": [
       540,
       1000,
-      1.1
-     ]
+      1.15
+     ],
+     "zooms": [
+      [
+       "coffre",
+       540,
+       1080,
+       1.5,
+       0.2
+      ],
+      [
+       "vite",
+       540,
+       1100,
+       1.75,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
     }
    ]
   },
@@ -127,7 +166,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Première portière. Verrouillez. Le lapin a disparu. Une biche vous fixe. Elle approche."
+     "texte": "Première portière. Verrouillez. Le lapin a disparu. Une biche vous fixe. Elle vient vers vous."
     }
    ],
    "plans": [
@@ -136,15 +175,38 @@
      "lum": 1.2,
      "corps": {
       "image": "biche",
-      "x": 540,
-      "y": 1550,
-      "taille": 0.55
+      "x": 500,
+      "y": 1580,
+      "taille": 0.52,
+      "lum": 0.8,
+      "approche": 0.015,
+      "yeux": "fixe",
+      "etire": true,
+      "force": 1.5,
+      "surprise": true
      },
      "camera": [
-      540,
-      1100,
+      505,
+      1150,
       1.2
-     ]
+     ],
+     "zooms": [
+      [
+       "biche",
+       500,
+       1050,
+       1.65,
+       0.2
+      ],
+      [
+       "vient",
+       500,
+       950,
+       2.2,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
     }
    ]
   },
@@ -172,18 +234,37 @@
    "plans": [
     {
      "decor": "aire",
-     "lum": 1.4,
+     "lum": 1.5,
      "corps": {
       "image": "femme",
       "x": 540,
-      "y": 1600,
-      "taille": 0.55
+      "y": 1480,
+      "taille": 0.55,
+      "lum": 0.75,
+      "yeux": "froid"
      },
      "camera": [
-      540,
+      530,
       1100,
       1.15
-     ]
+     ],
+     "zooms": [
+      [
+       "femme",
+       540,
+       950,
+       1.7,
+       0.2
+      ],
+      [
+       "froid",
+       540,
+       860,
+       2.5,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
     }
    ]
   },
@@ -193,7 +274,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Troisième portière. Verrouillez. Elle est à votre fenêtre. Elle tire la poignée."
+     "texte": "Troisième portière. Verrouillez. Elle est à votre fenêtre. Elle tire sur la poignée."
     },
     {
      "qui": "temoin",
@@ -210,15 +291,42 @@
      "lum": 1.4,
      "corps": {
       "image": "femme",
-      "x": 540,
-      "y": 1900,
-      "taille": 0.85
+      "x": 430,
+      "y": 1780,
+      "taille": 0.85,
+      "lum": 0.75,
+      "yeux": 0,
+      "cache_sous": 1230,
+      "etire": true,
+      "force": 2.2,
+      "surprise": true
      },
      "camera": [
-      540,
+      470,
       900,
-      1.15
-     ]
+      1.2
+     ],
+     "coups": [
+      "poignée",
+      "cou"
+     ],
+     "zooms": [
+      [
+       "fenêtre",
+       430,
+       820,
+       1.55,
+       0.2
+      ],
+      [
+       "cou",
+       430,
+       700,
+       1.75,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
     }
    ]
   },
@@ -228,7 +336,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Quatrième portière. Elle ne bouge plus."
+     "texte": "Quatrième portière. Elle ne bouge plus du tout."
     },
     {
      "qui": "creature",
@@ -250,18 +358,44 @@
    "plans": [
     {
      "decor": "vitre",
-     "lum": 1.0,
+     "lum": 0.9,
      "corps": {
       "image": "femme",
-      "x": 540,
-      "y": 2000,
-      "taille": 1.0
+      "x": 440,
+      "y": 2030,
+      "taille": 1.08,
+      "lum": 0.6,
+      "yeux": 0,
+      "cache_sous": 1250,
+      "respire": true,
+      "penche": "maman"
      },
      "camera": [
-      540,
-      800,
-      1.2
-     ]
+      460,
+      850,
+      1.15
+     ],
+     "coups": [
+      "ouvre",
+      "certain"
+     ],
+     "zooms": [
+      [
+       "maman",
+       440,
+       760,
+       1.75,
+       0.2
+      ],
+      [
+       "certain",
+       440,
+       720,
+       2.4,
+       0.2
+      ]
+     ],
+     "tremble": 0.2
     }
    ]
   }
@@ -306,26 +440,124 @@
   "lapin": {
    "type": "corps",
    "animal": true,
-   "prompt": "A grey brown wild rabbit standing upright on its hind legs, seen from the front, looking straight at the camera, long ears up, front paws hanging, whole body and feet visible."
+   "prompt": "A grey brown wild rabbit standing upright on its hind legs, seen from the front, looking straight at the camera, long ears up, front paws hanging, whole body and feet visible.",
+   "yeux": [
+    [
+     354,
+     463,
+     17
+    ],
+    [
+     529,
+     463,
+     17
+    ]
+   ],
+   "etire": [
+    640,
+    1000
+   ],
+   "ventre": [
+    450,
+    950
+   ]
   },
   "biche": {
    "type": "corps",
    "animal": true,
-   "prompt": "A young female roe deer standing on its four legs facing the camera straight on, long neck, both ears up, looking directly at the camera, mouth closed, whole body and hooves visible."
+   "prompt": "A young female roe deer standing on its four legs facing the camera straight on, long neck, both ears up, looking directly at the camera, mouth closed, whole body and hooves visible.",
+   "yeux": [
+    [
+     383,
+     318,
+     15
+    ],
+    [
+     507,
+     318,
+     15
+    ]
+   ],
+   "etire": [
+    460,
+    720
+   ],
+   "ventre": [
+    450,
+    850
+   ]
   },
   "femme_visage": {
    "type": "corps",
-   "prompt": "Head and shoulders portrait of an invented woman about 35 years old, long wet dark brown hair, pale skin, mustard yellow raincoat with open collar showing her neck, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture."
+   "prompt": "Head and shoulders portrait of an invented woman about 35 years old, long wet dark brown hair, pale skin, mustard yellow raincoat with open collar showing her neck, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture.",
+   "yeux": [
+    [
+     373,
+     541,
+     21
+    ],
+    [
+     532,
+     538,
+     21
+    ]
+   ],
+   "bouche": [
+    456,
+    715
+   ]
   },
   "femme_sourire": {
    "type": "corps",
    "depuis": "femme_visage",
-   "prompt": "Edit: the same woman, exact same framing and same head position, now with a very wide unnatural forced smile showing her teeth, eyes wide open."
+   "prompt": "Edit: the same woman, exact same framing and same head position, now with a very wide unnatural forced smile showing her teeth, eyes wide open.",
+   "yeux": [
+    [
+     373,
+     541,
+     21
+    ],
+    [
+     532,
+     538,
+     21
+    ]
+   ],
+   "bouche": [
+    455,
+    700
+   ]
   },
   "femme": {
    "type": "corps",
    "depuis": "femme_visage",
-   "prompt": "Edit: the same woman, now seen full length from head to shoes, standing straight facing the camera, mustard yellow raincoat with open collar showing her long neck, dark trousers and shoes, arms hanging along her body, blank face, small margin above the head and below the feet."
+   "prompt": "Edit: the same woman, now seen full length from head to shoes, standing straight facing the camera, mustard yellow raincoat with open collar showing her long neck, dark trousers and shoes, arms hanging along her body, blank face, small margin above the head and below the feet.",
+   "yeux": [
+    [
+     427,
+     293,
+     9
+    ],
+    [
+     478,
+     293,
+     9
+    ]
+   ],
+   "etire": [
+    385,
+    450
+   ],
+   "ventre": [
+    450,
+    700
+   ],
+   "cou": [
+    385,
+    458,
+    385,
+    520
+   ]
   }
  }
 }
