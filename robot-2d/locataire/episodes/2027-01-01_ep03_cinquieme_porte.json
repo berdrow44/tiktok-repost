@@ -216,7 +216,7 @@
    "voix": [
     {
      "qui": "alerte",
-     "texte": "Deuxième portière. Verrouillez. Sur le parking, une femme attend."
+     "texte": "Deuxième portière. Fermez à clé. Sur le parking, une femme vous attend."
     },
     {
      "qui": "temoin",
@@ -238,10 +238,10 @@
      "corps": {
       "image": "femme",
       "x": 540,
-      "y": 1480,
-      "taille": 0.55,
+      "y": 1500,
+      "taille": 0.6,
       "lum": 0.75,
-      "yeux": "froid"
+      "yeux": "madame"
      },
      "camera": [
       530,
@@ -288,7 +288,7 @@
    "plans": [
     {
      "decor": "vitre",
-     "lum": 1.4,
+     "lum": 1.8,
      "corps": {
       "image": "femme",
       "x": 430,
@@ -358,21 +358,21 @@
    "plans": [
     {
      "decor": "vitre",
-     "lum": 0.9,
+     "lum": 1.3,
      "corps": {
       "image": "femme",
-      "x": 440,
-      "y": 2030,
-      "taille": 1.08,
-      "lum": 0.6,
+      "x": 420,
+      "y": 2340,
+      "taille": 1.38,
+      "lum": 0.62,
       "yeux": 0,
       "cache_sous": 1250,
       "respire": true,
       "penche": "maman"
      },
      "camera": [
-      460,
-      850,
+      450,
+      780,
       1.15
      ],
      "coups": [
@@ -382,16 +382,16 @@
      "zooms": [
       [
        "maman",
-       440,
-       760,
-       1.75,
+       420,
+       720,
+       1.6,
        0.2
       ],
       [
        "certain",
-       440,
-       720,
-       2.4,
+       420,
+       700,
+       2.3,
        0.2
       ]
      ],
@@ -536,12 +536,12 @@
     [
      427,
      293,
-     9
+     13
     ],
     [
      478,
      293,
-     9
+     13
     ]
    ],
    "etire": [
