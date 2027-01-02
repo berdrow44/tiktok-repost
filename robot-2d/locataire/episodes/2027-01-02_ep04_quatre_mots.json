@@ -1,0 +1,504 @@
+{
+ "titre": "4 mots qu'il ne doit JAMAIS apprendre 🩸 #horreur #shorts",
+ "description": "Alerte de la Société de protection contre les créatures interdites. Épisode 4 : Les Quatre Mots.\n\nFiction : la société, l'alerte et la créature sont inventées. Images fabriquées par ordinateur.\n\nAbonne-toi pour savoir quel sera son prochain corps.\n\n#horreur #foundfootage #creature",
+ "tags": [
+  "horreur",
+  "found footage",
+  "analog horror",
+  "créature",
+  "parasite",
+  "le locataire",
+  "histoire qui fait peur",
+  "alerte"
+ ],
+ "tiktok": "Il lui manque 4 mots… ne les dites surtout pas 🩸 #horreur #foundfootage #creature #histoirequifaitpeur #pourtoi",
+ "test": true,
+ "numero": 4,
+ "resume": "Le Locataire ne parle qu'avec les mots qu'on lui donne, et il lui en manque quatre pour se faire ouvrir. C'est l'alerte, en les répétant pour prévenir, qui les lui apprend.",
+ "animal": "oiseau_os",
+ "debut": {
+  "texte": "[choqué, sous le choc] Est-ce que tu sais que si tu veux construire un animal qui vole, il tombe ? Il a pas d'ailes !",
+  "vole": "vole",
+  "tombe": "tombe",
+  "pieces": [
+   "vole"
+  ],
+  "mais": "tombe",
+  "dedans": "pas",
+  "coupe": "IL A PAS D’",
+  "coupe_avant": 0.38
+ },
+ "alerte": {
+  "texte": "Il apprend à parler. Il lui manque quatre mots.",
+  "chiffre": "quatre",
+  "grand": [
+   "4",
+   "MOTS"
+  ]
+ },
+ "signes": [
+  [
+   "s0",
+   "premier"
+  ],
+  [
+   "s1",
+   "deuxième"
+  ],
+  [
+   "s2",
+   "troisième"
+  ],
+  [
+   "s4",
+   "quatrième"
+  ]
+ ],
+ "parasite": {
+  "nom": "Le Locataire",
+  "texte": "Un perroquet. Une vache. Un voisin. Il ne sait dire que les mots qu'on lui donne.",
+  "corps": [
+   {
+    "image": "animal"
+   },
+   {
+    "image": "perroquet",
+    "moment": "perroquet"
+   },
+   {
+    "image": "vache",
+    "moment": "vache"
+   },
+   {
+    "image": "voisin",
+    "moment": "voisin"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "heure": "21h40",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Votre perroquet se tait. Il vous fixe. Ne lui parlez pas."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Coco ? Tu boudes ? Oui ?"
+    },
+    {
+     "qui": "creature",
+     "texte": "Oui."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Premier mot : oui."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "couloir",
+     "lum": 1.15,
+     "corps": {
+      "image": "perroquet",
+      "x": 540,
+      "y": 1340,
+      "taille": 0.34,
+      "lum": 0.8,
+      "yeux": "fixe",
+      "etire": true,
+      "force": 1.5
+     },
+     "camera": [
+      540,
+      1150,
+      1.25
+     ],
+     "zooms": [
+      [
+       "fixe",
+       540,
+       1150,
+       1.9,
+       0.2
+      ],
+      [
+       "coco",
+       540,
+       1080,
+       2.4,
+       0.2
+      ],
+      [
+       "premier",
+       540,
+       1080,
+       2.8,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "22h15",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Il a quitté le perroquet. Dans l'étable, la vache vous regarde. Restez dehors."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Viens là, ma belle. Viens."
+    },
+    {
+     "qui": "creature",
+     "texte": "Viens."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Deuxième mot : viens."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "etable",
+     "lum": 1.4,
+     "corps": {
+      "image": "vache",
+      "x": 540,
+      "y": 1600,
+      "taille": 0.65,
+      "lum": 0.8,
+      "yeux": "regarde",
+      "etire": true,
+      "force": 1.5,
+      "surprise": true
+     },
+     "camera": [
+      540,
+      1100,
+      1.15
+     ],
+     "zooms": [
+      [
+       "vache",
+       540,
+       1000,
+       1.6,
+       0.2
+      ],
+      [
+       "viens",
+       540,
+       880,
+       2.1,
+       0.2
+      ],
+      [
+       "deuxième",
+       540,
+       880,
+       2.4,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "22h48",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Dans la cour, votre voisin attend, pieds nus. Éteignez tout."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Monsieur Vidal ? C'est moi, d'à côté !"
+    },
+    {
+     "qui": "creature",
+     "texte": "C'est moi."
+    },
+    {
+     "qui": "alerte",
+     "texte": "Troisième mot : moi."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "cour",
+     "lum": 1.4,
+     "corps": {
+      "image": "voisin",
+      "x": 540,
+      "y": 1550,
+      "taille": 0.6,
+      "lum": 0.75,
+      "yeux": "moi",
+      "approche": 0.008
+     },
+     "camera": [
+      540,
+      1100,
+      1.15
+     ],
+     "zooms": [
+      [
+       "voisin",
+       540,
+       950,
+       1.6,
+       0.2
+      ],
+      [
+       "nus",
+       540,
+       1350,
+       1.9,
+       0.2
+      ],
+      [
+       "vidal",
+       540,
+       800,
+       2.3,
+       0.2
+      ],
+      [
+       "troisième",
+       540,
+       800,
+       2.7,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "23h05",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Il est derrière votre porte. Il lui manque un seul mot."
+    },
+    {
+     "qui": "creature",
+     "texte": "C'est moi. Viens. Oui, viens."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Partez ! Je vous vois pas !"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Ne prononcez surtout pas ce mot."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "porte_ferme",
+     "lum": 1.35,
+     "porte": {
+      "cadre": [
+       290,
+       290,
+       760,
+       1560
+      ],
+      "pieds": [
+       430,
+       1560
+      ],
+      "gratte": "derrière",
+      "frappe": [
+       "moi",
+       "partez"
+      ]
+     },
+     "camera": [
+      540,
+      1010,
+      1.08
+     ],
+     "zooms": [
+      [
+       "porte",
+       540,
+       1100,
+       1.35,
+       0.2
+      ],
+      [
+       "viens",
+       540,
+       1100,
+       1.65,
+       0.2
+      ],
+      [
+       "partez",
+       540,
+       1200,
+       1.9,
+       0.2
+      ],
+      [
+       "mot",
+       540,
+       1100,
+       2.1,
+       0.2
+      ]
+     ],
+     "tremble": 0.15
+    }
+   ]
+  },
+  {
+   "heure": "23h12",
+   "apres": 0.1,
+   "voix": [
+    {
+     "qui": "alerte",
+     "texte": "Il est à la vitre. Son cou s'allonge."
+    },
+    {
+     "qui": "temoin",
+     "texte": "Je n'ouvrirai jamais !"
+    },
+    {
+     "qui": "alerte",
+     "texte": "Quatrième mot : ouvre."
+    },
+    {
+     "qui": "creature",
+     "texte": "Ouvre."
+    }
+   ],
+   "plans": [
+    {
+     "decor": "cour",
+     "lum": 1.0,
+     "noir": true,
+     "corps": {
+      "image": "voisin",
+      "x": 540,
+      "y": 1900,
+      "taille": 1.0,
+      "lum": 0.8,
+      "yeux": 0,
+      "etire": true,
+      "force": 1.8,
+      "surprise": true,
+      "ombre": 0
+     },
+     "camera": [
+      540,
+      800,
+      1.15
+     ],
+     "zooms": [
+      [
+       "vitre",
+       540,
+       700,
+       1.5,
+       0.2
+      ],
+      [
+       "cou",
+       540,
+       620,
+       1.9,
+       0.2
+      ],
+      [
+       "quatrième",
+       540,
+       700,
+       1.7,
+       0.2
+      ],
+      [
+       "ouvre#1",
+       540,
+       640,
+       2.3,
+       0.2
+      ]
+     ],
+     "tremble": 0.25
+    }
+   ]
+  }
+ ],
+ "piege": {
+  "creature": "Merci. Je sais parler, maintenant.",
+  "bascule": "parler",
+  "texte": "Regardez son sourire. Ne lui répondez pas.",
+  "moment": "sourire",
+  "visage": "voisin_visage",
+  "sourire": "voisin_sourire"
+ },
+ "reveil": {
+  "texte": "Quatre mots. Vous ne les avez jamais dits.",
+  "moment": "jamais"
+ },
+ "oeil": {
+  "texte": "Nous, si. Nous les avons répétés pour vous. Il écoutait cette alerte.",
+  "creature": "Oui. Viens. Ouvre. C'est moi."
+ },
+ "fin": {
+  "texte": "[enthousiaste] Et voilà ! Maintenant il vole, et il y a quelqu'un dedans !",
+  "moment": "quelqu'un"
+ },
+ "images": {
+  "etable": {
+   "type": "decor",
+   "prompt": "Vertical photo of the inside of an old French farm cow barn at night, empty, straw on the concrete floor clearly visible and free in the centre, wooden stalls on both sides, one dim hanging lamp. No animal, no person, no text."
+  },
+  "cour": {
+   "type": "decor",
+   "prompt": "Vertical photo of an empty French farmyard at night, gravel ground clearly visible and free in the centre foreground, old stone farmhouse and barn behind, one wall lantern giving warm light. No animal, no person, no vehicle, no text."
+  },
+  "porte_ferme": {
+   "type": "decor",
+   "prompt": "Vertical photo taken from inside a dark old farmhouse kitchen, a closed old wooden front door seen exactly from the front in the centre of the picture, filling most of the height, a thin strip of warm light under the door, tiled floor in front. No person, no animal, no text."
+  },
+  "perroquet": {
+   "type": "corps",
+   "animal": true,
+   "prompt": "A grey African parrot with red tail standing upright, seen from the front, head facing the camera, both eyes visible looking at the camera, beak closed, whole body and both feet visible."
+  },
+  "vache": {
+   "type": "corps",
+   "animal": true,
+   "prompt": "A brown and white dairy cow standing on its four legs facing the camera straight on, neck and head in front, both ears out, looking directly at the camera, mouth closed, whole body and hooves visible."
+  },
+  "voisin_visage": {
+   "type": "corps",
+   "prompt": "Head and shoulders portrait of an invented bald farmer about 60 years old with a short white beard, weathered skin, faded blue work jacket with open collar showing his neck, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture."
+  },
+  "voisin_sourire": {
+   "type": "corps",
+   "depuis": "voisin_visage",
+   "prompt": "Edit: the same man, exact same framing and same head position, now with a very wide unnatural forced smile showing his teeth, eyes wide open."
+  },
+  "voisin": {
+   "type": "corps",
+   "depuis": "voisin_visage",
+   "prompt": "Edit: the same man, now seen full length from head to bare feet, standing straight facing the camera, faded blue work jacket and trousers, bare feet, arms hanging along his body, blank face, small margin above the head and below the feet."
+  }
+ }
+}
