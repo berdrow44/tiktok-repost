@@ -167,7 +167,7 @@
    "plans": [
     {
      "decor": "etable",
-     "lum": 1.4,
+     "lum": 1.5,
      "corps": {
       "image": "vache",
       "x": 540,
@@ -235,7 +235,7 @@
    "plans": [
     {
      "decor": "cour",
-     "lum": 1.4,
+     "lum": 1.8,
      "corps": {
       "image": "voisin",
       "x": 540,
@@ -308,17 +308,17 @@
    "plans": [
     {
      "decor": "porte_ferme",
-     "lum": 1.35,
+     "lum": 2.4,
      "porte": {
       "cadre": [
-       290,
-       290,
-       760,
-       1560
+       330,
+       366,
+       785,
+       1458
       ],
       "pieds": [
-       430,
-       1560
+       450,
+       1458
       ],
       "gratte": "derrière",
       "frappe": [
@@ -327,37 +327,37 @@
       ]
      },
      "camera": [
-      540,
-      1010,
-      1.08
+      555,
+      1050,
+      1.15
      ],
      "zooms": [
       [
        "porte",
-       540,
-       1100,
-       1.35,
+       555,
+       1150,
+       1.45,
        0.2
       ],
       [
        "viens",
-       540,
-       1100,
-       1.65,
+       555,
+       1150,
+       1.75,
        0.2
       ],
       [
        "partez",
-       540,
-       1200,
-       1.9,
+       555,
+       1300,
+       2.1,
        0.2
       ],
       [
        "mot",
-       540,
-       1100,
-       2.1,
+       555,
+       1150,
+       2.2,
        0.2
       ]
      ],
@@ -389,7 +389,7 @@
    "plans": [
     {
      "decor": "cour",
-     "lum": 1.0,
+     "lum": 1.5,
      "noir": true,
      "corps": {
       "image": "voisin",
@@ -479,26 +479,124 @@
   "perroquet": {
    "type": "corps",
    "animal": true,
-   "prompt": "A grey African parrot with red tail standing upright, seen from the front, head facing the camera, both eyes visible looking at the camera, beak closed, whole body and both feet visible."
+   "prompt": "A grey African parrot with red tail standing upright, seen from the front, head facing the camera, both eyes visible looking at the camera, beak closed, whole body and both feet visible.",
+   "yeux": [
+    [
+     333,
+     306,
+     15
+    ],
+    [
+     565,
+     306,
+     15
+    ]
+   ],
+   "etire": [
+    480,
+    760
+   ],
+   "ventre": [
+    450,
+    950
+   ]
   },
   "vache": {
    "type": "corps",
    "animal": true,
-   "prompt": "A brown and white dairy cow standing on its four legs facing the camera straight on, neck and head in front, both ears out, looking directly at the camera, mouth closed, whole body and hooves visible."
+   "prompt": "A brown and white dairy cow standing on its four legs facing the camera straight on, neck and head in front, both ears out, looking directly at the camera, mouth closed, whole body and hooves visible.",
+   "yeux": [
+    [
+     338,
+     487,
+     17
+    ],
+    [
+     563,
+     487,
+     17
+    ]
+   ],
+   "etire": [
+    790,
+    1000
+   ],
+   "ventre": [
+    450,
+    950
+   ]
   },
   "voisin_visage": {
    "type": "corps",
-   "prompt": "Head and shoulders portrait of an invented bald farmer about 60 years old with a short white beard, weathered skin, faded blue work jacket with open collar showing his neck, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture."
+   "prompt": "Head and shoulders portrait of an invented bald farmer about 60 years old with a short white beard, weathered skin, faded blue work jacket with open collar showing his neck, facing the camera perfectly straight, eyes open, mouth closed, blank neutral expression, the face large in the middle of a vertical picture.",
+   "yeux": [
+    [
+     352,
+     492,
+     24
+    ],
+    [
+     558,
+     490,
+     24
+    ]
+   ],
+   "bouche": [
+    455,
+    738
+   ]
   },
   "voisin_sourire": {
    "type": "corps",
    "depuis": "voisin_visage",
-   "prompt": "Edit: the same man, exact same framing and same head position, now with a very wide unnatural forced smile showing his teeth, eyes wide open."
+   "prompt": "Edit: the same man, exact same framing and same head position, now with a very wide unnatural forced smile showing his teeth, eyes wide open.",
+   "yeux": [
+    [
+     350,
+     491,
+     24
+    ],
+    [
+     556,
+     490,
+     24
+    ]
+   ],
+   "bouche": [
+    453,
+    725
+   ]
   },
   "voisin": {
    "type": "corps",
    "depuis": "voisin_visage",
-   "prompt": "Edit: the same man, now seen full length from head to bare feet, standing straight facing the camera, faded blue work jacket and trousers, bare feet, arms hanging along his body, blank face, small margin above the head and below the feet."
+   "prompt": "Edit: the same man, now seen full length from head to bare feet, standing straight facing the camera, faded blue work jacket and trousers, bare feet, arms hanging along his body, blank face, small margin above the head and below the feet.",
+   "yeux": [
+    [
+     429,
+     161,
+     10
+    ],
+    [
+     486,
+     160,
+     10
+    ]
+   ],
+   "etire": [
+    280,
+    340
+   ],
+   "ventre": [
+    450,
+    700
+   ],
+   "cou": [
+    278,
+    335,
+    398,
+    515
+   ]
   }
  }
 }
